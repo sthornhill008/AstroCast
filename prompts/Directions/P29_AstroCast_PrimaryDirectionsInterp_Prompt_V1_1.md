@@ -661,7 +661,7 @@ Birth Time, short), Section 6 as the body, with its tables, figure,
 sources and closing sentence, and Section 12. Sections 1, 3 to 5 and 7
 to 11 are left out, and the gate's checks on them are not applicable.
 600 to 1,500 words. The file is named
-`{Name}_PrimaryDirections_0-{Limit}_Rectification{AI}.pdf`.
+`{Name}_PrimaryDirections_0-{Limit}_Rectification{AI}.pdf` (`.md` when the output is Markdown; the same for the main name).
 
 ---
 
