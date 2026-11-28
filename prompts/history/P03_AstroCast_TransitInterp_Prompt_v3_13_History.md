@@ -29,6 +29,7 @@ The test pack corrections of 2026-11-28. Source: the Library172 test pack run of
 - **:1099-1100, Medical Transit Scan.** The scan no longer sends findings to Timing and Flow as "practical self-care timing"; Timing and Flow carries no care timing, as Layer 7 says.
 - **:1214, Section 2A.** The row opens with the one basis note of Layer 7 and no longer closes with "the disclaimer repeated", which contradicted Layer 7 and the checklist.
 - **:1242-1243, one-day length.** A report of a single day is at most about 1,000 words of prose, with Sections 4 and 5 merged into Section 2 or left out; it said "may be a page or two", with no ceiling.
+- **:1243-1247, one-day sizes.** For a single day the table's lengths give way to one-day sizes: Section 1 about 100 words, Section 2 about 400 to 450, Section 3 about 100 to 150, Sections 6 and 7 about 100 each, Section 2A, when active, about 150 from Section 2's share; the table's low ends alone came to about 1,250 words, over the ceiling (the re-run of 2026-11-28, finding 1).
 
 ## Previous changes — 3.12 (2026-10-22)
 

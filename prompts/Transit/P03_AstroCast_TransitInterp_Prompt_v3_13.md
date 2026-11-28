@@ -1240,7 +1240,11 @@ reading to the period the report's `**Report Period:**` line gives:
 a report of a week or less is shorter in proportion and the
 2,500-word floor does not apply to it, and a report of a single day
 (AstroCast 1.7.2 allows one) is at most about 1,000 words of prose,
-with Sections 4 and 5 merged into Section 2 or left out.
+with Sections 4 and 5 merged into Section 2 or left out. For a single
+day the table's lengths give way to these: Section 1 about 100 words,
+Section 2 about 400 to 450, Section 3 about 100 to 150, Sections 6
+and 7 about 100 each, and Section 2A, when active, about 150 taken
+from Section 2's share.
 
 When the export carries the asteroids and Lilith as targets, Section 2
 closes with a short subsection on them (at most a short paragraph per
