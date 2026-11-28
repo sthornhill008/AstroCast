@@ -249,7 +249,8 @@ header says so (`UTC-5 (explicit)`).
 
 **The Time Note.** When the time you enter is ambiguous, AstroCast casts the chart by a fixed
 rule and says what it did in a *Time Note* line under the report's UTC Offset line. A time
-that occurred twice (the autumn clock change) is read as the earlier; a time that never
+that occurred twice (the autumn clock change) is read as the later, and the Time Note gives
+the explicit offset that selects the earlier; a time that never
 occurred (the spring change) is read as the first instant after the gap; a date before the
 zone kept standard time is read on the local mean time of the zone's reference city. If the
 rule is not what you want, the explicit offset gives the exact reading.
