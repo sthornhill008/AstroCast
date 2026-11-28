@@ -424,7 +424,7 @@
 
                 <p class="note"><strong>Windows: nothing else to install.</strong> The .NET runtime and the Swiss Ephemeris are inside the installer.</p>
                 <p class="note"><strong>Windows: one extra step the first time.</strong> The installer is not signed with a Windows certificate, so Windows SmartScreen asks once before it runs. Choose <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
-                <p class="note"><strong>Mac: signed and notarized.</strong> The app is signed with a Developer ID and notarized, so macOS opens it without a warning.</p>
+                <p class="note"><strong>Mac: signed and notarized.</strong> The app is signed with a Developer ID and notarized. The first time, macOS asks once whether you want to open an app downloaded from the Internet, and says that Apple checked it for malicious software and found none: choose Open.</p>
                 <p class="note"><strong>The installers do not carry the prompts.</strong> To get written readings, download the prompt library as well.</p>
 
                 <p class="all-releases"><a class="more" href="https://github.com/sthornhill008/AstroCast/releases">All releases on GitHub</a></p>
@@ -662,7 +662,7 @@
                     <li>Request a free key from <a href="https://carto.com/basemaps/">CARTO</a> (free for non-commercial use under CARTO's own terms).</li>
                     <li>Put the key, alone, in a file named <code>carto-key.txt</code>.</li>
                     <li>Place that file beside <code>AstroCast.exe</code> on Windows, or in <code>~/Library/Application Support/AstroCast</code> on macOS.</li>
-                    <li>Start AstroCast again. It reads the key at its next start.</li>
+                    <li>Close the map window and open it again with Open Map Window. The key is read each time the map window opens, so AstroCast need not be restarted.</li>
                 </ol>
                 <p><a class="more" href="help/map-key/index.html">Adding the map key, step by step</a></p>
             </section>
