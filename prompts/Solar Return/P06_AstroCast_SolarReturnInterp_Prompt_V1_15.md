@@ -335,12 +335,14 @@ own day when it falls on or after that birthday. It is never the
 export's Generated date. State each dated window once, in the
 reading's timing passage (the profection, Firdaria and releasing
 framework that opens Section 1), and refer to it elsewhere by name
-without restating its dates. Give an orb for the contacts the
-reading builds on, not for every contact it names.
+without restating its dates, on the title page and in the Key Factors
+table too. Give an orb only for a contact a paragraph is built on,
+and in the reference tables; a contact named in passing carries none.
 
 DATA NOTE: write a data note only for a conflict or a gap the reading
 actually met. It quotes both values with their labels, as the export
-prints them. When the reading met none, leave the note out.
+prints them. Values the reading can reconcile from the export are
+no conflict and take no note. When the reading met none, leave the note out.
 
 ### Solar Return Principles 
 
