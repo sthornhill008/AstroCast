@@ -77,7 +77,8 @@ version: AGPL-3.0-or-later (Steve, 2026-10-15; branch Licence, 1.3.5).
   (the licences in plain terms), `docs/USER_GUIDE.md` (the user guide, with its screenshots in
   `docs/images/`), `docs/PROMPT_LIBRARY_GUIDE.md` (the prompt library's guide), `prompts/` (the
   prompt library itself, under CC BY-SA 4.0, with a `README.md` of its own), and
-  `docs/BUILDING.md` once it is written. Markdown is the source of record; PDFs are renders.
+  `docs/BUILDING.md` (building, testing and packaging on both systems, and the prompt library's zip,
+  made by `tools/make_prompt_zip.py`). Markdown is the source of record; PDFs are renders.
 - A user-visible change updates `docs/USER_GUIDE.md` and the prompt usage map
   (`prompts/USAGE_MAP.md`) in the same branch, and CLAUDE.md where it states the rule.
 - A release carries the prompt library on its own as `AstroCast_Prompt_Library_<date>.zip` (the
@@ -1591,9 +1592,10 @@ On a shared connection `SaveAsync`'s `SELECT last_insert_rowid()` can read the o
 a busy reset can roll back the other save's row: a wrong Id or a silently lost save.
 `SqliteChartRepositoryConcurrencyTests` caught it, once in 157 Maple runs. No head and not the CLI
 can reach it (every repository call completes synchronously, on the UI thread or in sequence), but
-any concurrent caller would, the MCP server first. In 1.4 Microsoft.Data.Sqlite moves to 10.0.13,
-which carries the fix (#39012), keeping the `SQLitePCLRaw.bundle_e_sqlite3` 2.1.12 pin; pooling
-stays off (Steve's decision of 2026-10-11). The file database uses SQLite's default rollback journal
+any concurrent caller would, the MCP server first. Microsoft.Data.Sqlite is still 10.0.3
+(`src/AstroCast.Core/AstroCast.Core.csproj`), with the `SQLitePCLRaw.bundle_e_sqlite3` 2.1.12 pin: the
+move to 10.0.13, which carries the fix (#39012) and was meant for 1.4, has not been made. Pooling
+stays off (Steve's decision of 2026-10-11), so the fault cannot be reached. The file database uses SQLite's default rollback journal
 (`delete`); nothing sets WAL.
 
 ## Output Formats
@@ -2067,7 +2069,8 @@ on what a `Button` is.
   panel's section in both heads (see *Davison section* below), landed on the Mac, awaiting Maple; then the
   library run (P30 from P13, the manifest and the usage map); then the tag `v1.7.0`, the MSI and the DMG.
   1.7.0 is tagged `v1.7.0`. 1.7.1 is tagged `v1.7.1`, after branches Fixtures, SvgExclude, Public,
-  UserGuide, GuideWin and NoKey: the first public release, the tree of the public repository's `99245d3`.
+  UserGuide, GuideWin and NoKey: the first public release, the tree of the public repository's `99245d3`,
+  public since 2026-11-23.
   1.7.2 is open: branch Prompts (2026-11-14), the prompt library in `prompts/` with
   `docs/PROMPT_LIBRARY_GUIDE.md`, then branch Review, the read-through before the repository turned public;
   then branch InputChecks (2026-11-27), the first branch of the 1.7.2 plan: seven input and message fixes
@@ -2093,8 +2096,26 @@ on what a `Button` is.
   2026-11-28; then branch Library172 (2026-11-28), the prompt library run of the 1.7.2 plan: fifteen prompts
   re-versioned with their guides and histories, the guides of P23 and P24, the manifest, the usage map, the
   library's README and the Prompt Library Guide (see *Documentation*), with no change to the program, its
-  tests or its goldens (the totals stand at 4626 and 149); made on Maple, awaiting its landing. The guide's
-  PDF, the library zip and the website's prompt links are for branch Docs172 and the release.
+  tests or its goldens (the totals stand at 4626 and 149); made on Maple, landed on `64ce2ba` and pushed on
+  2026-11-28; then branch Docs172 (2026-11-28), the last branch before the release: the User Guide and the
+  README brought into line with what 1.7.2 does (the code audit's N20 and each branch's notes for the
+  documents), three sentences in the Prompt Library Guide's chapter 7, the Search and Time boxes' tooltips in
+  both heads (the only source change), `docs/BUILDING.md`, `tools/make_prompt_zip.py` with its
+  `READ_ME_FIRST.txt`, and the website's README and its two pages on the map key; made on Maple, awaiting its
+  landing. The totals stand at 4626 and 149. The guides' PDFs, the screenshots that no longer match, the
+  library zip, and the website's version, download links and samples are for the release. In the order they
+  landed, 1.7.2's branches of the plan and their commits: InputChecks `e7fd2be`, StaleResults `9f9c4c1`,
+  ReturnAges `655bff5`, ExportText `a328c28`, DirectionNotes `469f6ef`, WindowsFit `ff85374`, EphePath
+  `fa67061`, Library172 `64ce2ba`.
+- **Noted for 1.8.0, not in 1.7.2:** the true solar arc key read in sidereal days (asked for on the forum,
+  2026-11-25; Steve: a feature, so 1.8.0); the Vertex, listed in the natal export's angles and points and in
+  the synastry export, never a timing target (Steve, 2026-11-27); from the 1.7.2 code audit, N22 (the Mac's
+  rough edges), N23 (no chart shown when a save fails), N24 (one name for the node and the other label
+  pairs, with the prompts that read those words) and N25 (display-scaling awareness on Windows); from the
+  prompt library review, Q29 (P02's notes and health defaults) and Q30 (the mundane prompts), with its list
+  of rare cases; the fuller test for a primary direction that turns (the governing point on the same side of
+  the horizon at the window's two ends; see *Primary directions*); and, left from InputChecks, the Search
+  box and the same-name check, which ignore case for the letters a to z only.
 - **Landed for 1.3.4:** every code branch, D, G, F, O-D3, R2, R3, H, K2, L2, L3, O-6 and O-8,
   then Docs-2; the prompt library's pass followed the tag.
 - **In 1.3.5:** branch Licence, AstroCast under the AGPL with an About window in both heads; the
@@ -2158,7 +2179,7 @@ on what a `Button` is.
     before/beyond flag uses the detector's slowest-day date; the timeline's Events table sorts
     an ingress at 12:00 of its date; and the span-edge noon fallback.
 - **Total tests:** 4626 in `tests/AstroCast.Tests` and 149 in
-  `tests/AstroCast.UiTests` at EphePath, all passing on Windows (4612 and 149 at WindowsFit, 4604 and 146 at
+  `tests/AstroCast.UiTests` at Docs172, as at Library172 and EphePath, all passing on Windows (4612 and 149 at WindowsFit, 4604 and 146 at
   DirectionNotes, 4563 and
   146 at ExportText, 4504 and 146 at ReturnAges, 4476 and
   146 at StaleResults and 4411 and 145 at InputChecks, on Windows too; 4297 and 145 at SvgExclude,
