@@ -21,6 +21,12 @@ The User Guide 1.5 describes the marks and the natures table for its user.
 
 Unchanged, by instruction: every other rule of v1.4, among them the listing of an angle direction in Sections 6 and 9 with the export's date, marked "approx.".
 
+The test pack corrections of 2026-11-28. Source: the Library172 test pack run of 2026-11-28 and Steve's rulings of 2026-11-28. The version and the file name are unchanged: the release of 2026-11-28 had not been published. The changes:
+
+- **:259-260, Seven reports, one prompt.** The reading's own sections follow the Authoritative Section List; the order named there is the export's.
+- **:761-764, a row marked with a dagger.** The reading says in one sentence why it takes no timing from the row, as the export's footnote does.
+- **:853, Section 2A.** The row opens with the one basis note of Layer 7 and no longer closes with "the note repeated".
+
 ## Previous changes — 1.4 (2026-10-22)
 
 A ruling carried over from the 1.5.0 library work's leftovers to the 1.7.0 library run (Steve, 2026-10-22: "Primary directions count"). The Sensitive-Period Framing protocol's fourth trigger counted hard directions by Saturn, Uranus, Neptune or Pluto to the luminaries or angles without saying whether a primary direction, which the report holds from AstroCast 1.5.0, is one of them; it is. No other rule changed; this is the whole of the release.

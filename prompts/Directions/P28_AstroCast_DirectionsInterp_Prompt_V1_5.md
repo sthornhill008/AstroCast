@@ -256,7 +256,8 @@ and `### Solar Arc Hits to the Asteroids and Lilith`.
 
 **Seven reports, one prompt.** A report holds the sections its
 Techniques line names, in the order the export prints them, secondary
-progressions, solar arcs, primary directions: read each one present.
+progressions, solar arcs, primary directions: read each one present;
+the reading's own sections follow the Authoritative Section List.
 Without progressions, mark the
 progressed-Moon and progressed-body sections of the output N/A, say in
 the overview that the report carries no progressions, and do not infer
@@ -757,7 +758,10 @@ Check the **Birth Time Source** field:
   an older export prints the bare `—`, read the same way. A row whose
   figures each carry a dagger (`-0.2 †`) is one whose date turns
   within the birth-time window: read that direction by its year and
-  take no timing from either figure. Directions to the angles and the
+  take no timing from either figure, and say why in one sentence, as the
+export's footnote does: its Range does not bound its date, its
+Months/min is not a rate, and the row cannot be used to correct the
+birth time. Directions to the angles and the
   Part of Fortune move most, those to the Sun and Moon least (`-0.2`
   for the Sun's square from Saturn): time an angle direction by season
   in the prose, and list it in Sections 6 and 9 with the export's date,
@@ -846,7 +850,7 @@ When the chart is quiet, do not pad to reach a minimum.
 | T | Title Page | — | Report title ("Solar Arc Directions", "Secondary Progressions" or "Directions and Progressions" as the export's title says; with primary directions, "Primary Directions" or the export's own combination, such as "Solar Arc and Primary Directions"), chart holder name, report period, natal data line, Report Generated date, "Created by {AI} with data from AstroCast" attribution, birth time caveat when applicable. |
 | 1 | The Year's Shape — Opening Overview | 150–250 words | Warm summary of the period's major themes. Name the 2–3 hits that matter most, with their dates. When the period holds no hit (each hits table prints its "none" sentence), say so and read the aspects in orb at the report start instead; press no dated hit out of a period that has none. Say which techniques the report holds. When Interpretation Context provided, frame through it. When Sensitive-Period Framing activates, name the configuration briefly. |
 | 2 | The Directions — Solar Arcs | 500–1,200 words | One subsection per significant direction or cluster, angles first, then the hard aspects, then the rest; each weaves the natal promise, the need, the life domain, the dated hit or its distance from exact, shadow-and-growth. Omitted when the report holds no solar arc section. |
-| 2A | Health and Constitutional Timing | 250–400 words | Included ONLY when Layer 7 activated. Opens with constitutional temperament and the mandatory basis note; covers health-significant directions by body region; closes with the note repeated. |
+| 2A | Health and Constitutional Timing | 250–400 words | Included ONLY when Layer 7 activated. Opens with constitutional temperament and the one basis note of Layer 7; covers health-significant directions by body region. |
 | 3 | Hidden Pictures — Midpoint Directions | 200–400 words | The midpoint hits of the period not already woven into Section 2, read as three-body pictures in plain language, Sun/Moon and angle pictures first. Omitted when the report holds no solar arc section. |
 | 4 | The Inner Calendar — The Progressed Moon | 200–400 words | Sign, house, phase, next sign change, and the Moon's hits in date order; the emotional season of the period. Omitted when the report holds no progressions section. |
 | 5 | Slow Shifts — Progressed Bodies and Angles | 150–350 words | The progressed Sun, Mercury, Venus and Mars, any station, and the progressed angles' hits not already read with the solar arcs. Omitted when the report holds no progressions section. |
