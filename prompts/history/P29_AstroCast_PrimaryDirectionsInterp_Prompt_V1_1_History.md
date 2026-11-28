@@ -36,6 +36,7 @@ Unchanged, by instruction: every other rule of v1.0. Left for a later release: t
 The test pack corrections of 2026-11-28. Source: the Library172 test pack run of 2026-11-28 and Steve's rulings of 2026-11-28. The version and the file name are unchanged: the release of 2026-11-28 had not been published. The changes:
 
 - **:664, Rectification only.** The file name takes `.md` when the output is Markdown, the same for the main name.
+- **:665, :683-684, the file name under Markdown.** Under a Markdown or chat override the reading states its file name, the Rectification-only name or the main name, in the note under its title block, and the gate's filename line says so; the re-run's T8 stated none (the re-run of 2026-11-28, finding 5).
 
 ## Previous changes — 1.0 (2026-10-18)
 

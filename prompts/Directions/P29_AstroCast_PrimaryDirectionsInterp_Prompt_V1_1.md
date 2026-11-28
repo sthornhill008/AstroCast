@@ -662,6 +662,7 @@ sources and closing sentence, and Section 12. Sections 1, 3 to 5 and 7
 to 11 are left out, and the gate's checks on them are not applicable.
 600 to 1,500 words. The file is named
 `{Name}_PrimaryDirections_0-{Limit}_Rectification{AI}.pdf` (`.md` when the output is Markdown; the same for the main name).
+Under a Markdown or chat override the reading states its file name, this one or the main name, in the note under its title block.
 
 ---
 
@@ -679,7 +680,8 @@ Global:
 - [ ] The header carries a Span line and a Techniques line naming
       Primary Directions (a Report Period line routes to P03 or P28)
 - [ ] Resolved output format delivered; PDF-only checks are N/A under a format override.
-- [ ] Filename follows the convention, its limit the Span line's
+- [ ] Filename follows the convention, its limit the Span line's;
+      under a Markdown or chat override the reading states it
 - [ ] Navy/gold design system applied (white page background; colour
       only for headings, rules, highlights)
 - [ ] Title page includes chart holder name, the span, natal data, the
