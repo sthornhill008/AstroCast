@@ -2105,12 +2105,15 @@ on what a `Button` is.
   `c7840df` and pushed on 2026-11-28; then branch SiteWords (2026-11-28): the User Guide's sentence on a time
   that occurred twice (read as the later, the Time Note naming the offset for the earlier), and eight
   sentences on five pages of the website brought to what the User Guide says (macOS's first opening, the map
-  key read without a restart, the installer's pages, what an upgrade keeps); made on Maple, awaiting its
-  landing. The totals stand at 4626 and 149. The guides' PDFs, the screenshots that no longer match, the
+  key read without a restart, the installer's pages, what an upgrade keeps); made on Maple, landed on
+  `609e957` and pushed on 2026-11-28; then branch PromptFix172 (2026-11-28): the wording of ten prompts (P03,
+  P04, P05, P06, P11, P12, P14, P17, P28, P29) corrected where the blind test pack run of Library172 traced
+  a failed or partial reading to the prompt, each version and file name unchanged and a line added to each
+  history; made on Maple, awaiting its landing. The totals stand at 4626 and 149. The guides' PDFs, the screenshots that no longer match, the
   library zip, and the website's version, download links and samples are for the release. In the order they
   landed, 1.7.2's branches of the plan and their commits: InputChecks `e7fd2be`, StaleResults `9f9c4c1`,
   ReturnAges `655bff5`, ExportText `a328c28`, DirectionNotes `469f6ef`, WindowsFit `ff85374`, EphePath
-  `fa67061`, Library172 `64ce2ba`, Docs172 `c7840df`.
+  `fa67061`, Library172 `64ce2ba`, Docs172 `c7840df`, SiteWords `609e957`.
 - **Noted for 1.8.0, not in 1.7.2:** the true solar arc key read in sidereal days (asked for on the forum,
   2026-11-25; Steve: a feature, so 1.8.0); the Vertex, listed in the natal export's angles and points and in
   the synastry export, never a timing target (Steve, 2026-11-27); from the 1.7.2 code audit, N22 (the Mac's
