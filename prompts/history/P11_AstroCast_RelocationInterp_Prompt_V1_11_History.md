@@ -20,6 +20,10 @@ The User Guide 1.4 names the Relocation export (it said "the matching chart expo
 
 Unchanged, by instruction: every other rule of v1.10, among them the Health houses list of the life-domain framework (:399-405), which a triggered reading still uses.
 
+The test pack corrections of 2026-11-28. Source: the Library172 test pack run of 2026-11-28 and Steve's rulings of 2026-11-28. The version and the file name are unchanged: the release of 2026-11-28 had not been published. The changes:
+
+- **:172-174, Protocol 3; :500-501, Section 5; :619, checklist.** Where the medical correspondences are brought in, the export's own disclaimer stays with them verbatim and the prompt's basis note follows it, once. Protocol 3 named only the basis note, while Section 5 and the checklist kept the export's disclaimer; the three now say the same.
+
 ## Previous changes — 1.10 (2026-10-22)
 
 A ruling carried over from the 1.5.0 library work's leftovers to the 1.7.0 library run (Steve, 2026-10-22). The relocation export's header lines read **Birth Location** and **Birth Date/Time** for a Birth chart, **Event Location** and **Event Date/Time** for an event chart, and **Question Location** and **Question Date/Time** for a horary (`src\AstroCast.Core\Formatting\RelocationMarkdownFormatter.cs` :47-57 and :133-136 at 9e227eb), but the prompt's title page line read "Born" for every chart. It now follows the export's word. No other rule changed; this is the whole of the release.

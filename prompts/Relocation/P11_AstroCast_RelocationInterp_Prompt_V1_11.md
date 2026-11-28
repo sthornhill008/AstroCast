@@ -169,7 +169,9 @@ When relevant timing is supplied, report dated symbolic emphasis and actual
 calculation provenance; do not describe health crises or healing windows.
 Use one prominent basis note: "This section studies traditional astrological
 symbolism. It is not medical diagnosis, prognosis, advice, or a basis for
-healthcare decisions." Keep health-only requests within this educational scope.
+healthcare decisions." Where the export's medical correspondences are
+brought in, the export's own disclaimer stays with them verbatim and this
+note follows it, once. Keep health-only requests within this educational scope.
 
 ## Inheritance Architecture (Relocation Position)
 
@@ -495,7 +497,8 @@ healing identity. Moon's house = emotional wellbeing and self-care
 direction. 6th house sign, ruler, and planets, as daily routine and
 energy. Only when the protocol is triggered: the medical
 correspondences data if present, framed as educational-historical,
-with the export's disclaimer preserved. Biographical health context
+with the export's disclaimer preserved verbatim and the basis note of
+Protocol 3 after it, once. Biographical health context
 if provided in Notes — honor lightly, never speculate.
 
 ### Section 6 — Overall Assessment and Key Takeaways
@@ -613,7 +616,7 @@ reference this):
 - [ ] Voice convention applied per matrix (personal default OR public-figure branch if triggered/inherited)
 - [ ] Location-Framing Discipline applied throughout — claims expressed as pattern-shifts not deterministic predictions
 - [ ] Public-Figure Relocation Protocol applied if triggered or inherited; observable patterns only
-- [ ] Medical Correspondence Safety Protocol applied in §5 only when triggered by an operator's request (disclaimer preserved verbatim); otherwise §5 keeps to vitality and energy
+- [ ] Medical Correspondence Safety Protocol applied in §5 only when triggered by an operator's request (the export's disclaimer verbatim, then the basis note once); otherwise §5 keeps to vitality and energy
 - [ ] Context Fit Rule observed — every biographical claim traces to Notes, Interpretation Context, or chart data
 - [ ] Inheritance source stated in Title Page if inherited
 
