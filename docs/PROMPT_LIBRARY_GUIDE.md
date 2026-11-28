@@ -405,7 +405,9 @@ data. Draws and tabulates the five.
 export whose `**Techniques:**` line names Transits — with whatever else was ticked: solar arcs,
 secondary progressions, primary directions. Interprets the period as a whole, keeping the four
 techniques distinct and never turning timing into certainty. If the chart's Source was blank, the
-reading carries the birth-time caveat throughout. Reads the transits and directions to the five.
+reading carries the birth-time caveat throughout. The reading is sized and titled for the period
+the report covers: a report of a single day, which AstroCast 1.7.2 allows, is headed "The Day
+Ahead" and may be a page or two. Reads the transits and directions to the five.
 
 **P04 — Transit Timeline** [`Timeline/`]. Reads the Transit Report or the Enhanced Transit
 Timeline export. Not a narrative: a dated reference table of the period's events, with their
@@ -415,8 +417,11 @@ recommended dates on to an event chart and P17.
 
 **P05 — Daily Horoscope** [`Daily/`]. Reads the Transits panel's Daily Horoscope export. A short
 section for each day of the period, 200 to 350 words, less on quiet days, with a few lines of
-lunar lore. Its health content is general reflection; the medical analysis stays off. Never
-carried.
+lunar lore. Its health content is general reflection; the medical analysis stays off. When the
+export's Birth Time Source reads *Unknown* or *Not specified*, the houses, the angles and the
+sect are not known: with *Unknown*, where the export prints no house, each day is written by
+planet, sign and theme, and with *Not specified* the printed houses are given in softer language
+or left out. Never carried.
 
 **P10 — Return & Ingress Timeline** [`Timeline/`]. Reads the Transits panel's Return & Ingress
 Timeline export. A calendar of the returns and ingresses in the period, in personal mode (the
@@ -547,8 +552,10 @@ applied as prognosis. Never carried.
 
 **P27 — Chart Graphic** [`Chart Wheel/`]. Reads any chart-bearing export — chart, relocation,
 synastry, composite, return, transit, event, electional. Two pages per chart: the wheel with its
-positions, cusps and aspect grid, then an enlarged wheel. No interpretation and no voice. Draws
-the five on each chart whose export carries them.
+positions, cusps and aspect grid, then an enlarged wheel. On the request `Single image` it
+delivers instead one square PNG, 1600 × 1600 pixels, of the full chart with coloured aspect
+lines, the chart's name above it unless the request adds `no name`, and a small credit line. No
+interpretation and no voice. Draws the five on each chart whose export carries them.
 
 (P26 is listed under *Natal*, above.)
 
