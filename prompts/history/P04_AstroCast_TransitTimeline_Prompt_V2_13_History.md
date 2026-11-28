@@ -20,6 +20,10 @@ The User Guide 1.6 says the same for its user in two sentences.
 
 Unchanged, by instruction: every other line of V2.12.
 
+The test pack corrections of 2026-11-28. Source: the Library172 test pack run of 2026-11-28 and Steve's rulings of 2026-11-28. The version and the file name are unchanged: the release of 2026-11-28 had not been published. The changes:
+
+- **:806, glossary, Priority Midpoint.** The entry says the full transit export tags priority pairs "(priority)" and the timeline export prints no tag, as line 206 does; it said priority is "as the export's "(priority)" tag marks".
+
 ## Previous changes — 2.12 (2026-10-20)
 
 One correction, by Steve's decision 4 of 2026-10-20, made in run 3 of 4 of the 1.6.0 library work. Run 2's prompt had V2.11's step 2I extract "entry, exact passes, stations, exit" (V2.11 :247) from `## Events: Asteroids and Lilith`, but that table holds exact passes and entries and exits only: the slip was Claude's, in run 2's prompt, and the Windows machine's run found it in run 2, whose report noted that the timeline golden's Events table for the five holds no station rows. The truth, at fe6e238: `src\AstroCast.Core\Formatting\TransitTimelineMarkdownFormatter.cs` (TF) and the golden `TransitTimelineMarkdownFormatter_J2000NYC_2026April_MinorPoints.golden.md` under `tests\AstroCast.Tests\Formatting\Golden\Goldens\` (TLG); every quoted value below is on the line cited, and a script checked each against its line. Line numbers are V2.12's; the replaced V2.11 lines follow as extracted records. The changes:

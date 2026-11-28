@@ -803,7 +803,7 @@ Organisation: Topic groups, not alphabetical. Suggested groups for Transit Timel
 - **Fixed Star Reactivation:** When a transit contacts a natal point that carries a fixed star conjunction, the star's meaning is reactivated alongside the transit's own theme. Mandatory in every timeline description for affected transits.
 - **Royal Star:** One of four ecliptic "watchers" — Regulus (Leo), Aldebaran (Taurus), Antares (Scorpio), Fomalhaut (Pisces) — each carrying a classical moral condition. Reactivations must name the condition.
 - **Behenian Star:** One of fifteen stars identified by Cornelius Agrippa as particularly potent for astrological work; the export flags 16 as Behenian, with Pollux and Altair and without Alkaid. Includes Spica, Arcturus, Algol, Alphecca, and others.
-- **Priority Midpoint:** A midpoint activation where one or both natal points in the midpoint pair is a structurally critical chart point — Sun, Moon, ASC or MC, as the export's "(priority)" tag marks. Priority midpoints receive fuller descriptions.
+- **Priority Midpoint:** A midpoint activation where one or both natal points in the midpoint pair is a structurally critical chart point — Sun, Moon, ASC or MC; the full transit export tags them "(priority)", the timeline export prints no tag. Priority midpoints receive fuller descriptions.
 
 **7. Annual Timing Context**
 - **Lord of the Year:** The ruler of the profected sign (profection advances one sign a year from the Ascendant's sign, in whole signs). The lord of the year is the year's sensitivity amplifier — transits to it are the year's most personally relevant timing events.
