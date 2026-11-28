@@ -5,7 +5,7 @@
 **Version:** 2.5
 **Date:** 2026-11-28
 **Chart Type:** Daily Horoscope (transit-to-natal, per-day digest)
-**Input:** AstroCast Daily Horoscope Markdown export (AstroCast 1.7.2; older exports still read. From 1.7.2 an export whose Birth Time Source is Unknown prints no house anywhere; an older one still printed a House column in its backdrop table and `(H7)` in its Entering orb and Exiting orb lines, which are not read)
+**Input:** AstroCast Daily Horoscope Markdown export (AstroCast 1.7.2; older exports still read. From 1.7.2 an export whose Birth Time Source is Unknown prints no house value (the Natal Chart Summary's House cells read `N/A`); an older one still printed a House column in its backdrop table and `(H7)` in its Entering orb and Exiting orb lines, which are not read)
 **Output:** Professional PDF — cover page + per-day sections + colophon
 
 ---
@@ -261,7 +261,11 @@ Neptune, Pluto, Chiron, North Node) in orb at some point in the
 report period. The In Orb cell gives each passage's entry and exit
 dates, "(before)" or "(beyond)" when they fall outside the report;
 between passes a transit can be out of orb, so read each day's
-Active rows for what is in orb that day.
+Active rows for what is in orb that day. An **Entering orb** or
+**Exiting orb** line for a transit whose In Orb cell reads "(before)"
+or "(beyond)" is a re-entry or an exit between passes, not the start
+or end of the passage: the passage still began before the report, or
+ends after it, and the export is not inconsistent.
 
 - Identify the 1–3 most significant backdrop transits by tightness
   of orb (the Active rows' Orb at 12:00 each day; the backdrop table

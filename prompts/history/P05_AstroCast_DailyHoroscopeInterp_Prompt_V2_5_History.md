@@ -17,6 +17,11 @@ The User Guide 1.2 names the Daily Horoscope export (it said "the matching chart
 
 Unchanged, by instruction: every other rule of V2.4.
 
+The test pack corrections of 2026-11-28. Source: the Library172 test pack run of 2026-11-28 and Steve's rulings of 2026-11-28. The version and the file name are unchanged: the release of 2026-11-28 had not been published. The changes:
+
+- **:8, Input.** An Unknown-time export "prints no house value (the Natal Chart Summary's House cells read `N/A`)", as lines 240-241 say; it said "prints no house anywhere".
+- **:264-268, Scan 1.** An Entering orb or Exiting orb line for a backdrop transit whose In Orb cell reads "(before)" or "(beyond)" is a re-entry or an exit between passes: the passage still began before the report, or ends after it, and the export is not inconsistent. Both test readings had called such a line a contradiction.
+
 ## Previous changes — 2.4 (2026-10-15)
 
 Aligned with the AstroCast 1.3.4 exports; the Input line names 1.3.4 (R3). R2: a header carrying `**Calendar:** dates before 1582-10-15 are on the Julian calendar` means every date is on the calendar in force; nothing to convert. A daily report across October 1582 runs Thursday 4 then Friday 15 October, and a bound in 5–14 October is refused (R3, R-D7). O-D3 (R1): every orb prints as truncated degrees and minutes with the prime; a compact `147'` or a decimal belongs to an older export. D (T-D3, T-D5; R10): the backdrop's In Orb cell is the passage's entry and exit, not the whole report; Mars only while slow or stationing. T-D15 (R5): a transit orb table from TransitOrbs with the Mars rule (listed only while slow or stationing). Older lines made true: the backdrop table prints no orb (the Active rows' orbs are at 12:00); the daily export prints no transiting positions or dignities; it lists no Sun, Moon, Mercury or Venus transits; the Method line names the chart's own house system.
