@@ -24,6 +24,12 @@ The User Guide 1.2 states the one method and says the same for its user.
 
 Unchanged, by instruction: every other rule of v2.15, among them the audit list and the keyword map, which keep their one-word type names.
 
+The test pack corrections of 2026-11-28. Source: the Library172 test pack run of 2026-11-28 and Steve's rulings of 2026-11-28. The version and the file name are unchanged: the release of 2026-11-28 had not been published. The changes:
+
+- **:180-181, the health note.** For a medical election, where the Timing Notes do not apply, the second health note stands in their place.
+- **:1170, :1379, template 4C.** The 750 words are of prose; tables, glossary and colophon are not counted.
+- **:1341-1342, template 4A.** "A clear recommendation with practical timing advice" gives way for a medical election to the comparison only, as the Health-Election Caveat says.
+
 ## Previous changes — 2.15 (2026-10-15)
 
 Aligned with the AstroCast 1.3.4 exports; a Compatible Export line names 1.3.4 (R3). O-D3 (R1): every orb prints as truncated degrees and minutes with the prime; a compact `147'` or a decimal belongs to an older export. Before 1.3.4 the electional embed rounded. R2: a header carrying `**Calendar:** dates before 1582-10-15 are on the Julian calendar` means every date is on the calendar in force; nothing to convert. A range bound on 5–14 October 1582 is refused (R3, R-D7). Older lines made true: the Planetary Sect table's Role and Hayz columns, the Proximity column and the Score and Conditions cells (the field names are the JSON's); the Natal Harmony table lists the tightest 15 major aspects; the natal slot holds the chart picked, else the last calculated; the export prints the natal Name and never natal Notes; it names the last phase Waning Crescent; the Natal Chart Summary carries positions, cusps, dignities and key aspects only, so the natal scans go as far as it allows.

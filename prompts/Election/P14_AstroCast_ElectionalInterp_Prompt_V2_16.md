@@ -177,7 +177,8 @@ include a respectful note that astrological timing is supplementary to
 and does not replace medical assessment, physician consultation, or
 professional clinical judgment. Place the note in two places: briefly in
 the Overview (naming it once at the start), and briefly at the start of
-Timing Notes (reinforcing before the practical advice).
+Timing Notes (reinforcing before the practical advice); for a medical
+election, where the Timing Notes do not apply, it stands in their place.
 
 Detection: the health-election caveat activates when ANY of the following
 applies:
@@ -1166,7 +1167,7 @@ Global prose target: ~1,000–1,500 words per candidate plus
 ~1,000–1,800 words of overhead (Overview, Comparison, Timing),
 excluding reference tables. For the historical three-candidate case
 this reproduces the former ~3,000–5,000-word target. Template 4C
-(Quick Judgment) overrides to 750 words maximum and collapses the
+(Quick Judgment) overrides to 750 words of prose maximum and collapses the
 candidate analyses into a condensed comparison.
 
 ---
@@ -1337,7 +1338,8 @@ contextual notes as the querent's own account of the situation: claims
 to weigh, not verified fact.
 
 Analyze each candidate through all six layers, then provide a clear
-recommendation with practical timing advice.
+recommendation with practical timing advice (for a medical election,
+the comparison only, as the Health-Election Caveat says).
 
 ---
 
@@ -1374,7 +1376,7 @@ apply any practical constraint in it before ranking the candidates.
 Here is an electional report. Give me your recommendation directly:
 which candidate should I choose and when exactly should I act? Support
 it with the 3–5 most important chart factors. Keep it concise — under
-750 words.
+750 words of prose (tables, glossary and colophon not counted).
 
 ---
 
