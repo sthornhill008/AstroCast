@@ -21,6 +21,7 @@ The test pack corrections of 2026-11-28. Source: the Library172 test pack run of
 
 - **:8, Input.** An Unknown-time export "prints no house value (the Natal Chart Summary's House cells read `N/A`)", as lines 240-241 say; it said "prints no house anywhere".
 - **:264-268, Scan 1.** An Entering orb or Exiting orb line for a backdrop transit whose In Orb cell reads "(before)" or "(beyond)" is a re-entry or an exit between passes: the passage still began before the report, or ends after it, and the export is not inconsistent. Both test readings had called such a line a contradiction.
+- **:422-426, dated timing windows.** The "(before)" and "(beyond)" statement is made for every backdrop transit so marked, the ones the reading does not feature included; one plain sentence naming them may cover them all. Both re-run readings gave it for two of the five (the re-run of 2026-11-28, finding 2).
 
 ## Previous changes — 2.4 (2026-10-15)
 

@@ -420,7 +420,10 @@ backdrop transit's In Orb entry and exit dates), so a reader can see
 at a glance which statements have expired. Where the In Orb cell
 reads "(before)" or "(beyond)", say in plain words that the transit
 was already in orb before the report began, or stays in orb after it
-ends; never supply an entry or exit date the export does not print.
+ends. Say it for every backdrop transit so marked, the ones the
+reading does not feature included; one plain sentence that names them
+may cover them all. Never supply an entry or exit date the export does
+not print.
 The daily export carries no profection, firdaria or zodiacal
 releasing periods, so none is dated.
 
