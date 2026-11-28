@@ -22,7 +22,8 @@ Unchanged, by instruction: every other rule of v1.14, among them the peak-period
 The test pack corrections of 2026-11-28. Source: the Library172 test pack run of 2026-11-28 and Steve's rulings of 2026-11-28. The version and the file name are unchanged: the release of 2026-11-28 had not been published. The changes:
 
 - **:338-340, dated windows and orbs.** A dated window is not restated on the title page or in the Key Factors table either; an orb is given only for a contact a paragraph is built on, and in the reference tables, and a contact named in passing carries none.
-- **:344-345, data note.** Values the reading can reconcile from the export are no conflict and take no note.
+- **:346-347, data note.** Values the reading can reconcile from the export are no conflict and take no note.
+- **:340-342, orbs.** A contact without a sentence of its own (one named in a list, a side clause or a note on the background) carries no orb; "named in passing" had halved the orbs but left them on such contacts (the re-run of 2026-11-28, finding 3).
 
 ## Previous changes — 1.14 (2026-10-20)
 
