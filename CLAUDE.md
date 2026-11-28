@@ -2101,12 +2101,16 @@ on what a `Button` is.
   README brought into line with what 1.7.2 does (the code audit's N20 and each branch's notes for the
   documents), three sentences in the Prompt Library Guide's chapter 7, the Search and Time boxes' tooltips in
   both heads (the only source change), `docs/BUILDING.md`, `tools/make_prompt_zip.py` with its
-  `READ_ME_FIRST.txt`, and the website's README and its two pages on the map key; made on Maple, awaiting its
+  `READ_ME_FIRST.txt`, and the website's README and its two pages on the map key; made on Maple, landed on
+  `c7840df` and pushed on 2026-11-28; then branch SiteWords (2026-11-28): the User Guide's sentence on a time
+  that occurred twice (read as the later, the Time Note naming the offset for the earlier), and eight
+  sentences on five pages of the website brought to what the User Guide says (macOS's first opening, the map
+  key read without a restart, the installer's pages, what an upgrade keeps); made on Maple, awaiting its
   landing. The totals stand at 4626 and 149. The guides' PDFs, the screenshots that no longer match, the
   library zip, and the website's version, download links and samples are for the release. In the order they
   landed, 1.7.2's branches of the plan and their commits: InputChecks `e7fd2be`, StaleResults `9f9c4c1`,
   ReturnAges `655bff5`, ExportText `a328c28`, DirectionNotes `469f6ef`, WindowsFit `ff85374`, EphePath
-  `fa67061`, Library172 `64ce2ba`.
+  `fa67061`, Library172 `64ce2ba`, Docs172 `c7840df`.
 - **Noted for 1.8.0, not in 1.7.2:** the true solar arc key read in sidereal days (asked for on the forum,
   2026-11-25; Steve: a feature, so 1.8.0); the Vertex, listed in the natal export's angles and points and in
   the synastry export, never a timing target (Steve, 2026-11-27); from the 1.7.2 code audit, N22 (the Mac's
