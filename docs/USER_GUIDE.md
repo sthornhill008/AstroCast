@@ -1,6 +1,6 @@
 # AstroCast User Guide
 
-*For AstroCast 1.7.1 and later, on Windows and macOS.*
+*For AstroCast 1.7.2 and later, on Windows and macOS.*
 
 This guide takes you from installing AstroCast to a finished report. The first three chapters
 are enough to cast your first chart; the rest go panel by panel. Every button, box and setting
@@ -54,7 +54,7 @@ The program has ten panels, listed down the left-hand bar in this order:
 | **Election** | Search a date range for the best moments for an undertaking |
 | **Medical** | Traditional medical astrology |
 | **Map** | Astrocartography: the angular lines of every body on a world map |
-| **Export** | Every export in one place; the chart PDF; the database backup; your saved charts |
+| **Export** | The chart's exports and most of the other panels' in one place; the chart PDF; the database backup; your saved charts |
 
 A keyboard shortcut opens each panel: Alt+1 Chart, Alt+2 Synastry, Alt+3 Transits, Alt+4
 Returns, Alt+9 Relocate, Alt+0 Primary, Alt+5 Election, Alt+6 Medical, Alt+8 Map, Alt+7
@@ -84,12 +84,17 @@ the right of the status bar shows the version, the licence and the third-party n
 1. Download the MSI from the Releases page and run it.
 2. Windows SmartScreen will say the publisher is unknown, because the installer is not
    signed with a Windows certificate. Choose **More info**, then **Run anyway**.
-3. Accept the licence shown on the installer's first page and finish.
+3. The installer opens on a welcome page. Accept the licence on the next page, then choose the
+   folder on the page after it, or leave the one it offers, and finish.
 
-AstroCast installs for the current user only, under
-`%LOCALAPPDATA%\Thornhill Computer Software\AstroCast`, and needs nothing else: the .NET
-runtime and the Swiss Ephemeris are inside. A newer version installs over an older one and
-keeps your saved charts.
+AstroCast installs for the current user only. The folder the installer offers is
+`%LOCALAPPDATA%\Thornhill Computer Software\AstroCast`, and its folder page lets you choose
+another. It needs nothing else: the .NET runtime and the Swiss Ephemeris are inside. A newer
+version installs over an older one and keeps your saved charts (see *Upgrading* below).
+
+The folder's name, and the Windows user name it sits under, may hold any letters on Windows 10
+version 1903 or later. If AstroCast cannot read its ephemeris files, the data it calculates
+from, it says so as soon as it starts, in a message that names the folder, and then closes.
 
 **Where things live on Windows**
 
@@ -100,12 +105,16 @@ keeps your saved charts.
 | Logs | the `logs` folder in that same folder |
 | The map key (optional) | `carto-key.txt` in that same folder |
 
+These are the paths of the folder the installer offers. If you chose another folder, all four
+are in the folder you chose.
+
 ### macOS
 
 1. Download the DMG from the Releases page and open it.
 2. Drag **AstroCast** into **Applications**.
-3. Open it from Applications or Launchpad. The app is signed and notarized, so macOS opens it
-   without a warning.
+3. Open it from Applications or Launchpad. The app is signed and notarized. The first time,
+   macOS asks once whether you want to open an app downloaded from the Internet, and says
+   that Apple checked it for malicious software and found none: choose **Open**.
 
 **Where things live on macOS**
 
@@ -124,13 +133,25 @@ The `Application Support` folder and the database are created the first time the
 
 The Map panel draws street maps under its astrocartography lines using tiles from CARTO, a map
 service that needs a key. AstroCast ships without one: the map works, draws every line and
-marker, and says *Base map unavailable: no CARTO key* under its legend. If you want the
-street map, chapter 8 explains how to get a free key and where to put it.
+marker, and says *Base map unavailable: no CARTO key* under its legend, followed by the full
+path of the file the key goes in. If you want the street map, chapter 8 explains how to get a
+free key and where to put it.
 
 ### Upgrading
 
-Install the new version over the old one. Your charts, settings and logs are kept; the
-installer never replaces the database.
+Install the new version over the old one. Your charts and logs are kept; the installer never
+replaces the database. (AstroCast keeps no settings between sessions, so there are none to
+lose.)
+
+From 1.7.2 the installer remembers its folder: an upgrade goes into the folder the earlier
+version is in, and the folder page opens on that folder. Upgrading from 1.7.1, which recorded
+nothing, the 1.7.2 installer finds the folder 1.7.1 is installed in, a folder of your own
+included.
+
+Uninstalling removes the program and leaves your database, your logs and your map key file in
+the folder. It also forgets the folder. If you had chosen a folder of your own, uninstall, and
+later install again, the installer offers its usual folder: choose your own folder again on the
+folder page and your charts are there as before.
 
 ---
 
@@ -165,8 +186,8 @@ uncertain time differently (chapter 7).
 
 Now press **Calculate & Save** in the **Actions** section. The status bar at the bottom
 reports the result: *Chart calculated and saved (ID 1). 12 positions, … aspects, … midpoint
-activations. Offset: UTC−5.* (October 1947 was on standard time in New York, so the offset is
-five hours.) The chart itself is in the report you export next.
+activations. Offset: EST (UTC−5).* (October 1947 was on standard time in New York, so the
+offset is five hours.) The chart itself is in the report you export next.
 
 Press **Save Markdown**. A file dialog opens, proposing the name `Eleanor_Hartwell.md`; choose a
 folder and save. That file is the chart report. Open it in any text editor or Markdown viewer:
@@ -192,11 +213,9 @@ panels' pickers; it does not delete anything saved.
 ### Chart Subject
 
 **Name** is printed on every report and becomes the default file name. **Type** is the kind of
-chart: *Birth* for a person; *Event* for a happening you want the chart of, or one of the named
-kinds (*Wedding / Marriage*, *Job / Career Start*, *Relocation / Move*, *Surgery*, *Travel /
-Trip*, *Education*, *Business Launch*, *Contract Signing*, *Real Estate*, *Legal Filing*,
-*Investment*, *Organization / Group*, *Creative Project*, *Technology Launch*, *Political
-Event*, *Other*); *Horary* for a question asked at a moment; *Electional* for a moment chosen.
+chart, one of four: *Birth* for a person; *Event* for a happening you want the chart of (say
+what kind of event it is, a wedding or a business launch, in **Notes** or in your request to
+the prompt); *Horary* for a question asked at a moment; *Electional* for a moment chosen.
 The type decides which report sections appear and which prompts read the export. **Gender** is
 recorded for the reports' use.
 
@@ -211,8 +230,9 @@ as the decimal mark.
 
 ### Date, Time & Timezone
 
-**Date** is a picker; **Time** is typed as `HH:mm` or `HH:mm:ss` on the 24-hour clock. **Now**
-sets both to the present moment.
+**Date** is a picker; **Time** is typed as `HH:mm` or `HH:mm:ss` on the 24-hour clock, and
+anything else, a bare `9` included, is refused with a message in the status bar. **Now** sets
+both to the present moment.
 
 **Timezone** is an IANA zone name such as `America/New_York` or `Europe/London`. The box
 suggests names as you type, and the chevron beside it opens the full list. AstroCast carries
@@ -251,7 +271,8 @@ once; the other panels take it up at their next calculation.
 
 **Source** records where the data came from and is printed in the report's header. If you
 leave it empty, or write `Unknown`, the reports that depend on the birth time (primary
-directions, chapter 7) say that the time is unconfirmed. **Notes** is free text printed in the
+directions, chapter 7) say that the time is unconfirmed, and with `Unknown` the daily
+horoscope (chapter 5) prints no houses. **Notes** is free text printed in the
 report, where the prompts read it as biography; **Keywords** are comma-separated tags for
 finding the chart later.
 
@@ -284,7 +305,8 @@ Markdown** on the Export panel) carries the positions with sign, degree, house a
 house cusps; the aspects with their orbs and whether each applies or separates; the midpoints;
 the essential dignities; the sect; the Moon's condition; the Arabic parts; the fixed stars on
 the angles and planets; the planetary hour; the time lords; the temperament. The Export panel's
-**Export PDF** lays the same out as a printable document, and **Export JSON** writes it as data.
+**Export PDF** lays the chart's main tables out as a printable document (chapter 9 says which),
+and **Export JSON** writes the chart as data.
 
 ## 5. Transits & Progressions
 
@@ -300,8 +322,9 @@ from the Export panel, first. It has three sections.
 This section produces the period report: what the moving sky does to the natal chart between
 two dates, by up to four techniques, in any combination.
 
-**Start Date** and **End Date** bound the period; they open at today and a month ahead. Then
-four boxes, all ticked when the program starts:
+**Start Date** and **End Date** bound the period; they open at today and a month ahead. The two
+may be the same day, for a report of one day; an end date before the start date is refused.
+Then five boxes, all but **Minor** ticked when the program starts:
 
 - **Transits: Include transits.** The transiting planets' aspects to the natal chart, their
   stations and sign ingresses, their passage through the natal houses, and the midpoint
@@ -341,7 +364,8 @@ A calendar of two kinds of event over a span of years, for the chart on the Char
 **Returns**, each planet from Mercury to Saturn returning to its natal place; **Ingresses**, the
 outer planets (Jupiter to Pluto, and Chiron) entering a new sign. Type the **Years**, tick what
 you want, press **Calculate Timeline**, then **Export MD**. The file is named
-`RI_Timeline_Name_start_end.md`.
+`RI_Timeline_Name_start_end.md`. Each ingress row names the sign entered; a planet going back
+into a sign is labelled as such, *Enters Aries (retrograde)*.
 
 ---
 
@@ -366,14 +390,15 @@ of Spirit. They are also printed in the chart report. Nothing to press here.
 The chart of the Sun's return to its natal place, cast at the natal location. **Year** is the
 calendar year wanted; *Solar Return 2026* is the return nearest the birthday in 2026. Type a
 **Context** if you like, press **Calculate Solar Return**, then **Export Solar Return MD**
-(`Name_SolarReturn_2026.md`). The report carries the return's details, the time lords as
-they stand at the return (the annual profection, the firdaria, the zodiacal releasing), the
+(`Name_SolarReturn_2026.md`). The report carries the return's details, the time lords of the
+year the return opens (the annual profection, the firdaria, the zodiacal releasing), the
 return chart complete, and the return chart's declination aspects to the natal chart.
 
 ### Lunar Return
 
 The Moon returns to its natal place every 27.3 days. **Start Date** and **End Date** bound the
-search (they open at today and three months ahead); **Calculate Lunar Returns** finds every
+search (they open at today and three months ahead; the end date must be after the start date);
+**Calculate Lunar Returns** finds every
 return in the range and lists them in **Results**. Pick one, then **Export Lunar Return MD**
 (`Name_LunarReturn_date.md`). Each report has the same shape as the solar return's: the
 return's details, the time lords at the return, the return chart, and its declination aspects
@@ -534,6 +559,14 @@ uncertain time. **Export Directions MD** writes the whole-life report
 (`Name_PrimaryDirections_0-100.md`) with the natal chart embedded; prompt P29 reads it as a
 life's chapters with rectification notes.
 
+A figure in the list may carry a mark, explained in a footnote under the list and in the
+report. A dagger (†) marks a direction whose date turns within the birth-time window: its range
+does not bound its date and its months per minute is not a rate, so that row cannot be used to
+correct the birth time. A double dagger (‡) beside a dash marks a missing figure and its
+footnote gives the reason, most often that at one end of the window the direction falls before
+birth or beyond the age limit. Under the footnotes the list gives the traditional nature of
+each fixed star that appears as a promissor.
+
 The Transits panel's **Directions** box uses these same settings to add the period's primary
 directions to the transit report.
 
@@ -554,7 +587,7 @@ calculate on the Chart panel, or pick a saved chart here. **Type** is the kind o
 (*Business Launch*, *Contract*, *Wedding*, *Surgery*, *Real Estate Listing*, *Real Estate
 Closing*, *Creative Launch*, *Travel*, *Other*); each type weighs the factors differently.
 **Goal** is a sentence for the prompt (*Launch new product line*). **Start** and **End** bound
-the range.
+the range; an end date before the start date is refused.
 
 The place: **Lookup** a city, or **Use Natal** to copy the natal chart's location, or type the
 **Location**, **Latitude**, **Longitude** and **Timezone** yourself. Every candidate is given on
@@ -562,7 +595,8 @@ this clock.
 
 The constraints: **Candidates** is how many windows to report (1 to 5; three by default).
 **Earliest** and **Latest** limit candidates to a span of the local day (`09:00` to `17:00`,
-say; leave both empty for any time). **Days** ticks the weekdays allowed. **Mercury Rx: Avoid
+say; leave both empty for any time, but fill both or neither: one without the other is
+refused). **Days** ticks the weekdays allowed. **Mercury Rx: Avoid
 Mercury retrograde** excludes the days Mercury is retrograde. **Notes** is free text for the
 report.
 
@@ -582,7 +616,9 @@ are left unscored; the report says how many.
 Traditional medical astrology, for education and research. The panel has one box, **Health
 Context (optional)**: known conditions, symptoms or history, printed as given in the report's
 header for the prompt to read. **Export Medical Report (Markdown)** writes the report for the
-chart on the Chart panel (`Name_Medical.md`): the natal chart; the temperament assessment with
+chart on the Chart panel (`Name_Medical.md`). Its header ends with the line *Traditional
+correspondences for educational and historical study. Not medical advice.* Then come the natal
+chart; the temperament assessment with
 its elemental scores; the emphasised signs and the parts of the body they rule; the planetary
 correspondences; the hard aspects of medical significance; and the health houses (the 6th, 8th
 and 12th) with their cusps' correspondences. Nothing in it is a diagnosis; the prompts that
@@ -618,7 +654,8 @@ of the poles; the MC and IC lines run the whole way.
 
 **The base map.** Under the lines the window shows a street map from CARTO (map data from
 OpenStreetMap), if it has a key. Without one the lines draw on a blank background and the
-legend says *Base map unavailable: no CARTO key*. To add the map:
+legend says *Base map unavailable: no CARTO key*, followed by the full path of the file the
+key goes in. To add the map:
 
 ![The map window: Eleanor Hartwell's lines over the CARTO base map, with the Crossing Report for a click near New York at the bottom.](images/map-window.png)
 
@@ -628,10 +665,12 @@ legend says *Base map unavailable: no CARTO key*. To add the map:
    non-commercial use within a monthly allowance of tile requests, and require the attribution
    the map already shows.
 2. Save the key, by itself, in a plain text file named `carto-key.txt`.
-3. Put the file beside `AstroCast.exe` on Windows (`%LOCALAPPDATA%\Thornhill Computer
-   Software\AstroCast`), or in `~/Library/Application Support/AstroCast` on macOS.
-4. Start AstroCast again. The map window now draws the tiles; the only internet traffic is the
-   tile requests, sent as you pan and zoom.
+3. Put the file at the path the message shows: beside `AstroCast.exe` on Windows (the folder
+   you installed into, `%LOCALAPPDATA%\Thornhill Computer Software\AstroCast` unless you chose
+   another), or in `~/Library/Application Support/AstroCast` on macOS.
+4. Close the map window and open it again with **Open Map Window**: the key file is read each
+   time the map window opens, so AstroCast itself need not be restarted. The map window now
+   draws the tiles; the only internet traffic is the tile requests, sent as you pan and zoom.
 
 The key is yours and stays on your machine; AstroCast never writes it anywhere else.
 
@@ -639,19 +678,25 @@ The key is yours and stays on your machine; AstroCast never writes it anywhere e
 
 ## 9. Export & Backup (Alt+7)
 
-![The Export panel: every export in one place, the Saved Charts list beside it.](images/export-panel.png)
+![The Export panel: the exports gathered in one place, the Saved Charts list beside it.](images/export-panel.png)
 
-*The Export panel: every export in one place, the Saved Charts list beside it.*
+*The Export panel: the exports gathered in one place, the Saved Charts list beside it.*
 
-The **Export** panel gathers every export in one place; the **Saved Charts** list beside it is
+The **Export** panel gathers the chart's exports and most of the other panels' in one place;
+the **Saved Charts** list beside it is
 the same list every panel shows. The panel is tall: on a small window, scroll it to reach the
 **Database Backup** buttons at the bottom.
 
 ### Chart Export
 
 For the chart on the Chart panel: **Export PDF** lays the chart out as a printable document
-(the same content as the Markdown, with the planetary hour and, for a horary chart, the
-perfection analysis); **Export Markdown** is the same as the Chart panel's Save Markdown;
+with a title, the chart's name and kind. It holds the positions, the essential dignities, the
+Moon's condition, the chart context (the sect, the angular planets, the receptions), the
+planetary hour, a horary chart's perfection analysis, the house cusps, the aspects, the
+midpoint activations, the fixed stars and the parans. It does not hold the Arabic parts, the
+time lords, the temperament, the antiscia, the declination aspects, the planet conditions or
+the stations, which are in the Markdown. **Export Markdown** is the same as the Chart panel's
+Save Markdown;
 **Export JSON** writes the chart as data (positions to four decimal places), for a program or
 an AI that wants numbers rather than prose; **Export Both** writes the PDF and the Markdown
 together, naming the Markdown after the PDF you chose and asking before it overwrites one that
@@ -659,12 +704,19 @@ exists. **Cancel PDF** stops a long PDF.
 
 ### The other exports
 
-The groups that follow repeat the export buttons of the other panels, each enabled once its
-panel has a result: **Synastry, Composite & Davison**; **Transits** (Export Report MD, Export
-Timeline MD); **Primary Directions**; **Daily Horoscope**; **Returns** (the solar and lunar
-returns, the planetary return and its cycle timeline, the Great Conjunction series, and the
-return-and-ingress timeline as *Export RI Timeline MD*); **Electional**. They do what their
-panels' buttons do.
+The groups that follow repeat export buttons of the other panels, each enabled once its panel
+has a result: **Synastry, Composite & Davison**; **Transits** (Export Report MD, Export
+Timeline MD); **Primary Directions**; **Daily Horoscope** (the daily horoscope, and the
+return-and-ingress timeline as *Export RI Timeline MD*); **Returns** (the solar and lunar
+returns, the planetary return and its cycle timeline, and the Great Conjunction series);
+**Electional**. They do what their panels' buttons do. The Relocation, Medical and Map exports,
+and the mundane series other than the Great Conjunctions, are exported from their own panels
+only.
+
+A result belongs to the chart it was calculated from. When the chart on the Chart panel
+changes (you load another, calculate again, or tick **Points**), every result made from it is
+cleared and its export buttons grey out, here and on its own panel: calculate again on that
+panel before you export.
 
 ### Database Backup
 
@@ -677,16 +729,19 @@ databases are separate.
 ### Saved Charts
 
 The right half of the window, on every panel, lists every chart in the database: its name,
-its type, its place and its date. **Search** by name; filter by **Type**; **Sort** by name,
-date, type or when it was saved, with the **A-Z** button reversing the order; **From** and
-**To** limit the list to a span of birth dates. Each row has its own **Load**, which brings the
-chart back to the Chart panel and makes it the chart every other panel works on, and
-**Delete**, which removes it after a confirmation; there is no undo.
+its type, its place and its date. **Search** looks in the name, the place, the notes, the
+description, the source and the keywords; filter by **Type**; **Sort** by name, date, type or
+when it was saved, with the **A-Z** button reversing the order (by name, capitals and accents
+make no difference to the order); **From** and **To** limit the list to a span of birth dates.
+Each row has its own **Load**, which brings the chart back to the Chart panel and makes it the
+chart every other panel works on, and **Delete**, which removes it after a confirmation; there
+is no undo. A long name, place or keyword line is cut short with "…" and shown in full when the
+pointer rests on it, so the two buttons stay in view.
 
 ### File names
 
 Every export proposes a file name from the chart and what the report holds, so a folder of
-exports sorts by person: `Eleanor_Hartwell.md`, `Eleanor_Hartwell_Transits_2026-01-01_2026-02-01.md`,
+exports sorts by person: `Eleanor_Hartwell.md`, `Eleanor_Hartwell_Transits_20260101_20260201.md`,
 `Eleanor_Hartwell_SolarReturn_2026.md`, `Eleanor_Hartwell_Daniel_Whitfield_Synastry.md`,
 `Eleanor_Hartwell_PrimaryDirections_0-100.md`. Characters a file system refuses are replaced.
 You can change the name in the dialog.
@@ -754,7 +809,7 @@ prompt.
 | Chart (Type: Birth), Markdown | Chart: Calculate & Save, Save Markdown | P01 (full natal reading), P02 (shorter), P26 (factual chart PDF), P27 (chart wheel) |
 | Chart JSON | Export: Export JSON | P26, P27 |
 | Horary chart | Chart with Type: Horary | P15 |
-| Event chart | Chart with Type: Event or a named kind | P16 (the event's own chart), P25 (decumbiture), P27 |
+| Event chart | Chart with Type: Event (name the kind in Notes or in the request) | P16 (the event's own chart), P25 (decumbiture), P27 |
 | Synastry | Synastry: Export Synastry MD | P12; P17 when one chart is an event; P27 |
 | Composite | Synastry: Export Composite MD | P13, P27 |
 | Davison chart | Synastry: Export Davison MD | P30 |

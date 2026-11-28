@@ -43,29 +43,35 @@ Full write-ups of each technique and the rules the engine follows are in
 ## Install
 
 **Requirements.** Windows 10 or 11 (64-bit), or a Mac with Apple silicon running macOS 15 or
-later.
+later. On Windows 10, version 1903 or later lets the install folder and the Windows user name
+hold any letters.
 
 **Windows.** Run the MSI from the
 [Releases page](https://github.com/sthornhill008/AstroCast/releases). It installs for the
-current user under
-`%LOCALAPPDATA%\Thornhill Computer Software\AstroCast`, needs no separate .NET install, and
-shows the licence on its first page. The MSI is not Authenticode-signed, so Windows SmartScreen
-asks once before it runs: choose *More info*, then *Run anyway*. The saved-chart database and
-the logs live beside `AstroCast.exe` in that folder and survive an upgrade.
+current user, needs no separate .NET install, and shows a welcome page, then the licence, then
+a page for the folder, which offers
+`%LOCALAPPDATA%\Thornhill Computer Software\AstroCast` and lets you choose another. The MSI is
+not Authenticode-signed, so Windows SmartScreen asks once before it runs: choose *More info*,
+then *Run anyway*. The saved-chart database and the logs live beside `AstroCast.exe` in that
+folder and survive an upgrade: from 1.7.2 an upgrade goes into the folder the earlier version
+is in. An uninstall leaves the database, the logs and the map key file where they are.
 
 **macOS.** Open the DMG from the Releases page and drag AstroCast to Applications. The app is
-signed with a Developer ID and notarized, so Gatekeeper opens it without a warning. The
-database and logs live in `~/Library/Application Support/AstroCast`.
+signed with a Developer ID and notarized: the first time it is opened, macOS asks once to
+confirm opening an app downloaded from the Internet, and says Apple found no malicious
+software in it. The database and logs live in `~/Library/Application Support/AstroCast`.
 
 Chapter 2 of the [User Guide](docs/USER_GUIDE.md) has the details for both systems.
 
 **The map's base layer.** The Map panel draws its streets and place names from CARTO's
 Voyager tiles, which need a key. Public builds ship without one: the map draws its
-astrocartography lines over a blank background and says *Base map unavailable: no CARTO key*.
-To add the tiles, request a free key from [CARTO](https://carto.com/basemaps/) (free for
-non-commercial use under CARTO's own terms), put it alone in a file named `carto-key.txt`, and
-place that file beside `AstroCast.exe` on Windows or in `~/Library/Application Support/AstroCast`
-on macOS. The program reads it at its next start.
+astrocartography lines over a blank background and says *Base map unavailable: no CARTO key*,
+followed by the full path of the file the key goes in. To add the tiles, request a free key
+from [CARTO](https://carto.com/basemaps/) (free for non-commercial use under CARTO's own
+terms), put it alone in a file named `carto-key.txt`, and place that file at the path the
+message shows: beside `AstroCast.exe` on Windows, or in
+`~/Library/Application Support/AstroCast` on macOS. The program reads it each time the map
+window opens.
 
 ## First chart
 
@@ -105,9 +111,8 @@ Download that and unzip it anywhere. The installers do not carry the prompts.
   in `build/macos/SIGNING.md`.
 
 The [User Guide](docs/USER_GUIDE.md) takes you from installing AstroCast to a finished report,
-panel by panel. A maintainer's guide to building, testing and releasing on both systems
-(`docs/BUILDING.md`) is being written; until it lands, `CLAUDE.md` holds the build and test
-commands and every rule the engine follows.
+panel by panel. [Building AstroCast](docs/BUILDING.md) is the maintainer's guide to building,
+testing and packaging on both systems, and `CLAUDE.md` holds every rule the engine follows.
 
 ## Contributing
 
