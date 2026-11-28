@@ -814,7 +814,9 @@ c) TRADE-OFF ACKNOWLEDGMENT:
 
 d) PRACTICAL TIMING ADVICE:
    Provide specific, actionable guidance. For health elections,
-   reinforce the medical-advice boundary at the start of this section.
+   reinforce the medical-advice boundary at the start of this section;
+   for a medical election this section does not apply, and the note
+   stands in its place, as the Health-Election Caveat says.
 
    ELECTED-ACT DEFINITION AND FEASIBILITY: The elected moment marks
    the TRUE BEGINNING of the undertaking. For many elections that is
@@ -1262,7 +1264,8 @@ v2.9-carryover:
 - [ ] Placeholder-natal detected and handled when applicable; Layer 3
       appropriately narrowed; detection named in Overview
 - [ ] Health-election caveat included when trigger keywords detected,
-      placed in Overview and at start of Timing Notes
+      placed in Overview and at start of Timing Notes (for a medical
+      election, in their place)
 - [ ] Context fit considered proportionately; no fabricated or forced match.
 
 v2.10-specific:

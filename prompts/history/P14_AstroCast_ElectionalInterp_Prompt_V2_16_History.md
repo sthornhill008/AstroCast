@@ -27,8 +27,9 @@ Unchanged, by instruction: every other rule of v2.15, among them the audit list 
 The test pack corrections of 2026-11-28. Source: the Library172 test pack run of 2026-11-28 and Steve's rulings of 2026-11-28. The version and the file name are unchanged: the release of 2026-11-28 had not been published. The changes:
 
 - **:180-181, the health note.** For a medical election, where the Timing Notes do not apply, the second health note stands in their place.
-- **:1170, :1379, template 4C.** The 750 words are of prose; tables, glossary and colophon are not counted.
-- **:1341-1342, template 4A.** "A clear recommendation with practical timing advice" gives way for a medical election to the comparison only, as the Health-Election Caveat says.
+- **:1172, :1382, template 4C.** The 750 words are of prose; tables, glossary and colophon are not counted.
+- **:1344-1345, template 4A.** "A clear recommendation with practical timing advice" gives way for a medical election to the comparison only, as the Health-Election Caveat says.
+- **:817-819, :1267-1268, Layer 6d and the v2.9-carryover gate line.** For a medical election the health note stands in the place of the Timing Notes, as :172 and :180-181 say; both lines had kept "at the start of" alone (the re-run of 2026-11-28, finding 9).
 
 ## Previous changes — 2.15 (2026-10-15)
 
