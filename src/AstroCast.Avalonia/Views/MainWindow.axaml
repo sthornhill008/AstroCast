@@ -840,7 +840,7 @@
                             <TextBox Grid.Row="1" Grid.Column="1"
                                      Classes="formTextBox"
                                      Text="{Binding ChartEntry.EventTime}"
-                                     ToolTip.Tip="HH:mm:ss (24-hour format)"
+                                     ToolTip.Tip="HH:mm or HH:mm:ss (24-hour)"
                                      AutomationProperties.Name="Time" />
 
                             <TextBlock Grid.Row="2" Grid.Column="0" Classes="formLabel" Text="Timezone" />
@@ -3399,7 +3399,7 @@
                     <TextBox Grid.Column="0"
                              Classes="formTextBox"
                              Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
-                             ToolTip.Tip="Search by name"
+                             ToolTip.Tip="Search the name, place, notes, description, source and keywords"
                              AutomationProperties.Name="Search charts by name" />
                     <Button Grid.Column="1"
                             Classes="action"

@@ -549,7 +549,7 @@
                             <TextBox Grid.Row="1" Grid.Column="1"
                                      Text="{Binding ChartEntry.EventTime, UpdateSourceTrigger=PropertyChanged}"
                                      Style="{StaticResource FormTextBox}"
-                                     ToolTip="HH:mm:ss (24-hour format)" />
+                                     ToolTip="HH:mm or HH:mm:ss (24-hour)" />
 
                             <TextBlock Grid.Row="2" Grid.Column="0" Text="Timezone"
                                        Style="{StaticResource FormLabel}" />
@@ -2622,7 +2622,7 @@
                     <TextBox Grid.Column="0"
                              Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
                              Style="{StaticResource FormTextBox}"
-                             ToolTip="Search by name" />
+                             ToolTip="Search the name, place, notes, description, source and keywords" />
                     <Button Grid.Column="1"
                             Content="Search"
                             Command="{Binding SearchChartsCommand}"
