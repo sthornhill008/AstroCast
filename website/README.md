@@ -48,6 +48,11 @@ Rules the pages keep:
 
 - **Nothing is loaded from another host.** No external script, stylesheet, font or image. The
   only outside addresses are links to the AstroCast repository on GitHub and to CARTO.
+- **The host adds a block of its own to each page it serves.** It appends a visitor counter to
+  every HTML page: about 510 bytes before `</body>`, headed "WiredMinds eMetrics tracking",
+  which loads a script from the host's counting address, `count.carrierzone.com`. It is the
+  host's doing and is not in this folder: the two rules beside this one are true of the source,
+  and a page as served equals the local file byte for byte once that block is taken out.
 - **No JavaScript.** The only `script` elements are the two JSON-LD blocks in `index.html`
   (`SoftwareApplication` and `FAQPage`). The questions and answers in the `FAQPage` block are
   word for word those shown on the page: change one, change the other.
@@ -306,14 +311,15 @@ So every asset carries a version in its name (`help-v1.css`, `samples-v1.css`,
 `shot-map-v1.png`, `AstroCast_User_Guide-v1.pdf`, `natal-report-v1.pdf`). **A changed asset gets a new versioned name** (`-v2`), and the
 pages that use it are changed to match; the HTML is always fetched fresh, so the new name
 takes effect at once. Never replace the contents of a versioned file under the same name.
-`favicon.ico` is requested by that fixed name and cannot be versioned. Three exceptions are on
-record. On 2026-11-17 the Prompt Library Guide's PDF was replaced under its `-v1` name, by
+Three exceptions are on record, all from before the site was uploaded, and now that it is
+uploaded the rule has no exception.
+On 2026-11-17 the Prompt Library Guide's PDF was replaced under its `-v1` name, by
 Steve's decision, because the site had not yet been uploaded and no copy was cached anywhere.
 On 2026-11-18 `samples-v1.css` gained rules under its name for the same reason.
 On 2026-11-20 `samples-v1.css` gained the rules of the sample pages' figure (`.sample-figure`,
 `.shot-link`) under its name, the site still not uploaded: asked for the site's address that
 day, the host answered with its "not found" redirect.
-Once the site is uploaded, the rule has no exception.
+`favicon.ico` is requested by that fixed name and cannot be versioned.
 
 ## The upload
 
