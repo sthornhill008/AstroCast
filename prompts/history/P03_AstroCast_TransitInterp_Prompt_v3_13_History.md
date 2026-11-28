@@ -24,6 +24,12 @@ The User Guide 1.6 says the same for its user: the health layer on request only,
 
 Unchanged, by instruction: every other rule of v3.12.
 
+The test pack corrections of 2026-11-28. Source: the Library172 test pack run of 2026-11-28 and Steve's rulings of 2026-11-28. The version and the file name are unchanged: the release of 2026-11-28 had not been published. The changes:
+
+- **:1099-1100, Medical Transit Scan.** The scan no longer sends findings to Timing and Flow as "practical self-care timing"; Timing and Flow carries no care timing, as Layer 7 says.
+- **:1214, Section 2A.** The row opens with the one basis note of Layer 7 and no longer closes with "the disclaimer repeated", which contradicted Layer 7 and the checklist.
+- **:1242-1243, one-day length.** A report of a single day is at most about 1,000 words of prose, with Sections 4 and 5 merged into Section 2 or left out; it said "may be a page or two", with no ceiling.
+
 ## Previous changes — 3.12 (2026-10-22)
 
 A ruling carried over from the 1.5.0 library work's leftovers to the 1.7.0 library run (Steve, 2026-10-22: "Read it as Unknown everywhere"). The transit report prints `**Birth Time Source:** Not specified` when the chart records no source (`src\AstroCast.Core\Formatting\TransitMarkdownFormatter.cs` :59 at 9e227eb), and the Primary Directions section already called that time unconfirmed (v3.11 :729-733, unchanged); the general birth-time rule and the final check now read Not specified as Unknown too. No other rule changed; this is the whole of the release.

@@ -1096,8 +1096,8 @@ temperament, which natal health significators are receiving active
 transits, each active transit's transiting and natal body regions,
 whether any outer-planet hard aspect hits a natal health significator,
 and the peak health-attention window. Map findings to Major Transit
-subsections (body region data), Section 2A (overall health timing),
-and Timing and Flow (practical self-care timing). When Layer 7 is
+subsections (body region data) and Section 2A (overall health timing);
+Timing and Flow carries no care timing (Layer 7). When Layer 7 is
 not activated, skip this scan entirely.
 
 **6. Planet Conditions Scan (Transiting Planets).** For each
@@ -1211,7 +1211,7 @@ pad to reach a minimum; let the chart dictate the length.
 | T | Title Page | — | Report title, chart holder name, report period, natal data line, Report Generated date, "Created by {AI} with data from AstroCast" attribution, birth time caveat when applicable. |
 | 1 | The Period Ahead — Opening Overview | 150–250 words; shorter for a report of a week or less | Titled for the period the report covers ("The Day Ahead", "The Week Ahead", "The Month Ahead", "The Year Ahead"). Warm, engaging summary of major themes. Name the 2–3 biggest transits. When Interpretation Context provided, frame through it. When Sensitive-Period Framing activates, name the configuration briefly here. |
 | 2 | Major Transits | 600–1,400 words | One subsection per major transit or cluster, ordered by significance. Each weaves technical analysis, psychological depth, life domain, timing, shadow-and-growth, relevant midpoints, nodal framing where applicable, minor-aspect qualifiers. |
-| 2A | Health and Constitutional Timing | 300–500 words | Included ONLY when Layer 7 activated. Opens with constitutional temperament and the mandatory health disclaimer; covers health-significant transits by body region; identifies peak health-attention window; closes with the disclaimer repeated. |
+| 2A | Health and Constitutional Timing | 300–500 words | Included ONLY when Layer 7 activated. Opens with constitutional temperament and the one basis note of Layer 7; covers health-significant transits by body region; identifies peak health-attention window. |
 | 3 | Deeper Currents — Progressions, Solar Arcs and Primary Directions | 300–500 words | Included when the export holds a Secondary Progressions, a Solar Arc Directions or a Primary Directions section (the Techniques line names Secondary Progressions, Solar Arcs, Primary Directions, or any of them). Progressed Moon and its phase, the aspects in orb at the report start, the dated hits of the period, the solar arc pictures, and the period's primary directions read as the year's slow timing, the angles and lights first. Woven narrative, not technical list. |
 | 4 | Hidden Patterns — Midpoint Activations | 200–400 words | Midpoint activations NOT already woven into Major Transits. Priority midpoints, near-exact activations, translations into plain language. |
 | 5 | House Overlays — Where the Energy Lives | 150–300 words | 2–3 most significant house placements of outer planets; connects "what" to "where." Soften when birth time is unknown. |
@@ -1239,7 +1239,8 @@ These lengths assume a report period of about a month. Size the
 reading to the period the report's `**Report Period:**` line gives:
 a report of a week or less is shorter in proportion and the
 2,500-word floor does not apply to it, and a report of a single day
-(AstroCast 1.7.2 allows one) may be a page or two.
+(AstroCast 1.7.2 allows one) is at most about 1,000 words of prose,
+with Sections 4 and 5 merged into Section 2 or left out.
 
 When the export carries the asteroids and Lilith as targets, Section 2
 closes with a short subsection on them (at most a short paragraph per
