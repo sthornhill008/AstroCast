@@ -19,6 +19,10 @@ The User Guide 1.3 names the export and says that one export is enough.
 
 Unchanged, by instruction: every other rule of v1.9, among them the other places that name the parent prompt's decision tree.
 
+The test pack corrections of 2026-11-28. Source: the Library172 test pack run of 2026-11-28 and Steve's rulings of 2026-11-28. The version and the file name are unchanged: the release of 2026-11-28 had not been published. The changes:
+
+- **:82, routing table.** A two-chart event-to-natal export always supplies both contexts, so Dual-Context Discipline (Protocol 5) is active on every route; the table named it only in the public-figure row.
+
 ## Previous changes — 1.9 (2026-10-20)
 
 Aligned with AstroCast 1.6.0 as landed (master `fe6e238`): the Type B export is a synastry export, and with the Points switch on it carries each chart's `## Asteroids and Lilith` section and `## Inter-Chart Aspects: Asteroids and Lilith` (branches Asteroids and AsteroidsExport). This is run 4 of 4 of the 1.6.0 library work, which it completes (Steve's decision L1: P12, P13, P16 and P17 here; runs 1 to 3 accepted). The decision it rests on: topic 6d's families (Steve, 2026-10-20), P16 and P17 get one line setting the section aside and no shared block. The truth, at fe6e238, under `tests\AstroCast.Tests\Formatting\Golden\Goldens\`: the golden `SynastryMarkdownFormatter_J2000_Secondary_MinorPoints.golden.md` (SG); and CLAUDE.md's *Minor points (asteroids and Lilith)* entry and its exports part (CL); every quoted export value below is on the line cited, and a script checked each against its line. Line numbers are v1.9's; the replaced v1.8 passages follow as extracted records with their v1.8 line numbers. The changes:

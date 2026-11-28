@@ -79,6 +79,8 @@ covers all practical combinations:
 | B (Mundane event) | **Public figure** | **3rd person with title/name, maximum discipline** | + Mundane Inheritance + Public-Figure Protocol + **Dual-Context Discipline** (+ Combat/Military when applicable) |
 | C (Institutional) | Any | 3rd person with entity/person names | Standard Type B (+ Public-Figure if applicable) |
 
+A two-chart event-to-natal export always supplies both contexts, the event chart and the natal chart, so Dual-Context Discipline (Protocol 5) is active on every route in the table.
+
 **Routing decision sequence:**
 
 1. Determine the event route from the event chart's **Type:** line
