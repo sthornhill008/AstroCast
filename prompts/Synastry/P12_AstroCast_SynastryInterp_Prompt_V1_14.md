@@ -888,8 +888,8 @@ The export contains both natal charts, inter-chart aspects sorted
 by orb (tightest first), and house overlays in both directions.
 Each natal chart includes its own aspects and midpoint activations.
 
-If Notes and/or Source fields are present, treat them as verified
-biographical context. A Time Note is AstroCast's calculation note about the time as entered,
+If Notes and/or Source fields are present, treat them as claims to
+weigh, not verified fact. A Time Note is AstroCast's calculation note about the time as entered,
 not biographical context.
 
 ---
@@ -905,8 +905,8 @@ not biographical context.
 Here is a synastry chart calculated by AstroCast (Swiss Ephemeris,
 tropical zodiac, each chart in its own house system).
 
-If Notes and/or Source fields are present, treat them as verified
-context. A Time Note is AstroCast's calculation note about the time as entered,
+If Notes and/or Source fields are present, treat them as claims to
+weigh, not verified fact. A Time Note is AstroCast's calculation note about the time as entered,
 not biographical context.
 
 I'm particularly interested in:
@@ -934,8 +934,8 @@ teacher-student] relationship.
 Please interpret the synastry through this lens, focusing on the
 dynamics most relevant to this type of relationship.
 
-If Notes and/or Source fields are present, treat them as verified
-context. A Time Note is AstroCast's calculation note about the time as entered,
+If Notes and/or Source fields are present, treat them as claims to
+weigh, not verified fact. A Time Note is AstroCast's calculation note about the time as entered,
 not biographical context.
 
 ---

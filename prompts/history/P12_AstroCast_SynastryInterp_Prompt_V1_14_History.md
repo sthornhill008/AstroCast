@@ -16,6 +16,10 @@ The User Guide 1.3 states the same method.
 
 Unchanged, by instruction: every other rule of v1.13, the templates' own wording included.
 
+The test pack corrections of 2026-11-28. Source: the Library172 test pack run of 2026-11-28 and Steve's rulings of 2026-11-28. The version and the file name are unchanged: the release of 2026-11-28 had not been published. The changes:
+
+- **:891-892, :908-909, :937-938, templates 3A to 3C.** Notes and Source are "claims to weigh, not verified fact", as the shared rules have them; the templates said "treat them as verified (biographical) context".
+
 ## Previous changes — 1.13 (2026-10-20)
 
 Aligned with AstroCast 1.6.0 as landed (master `fe6e238`), whose synastry export, when both charts carry Ceres, Pallas, Juno, Vesta and Black Moon Lilith (the Points switch on), prints each person's five and their inter-chart contacts in a section of their own (branches Asteroids and AsteroidsExport). This is run 4 of 4 of the 1.6.0 library work, which it completes (Steve's decision L1: P12, P13, P16 and P17 here; runs 1 to 3 accepted). The decisions it rests on: topic 6d and L2, the shared block, drafted by Claude and approved by Steve, 2026-10-20 (`v160-shared-block.md` in the maintainer's archive, 37 lines, SHA-256 fc43adedaf8f4a2e7db64ba5f272fc747ce70fdf06ef427d8610722b027106d5; B below), pasted verbatim; and topic 6d's families (Steve, 2026-10-20): synastry reads each chart's five to the other's planets and angles, with a note on Juno (commitment and the terms of the bond) and Lilith (attraction, power and what each exposes in the other, never a prediction of infidelity). The truth, at fe6e238, under `tests\AstroCast.Tests\Formatting\Golden\Goldens\`: the golden `SynastryMarkdownFormatter_J2000_Secondary_MinorPoints.golden.md` (SG); and CLAUDE.md's *Minor points (asteroids and Lilith)* entry, its exports and Points row parts (CL); every quoted export value below is on the line cited, and a script checked each against its line. Line numbers are v1.13's; the replaced v1.12 passages follow as extracted records with their v1.12 line numbers. The changes:
