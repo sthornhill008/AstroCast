@@ -2115,12 +2115,15 @@ on what a `Button` is.
   lines), each version and file name unchanged and a line added to each history; made on Maple,
   landed on `419a864` and pushed on 2026-11-29; then branch Guides172 (2026-11-29): the two guides' PDFs
   rendered on the Mac with the corrected stylesheet and added as `-v2`, the website's links moved to them;
-  made on the Mac, awaiting its landing. The totals stand at 4626 and 149. The screenshots that no longer match, the
+  made on the Mac, landed on `38ad0e6` and pushed on 2026-11-29; then branch GuideLinks172 (2026-11-29):
+  the guides' links to each other point at the site's help page in the PDFs, both `-v2` PDFs rendered
+  again and replaced under their names before their first upload; made on the Mac, awaiting its
+  landing. The totals stand at 4626 and 149. The screenshots that no longer match, the
   library zip, and the website's version, download links and samples are for the release. In the order they
   landed, 1.7.2's branches of the plan and their commits: InputChecks `e7fd2be`, StaleResults `9f9c4c1`,
   ReturnAges `655bff5`, ExportText `a328c28`, DirectionNotes `469f6ef`, WindowsFit `ff85374`, EphePath
   `fa67061`, Library172 `64ce2ba`, Docs172 `c7840df`, SiteWords `609e957`, PromptFix172 `21db04c`,
-  PromptFix172b `419a864`.
+  PromptFix172b `419a864`, Guides172 `38ad0e6`.
 - **Noted for 1.8.0, not in 1.7.2:** the true solar arc key read in sidereal days (asked for on the forum,
   2026-11-25; Steve: a feature, so 1.8.0); the Vertex, listed in the natal export's angles and points and in
   the synastry export, never a timing target (Steve, 2026-11-27); from the 1.7.2 code audit, N22 (the Mac's
