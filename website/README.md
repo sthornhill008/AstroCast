@@ -311,14 +311,16 @@ So every asset carries a version in its name (`help-v1.css`, `samples-v1.css`,
 `shot-map-v1.png`, `AstroCast_User_Guide-v2.pdf`, `natal-report-v1.pdf`). **A changed asset gets a new versioned name** (`-v2`), and the
 pages that use it are changed to match; the HTML is always fetched fresh, so the new name
 takes effect at once. Never replace the contents of a versioned file under the same name.
-Three exceptions are on record, all from before the site was uploaded, and now that it is
-uploaded the rule has no exception.
+Four exceptions are on record, each made before the site had ever served the file, and for a
+file the site has served the rule has no exception.
 On 2026-11-17 the Prompt Library Guide's PDF was replaced under its `-v1` name, by
 Steve's decision, because the site had not yet been uploaded and no copy was cached anywhere.
 On 2026-11-18 `samples-v1.css` gained rules under its name for the same reason.
 On 2026-11-20 `samples-v1.css` gained the rules of the sample pages' figure (`.sample-figure`,
 `.shot-link`) under its name, the site still not uploaded: asked for the site's address that
 day, the host answered with its "not found" redirect.
+On 2026-11-29 the two guides' `-v2` PDFs were replaced under their names, by Steve's decision,
+before their first upload: a name the site has never served cannot be in a cache.
 `favicon.ico` is requested by that fixed name and cannot be versioned.
 
 ## The upload
