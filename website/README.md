@@ -308,7 +308,7 @@ and that wins over this folder's `.htaccess` for everything but `.html`. A visit
 may therefore keep a stylesheet, an image, a font or a PDF for years.
 
 So every asset carries a version in its name (`help-v1.css`, `samples-v1.css`,
-`shot-map-v1.png`, `AstroCast_User_Guide-v1.pdf`, `natal-report-v1.pdf`). **A changed asset gets a new versioned name** (`-v2`), and the
+`shot-map-v1.png`, `AstroCast_User_Guide-v2.pdf`, `natal-report-v1.pdf`). **A changed asset gets a new versioned name** (`-v2`), and the
 pages that use it are changed to match; the HTML is always fetched fresh, so the new name
 takes effect at once. Never replace the contents of a versioned file under the same name.
 Three exceptions are on record, all from before the site was uploaded, and now that it is
