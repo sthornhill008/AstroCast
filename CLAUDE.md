@@ -2071,7 +2071,8 @@ on what a `Button` is.
   1.7.0 is tagged `v1.7.0`. 1.7.1 is tagged `v1.7.1`, after branches Fixtures, SvgExclude, Public,
   UserGuide, GuideWin and NoKey: the first public release, the tree of the public repository's `99245d3`,
   public since 2026-11-23.
-  1.7.2 is open: branch Prompts (2026-11-14), the prompt library in `prompts/` with
+  1.7.2 is complete, tagged `v1.7.2` (2026-11-29) on the commit that records GuideLinks172's
+  landing: branch Prompts (2026-11-14), the prompt library in `prompts/` with
   `docs/PROMPT_LIBRARY_GUIDE.md`, then branch Review, the read-through before the repository turned public;
   then branch InputChecks (2026-11-27), the first branch of the 1.7.2 plan: seven input and message fixes
   from the 1.7.2 code audit (see *Input Checks* below), made on Maple, landed on `e7fd2be` and pushed the
@@ -2117,13 +2118,15 @@ on what a `Button` is.
   rendered on the Mac with the corrected stylesheet and added as `-v2`, the website's links moved to them;
   made on the Mac, landed on `38ad0e6` and pushed on 2026-11-29; then branch GuideLinks172 (2026-11-29):
   the guides' links to each other point at the site's help page in the PDFs, both `-v2` PDFs rendered
-  again and replaced under their names before their first upload; made on the Mac, awaiting its
-  landing. The totals stand at 4626 and 149. The screenshots that no longer match, the
-  library zip, and the website's version, download links and samples are for the release. In the order they
+  again and replaced under their names before their first upload; made on the Mac, landed on `ccaa975`
+  and pushed on 2026-11-29, the last branch of 1.7.2. The totals stand at 4626 and 149. The prompt
+  library's zip is made (`AstroCast_Prompt_Library_2026-11-28.zip`); the MSI, the DMG, the GitHub
+  release and the website's version, download links and samples follow the tag; the screenshots that
+  show v1.7.1 are kept for 1.8.0 (Steve, 2026-11-29). In the order they
   landed, 1.7.2's branches of the plan and their commits: InputChecks `e7fd2be`, StaleResults `9f9c4c1`,
   ReturnAges `655bff5`, ExportText `a328c28`, DirectionNotes `469f6ef`, WindowsFit `ff85374`, EphePath
   `fa67061`, Library172 `64ce2ba`, Docs172 `c7840df`, SiteWords `609e957`, PromptFix172 `21db04c`,
-  PromptFix172b `419a864`, Guides172 `38ad0e6`.
+  PromptFix172b `419a864`, Guides172 `38ad0e6`, GuideLinks172 `ccaa975`.
 - **Noted for 1.8.0, not in 1.7.2:** the true solar arc key read in sidereal days (asked for on the forum,
   2026-11-25; Steve: a feature, so 1.8.0); the Vertex, listed in the natal export's angles and points and in
   the synastry export, never a timing target (Steve, 2026-11-27); from the 1.7.2 code audit, N22 (the Mac's
