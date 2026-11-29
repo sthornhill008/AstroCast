@@ -81,10 +81,14 @@ the right of the status bar shows the version, the licence and the third-party n
 
 ### Windows
 
-1. Download the MSI from the Releases page and run it.
-2. Windows SmartScreen will say the publisher is unknown, because the installer is not
-   signed with a Windows certificate. Choose **More info**, then **Run anyway**.
-3. The installer opens on a welcome page. Accept the licence on the next page, then choose the
+1. Download the MSI from the Releases page.
+2. If you download it with Microsoft Edge, Edge may hold the file back and say that it "isn't
+   commonly downloaded". In Edge's Downloads list, choose the **...** beside the file, then
+   **Keep**. In the box that follows, open the arrow beside **Delete** (in some versions,
+   **Show more**) and choose **Keep anyway**.
+3. Run the installer. Windows SmartScreen will say the publisher is unknown, because the
+   installer is not signed with a Windows certificate. Choose **More info**, then **Run anyway**.
+4. The installer opens on a welcome page. Accept the licence on the next page, then choose the
    folder on the page after it, or leave the one it offers, and finish.
 
 AstroCast installs for the current user only. The folder the installer offers is

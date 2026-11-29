@@ -52,7 +52,9 @@ current user, needs no separate .NET install, and shows a welcome page, then the
 a page for the folder, which offers
 `%LOCALAPPDATA%\Thornhill Computer Software\AstroCast` and lets you choose another. The MSI is
 not Authenticode-signed, so Windows SmartScreen asks once before it runs: choose *More info*,
-then *Run anyway*. The saved-chart database and the logs live beside `AstroCast.exe` in that
+then *Run anyway*. Microsoft Edge may first hold the download back as not commonly
+downloaded: in its Downloads list choose *...* beside the file, *Keep*, then *Keep anyway*
+(under the arrow beside *Delete*, or *Show more*). The saved-chart database and the logs live beside `AstroCast.exe` in that
 folder and survive an upgrade: from 1.7.2 an upgrade goes into the folder the earlier version
 is in. An uninstall leaves the database, the logs and the map key file where they are.
 
