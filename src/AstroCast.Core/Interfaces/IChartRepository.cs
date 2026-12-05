@@ -50,8 +50,8 @@ public interface IChartRepository
     /// Two names are the same name when they are equal ignoring the case of every letter, an accented
     /// letter's included, and nothing else (<see cref="StringComparison.OrdinalIgnoreCase"/>): a name
     /// without its accent is another name, and the culture plays no part. Where several charts have the
-    /// same name, the one with the lowest Id is returned. This is the same-name check of a save and of an
-    /// import.
+    /// same name, the one spelled exactly as asked is returned when there is one, and otherwise the one
+    /// with the lowest Id. This is the same-name check of a save and of an import.
     /// </remarks>
     /// <param name="name">The chart name to look for.</param>
     /// <param name="ct">Cancellation token.</param>

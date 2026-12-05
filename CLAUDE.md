@@ -2423,8 +2423,8 @@ on what a `Button` is.
   Save shows the chart it calculated whatever becomes of the save, the status line saying when it was not
   saved and why (see *Calculate & Save* below), and the case rule left from InputChecks, the Search box
   ignoring case and accents as the saved-charts list's sort does and the same-name check ignoring the case of
-  every letter and not accents (see *Input Checks* below; Steve's rulings 1 and 2 of 2026-12-05); made on
-  Maple, not yet landed.
+  every letter and not accents (see *Input Checks* below; Steve's rulings 1 and 2 of 2026-12-05, and his
+  decisions 1a, 2a and 3a of the same day on what Part B found); made on Maple, not yet landed.
 - **Noted for 1.8.0, not in 1.7.2:** the true solar arc key read in sidereal days (asked for on the forum,
   2026-11-25; Steve: a feature, so 1.8.0); the Vertex, listed in the natal export's angles and points and in
   the synastry export, never a timing target (Steve, 2026-11-27); from the 1.7.2 code audit, N22 (the Mac's
@@ -2496,7 +2496,7 @@ on what a `Button` is.
     between samples and an ingress and return within one day are not seen; a station's
     before/beyond flag uses the detector's slowest-day date; the timeline's Events table sorts
     an ingress at 12:00 of its date; and the span-edge noon fallback.
-- **Total tests:** 4940 in `tests/AstroCast.Tests` and 150 in
+- **Total tests:** 4944 in `tests/AstroCast.Tests` and 150 in
   `tests/AstroCast.UiTests` at SavedCharts, all passing on Windows (4910 and 150 at LabelPairs;
   4898 and 150 at DirectionKeys;
   4883 and 149 at Vertex; 4820 and 149 at
@@ -2913,30 +2913,34 @@ What the forms accept, and what the status line says when they refuse: seven fin
   - *Punctuation and spaces count* ("maryann" does not find "Mary-Ann") in every culture measured but
     one, 20 of 21: under th-TH the comparison ignores them, so there "50%" finds "500 Moon", "newyork"
     finds "New York" and a lone "%" finds every chart. The rule that a `%` or `_` matches only itself
-    does not hold in Thai; reported to Steve with branch SavedCharts, not changed.
+    does not hold in Thai, and is left so: one culture, following its own comparison as the list's
+    sort does (Steve's decision 3a of 2026-12-05).
   - *The same name* (`astrocast_same_name`): `GetByNameAsync`, so Calculate & Save's check, Import
     Backup and the CLI. `StringComparison.OrdinalIgnoreCase`: the case of every letter and not accents,
     the same in every culture. "ÉLISE" and "élise" are the chart "Élise"; "Elise" is another, and so is
-    the name written with a combining accent (E, then U+0301). The lookup returns the lowest Id
-    (`ORDER BY Id LIMIT 1`).
-  - *The index is unchanged:* `IX_Charts_Name` compares bytes, so a database written before 1.8.0 may
-    hold two charts whose names differ only in the case of an accented letter ("Élise", Id 1, and
-    "élise", Id 2). There the lookup returns Id 1 for both names. Calculate & Save of the second under
-    its own name stops at SQLite's `UNIQUE constraint failed: Charts.Name` and saves nothing (the
-    status line is *Calculate & Save*'s "not saved" line); an Import Backup into that database of a
-    file that holds both stops there with the same error, the charts before it in the file already
-    imported; and the same file imported into an empty database leaves one chart, the second written
-    over the first. Reported to Steve with branch SavedCharts, not changed.
+    the name written with a combining accent (E, then U+0301).
+  - *The index is unchanged, so the lookup prefers the exact spelling* (Steve's decision 1a of
+    2026-12-05). `IX_Charts_Name` compares bytes, so a database written before 1.8.0 may hold two
+    charts whose names differ only in the case of an accented letter ("Élise", Id 1, and "élise",
+    Id 2). Of several rows with the same name the lookup returns the one spelled exactly as asked when
+    there is one, and otherwise the lowest Id (`ORDER BY (Name = @Name) DESC, Id LIMIT 1`): each of
+    the pair is found, and saved, under its own spelling, and a backup of that database imports into
+    it, chart for chart. A third spelling ("ÉLISE") is the chart with the lower Id. The same backup
+    imported into an empty database leaves one chart, the second written over the first, since there
+    the two are one name. Until decision 1a the lookup returned the lowest Id alone, so Calculate &
+    Save of the second under its own name, and that import, stopped at SQLite's `UNIQUE constraint
+    failed: Charts.Name`.
   - *Unchanged:* the `EventType` comparisons (`COLLATE NOCASE`, ASCII words) and the schema. Measured
     over 1,000 charts on Maple: the lookup 1.7 ms a call (1.1 with 1.7.2's library), the keyword
     search 5.5 ms (1.8), an import of the 1,000 over themselves 3.8 s (3.9).
   - Until 1.8.0 the search was SQL `LIKE` and the check `COLLATE NOCASE`, which both ignore case for
     the letters a to z only: "elise" did not find "Élise", "élise" saved beside "Élise" as a second
     chart, and a `%` or `_` in the Search box was a wildcard.
-  - `SqliteChartRepositoryTests` holds it, 22 names, each on a database file of its own under the
+  - `SqliteChartRepositoryTests` holds it, 26 names, each on a database file of its own under the
     temporary folder: the keyword and the name search from three spellings (6), the accented place,
     "alice" (2), `%` and `_` (4), sv-SE (1); the lookup's rule (4), tr-TR (1), the lower Id of two rows
-    (1); the import (2).
+    (1), the exact spelling before the lower Id (3); the import (2), and the import into a database
+    that holds both names (1).
 
 `TimeOfDayEntryTests`, `MainViewModelTests` (`Electional_NatalFromTheForm_*`),
 `StatusBarErrorTextTests`, `RangeCheckTests`, `TransitServiceTests` (`Calculate_OneDay_*`),
@@ -2958,16 +2962,19 @@ it calculated whatever becomes of the save (`MainViewModel.CalculateAndSaveAsync
   not saved: "{name}" already exists and was not overwritten.`, the name as typed, logged at
   Information. An exception from the lookup, the question or the save: `Chart calculated but not
   saved: {message}`, the message through `DisplayText.ErrorMessage`, logged as an error.
-- **Not saved means nothing else moves:** the saved-charts list is not refreshed, and the Relocation
-  and Electional pickers keep the chart they had picked, so each panel's chart-in-use line still names
-  that chart; "(the Chart panel's chart, not saved)" reads only where no chart is picked.
+- **Not saved:** the saved-charts list is not refreshed, and the Relocation and Electional pickers are
+  emptied through their setters, as Clear Form empties them (`UseTheUnsavedChartOnTheOtherPanels`;
+  Steve's decision 2a of 2026-12-05). Both panels so work on the chart on screen, and each
+  chart-in-use line names it with "(the Chart panel's chart, not saved)". Until decision 2a the
+  pickers kept the chart picked before, and the two panels worked on that earlier chart.
 - **A calculation that fails changes nothing,** as before: `Invalid timezone: ...` or `Error: ...`,
   with the earlier chart and its results kept.
 - **A Birth chart dated after today** (Steve's decision in the session, 2026-12-05). The time-lord
   analyzers refuse a reference day before the birth day, and their block now runs before the save, so
   it has a `try` of its own: on that `ArgumentOutOfRangeException` the three lines are cleared, as for
   a chart that is not a Birth chart, a warning is logged, and the save goes on to its usual line. Any
-  other exception from the analyzers still reads `Error: ...`, now with the chart shown and not saved.
+  other exception from the analyzers still reads `Error: ...`, now with the chart shown and not saved,
+  and the pickers as they were.
 - Until 1.8.0 the chart was shown only after the save. A save that threw read `Error: ...` and the
   chart was never shown; a declined overwrite read `Save cancelled — chart not overwritten.` and left
   the earlier chart on screen beside a form that held the new one; and a Birth chart dated after today
@@ -2975,7 +2982,8 @@ it calculated whatever becomes of the save (`MainViewModel.CalculateAndSaveAsync
   refreshed.
 - `MainViewModelTests` holds it, 8 names (`CalculateAndSave_*`): each of the three calls throwing (3),
   the overwrite declined, the calculation throwing, a save that succeeds new and overwritten (2), and
-  a Birth chart dated after today.
+  a Birth chart dated after today; the four "not saved" cases hold the emptied pickers and the two
+  lines.
 
 ## Base Map (CARTO key, 1.3.3)
 

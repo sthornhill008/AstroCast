@@ -2007,10 +2007,29 @@ public sealed class MainViewModelTests
         $"Offset: {result.ResolvedOffsetLabel}.";
 
     /// <summary>
+    /// Holds what a chart shown and not saved does to the Relocation and Electional panels: each picker is
+    /// emptied, so the panel falls back to the chart on the Chart panel, and its chart-in-use line names that
+    /// chart and says it is not saved. Until decision 2a both pickers kept the chart picked before, so the two
+    /// panels worked on an earlier chart than the one on screen.
+    /// </summary>
+    /// <param name="vm">The view model after the run.</param>
+    /// <param name="name">The name of the chart on screen, as typed.</param>
+    private static void AssertBothPanelsUseTheUnsavedChart(MainViewModel vm, string name)
+    {
+        const string NotSavedSuffix = " (the Chart panel's chart, not saved)";
+
+        vm.Relocation.SelectedNatalChart.Should().BeNull("the Relocation picker is emptied");
+        vm.Electional.SelectedNatalChart.Should().BeNull("the Electional picker is emptied");
+        vm.Relocation.ChartInUseText.Should().StartWith(name + " ").And.EndWith(NotSavedSuffix);
+        vm.Electional.ChartInUseText.Should().StartWith(name + " ").And.EndWith(NotSavedSuffix);
+    }
+
+    /// <summary>
     /// When the name lookup, the save or the update throws, the chart just calculated is on screen all the same,
     /// with its time-lord lines, and the status line says it was not saved and why, in the error's own words
-    /// without the framework's parameter suffix. The saved-charts list is not refreshed, the Relocation and
-    /// Electional pickers keep their chart, and the failure is logged as an error (ruling 1, finding N23). Until
+    /// without the framework's parameter suffix. The saved-charts list is not refreshed, and the failure is
+    /// logged as an error (ruling 1, finding N23). The Relocation and Electional pickers are emptied, so both
+    /// panels work on the chart on screen and say it is not saved (Steve's decision 2a of 2026-12-05). Until
     /// 1.8.0 the status line read "Error: ..." and the chart was never shown.
     /// </summary>
     /// <param name="throwFrom">The repository call that throws.</param>
@@ -2042,8 +2061,7 @@ public sealed class MainViewModelTests
         scene.Repository.QueryCount.Should().Be(queriesBefore, "the saved-charts list is not refreshed");
         vm.SavedCharts[0].Should().BeSameAs(firstListedBefore);
         scene.Repository.Count.Should().Be(3, "nothing was added");
-        vm.Relocation.SelectedNatalChart.Should().BeSameAs(scene.Alpha, "the Relocation picker is unchanged");
-        vm.Electional.SelectedNatalChart.Should().BeSameAs(scene.Alpha, "the Electional picker is unchanged");
+        AssertBothPanelsUseTheUnsavedChart(vm, name);
 
         LogEvent error = scene.Log.At(LogEventLevel.Error).Should().ContainSingle().Which;
         error.Exception.Should().BeOfType<ArgumentException>();
@@ -2053,8 +2071,8 @@ public sealed class MainViewModelTests
     /// <summary>
     /// When the overwrite is declined, the chart just calculated is on screen all the same, nothing is saved, and
     /// the status line says so with the name as it was typed, here in another case than the saved chart's
-    /// (ruling 1). The list is not refreshed, the pickers keep their chart, and nothing is logged as an error.
-    /// Until 1.8.0 the line read "Save cancelled - chart not overwritten." (with a dash) and the chart on screen
+    /// (ruling 1). The list is not refreshed, the two pickers are emptied so both panels work on the chart on
+    /// screen (decision 2a), and nothing is logged as an error. Until 1.8.0 the line read "Save cancelled - chart not overwritten." (with a dash) and the chart on screen
     /// stayed the earlier one.
     /// </summary>
     /// <returns>A task that completes when the assertions have run.</returns>
@@ -2080,8 +2098,7 @@ public sealed class MainViewModelTests
         scene.Repository.Saves.Should().Be(0);
         scene.Repository.Updates.Should().Be(0);
         scene.Repository.QueryCount.Should().Be(queriesBefore, "the saved-charts list is not refreshed");
-        vm.Relocation.SelectedNatalChart.Should().BeSameAs(scene.Alpha, "the Relocation picker is unchanged");
-        vm.Electional.SelectedNatalChart.Should().BeSameAs(scene.Alpha, "the Electional picker is unchanged");
+        AssertBothPanelsUseTheUnsavedChart(vm, "beta");
         scene.Log.At(LogEventLevel.Error).Should().BeEmpty("declining is not an error");
     }
 

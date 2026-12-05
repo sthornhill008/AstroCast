@@ -1334,6 +1334,59 @@ public sealed class SqliteChartRepositoryTests
     }
 
     [Theory]
+    [InlineData(EliseMixed, 4)]
+    [InlineData(EliseLower, 9)]
+    [InlineData(EliseUpper, 4)]
+    public async Task GetByNameAsync_Should_PreferTheRowSpelledAsAsked_When_TwoNamesDifferOnlyInCase(
+        string asked, long expectedId)
+    {
+        // Arrange: two rows an older version could save side by side (Steve's decision 1a of 2026-12-05)
+        using CultureScope culture = new("en-US");
+        using TempFileDatabase db = new();
+        SqliteChartRepository repo = await db.CreateRepositoryAsync();
+        await db.InsertRowAsync(4, EliseMixed);
+        await db.InsertRowAsync(9, EliseLower);
+
+        // Act
+        ChartEntity? result = await repo.GetByNameAsync(asked);
+
+        // Assert
+        result.Should().NotBeNull("both rows are the name asked for");
+        result!.Id.Should().Be(expectedId,
+            "the row spelled exactly as asked is returned when there is one, and otherwise the lower Id");
+    }
+
+    [Fact]
+    public async Task ImportFromJsonAsync_Should_UpdateEachChart_When_TheDatabaseHoldsTwoNamesThatDifferOnlyInCase()
+    {
+        // Arrange: a backup of a database that holds both names, imported into that database
+        using CultureScope culture = new("en-US");
+        using TempFileDatabase db = new();
+        SqliteChartRepository repo = await db.CreateRepositoryAsync();
+        await db.InsertRowAsync(4, EliseMixed);
+        await db.InsertRowAsync(9, EliseLower);
+        string json = JsonSerializer.Serialize(new[]
+        {
+            CreateTestEntity(EliseMixed, eventType: "Event"),
+            CreateTestEntity(EliseLower, eventType: "Horary"),
+        });
+
+        // Act
+        int count = await repo.ImportFromJsonAsync(json);
+
+        // Assert
+        count.Should().Be(2);
+        IReadOnlyList<ChartEntity> all = await repo.ListAllAsync();
+        all.Should().HaveCount(2, "each chart of the backup is one already saved");
+        ChartEntity mixed = all.Single(c => c.Id == 4);
+        ChartEntity lower = all.Single(c => c.Id == 9);
+        mixed.Name.Should().Be(EliseMixed);
+        mixed.EventType.Should().Be("Event", "each chart is updated from the backup's chart of its own spelling");
+        lower.Name.Should().Be(EliseLower);
+        lower.EventType.Should().Be("Horary");
+    }
+
+    [Theory]
     [InlineData(EliseUpper)]
     [InlineData(EliseLower)]
     public async Task ImportFromJsonAsync_Should_UpdateTheChart_When_ItsNameDiffersOnlyInCase(string backupName)

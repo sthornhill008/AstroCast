@@ -320,10 +320,12 @@ public sealed class SqliteChartRepository : IChartRepository
 
     /// <inheritdoc />
     /// <remarks>
-    /// The names are compared by <see cref="SameNameFunction"/>, and the row with the lowest Id is returned:
-    /// the unique index on Name compares bytes, so a database may hold two rows whose names differ only in
-    /// case. Until 1.8.0 the comparison was SQLite's <c>NOCASE</c>, which ignores the case of the letters a
-    /// to z alone.
+    /// The names are compared by <see cref="SameNameFunction"/>. The unique index on Name compares bytes, so
+    /// a database written before 1.8.0 may hold two rows whose names differ only in case: of several rows
+    /// with the same name, the one spelled exactly as asked is returned when there is one, and otherwise
+    /// the one with the lowest Id, so each such row is still found, and saved, under its own spelling
+    /// (Steve's decision 1a of 2026-12-05). Until 1.8.0 the comparison was SQLite's <c>NOCASE</c>, which
+    /// ignores the case of the letters a to z alone.
     /// </remarks>
     public async Task<ChartEntity?> GetByNameAsync(string name, CancellationToken ct = default)
     {
@@ -334,7 +336,8 @@ public sealed class SqliteChartRepository : IChartRepository
         RegisterSameNameFunction(connection);
 
         await using SqliteCommand command = connection.CreateCommand();
-        command.CommandText = $"SELECT * FROM Charts WHERE {SameNameFunction}(Name, @Name) ORDER BY Id LIMIT 1";
+        command.CommandText =
+            $"SELECT * FROM Charts WHERE {SameNameFunction}(Name, @Name) ORDER BY (Name = @Name) DESC, Id LIMIT 1";
         command.Parameters.AddWithValue("@Name", name);
 
         await using SqliteDataReader reader = await command.ExecuteReaderAsync(ct).ConfigureAwait(false);

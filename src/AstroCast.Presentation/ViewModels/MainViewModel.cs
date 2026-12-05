@@ -2040,6 +2040,23 @@ public sealed class MainViewModel : INotifyPropertyChanged
         };
 
     /// <summary>
+    /// Empties the Relocation and Electional pickers after a chart was calculated and not saved, so both
+    /// panels fall back to the chart on the Chart panel and their chart-in-use lines name it, with
+    /// "(the Chart panel's chart, not saved)".
+    /// </summary>
+    /// <remarks>
+    /// Both pickers follow the Chart panel's chart, and a chart that is not saved has no row to pick, so they
+    /// are emptied through their setters, as Clear Form empties them (branch SavedCharts, 1.8.0; Steve's
+    /// decision 2a of 2026-12-05). Left on the chart picked before, the two panels would work on an earlier
+    /// chart than the one on screen.
+    /// </remarks>
+    private void UseTheUnsavedChartOnTheOtherPanels()
+    {
+        Relocation.SelectedNatalChart = null;
+        Electional.SelectedNatalChart = null;
+    }
+
+    /// <summary>
     /// Build a <see cref="ChartInput"/> from the form, calculate the chart,
     /// save to database, and update the saved charts list.
     /// </summary>
@@ -2050,8 +2067,10 @@ public sealed class MainViewModel : INotifyPropertyChanged
     /// question or the save throws, the status line reads <c>Chart calculated but not saved: </c> and the
     /// error's message, and the failure is logged as an error; when the overwrite is declined it reads
     /// <c>Chart calculated but not saved: "{name}" already exists and was not overwritten.</c>, the name as
-    /// typed. In both cases the saved-charts list is not refreshed and the Relocation and Electional pickers
-    /// keep their chart. A calculation that fails changes nothing and reads <c>Error: </c> and its message.
+    /// typed. In both cases the saved-charts list is not refreshed, and the Relocation and Electional pickers
+    /// are emptied (<see cref="UseTheUnsavedChartOnTheOtherPanels"/>), so both panels work on the chart on
+    /// screen and their lines say it is not saved. A calculation that fails changes nothing and reads
+    /// <c>Error: </c> and its message.
     /// </para>
     /// <para>
     /// A Birth chart dated after today has no time lords, the analyzers refusing a reference day before the
@@ -2163,8 +2182,8 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
             // Save to database — check for existing chart with the same name
             // A declined overwrite, or any exception from the lookup, the question or the save, leaves the chart on
-            // screen, says on the status line that it was not saved and why, and returns before the list is
-            // refreshed and the pickers are moved.
+            // screen, says on the status line that it was not saved and why, empties the two pickers, and returns
+            // before the list is refreshed.
             long id;
             try
             {
@@ -2179,6 +2198,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
                     if (!overwrite)
                     {
+                        UseTheUnsavedChartOnTheOtherPanels();
                         StatusText = $"Chart calculated but not saved: \"{input.Name}\" already exists and was not overwritten.";
                         _logger.Information("Chart calculated but not saved: the overwrite was declined");
                         return;
@@ -2203,6 +2223,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
             }
             catch (Exception ex)
             {
+                UseTheUnsavedChartOnTheOtherPanels();
                 StatusText = $"Chart calculated but not saved: {DisplayText.ErrorMessage(ex)}";
                 _logger.Error(ex, "Chart calculated but not saved");
                 return;
