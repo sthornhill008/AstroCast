@@ -2908,8 +2908,12 @@ What the forms accept, and what the status line says when they refuse: seven fin
   - *The culture decides what an accent is.* Where an accented letter is a letter of its own, the
     plain letter does not find it: under sv-SE "malmo" does not find "Malmö" (and "zurich" not
     "Zürich"), while "elise" still finds "Élise"; under tr-TR "istanbul" does not find "ISTANBUL".
-    Punctuation counts ("maryann" does not find "Mary-Ann"), and a keyword made only of characters the
-    comparison ignores (a lone combining accent, a soft hyphen, a zero-width space) finds every chart.
+    A keyword made only of characters the comparison ignores (a lone combining accent, a soft hyphen,
+    a zero-width space) finds every chart.
+  - *Punctuation and spaces count* ("maryann" does not find "Mary-Ann") in every culture measured but
+    one, 20 of 21: under th-TH the comparison ignores them, so there "50%" finds "500 Moon", "newyork"
+    finds "New York" and a lone "%" finds every chart. The rule that a `%` or `_` matches only itself
+    does not hold in Thai; reported to Steve with branch SavedCharts, not changed.
   - *The same name* (`astrocast_same_name`): `GetByNameAsync`, so Calculate & Save's check, Import
     Backup and the CLI. `StringComparison.OrdinalIgnoreCase`: the case of every letter and not accents,
     the same in every culture. "ÉLISE" and "élise" are the chart "Élise"; "Elise" is another, and so is
