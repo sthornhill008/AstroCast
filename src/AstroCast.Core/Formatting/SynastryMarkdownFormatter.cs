@@ -13,7 +13,9 @@ namespace AstroCast.Core.Formatting;
 /// and house overlays in both directions). When both charts carry Ceres, Pallas, Juno, Vesta and Lilith
 /// (branch AsteroidsExport, 1.6.0; R6, scoping decision 8), each embedded chart prints its own Asteroids and
 /// Lilith section and the report prints <c>## Inter-Chart Aspects: Asteroids and Lilith</c> directly after the
-/// Inter-Chart Aspects section; the house overlays never list the five.
+/// Inter-Chart Aspects section; the house overlays never list the five. Every report prints
+/// <c>## Inter-Chart Contacts: Vertex</c> after those sections and before the house overlays (branch Vertex,
+/// 1.8.0): each person's Vertex with the other's bodies and angles, by conjunction and opposition.
 /// </summary>
 public static class SynastryMarkdownFormatter
 {
@@ -27,6 +29,17 @@ public static class SynastryMarkdownFormatter
     internal const string MinorPointAspectsIntroduction =
         "Each chart's Ceres, Pallas, Juno, Vesta and Lilith (Black Moon Lilith, the mean lunar apogee) to the other " +
         "chart's Sun to Pluto, Ascendant and Midheaven: the five Ptolemaic aspects at a 2\u00b000\u2032 orb.";
+
+    /// <summary>The heading of the two Vertices' inter-chart section (branch Vertex, 1.8.0).</summary>
+    internal const string VertexContactsHeading = "## Inter-Chart Contacts: Vertex";
+
+    /// <summary>The Vertex section's opening line: what each Vertex is read with, the two aspects and the orb.</summary>
+    internal const string VertexContactsIntroduction =
+        "Each person's Vertex with the other's Sun to Pluto, True Node, Chiron, Ascendant and Midheaven: " +
+        "conjunction and opposition only, within 2\u00b000\u2032.";
+
+    /// <summary>The line the Vertex section prints when neither Vertex has a contact.</summary>
+    internal const string NoVertexContactsLine = "No point of either chart is within 2\u00b000\u2032 of the other's Vertex.";
 
     /// <summary>
     /// Generate a complete synastry report as a Markdown string.
@@ -100,6 +113,10 @@ public static class SynastryMarkdownFormatter
         // scoping decision 8; branch AsteroidsExport, 1.6.0), with the same spacing and its own rule after
         if (result.PersonA.MinorPoints.Count > 0 && result.PersonB.MinorPoints.Count > 0)
             AppendMinorPointAspects(sb, result);
+
+        // Section 4c: the two Vertices' inter-chart contacts, always printed (branch Vertex, 1.8.0), after
+        // the asteroids' section when that prints, with the same spacing and its own rule after
+        AppendVertexContacts(sb, result);
 
         // Section 5: House overlays — A in B
         sb.AppendLine(
@@ -190,6 +207,43 @@ public static class SynastryMarkdownFormatter
             {
                 sb.AppendLine(
                     $"| {a.Body1Name} | {a.Aspect.Abbreviation} | {a.Body2Name} | {PositionFormatter.FormatOrb(a.Orb)} | {a.Note ?? ""} |");
+            }
+        }
+
+        sb.AppendLine();
+        sb.AppendLine("---");
+        sb.AppendLine();
+    }
+
+    /// <summary>
+    /// Appends the two Vertices' inter-chart section (branch Vertex, 1.8.0; Steve's rulings 2a and 3a of
+    /// 2026-12-05): the heading, a blank, the opening line, a blank, then the table (Vertex, Aspect, Point, Orb,
+    /// Notes) with one row per contact in the result's order, each orb the row's own through
+    /// <see cref="PositionFormatter.FormatOrb"/>, or the none line; then a blank, a rule and a blank, as the
+    /// asteroids' section ends. Always printed.
+    /// </summary>
+    /// <param name="sb">StringBuilder to append to.</param>
+    /// <param name="result">The synastry, with its <see cref="SynastryResult.VertexContacts"/>.</param>
+    private static void AppendVertexContacts(StringBuilder sb, SynastryResult result)
+    {
+        sb.AppendLine(VertexContactsHeading);
+        sb.AppendLine();
+        sb.AppendLine(VertexContactsIntroduction);
+        sb.AppendLine();
+
+        if (result.VertexContacts.Count == 0)
+        {
+            sb.AppendLine(NoVertexContactsLine);
+        }
+        else
+        {
+            sb.AppendLine("| Vertex | Aspect | Point | Orb | Notes |");
+            sb.AppendLine("|--------|--------|-------|-----|-------|");
+
+            foreach (InterChartAspect contact in result.VertexContacts)
+            {
+                sb.AppendLine(
+                    $"| {contact.Body1Name} | {contact.Aspect.Abbreviation} | {contact.Body2Name} | {PositionFormatter.FormatOrb(contact.Orb)} | {contact.Note ?? ""} |");
             }
         }
 

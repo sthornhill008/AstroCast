@@ -392,7 +392,10 @@ public static class ChartMarkdownFormatter
         sb.AppendLine($"**ASC:** {PositionFormatter.FormatLongitude(result.Houses.Ascendant)}  ");
         sb.AppendLine($"**MC:** {PositionFormatter.FormatLongitude(result.Houses.Midheaven)}  ");
         sb.AppendLine($"**DSC:** {PositionFormatter.FormatLongitude(result.Houses.Descendant)}  ");
-        sb.AppendLine($"**IC:** {PositionFormatter.FormatLongitude(result.Houses.ImumCoeli)}");
+        sb.AppendLine($"**IC:** {PositionFormatter.FormatLongitude(result.Houses.ImumCoeli)}  ");
+        // The Vertex, under the four angles in every chart (branch Vertex, 1.8.0): its position, its house and
+        // its contacts. The last line of the block, so it takes no hard break.
+        sb.AppendLine($"**Vertex:** {VertexText(result)}");
         sb.AppendLine();
 
         // Aspects. A composite's carry no Ap/Sp mark: a midpoint is motionless (S-D4).
@@ -629,6 +632,46 @@ public static class ChartMarkdownFormatter
         3 => "3rd",
         _ => string.Create(Inv, $"{house}th"),
     };
+
+    /// <summary>
+    /// The text of a chart's Vertex line after its label (branch Vertex, 1.8.0; Steve's rulings 1a to 4a of
+    /// 2026-12-05), so the chart Markdown and the chart PDF print the same words: the Vertex's position, its
+    /// house, and its contacts with the chart's own bodies.
+    /// </summary>
+    /// <remarks>
+    /// The position through <see cref="PositionFormatter.FormatLongitude"/>; then a comma and the house as an
+    /// ordinal with the word "house", left out when <see cref="ChartResult.VertexHouse"/> is
+    /// <see langword="null"/>; then a semicolon and the contacts of <see cref="ChartResult.VertexContacts"/>
+    /// in their order, joined by a comma and a space, each "conjunct" or "opposite", the body's name and its
+    /// orb in brackets through <see cref="PositionFormatter.FormatOrb"/>; or, when there is none, "no
+    /// conjunction or opposition within" and the orb of <see cref="VertexContactFinder.Orb"/>.
+    /// </remarks>
+    /// <param name="result">The chart.</param>
+    /// <returns>The text, without the label and without a line ending.</returns>
+    /// <exception cref="ArgumentNullException">Thrown when <paramref name="result"/> is <see langword="null"/>.</exception>
+    internal static string VertexText(ChartResult result)
+    {
+        ArgumentNullException.ThrowIfNull(result);
+
+        StringBuilder text = new(PositionFormatter.FormatLongitude(result.Houses.Vertex));
+        if (result.VertexHouse is int house)
+        {
+            text.Append(", ").Append(OrdinalHouse(house)).Append(" house");
+        }
+
+        text.Append("; ");
+        if (result.VertexContacts.Count == 0)
+        {
+            text.Append("no conjunction or opposition within ").Append(PositionFormatter.FormatOrb(VertexContactFinder.Orb));
+        }
+        else
+        {
+            text.AppendJoin(", ", result.VertexContacts.Select(contact =>
+                $"{(contact.Aspect == AspectType.Conjunction ? "conjunct" : "opposite")} {contact.Body} ({PositionFormatter.FormatOrb(contact.Orb)})"));
+        }
+
+        return text.ToString();
+    }
 
     /// <summary>
     /// Appends the equatorial coordinates subsection showing right ascension

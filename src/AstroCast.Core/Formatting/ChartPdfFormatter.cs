@@ -856,6 +856,14 @@ public static class ChartPdfFormatter
                 text.Span("IC: ").Bold();
                 text.Span(PositionFormatter.FormatLongitude(result.Houses.ImumCoeli));
             });
+
+            // The Vertex, on a line of its own under the four angles, with the Markdown's own text (branch
+            // Vertex, 1.8.0).
+            column.Item().PaddingTop(2).Text(text =>
+            {
+                text.Span("Vertex: ").Bold();
+                text.Span(ChartMarkdownFormatter.VertexText(result));
+            });
         });
     }
 

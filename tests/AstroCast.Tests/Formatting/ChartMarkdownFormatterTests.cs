@@ -736,6 +736,8 @@ public sealed class ChartMarkdownFormatterTests
         UtcDateTime = chart.UtcDateTime,
         Positions = chart.Positions,
         Houses = chart.Houses,
+        VertexHouse = chart.VertexHouse,
+        VertexContacts = chart.VertexContacts,
         Aspects = chart.Aspects,
         AspectPatterns = chart.AspectPatterns,
         MinorPoints = minorPoints,
@@ -1054,6 +1056,151 @@ public sealed class ChartMarkdownFormatterTests
             return start < 0 ? [] : [.. lines.Skip(start).Take(9)];
         }
     }
+
+    #endregion
+
+    #region The Vertex (branch Vertex, 1.8.0)
+
+    /// <summary>The label the Vertex line starts with.</summary>
+    private const string VertexLabel = "**Vertex:** ";
+
+    /// <summary>What a Vertex line ends with when no body is in orb.</summary>
+    private const string NoVertexContact = "no conjunction or opposition within 2\u00b000\u2032";
+
+    /// <summary>J2000 NYC's Vertex line, as Part A predicted it (partA-vertex.log).</summary>
+    private const string J2000NycVertexLine = "**Vertex:** 14\u00b012\u203229\u2033 Leo, 8th house; opposite Uranus (0\u00b036\u2032)";
+
+    /// <summary>
+    /// The House Cusps section closes with five lines: the four angles, each ended by two spaces, the IC's
+    /// now too, then the Vertex line, the last of the block, with none; then the blank line before the
+    /// Aspects. J2000 NYC's Vertex is at 14°12′29″ Leo, in the 8th house, with Uranus opposite it at 0°36′.
+    /// </summary>
+    [Fact]
+    public void ToMarkdown_J2000Nyc_PrintsItsVertexLine_UnderTheIcLine_BeforeTheAspects()
+    {
+        List<string> lines = Lines(ChartMarkdownFormatter.ToMarkdown(_engine.Calculate(GoldenFixtures.J2000NycInput())));
+
+        int aspects = lines.IndexOf("## Aspects");
+        aspects.Should().BeGreaterThan(6);
+        lines.Skip(aspects - 6).Take(6).Should().Equal(
+            "**ASC:** 04\u00b014\u203231\u2033 Capricorn  ",
+            "**MC:** 28\u00b028\u203208\u2033 Libra  ",
+            "**DSC:** 04\u00b014\u203231\u2033 Cancer  ",
+            "**IC:** 28\u00b028\u203208\u2033 Aries  ",
+            J2000NycVertexLine,
+            string.Empty);
+        lines.FindLastIndex(aspects - 1, l => l.StartsWith("## ", StringComparison.Ordinal))
+            .Should().Be(lines.FindIndex(l => l.StartsWith("## House Cusps (", StringComparison.Ordinal)), "the line closes the House Cusps section");
+        lines.Count(l => l.StartsWith(VertexLabel, StringComparison.Ordinal)).Should().Be(1);
+    }
+
+    /// <summary>A chart with no body in orb says so after the house.</summary>
+    [Fact]
+    public void ToMarkdown_NoVertexContact_SaysSo()
+    {
+        ChartResult cast = _engine.Calculate(GoldenFixtures.J2000NycInput());
+
+        List<string> lines = Lines(ChartMarkdownFormatter.ToMarkdown(VertexSamples.With(cast, vertexHouse: 8, vertexContacts: [])));
+
+        lines.Should().Contain("**Vertex:** 14\u00b012\u203229\u2033 Leo, 8th house; " + NoVertexContact);
+        lines.Should().NotContain(J2000NycVertexLine);
+    }
+
+    /// <summary>
+    /// Two contacts are joined with a comma, in the chart's order, a conjunction as "conjunct" and an opposition
+    /// as "opposite", each orb truncated to the minute.
+    /// </summary>
+    [Fact]
+    public void ToMarkdown_TwoVertexContacts_AreJoinedWithAComma_InTheirOrder()
+    {
+        ChartResult cast = _engine.Calculate(GoldenFixtures.J2000NycInput());
+        ChartResult result = VertexSamples.With(cast, vertexHouse: 6, vertexContacts: TwoVertexContacts());
+
+        List<string> lines = Lines(ChartMarkdownFormatter.ToMarkdown(result));
+
+        lines.Should().Contain(
+            "**Vertex:** 14\u00b012\u203229\u2033 Leo, 6th house; conjunct Pluto (0\u00b038\u2032), opposite Moon (1\u00b050\u2032)");
+    }
+
+    /// <summary>
+    /// A chart whose Vertex house is not set, one built by hand, leaves the house out: the position, then the
+    /// contacts.
+    /// </summary>
+    [Fact]
+    public void ToMarkdown_NullVertexHouse_LeavesOutTheHouse()
+    {
+        ChartResult cast = _engine.Calculate(GoldenFixtures.J2000NycInput());
+        ChartResult result = VertexSamples.With(cast, houses: VertexSamples.Houses(cast.Houses, 0.0));
+
+        List<string> lines = Lines(ChartMarkdownFormatter.ToMarkdown(result));
+
+        lines.Should().Contain("**Vertex:** 00\u00b000\u203200\u2033 Aries; " + NoVertexContact);
+    }
+
+    /// <summary>The house prints as an ordinal, 1st to 12th.</summary>
+    /// <param name="house">The Vertex's house.</param>
+    /// <param name="ordinal">The ordinal expected.</param>
+    [Theory]
+    [InlineData(1, "1st")]
+    [InlineData(2, "2nd")]
+    [InlineData(3, "3rd")]
+    [InlineData(4, "4th")]
+    [InlineData(8, "8th")]
+    [InlineData(11, "11th")]
+    [InlineData(12, "12th")]
+    public void VertexText_PrintsTheHouseAsAnOrdinal(int house, string ordinal)
+    {
+        ChartResult cast = _engine.Calculate(GoldenFixtures.J2000NycInput());
+
+        string text = ChartMarkdownFormatter.VertexText(VertexSamples.With(cast, vertexHouse: house));
+
+        text.Should().Be($"14\u00b012\u203229\u2033 Leo, {ordinal} house; {NoVertexContact}");
+    }
+
+    /// <summary>
+    /// A composite prints the line too, under its IC line: its Vertex is the one cast with its houses.
+    /// </summary>
+    [Fact]
+    public void ToMarkdown_Composite_PrintsItsVertexLine()
+    {
+        ChartResult cast = _engine.Calculate(GoldenFixtures.J2000NycInput());
+
+        List<string> lines = Lines(ChartMarkdownFormatter.ToMarkdown(cast, composite: true));
+
+        int aspects = lines.IndexOf("## Aspects");
+        lines[aspects - 3].Should().Be("**IC:** 28\u00b028\u203208\u2033 Aries  ");
+        lines[aspects - 2].Should().Be(J2000NycVertexLine);
+        lines[aspects - 1].Should().BeEmpty();
+    }
+
+    /// <summary>
+    /// The line does not depend on the machine's regional settings: under de-DE, sv-SE and th-TH it is the
+    /// text of en-US.
+    /// </summary>
+    /// <param name="culture">The culture the export is made under.</param>
+    [Theory]
+    [MemberData(nameof(CultureScope.OtherCultures), MemberType = typeof(CultureScope))]
+    public void ToMarkdown_VertexLine_IsTheSameUnderEveryCulture(string culture)
+    {
+        ChartResult cast = _engine.Calculate(GoldenFixtures.J2000NycInput());
+        ChartResult result = VertexSamples.With(cast, vertexHouse: 6, vertexContacts: TwoVertexContacts());
+        const string expected =
+            "**Vertex:** 14\u00b012\u203229\u2033 Leo, 6th house; conjunct Pluto (0\u00b038\u2032), opposite Moon (1\u00b050\u2032)";
+
+        using CultureScope scope = new(culture);
+        List<string> under = Lines(ChartMarkdownFormatter.ToMarkdown(result));
+
+        under.Should().Contain(expected);
+        under.Should().Contain("**IC:** 28\u00b028\u203208\u2033 Aries  ");
+    }
+
+    /// <summary>Two contacts built by hand: Pluto conjunct at 0°38′ and the Moon opposite at 1°50′.</summary>
+    /// <returns>The contacts, tightest first.</returns>
+    private static IReadOnlyList<VertexContact> TwoVertexContacts() =>
+    [
+        new VertexContact { Body = "Pluto", Aspect = AspectType.Conjunction, Orb = 0.64 },
+        new VertexContact { Body = "Moon", Aspect = AspectType.Opposition, Orb = 1.84 },
+    ];
 
     #endregion
 }

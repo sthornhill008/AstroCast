@@ -1,5 +1,6 @@
 using System.Text.Json;
 
+using AstroCast.Core.Enums;
 using AstroCast.Core.Formatting;
 using AstroCast.Core.Models;
 using AstroCast.Core.Services;
@@ -698,6 +699,85 @@ public sealed class ChartJsonFormatterTests
 
         patterns[3].GetProperty("aspects").GetArrayLength().Should().Be(6, "a grand cross has two oppositions and four squares");
         patterns[3].GetProperty("widestOrb").GetDouble().Should().Be(6.5);
+    }
+
+    #endregion
+
+    #region The Vertex (branch Vertex, 1.8.0)
+
+    /// <summary>
+    /// The JSON carries a root member <c>vertex</c> directly after <c>houses</c>: the longitude to four
+    /// decimals, the one <c>houses.angles.vertex</c> still carries, the position formatted, the house and the
+    /// contacts, each <c>{ body, aspect, orb }</c> with the aspect the enum's name and the orb to four decimals.
+    /// J2000 NYC: 134.2081, the 8th house, Uranus in opposition at 0.6011.
+    /// </summary>
+    [Fact]
+    public void ToJson_J2000Nyc_Vertex_FollowsHouses_WithItsHouseAndItsContact()
+    {
+        ChartResult result = _engine.Calculate(GoldenFixtures.J2000NycInput());
+
+        using JsonDocument doc = JsonDocument.Parse(ChartJsonFormatter.ToJson(result));
+        JsonElement root = doc.RootElement;
+
+        List<string> keys = [.. root.EnumerateObject().Select(p => p.Name)];
+        keys.IndexOf("vertex").Should().Be(keys.IndexOf("houses") + 1, "the member follows houses");
+        keys.IndexOf("aspects").Should().Be(keys.IndexOf("vertex") + 1, "and aspects follows it");
+
+        JsonElement vertex = root.GetProperty("vertex");
+        vertex.EnumerateObject().Select(p => p.Name).Should().Equal("longitude", "formatted", "house", "contacts");
+        vertex.GetProperty("longitude").GetDouble().Should().Be(134.2081);
+        vertex.GetProperty("longitude").GetDouble().Should().Be(
+            root.GetProperty("houses").GetProperty("angles").GetProperty("vertex").GetDouble(),
+            "the angles keep their own vertex member");
+        vertex.GetProperty("formatted").GetString().Should().Be("14\u00b012\u203229\u2033 Leo");
+        vertex.GetProperty("house").GetInt32().Should().Be(8);
+
+        JsonElement contact = vertex.GetProperty("contacts").EnumerateArray().Should().ContainSingle().Subject;
+        contact.EnumerateObject().Select(p => p.Name).Should().Equal("body", "aspect", "orb");
+        contact.GetProperty("body").GetString().Should().Be("Uranus");
+        contact.GetProperty("aspect").GetString().Should().Be("Opposition");
+        contact.GetProperty("orb").GetDouble().Should().Be(Math.Round(result.VertexContacts[0].Orb, 4));
+        contact.GetProperty("orb").GetDouble().Should().BeApproximately(0.6011, 1e-4);
+    }
+
+    /// <summary>
+    /// The member is always written. A chart with no contact carries an empty <c>contacts</c> array, and one
+    /// whose Vertex house is not set leaves <c>house</c> out.
+    /// </summary>
+    [Fact]
+    public void ToJson_Vertex_NoContactIsAnEmptyArray_AndANullHouseIsLeftOut()
+    {
+        ChartResult cast = _engine.Calculate(GoldenFixtures.J2000NycInput());
+
+        using JsonDocument doc = JsonDocument.Parse(ChartJsonFormatter.ToJson(VertexSamples.With(cast)));
+        JsonElement vertex = doc.RootElement.GetProperty("vertex");
+
+        vertex.EnumerateObject().Select(p => p.Name).Should().Equal("longitude", "formatted", "contacts");
+        vertex.GetProperty("contacts").ValueKind.Should().Be(JsonValueKind.Array);
+        vertex.GetProperty("contacts").GetArrayLength().Should().Be(0);
+    }
+
+    /// <summary>
+    /// Two contacts are two elements, in the chart's order, a conjunction and an opposition by the enum's
+    /// names, each orb rounded to four decimals.
+    /// </summary>
+    [Fact]
+    public void ToJson_Vertex_TwoContacts_InTheirOrder_OrbsToFourDecimals()
+    {
+        ChartResult cast = _engine.Calculate(GoldenFixtures.J2000NycInput());
+        ChartResult result = VertexSamples.With(cast, vertexHouse: 6, vertexContacts:
+        [
+            new VertexContact { Body = "Pluto", Aspect = AspectType.Conjunction, Orb = 0.638912 },
+            new VertexContact { Body = "True Node", Aspect = AspectType.Opposition, Orb = 1.845678 },
+        ]);
+
+        using JsonDocument doc = JsonDocument.Parse(ChartJsonFormatter.ToJson(result));
+        JsonElement vertex = doc.RootElement.GetProperty("vertex");
+
+        vertex.GetProperty("house").GetInt32().Should().Be(6);
+        vertex.GetProperty("contacts").EnumerateArray()
+            .Select(c => (c.GetProperty("body").GetString(), c.GetProperty("aspect").GetString(), c.GetProperty("orb").GetDouble()))
+            .Should().Equal(("Pluto", "Conjunction", 0.6389), ("True Node", "Opposition", 1.8457));
     }
 
     #endregion

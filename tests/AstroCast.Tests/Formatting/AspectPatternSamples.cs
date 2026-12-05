@@ -86,6 +86,8 @@ internal static class AspectPatternSamples
         UtcDateTime = chart.UtcDateTime,
         Positions = chart.Positions,
         Houses = chart.Houses,
+        VertexHouse = chart.VertexHouse,
+        VertexContacts = chart.VertexContacts,
         Aspects = chart.Aspects,
         AspectPatterns = aspectPatterns,
         MinorPoints = chart.MinorPoints,

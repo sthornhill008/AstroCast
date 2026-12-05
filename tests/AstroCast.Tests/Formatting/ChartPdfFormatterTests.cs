@@ -1,6 +1,7 @@
 using System.Text;
 using System.Text.RegularExpressions;
 
+using AstroCast.Core.Enums;
 using AstroCast.Core.Formatting;
 using AstroCast.Core.Models;
 using AstroCast.Core.Services;
@@ -554,6 +555,52 @@ public sealed class ChartPdfFormatterTests
         text.Should().Contain("Yod Sun, Moon, Mercury Mercury 1\u00b040\u2032 quincunxes 1\u00b012\u2032 and 1\u00b040\u2032;");
         text.Should().Contain("opposite the apex");
         text.Should().Contain("12\u00b030\u203244\u2033 Aries");
+    }
+
+    #endregion
+
+    #region The Vertex (branch Vertex, 1.8.0)
+
+    /// <summary>
+    /// Under the line of the four angles the PDF draws a second line, the label "Vertex:" and the Markdown's
+    /// own text. J2000 NYC: the Vertex in Leo, in the 8th house, with Uranus opposite it, the line the
+    /// Markdown prints.
+    /// </summary>
+    [Fact]
+    public void Pdf_J2000Nyc_PrintsItsVertexLine_UnderTheAngles()
+    {
+        ChartResult result = _engine.Calculate(GoldenFixtures.J2000NycInput());
+
+        (string text, _) = PdfText(ChartPdfFormatter.Generate(result));
+
+        text.Should().Contain(
+            "IC: 28\u00b028\u203208\u2033 Aries Vertex: 14\u00b012\u203229\u2033 Leo, 8th house; opposite Uranus (0\u00b036\u2032)");
+        text.Should().Contain("Vertex: " + ChartMarkdownFormatter.VertexText(result), "the PDF draws the Markdown's text");
+        Occurrences(text, "Vertex:").Should().Be(1);
+    }
+
+    /// <summary>
+    /// The line with no contact, and with two: the Markdown's text in each case, the house left out where the
+    /// chart carries none.
+    /// </summary>
+    [Fact]
+    public void Pdf_VertexLine_IsTheMarkdownsText_WithNoContactAndWithTwo()
+    {
+        ChartResult cast = _engine.Calculate(GoldenFixtures.J2000NycInput());
+        ChartResult none = VertexSamples.With(cast);
+        ChartResult two = VertexSamples.With(cast, vertexHouse: 6, vertexContacts:
+        [
+            new VertexContact { Body = "Pluto", Aspect = AspectType.Conjunction, Orb = 0.64 },
+            new VertexContact { Body = "Moon", Aspect = AspectType.Opposition, Orb = 1.84 },
+        ]);
+
+        (string noneText, _) = PdfText(ChartPdfFormatter.Generate(none));
+        (string twoText, _) = PdfText(ChartPdfFormatter.Generate(two));
+
+        noneText.Should().Contain(
+            "Vertex: 14\u00b012\u203229\u2033 Leo; no conjunction or opposition within 2\u00b000\u2032");
+        twoText.Should().Contain(
+            "Vertex: 14\u00b012\u203229\u2033 Leo, 6th house; conjunct Pluto (0\u00b038\u2032), opposite Moon (1\u00b050\u2032)");
     }
 
     #endregion

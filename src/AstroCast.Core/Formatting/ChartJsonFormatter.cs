@@ -134,6 +134,22 @@ public static class ChartJsonFormatter
                     armc = Math.Round(result.Houses.Armc, 4),
                 },
             },
+            // The Vertex, directly after the houses and always written (branch Vertex, 1.8.0): its longitude,
+            // the one houses.angles.vertex carries, its formatted position, its house, left out when the chart
+            // carries none, and its contacts with the chart's own bodies, an empty array when there is none,
+            // each by the body's name, the aspect's enum name (Conjunction or Opposition) and the orb.
+            vertex = new
+            {
+                longitude = Math.Round(result.Houses.Vertex, 4),
+                formatted = PositionFormatter.FormatLongitude(result.Houses.Vertex),
+                house = result.VertexHouse,
+                contacts = result.VertexContacts.Select(c => new
+                {
+                    body = c.Body,
+                    aspect = c.Aspect.ToString(),
+                    orb = Math.Round(c.Orb, 4),
+                }),
+            },
             aspects = result.Aspects.Select(a => new
             {
                 body1 = a.Body1Name,
