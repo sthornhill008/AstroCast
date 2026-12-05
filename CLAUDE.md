@@ -994,7 +994,7 @@ The root holds two solution files, so a bare `dotnet build` stops with MSB1011: 
   the sample before the entry instant to the one after the exit and kept within [entry, exit],
   numbered 1..n within the transit. The lifecycle lists every station of the body between entry and
   exit at whose instant it is in orb (`TransitStationDetector.FindStations` over the transit's own
-  dates). The North Node has no station rows: `TransitService.StationBodies` and the finder skip
+  dates). The True Node has no station rows: `TransitService.StationBodies` and the finder skip
   it. Mars: `TransitMarsEvaluator.ShouldIncludeMars` stays the gate for its presence in the report,
   and a Mars transit or Mars midpoint activation is listed only if on a report date between its
   entry and exit Mars is in orb at 12:00 UT with |daily motion| below
@@ -1543,7 +1543,7 @@ The root holds two solution files, so a bare `dotnet build` stops with MSB1011: 
   `MidpointJulianDay`, the latitude, longitude and description, the chart's own `EngineVersion` and
   `CalculatedAt`. *The report* (`DavisonMarkdownFormatter.ToMarkdown(result, context)`, `SaveAsync`): the
   composite export's shape with the chart printed complete: `# Davison Chart: {A} & {B}`, Generated, Software,
-  `**Method:** Tropical zodiac; the chart cast for the midpoint of the two birth instants (UT) at the midpoint
+  `**Method:** Tropical zodiac; the chart cast for the midpoint of the two birth instants (UTC) at the midpoint
   of the two birthplaces (the mean latitude, the mean longitude by the shorter arc); {system} houses, Chart
   A's`, `**Midpoint Moment:** {yyyy-MM-dd HH:mm:ss} UTC (JD {jd:F6})` (`CalendarDateFormatter.DateTime`, Julian
   before 1582-10-15), the Calendar line when the midpoint or either source is Julian, `**Midpoint Place:**
@@ -2411,7 +2411,14 @@ on what a `Button` is.
   pushed on 2026-12-05. Branch DirectionKeys (2026-12-05) is its fourth: a fourth primary-direction key, the
   true solar arc in right ascension in sidereal days, and a primary direction that turns at a horizon crossing
   marked as turning, with the footnote's new clause (see *Primary directions* and *Primary directions export*
-  above); made on Maple, not yet landed.
+  above); made on Maple, landed on `2abba03` and pushed on 2026-12-05. Branch LabelPairs (2026-12-05) is its
+  fifth: finding N24 of the 1.7.2 code audit, one name for one thing in the exports (Steve's rulings 1 to 3 of
+  2026-12-05): the transiting node is "True Node" wherever the program prints the body (the transit report, the
+  timeline, the daily horoscope, the map export and the map's line names), the Firdaria keeping "North Node"
+  and "South Node" as period lords; the clock is "UTC" in the progressed date, the Davison Method line and the
+  Time Note's instants, the paran table keeping "JD (UT)" and the status line's messages their words; and the
+  three time-lord headings of a return export end "(at the Return)" in the lunar and planetary returns and
+  "(for the Year the Return Opens)" in the solar return; made on Maple, not yet landed.
 - **Noted for 1.8.0, not in 1.7.2:** the true solar arc key read in sidereal days (asked for on the forum,
   2026-11-25; Steve: a feature, so 1.8.0); the Vertex, listed in the natal export's angles and points and in
   the synastry export, never a timing target (Steve, 2026-11-27); from the 1.7.2 code audit, N22 (the Mac's
@@ -2483,8 +2490,9 @@ on what a `Button` is.
     between samples and an ingress and return within one day are not seen; a station's
     before/beyond flag uses the detector's slowest-day date; the timeline's Events table sorts
     an ingress at 12:00 of its date; and the span-edge noon fallback.
-- **Total tests:** 4898 in `tests/AstroCast.Tests` and 150 in
-  `tests/AstroCast.UiTests` at DirectionKeys, all passing on Windows (4883 and 149 at Vertex; 4820 and 149 at
+- **Total tests:** 4910 in `tests/AstroCast.Tests` and 150 in
+  `tests/AstroCast.UiTests` at LabelPairs, all passing on Windows (4898 and 150 at DirectionKeys;
+  4883 and 149 at Vertex; 4820 and 149 at
   AspectPatterns; 4731 and 149 at
   Terms; 4626 and 149 at
   Docs172, as at Library172 and
@@ -3383,8 +3391,9 @@ for one year, the year the return opens.
 - **What the sections print.** The profection's "(as of …)" date is the reading day: the birthday when the
   return falls before it, else the return's day on the natal chart's clock. The Firdaria and the releasing
   print no date of their own, only their periods' bounds and the "← current" marks, which follow the
-  reading day; the releasing prints no age. The three headings keep "(at Return Ingress)", and no line was
-  added.
+  reading day; the releasing prints no age. The three headings end "(for the Year the Return Opens)" (since
+  branch LabelPairs, 1.8.0; a lunar or planetary return's end "(at the Return)"; all three kinds read
+  "(at Return Ingress)" until then), and no line was added.
 - **Unchanged.** A lunar or planetary return's three sections keep the year running at the return (branch H,
   1.3.4): person A's lunar return of 2026-10-01 23:05:25 UT reads age 78 as of 2026-10-01, and her second
   Saturn return, 2006-09-14 16:17:30 UT, age 58. A solar return on its birthday (her 1995 return, 00:15 on
