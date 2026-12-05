@@ -19,7 +19,8 @@
       ephemeris folder's path reaches the Swiss Ephemeris library whole whatever
       letters the profile or the chosen install folder holds (branch EphePath,
       1.7.2; finding N4). It repeats the default manifest's one entry (asInvoker)
-      and sets no display-scaling value. See app.manifest.
+      and declares per-monitor display scaling (branch WindowsScale, 1.8.0;
+      finding N25). See app.manifest.
     -->
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <!--

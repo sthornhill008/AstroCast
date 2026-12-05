@@ -13,10 +13,19 @@
     Windows 10 version 1903 and later honour the entry; an earlier Windows ignores it and behaves as
     before.
 
+    DISPLAY SCALING (branch WindowsScale, 1.8.0; finding N25): dpiAwareness asks for per-monitor scaling,
+    version 2, falling back to per-monitor; before Windows 10 version 1607, which does not know that
+    element, dpiAware asks for per-monitor. With neither, WPF on its own made the process system aware,
+    so after a change of scale while the program ran, or on a monitor at another scale, Windows stretched
+    the window as a picture, soft, until the program was restarted. With them WPF lays the window out and
+    draws it again at the new scale. On .NET no switch is needed beside the two elements:
+    Switch.System.Windows.DoNotScaleForDpiChanges is false by default.
+
     WHAT MUST STAY: the trustInfo block is the whole of the default manifest the build embedded until
     1.7.2 (asInvoker, no UI access); it is repeated here because a manifest of our own replaces the
-    default one. Removing activeCodePage brings the fault back. No display-scaling (DPI) setting belongs
-    here: WPF sets its own, and changing it is finding N25, not this branch.
+    default one. Removing activeCodePage brings the fault back; removing dpiAware and dpiAwareness brings
+    back the soft window. The three stay in the one windowsSettings below: a second application block
+    would make the manifest one Windows may refuse.
   -->
   <assemblyIdentity version="1.0.0.0" name="AstroCast" />
 
@@ -31,6 +40,8 @@
   <application xmlns="urn:schemas-microsoft-com:asm.v3">
     <windowsSettings>
       <activeCodePage xmlns="http://schemas.microsoft.com/SMI/2019/WindowsSettings">UTF-8</activeCodePage>
+      <dpiAware xmlns="http://schemas.microsoft.com/SMI/2005/WindowsSettings">true/pm</dpiAware>
+      <dpiAwareness xmlns="http://schemas.microsoft.com/SMI/2016/WindowsSettings">PerMonitorV2, PerMonitor</dpiAwareness>
     </windowsSettings>
   </application>
 </assembly>

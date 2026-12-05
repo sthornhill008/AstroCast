@@ -10,7 +10,8 @@ namespace AstroCast.Tests.Packaging;
 /// library takes its ephemeris folder as a C string and opens its files through its own C runtime, both in
 /// the process's ANSI code page; with UTF-8 there every folder name survives, and without it a name the
 /// system's code page cannot hold (a Polish, Greek or Japanese one on a Western system) lost its letters on
-/// the way and no chart could be cast.
+/// the way and no chart could be cast. The WPF head's manifest also declares per-monitor display scaling
+/// (branch WindowsScale, 1.8.0; finding N25), in the same <c>windowsSettings</c>, and the CLI's declares none.
 /// </summary>
 /// <remarks>
 /// <para>
@@ -29,6 +30,8 @@ namespace AstroCast.Tests.Packaging;
 public sealed class WindowsManifestTests
 {
     private static readonly XNamespace Asm3 = "urn:schemas-microsoft-com:asm.v3";
+    private static readonly XNamespace Settings2005 = "http://schemas.microsoft.com/SMI/2005/WindowsSettings";
+    private static readonly XNamespace Settings2016 = "http://schemas.microsoft.com/SMI/2016/WindowsSettings";
     private static readonly XNamespace Settings2019 = "http://schemas.microsoft.com/SMI/2019/WindowsSettings";
 
     /// <summary>The project names its manifest, so the build embeds it in place of the default one.</summary>
@@ -73,6 +76,52 @@ public sealed class WindowsManifestTests
         XElement level = document.Descendants(Asm3 + "requestedExecutionLevel").Should().ContainSingle().Which;
         ((string?)level.Attribute("level")).Should().Be("asInvoker");
         ((string?)level.Attribute("uiAccess")).Should().Be("false");
+    }
+
+    /// <summary>
+    /// The WPF head's manifest declares per-monitor display scaling, version 2, with its two fallbacks: one
+    /// <c>dpiAwareness</c> whose list is <c>PerMonitorV2</c> then <c>PerMonitor</c>, and one <c>dpiAware</c> of
+    /// <c>true/pm</c> for a Windows that does not know the newer element. Without them WPF makes the process
+    /// system aware, and Windows stretches the window as a picture after a change of scale.
+    /// </summary>
+    [Fact]
+    public void WpfManifest_DeclaresPerMonitorV2WithItsFallbacks()
+    {
+        XDocument document = XDocument.Load(FromRoot("src/AstroCast/app.manifest"));
+
+        XElement awareness = document.Descendants(Settings2016 + "dpiAwareness").Should().ContainSingle().Which;
+        awareness.Value.Split(',').Select(value => value.Trim()).Should().Equal("PerMonitorV2", "PerMonitor");
+        document.Descendants(Settings2005 + "dpiAware").Should().ContainSingle()
+            .Which.Value.Should().Be("true/pm");
+    }
+
+    /// <summary>
+    /// The WPF head's manifest holds its three settings, the code page and the two display-scaling elements,
+    /// in one <c>windowsSettings</c> of one <c>application</c> element, and nothing else there. A second
+    /// <c>application</c> block would make the manifest one Windows may refuse.
+    /// </summary>
+    [Fact]
+    public void WpfManifest_HoldsItsSettingsInOneApplicationElement()
+    {
+        XDocument document = XDocument.Load(FromRoot("src/AstroCast/app.manifest"));
+
+        XElement application = document.Descendants(Asm3 + "application").Should().ContainSingle().Which;
+        XElement settings = application.Elements(Asm3 + "windowsSettings").Should().ContainSingle().Which;
+        settings.Elements().Select(element => element.Name.LocalName)
+            .Should().BeEquivalentTo("activeCodePage", "dpiAware", "dpiAwareness");
+    }
+
+    /// <summary>
+    /// The CLI's manifest declares no display scaling, in any namespace: a console program draws no window,
+    /// and the setting is the WPF head's alone.
+    /// </summary>
+    [Fact]
+    public void CliManifest_DeclaresNoDisplayScaling()
+    {
+        XDocument document = XDocument.Load(FromRoot("src/AstroCast.Cli/app.manifest"));
+        string[] scalingElements = ["dpiAware", "dpiAwareness", "gdiScaling"];
+
+        document.Descendants().Select(element => element.Name.LocalName).Should().NotContain(scalingElements);
     }
 
     /// <summary>A path from the repository root, with the platform's separators.</summary>
