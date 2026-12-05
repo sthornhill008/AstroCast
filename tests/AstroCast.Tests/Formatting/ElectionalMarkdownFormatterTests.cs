@@ -119,6 +119,26 @@ public sealed class ElectionalMarkdownFormatterTests
         markdown.Should().Contain("## Natal Chart Summary");
     }
 
+    /// <summary>
+    /// The natal summary's dignity table has the chart export's six columns, Term the last (branch Terms,
+    /// 1.8.0; ruling 2). The natal chart is J2000 NYC: Mercury at 1 degree 53 minutes of Capricorn is in his
+    /// own term and reads Term +2.
+    /// </summary>
+    [Fact]
+    public void ToMarkdown_NatalDignityTable_HasATermColumn()
+    {
+        string markdown = ElectionalMarkdownFormatter.ToMarkdown(CreateTestResult());
+        List<string> lines = [.. markdown.Split('\n').Select(l => l.TrimEnd('\r'))];
+
+        int heading = lines.IndexOf("### Essential Dignities");
+        heading.Should().BeGreaterThan(lines.IndexOf("## Natal Chart Summary"));
+        lines[heading + 2].Should().Be("| Planet | Sign | Dignity | Score | Dispositor | Term |");
+        lines[heading + 3].Should().Be("|--------|------|---------|-------|------------|------|");
+        lines.Skip(heading + 4).Take(12).Should().Contain("| Mercury | Capricorn | Term | +2 | Saturn | Mercury |")
+            .And.Contain("| Jupiter | Aries | Triplicity | +3 | Mars | Saturn |")
+            .And.Contain("| Chiron | Sagittarius | Peregrine | 0 | Jupiter | Jupiter |");
+    }
+
     #endregion
 
     #region Test 3: All Candidate Sections

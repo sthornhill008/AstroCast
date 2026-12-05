@@ -524,8 +524,11 @@ public static class ChartPdfFormatter
     }
 
     /// <summary>
-    /// Compose the essential dignities table.
+    /// Compose the essential dignities table: the chart Markdown's six columns, the last naming the
+    /// ruler of the Egyptian term each row's degree falls in, or a hyphen where the dignity carries none.
     /// </summary>
+    /// <param name="container">The container the table is drawn in.</param>
+    /// <param name="result">The chart whose dignities are listed.</param>
     private static void ComposeDignityTable(IContainer container, ChartResult result)
     {
         container.Column(column =>
@@ -540,6 +543,7 @@ public static class ChartPdfFormatter
                     columns.RelativeColumn(2);    // Dignity
                     columns.ConstantColumn(40);   // Score
                     columns.RelativeColumn(2);    // Dispositor
+                    columns.RelativeColumn(2);    // Term
                 });
 
                 table.Header(header =>
@@ -549,6 +553,7 @@ public static class ChartPdfFormatter
                     header.Cell().BorderBottom(1).Padding(3).Text("Dignity").Bold();
                     header.Cell().BorderBottom(1).Padding(3).AlignRight().Text("Score").Bold();
                     header.Cell().BorderBottom(1).Padding(3).Text("Dispositor").Bold();
+                    header.Cell().BorderBottom(1).Padding(3).Text("Term").Bold();
                 });
 
                 foreach (DignityInfo d in result.Dignities)
@@ -560,6 +565,7 @@ public static class ChartPdfFormatter
                     table.Cell().Padding(2).Text(d.Label);
                     table.Cell().Padding(2).AlignRight().Text(scoreStr);
                     table.Cell().Padding(2).Text(d.Dispositor);
+                    table.Cell().Padding(2).Text(d.TermRuler ?? "-");
                 }
             });
         });

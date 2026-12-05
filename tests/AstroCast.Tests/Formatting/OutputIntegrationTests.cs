@@ -63,7 +63,7 @@ public sealed class OutputIntegrationTests
 
         markdown.Should().Contain("## Essential Dignities",
             "Markdown output should include the Essential Dignities section");
-        markdown.Should().Contain("| Planet | Sign | Dignity | Score | Dispositor |",
+        markdown.Should().Contain("| Planet | Sign | Dignity | Score | Dispositor | Term |",
             "Markdown should include the dignities table header");
     }
 

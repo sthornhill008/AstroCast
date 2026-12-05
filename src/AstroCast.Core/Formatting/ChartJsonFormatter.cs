@@ -160,6 +160,8 @@ public static class ChartJsonFormatter
                 isTriplicityRuler = d.IsTriplicityRuler,
                 decanRuler = d.DecanRuler,
                 isInOwnDecan = d.IsInOwnDecan,
+                termRuler = d.TermRuler,
+                isInOwnTerm = d.IsInOwnTerm,
             }),
             moonCondition = result.MoonCondition is not null ? new
             {

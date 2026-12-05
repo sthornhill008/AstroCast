@@ -259,6 +259,24 @@ public sealed class ChartPdfFormatterTests
     }
 
     /// <summary>
+    /// The dignity table has the Markdown's six columns, Term the last (branch Terms, 1.8.0; ruling 2): the
+    /// ruler of the term each row's degree falls in. J2000 NYC: Mercury, in his own term, reads Term +2, and
+    /// Jupiter, in Saturn's term, keeps Triplicity +3. Until 1.8.0 the table ended at Dispositor.
+    /// </summary>
+    [Fact]
+    public void Pdf_Dignities_HaveATermColumn()
+    {
+        ChartResult result = CreateTestResult();
+
+        (string text, _) = PdfText(ChartPdfFormatter.Generate(result));
+
+        text.Should().Contain("Planet Sign Dignity Score Dispositor Term");
+        text.Should().Contain("Mercury Capricorn Term +2 Saturn Mercury");
+        text.Should().Contain("Jupiter Aries Triplicity +3 Mars Saturn");
+        ChartMarkdownFormatter.ToMarkdown(result).Should().Contain("| Mercury | Capricorn | Term | +2 | Saturn | Mercury |");
+    }
+
+    /// <summary>
     /// The notes print once, in the content, however many pages the PDF has (E1-6). Until 1.3.4 they were in
     /// the page header, so they printed on every page.
     /// </summary>

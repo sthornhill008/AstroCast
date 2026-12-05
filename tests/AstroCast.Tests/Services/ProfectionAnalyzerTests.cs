@@ -148,6 +148,33 @@ public sealed class ProfectionAnalyzerTests
         result.LordDignity.Should().Contain("Domicile");
     }
 
+    /// <summary>
+    /// A lord of the year in its own term reads Term (+2) and is moderately dignified (branch Terms, 1.8.0):
+    /// Mars at 28 Taurus is in his detriment and in his own term (27 to 30), and the term is the first of the
+    /// two that applies. Until 1.8.0 the line read Detriment (-5) and the summary called the lord debilitated.
+    /// </summary>
+    [Fact]
+    public void Analyze_LordInItsOwnTerm_ReadsTermPlusTwo_AndModeratelyDignified()
+    {
+        IReadOnlyList<PlanetPosition> positions =
+            [.. CreateDefaultPositions().Select(p => p.Body == CelestialBodyId.Mars ? CreatePosition(CelestialBodyId.Mars, 58.0, 2) : p)];
+        DignityInfo mars = new DignityService().GetDignityExtended("Mars", ZodiacSign.Taurus, 58.0, isDayChart: true);
+        mars.IsInDetriment.Should().BeTrue();
+
+        ChartResult chart = CreateChart(
+            birthDate: new DateTime(1980, 1, 1),
+            ascendant: 15.0, // Aries ASC, lord = Mars at age 0
+            positions: positions,
+            dignities: [mars]);
+        ProfectionYearResult result = ProfectionAnalyzer.Analyze(chart, new DateTime(1980, 1, 1));
+
+        result.LordOfTheYear.Should().Be("Mars");
+        result.LordDignity.Should().Be("Term (+2)");
+        result.LordDignityScore.Should().Be(2);
+        result.Summary.Should().Contain("Mars is natally Term (+2) in Taurus in the 2nd house");
+        result.Summary.Should().Contain("A moderately dignified lord suggests a manageable year");
+    }
+
     [Fact]
     public void Analyze_LordCombust_ConditionsContainCombust()
     {

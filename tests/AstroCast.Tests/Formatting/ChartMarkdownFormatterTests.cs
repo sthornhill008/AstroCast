@@ -276,6 +276,54 @@ public sealed class ChartMarkdownFormatterTests
         markdown.Should().Contain("- Jupiter Sesquiquadrate Pluto (orb 1\u00b012\u2032, Ap)");
     }
 
+    /// <summary>
+    /// The Essential Dignities table has a sixth column, Term, after Dispositor (branch Terms, 1.8.0; ruling 2):
+    /// the ruler of the Egyptian term each row's degree falls in, for every row, the outer planets, Chiron and
+    /// the node included. J2000 NYC: Mercury at 1 degree 53 minutes of Capricorn is in his own term (0 to 7)
+    /// and prints Term +2, where until 1.8.0 he printed Peregrine 0; the other eleven keep their dignity.
+    /// </summary>
+    [Fact]
+    public void ToMarkdown_J2000Nyc_DignityTable_NamesEachRowsTermRuler()
+    {
+        List<string> lines = Lines(ChartMarkdownFormatter.ToMarkdown(_engine.Calculate(GoldenFixtures.J2000NycInput())));
+
+        int heading = lines.IndexOf("## Essential Dignities");
+        heading.Should().BeGreaterThan(0);
+        lines.Skip(heading + 2).Take(14).Should().Equal(
+            "| Planet | Sign | Dignity | Score | Dispositor | Term |",
+            "|--------|------|---------|-------|------------|------|",
+            "| Sun | Capricorn | Peregrine | 0 | Saturn | Jupiter |",
+            "| Moon | Scorpio | Fall | -4 | Mars | Mercury |",
+            "| Mercury | Capricorn | Term | +2 | Saturn | Mercury |",
+            "| Venus | Sagittarius | Peregrine | 0 | Jupiter | Jupiter |",
+            "| Mars | Aquarius | Peregrine | 0 | Saturn | Saturn |",
+            "| Jupiter | Aries | Triplicity | +3 | Mars | Saturn |",
+            "| Saturn | Taurus | Peregrine | 0 | Venus | Mercury |",
+            "| Uranus | Aquarius | Peregrine | 0 | Saturn | Jupiter |",
+            "| Neptune | Aquarius | Peregrine | 0 | Saturn | Mercury |",
+            "| Pluto | Sagittarius | Peregrine | 0 | Jupiter | Jupiter |",
+            "| True Node | Leo | Peregrine | 0 | Sun | Jupiter |",
+            "| Chiron | Sagittarius | Peregrine | 0 | Jupiter | Jupiter |");
+    }
+
+    /// <summary>
+    /// A row whose dignity names no term ruler, one made from the sign alone, prints a hyphen in the Term cell
+    /// (branch Terms, 1.8.0). No cast chart has such a row: the engine computes every chart's dignities from
+    /// the longitudes.
+    /// </summary>
+    [Fact]
+    public void ToMarkdown_DignityWithoutATermRuler_PrintsAHyphen()
+    {
+        ChartResult cast = _engine.Calculate(GoldenFixtures.J2000NycInput());
+        IReadOnlyList<DignityInfo> signOnly = new DignityService().GetDignities(cast.Positions);
+
+        string markdown = ChartMarkdownFormatter.ToMarkdown(
+            WithMinorPoints(cast, cast.MinorPoints, cast.MinorPointAspects, signOnly));
+
+        markdown.Should().Contain("| Mercury | Capricorn | Peregrine | 0 | Saturn | - |");
+        markdown.Should().Contain("| Jupiter | Aries | Peregrine | 0 | Mars | - |");
+    }
+
     [Fact]
     public void ToMarkdown_Should_ContainFixedStarTableHeaders_When_ConjunctionsExist()
     {
@@ -676,9 +724,11 @@ public sealed class ChartMarkdownFormatterTests
     /// <param name="chart">The cast chart.</param>
     /// <param name="minorPoints">The five.</param>
     /// <param name="minorPointAspects">Their aspects.</param>
+    /// <param name="dignities">Other dignities, or null to keep the chart's own.</param>
     /// <returns>The copy.</returns>
     private static ChartResult WithMinorPoints(
-        ChartResult chart, IReadOnlyList<PlanetPosition> minorPoints, IReadOnlyList<AspectResult> minorPointAspects) => new()
+        ChartResult chart, IReadOnlyList<PlanetPosition> minorPoints, IReadOnlyList<AspectResult> minorPointAspects,
+        IReadOnlyList<DignityInfo>? dignities = null) => new()
     {
         Input = chart.Input,
         JulianDay = chart.JulianDay,
@@ -691,7 +741,7 @@ public sealed class ChartMarkdownFormatterTests
         MinorPointAspects = minorPointAspects,
         Midpoints = chart.Midpoints,
         MidpointActivations = chart.MidpointActivations,
-        Dignities = chart.Dignities,
+        Dignities = dignities ?? chart.Dignities,
         MoonCondition = chart.MoonCondition,
         ChartContext = chart.ChartContext,
         FixedStarConjunctions = chart.FixedStarConjunctions,

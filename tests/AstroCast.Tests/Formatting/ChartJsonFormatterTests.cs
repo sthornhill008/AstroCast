@@ -559,4 +559,44 @@ public sealed class ChartJsonFormatterTests
     }
 
     #endregion
+
+    #region Terms (branch Terms, 1.8.0)
+
+    /// <summary>
+    /// Every <c>dignities</c> element carries <c>termRuler</c> and <c>isInOwnTerm</c> directly after
+    /// <c>isInOwnDecan</c> (ruling 2). J2000 NYC: Mercury at 1 degree 53 minutes of Capricorn is in his own
+    /// term, so his element reads Term, 2 and not peregrine; no other body is in its own term, and the Sun's
+    /// term ruler is Jupiter (Capricorn 7 to 14).
+    /// </summary>
+    [Fact]
+    public void ToJson_J2000Nyc_DignitiesCarryTheTermRuler_AfterTheDecanPair()
+    {
+        ChartResult result = _engine.Calculate(GoldenFixtures.J2000NycInput());
+
+        using JsonDocument doc = JsonDocument.Parse(ChartJsonFormatter.ToJson(result));
+        JsonElement dignities = doc.RootElement.GetProperty("dignities");
+
+        dignities.GetArrayLength().Should().Be(12);
+        foreach (JsonElement dignity in dignities.EnumerateArray())
+        {
+            List<string> keys = [.. dignity.EnumerateObject().Select(p => p.Name)];
+            keys.Skip(keys.IndexOf("isInOwnDecan")).Should().Equal("isInOwnDecan", "termRuler", "isInOwnTerm");
+        }
+
+        JsonElement mercury = dignities.EnumerateArray().Single(d => d.GetProperty("planet").GetString() == "Mercury");
+        mercury.GetProperty("termRuler").GetString().Should().Be("Mercury");
+        mercury.GetProperty("isInOwnTerm").GetBoolean().Should().BeTrue();
+        mercury.GetProperty("dignity").GetString().Should().Be("Term");
+        mercury.GetProperty("score").GetInt32().Should().Be(2);
+        mercury.GetProperty("isPeregrine").GetBoolean().Should().BeFalse();
+
+        dignities.EnumerateArray().Where(d => d.GetProperty("planet").GetString() != "Mercury")
+            .Should().AllSatisfy(d => d.GetProperty("isInOwnTerm").GetBoolean().Should().BeFalse());
+        dignities.EnumerateArray().Single(d => d.GetProperty("planet").GetString() == "Sun")
+            .GetProperty("termRuler").GetString().Should().Be("Jupiter");
+        dignities.EnumerateArray().Single(d => d.GetProperty("planet").GetString() == "Chiron")
+            .GetProperty("termRuler").GetString().Should().Be("Jupiter");
+    }
+
+    #endregion
 }

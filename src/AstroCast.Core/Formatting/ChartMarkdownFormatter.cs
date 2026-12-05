@@ -220,17 +220,19 @@ public static class ChartMarkdownFormatter
         if (minorPoints && result.MinorPoints.Count > 0)
             AppendMinorPoints(sb, result, composite);
 
-        // Essential Dignities
+        // Essential Dignities. The Term column names the ruler of the Egyptian term the row's degree
+        // falls in, for every row, as Dispositor names the sign's ruler; a hyphen where the dignity was
+        // computed from the sign alone (branch Terms, 1.8.0).
         sb.AppendLine("## Essential Dignities");
         sb.AppendLine();
-        sb.AppendLine("| Planet | Sign | Dignity | Score | Dispositor |");
-        sb.AppendLine("|--------|------|---------|-------|------------|");
+        sb.AppendLine("| Planet | Sign | Dignity | Score | Dispositor | Term |");
+        sb.AppendLine("|--------|------|---------|-------|------------|------|");
 
         foreach (DignityInfo d in result.Dignities)
         {
             string scoreStr = d.Score > 0 ? string.Create(Inv, $"+{d.Score}") : d.Score.ToString(Inv);
             sb.AppendLine(
-                $"| {d.PlanetName} | {d.Sign} | {d.Label} | {scoreStr} | {d.Dispositor} |");
+                $"| {d.PlanetName} | {d.Sign} | {d.Label} | {scoreStr} | {d.Dispositor} | {d.TermRuler ?? "-"} |");
         }
 
         sb.AppendLine();

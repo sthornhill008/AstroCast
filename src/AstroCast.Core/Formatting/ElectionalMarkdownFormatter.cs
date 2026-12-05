@@ -388,17 +388,17 @@ public static class ElectionalMarkdownFormatter
         sb.AppendLine($"**IC:** {PositionFormatter.FormatLongitude(natal.Houses.ImumCoeli)}");
         sb.AppendLine();
 
-        // Essential Dignities
+        // Essential Dignities, with the Term column as the chart export prints it (branch Terms, 1.8.0).
         sb.AppendLine("### Essential Dignities");
         sb.AppendLine();
-        sb.AppendLine("| Planet | Sign | Dignity | Score | Dispositor |");
-        sb.AppendLine("|--------|------|---------|-------|------------|");
+        sb.AppendLine("| Planet | Sign | Dignity | Score | Dispositor | Term |");
+        sb.AppendLine("|--------|------|---------|-------|------------|------|");
 
         foreach (DignityInfo d in natal.Dignities)
         {
             string scoreStr = d.Score > 0 ? string.Create(CultureInfo.InvariantCulture, $"+{d.Score}") : d.Score.ToString(CultureInfo.InvariantCulture);
             sb.AppendLine(
-                $"| {d.PlanetName} | {d.Sign} | {d.Label} | {scoreStr} | {d.Dispositor} |");
+                $"| {d.PlanetName} | {d.Sign} | {d.Label} | {scoreStr} | {d.Dispositor} | {d.TermRuler ?? "-"} |");
         }
 
         sb.AppendLine();
