@@ -1547,8 +1547,10 @@ public static class ChartMarkdownFormatter
     /// </param>
     /// <param name="headingOverride">
     /// Custom H2 heading text. Defaults to <c>## Annual Profection</c>.
-    /// Return formatters override this to <c>## Annual Profection (at Return Ingress)</c>
-    /// to disambiguate from natal exports.
+    /// Return formatters override this to say what the section reads: the lunar and planetary
+    /// return formatters to <c>## Annual Profection (at the Return)</c>, the solar return formatter
+    /// to <c>## Annual Profection (for the Year the Return Opens)</c> (branch LabelPairs, 1.8.0;
+    /// until then all three to <c>(at Return Ingress)</c>).
     /// </param>
     /// <param name="isReturnContext">
     /// When <c>true</c>, dispatches to <see cref="ProfectionAnalyzer.AnalyzeForReturn"/>:
@@ -1660,8 +1662,10 @@ public static class ChartMarkdownFormatter
     /// </param>
     /// <param name="headingOverride">
     /// Custom H2 heading text. Defaults to <c>## Firdaria</c>.
-    /// Return formatters override this to <c>## Firdaria (at Return Ingress)</c>
-    /// to disambiguate from natal exports.
+    /// Return formatters override this to say what the section reads: the lunar and planetary
+    /// return formatters to <c>## Firdaria (at the Return)</c>, the solar return formatter to
+    /// <c>## Firdaria (for the Year the Return Opens)</c> (branch LabelPairs, 1.8.0; until then
+    /// all three to <c>(at Return Ingress)</c>).
     /// </param>
     /// <param name="isReturnContext">
     /// When <c>true</c>, <paramref name="referenceDate"/> is a solar return's instant and the periods are
@@ -1761,10 +1765,11 @@ public static class ChartMarkdownFormatter
     /// </param>
     /// <param name="headingOverride">
     /// Custom H2 heading text. Defaults to <c>## Zodiacal Releasing (Spirit)</c>.
-    /// Return formatters override this to
-    /// <c>## Zodiacal Releasing (Spirit) (at Return Ingress)</c> to disambiguate
-    /// from natal exports. The override is also applied to the Lot-of-Spirit
-    /// unavailable placeholder branch.
+    /// Return formatters override this to say what the section reads: the lunar and planetary
+    /// return formatters to <c>## Zodiacal Releasing (Spirit) (at the Return)</c>, the solar return
+    /// formatter to <c>## Zodiacal Releasing (Spirit) (for the Year the Return Opens)</c> (branch
+    /// LabelPairs, 1.8.0; until then all three to <c>(at Return Ingress)</c>). The override is also
+    /// applied to the Lot-of-Spirit unavailable placeholder branch.
     /// </param>
     /// <param name="isReturnContext">
     /// When <c>true</c>, <paramref name="referenceDate"/> is a solar return's instant and the periods are

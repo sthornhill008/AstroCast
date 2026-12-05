@@ -68,23 +68,25 @@ public static class PlanetaryReturnMarkdownFormatter
         // Section 3: Time-lord context evaluated at the return's instant, keyed off the natal chart (not
         // the return chart). The profection is the year running at the return, by completed anniversaries
         // (branch H, 1.3.4); the solar return alone rounds to its own year (isReturnContext).
+        // The three headings end "(at the Return)" (branch LabelPairs, 1.8.0; until then
+        // "(at Return Ingress)").
         ChartMarkdownFormatter.AppendProfectionYear(
             sb,
             result.NatalChart,
             referenceDate: result.ReturnChart.UtcDateTime,
-            headingOverride: "## Annual Profection (at Return Ingress)");
+            headingOverride: "## Annual Profection (at the Return)");
 
         ChartMarkdownFormatter.AppendFirdaria(
             sb,
             result.NatalChart,
             referenceDate: result.ReturnChart.UtcDateTime,
-            headingOverride: "## Firdaria (at Return Ingress)");
+            headingOverride: "## Firdaria (at the Return)");
 
         ChartMarkdownFormatter.AppendZodiacalReleasing(
             sb,
             result.NatalChart,
             referenceDate: result.ReturnChart.UtcDateTime,
-            headingOverride: "## Zodiacal Releasing (Spirit) (at Return Ingress)");
+            headingOverride: "## Zodiacal Releasing (Spirit) (at the Return)");
 
         sb.AppendLine("---");
         sb.AppendLine();

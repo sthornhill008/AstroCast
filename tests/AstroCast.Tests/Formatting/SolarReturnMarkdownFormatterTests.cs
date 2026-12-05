@@ -216,7 +216,7 @@ public sealed class SolarReturnMarkdownFormatterTests
         string markdown = SolarReturnMarkdownFormatter.ToMarkdown(result);
 
         // Assert
-        markdown.Should().Contain("## Annual Profection (at Return Ingress)",
+        markdown.Should().Contain("## Annual Profection (for the Year the Return Opens)",
             "document should contain the natal-keyed profection section evaluated at the SR ingress instant");
     }
 
@@ -230,7 +230,7 @@ public sealed class SolarReturnMarkdownFormatterTests
         string markdown = SolarReturnMarkdownFormatter.ToMarkdown(result);
 
         // Assert
-        markdown.Should().Contain("## Firdaria (at Return Ingress)",
+        markdown.Should().Contain("## Firdaria (for the Year the Return Opens)",
             "document should contain the natal-keyed firdaria section evaluated at the SR ingress instant");
     }
 
@@ -244,7 +244,7 @@ public sealed class SolarReturnMarkdownFormatterTests
         string markdown = SolarReturnMarkdownFormatter.ToMarkdown(result);
 
         // Assert
-        markdown.Should().Contain("## Zodiacal Releasing (Spirit) (at Return Ingress)",
+        markdown.Should().Contain("## Zodiacal Releasing (Spirit) (for the Year the Return Opens)",
             "document should contain the natal-keyed zodiacal releasing section evaluated at the SR ingress instant");
     }
 
@@ -258,7 +258,7 @@ public sealed class SolarReturnMarkdownFormatterTests
         string markdown = SolarReturnMarkdownFormatter.ToMarkdown(result);
 
         // Assert
-        int profectionIndex = markdown.IndexOf("## Annual Profection (at Return Ingress)", StringComparison.Ordinal);
+        int profectionIndex = markdown.IndexOf("## Annual Profection (for the Year the Return Opens)", StringComparison.Ordinal);
         int returnChartIndex = markdown.IndexOf("## Return Chart", StringComparison.Ordinal);
         profectionIndex.Should().BeGreaterThan(-1, "the profection section must be present");
         returnChartIndex.Should().BeGreaterThan(profectionIndex,

@@ -81,7 +81,7 @@ public sealed class PlanetaryReturnMarkdownFormatterTests
         string markdown = PlanetaryReturnMarkdownFormatter.ToMarkdown(result);
 
         // Assert
-        markdown.Should().Contain("## Annual Profection (at Return Ingress)",
+        markdown.Should().Contain("## Annual Profection (at the Return)",
             "document should contain the natal-keyed profection section evaluated at the PR ingress instant");
     }
 
@@ -95,7 +95,7 @@ public sealed class PlanetaryReturnMarkdownFormatterTests
         string markdown = PlanetaryReturnMarkdownFormatter.ToMarkdown(result);
 
         // Assert
-        markdown.Should().Contain("## Firdaria (at Return Ingress)",
+        markdown.Should().Contain("## Firdaria (at the Return)",
             "document should contain the natal-keyed firdaria section evaluated at the PR ingress instant");
     }
 
@@ -109,7 +109,7 @@ public sealed class PlanetaryReturnMarkdownFormatterTests
         string markdown = PlanetaryReturnMarkdownFormatter.ToMarkdown(result);
 
         // Assert
-        markdown.Should().Contain("## Zodiacal Releasing (Spirit) (at Return Ingress)",
+        markdown.Should().Contain("## Zodiacal Releasing (Spirit) (at the Return)",
             "document should contain the natal-keyed zodiacal releasing section evaluated at the PR ingress instant");
     }
 
@@ -123,7 +123,7 @@ public sealed class PlanetaryReturnMarkdownFormatterTests
         string markdown = PlanetaryReturnMarkdownFormatter.ToMarkdown(result);
 
         // Assert
-        int profectionIndex = markdown.IndexOf("## Annual Profection (at Return Ingress)", StringComparison.Ordinal);
+        int profectionIndex = markdown.IndexOf("## Annual Profection (at the Return)", StringComparison.Ordinal);
         int returnChartIndex = markdown.IndexOf("## Return Chart", StringComparison.Ordinal);
         profectionIndex.Should().BeGreaterThan(-1, "the profection section must be present");
         returnChartIndex.Should().BeGreaterThan(profectionIndex,

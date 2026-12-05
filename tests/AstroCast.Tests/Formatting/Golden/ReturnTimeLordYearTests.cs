@@ -36,9 +36,18 @@ namespace AstroCast.Tests.Formatting.Golden;
 [Trait("Category", "Integration")]
 public sealed class ReturnTimeLordYearTests : GoldenFormatterTestBase
 {
-    private const string ProfectionHeading = "## Annual Profection (at Return Ingress)";
-    private const string FirdariaHeading = "## Firdaria (at Return Ingress)";
-    private const string ReleasingHeading = "## Zodiacal Releasing (Spirit) (at Return Ingress)";
+    /// <summary>
+    /// How a solar return's three time-lord headings end: they read the year the return opens (branch
+    /// LabelPairs, 1.8.0; Steve's ruling 3 of 2026-12-05). Until 1.8.0 every return's headings ended
+    /// "(at Return Ingress)".
+    /// </summary>
+    private const string SolarSuffix = "(for the Year the Return Opens)";
+
+    /// <summary>How a lunar or planetary return's three headings end: they read the year running at the return.</summary>
+    private const string ReturnSuffix = "(at the Return)";
+
+    /// <summary>The words the three headings ended with until 1.8.0, which no return export prints now.</summary>
+    private const string OldSuffix = "Return Ingress";
 
     private readonly EphemerisFixture _fixture;
     private readonly ILogger _logger;
@@ -67,7 +76,7 @@ public sealed class ReturnTimeLordYearTests : GoldenFormatterTestBase
         result.ReturnChart.UtcDateTime.Should().BeCloseTo(
             new DateTime(2026, 10, 4, 17, 18, 50, DateTimeKind.Utc), TimeSpan.FromSeconds(1));
 
-        string sections = TimeLordSections(SolarReturnMarkdownFormatter.ToMarkdown(result));
+        string sections = TimeLordSections(SolarReturnMarkdownFormatter.ToMarkdown(result), SolarSuffix);
 
         sections.Should().Contain("**Age:** 79 (as of 2026-10-05)")
             .And.Contain("At age 79, Eleanor Hartwell")
@@ -103,7 +112,7 @@ public sealed class ReturnTimeLordYearTests : GoldenFormatterTestBase
         ReadingOnTheChartsClock(natal, result.ReturnChart.UtcDateTime).Date.Should().BeBefore(birthday,
             "the case is a return that falls before the birthday");
 
-        string sections = TimeLordSections(SolarReturnMarkdownFormatter.ToMarkdown(result));
+        string sections = TimeLordSections(SolarReturnMarkdownFormatter.ToMarkdown(result), SolarSuffix);
 
         sections.Should().Contain(newPeriod)
             .And.Contain(newSummary)
@@ -130,7 +139,7 @@ public sealed class ReturnTimeLordYearTests : GoldenFormatterTestBase
         string markdown = SolarReturnMarkdownFormatter.ToMarkdown(result);
 
         AssertGolden(markdown, "SolarReturnMarkdownFormatter_Hartwell_1995.golden.md");
-        string sections = TimeLordSections(markdown);
+        string sections = TimeLordSections(markdown, SolarSuffix);
         sections.Should().Contain("**Age:** 48 (as of 1995-10-05)")
             .And.Contain("Age 48: Saturn major period (1987\u20131998), Mercury sub-period (1995-08-14\u20131997-03-10)");
         sections.Should().Be(SectionsReadOn(natal, new DateTime(1995, 10, 5)));
@@ -150,7 +159,7 @@ public sealed class ReturnTimeLordYearTests : GoldenFormatterTestBase
         string markdown = SolarReturnMarkdownFormatter.ToMarkdown(result);
 
         AssertGolden(markdown, "SolarReturnMarkdownFormatter_Whitfield_1966.golden.md");
-        string sections = TimeLordSections(markdown);
+        string sections = TimeLordSections(markdown, SolarSuffix);
         sections.Should().Contain("**Age:** 2 (as of 1966-12-06)")
             .And.Contain("Age 2: Sun major period (1964\u20131974), Venus sub-period (1966-05-10\u20131967-10-14)");
         sections.Should().Be(SectionsReadOn(natal, new DateTime(1966, 12, 6)));
@@ -170,7 +179,7 @@ public sealed class ReturnTimeLordYearTests : GoldenFormatterTestBase
         string markdown = LunarReturnMarkdown();
 
         AssertGolden(markdown, "LunarReturnMarkdownFormatter_Hartwell_20261001.golden.md");
-        TimeLordSections(markdown).Should().Contain("**Age:** 78 (as of 2026-10-01)")
+        TimeLordSections(markdown, ReturnSuffix).Should().Contain("**Age:** 78 (as of 2026-10-01)")
             .And.Contain("At age 78, Eleanor Hartwell")
             .And.Contain("Age 78: Sun major period (2022\u20132032), Mercury sub-period (2025-08-13\u20132027-01-17)");
     }
@@ -185,7 +194,7 @@ public sealed class ReturnTimeLordYearTests : GoldenFormatterTestBase
         string markdown = PlanetaryReturnMarkdown();
 
         AssertGolden(markdown, "PlanetaryReturnMarkdownFormatter_Hartwell_Saturn2.golden.md");
-        TimeLordSections(markdown).Should().Contain("**Age:** 58 (as of 2006-09-14)")
+        TimeLordSections(markdown, ReturnSuffix).Should().Contain("**Age:** 58 (as of 2006-09-14)")
             .And.Contain("At age 58, Eleanor Hartwell")
             .And.Contain("Age 58: Jupiter major period (1998\u20132010), Mercury sub-period (2005-08-13\u20132007-05-01)");
     }
@@ -330,24 +339,48 @@ public sealed class ReturnTimeLordYearTests : GoldenFormatterTestBase
 
     /// <summary>
     /// The three time-lord sections of a return export, from the profection's heading to the rule before the
-    /// return chart, with line endings flattened.
+    /// return chart, with line endings flattened. The three headings stand in their places, each ending with
+    /// the words its kind of return prints, and nothing in the export keeps the words they ended with until
+    /// 1.8.0.
     /// </summary>
     /// <param name="markdown">The export.</param>
+    /// <param name="suffix">How the export's three headings end: <see cref="SolarSuffix"/> or <see cref="ReturnSuffix"/>.</param>
     /// <returns>The three sections.</returns>
-    private static string TimeLordSections(string markdown)
+    private static string TimeLordSections(string markdown, string suffix)
     {
         string text = Flatten(markdown);
-        int from = text.IndexOf(ProfectionHeading, StringComparison.Ordinal);
+        int from = text.IndexOf(ProfectionHeading(suffix), StringComparison.Ordinal);
         int to = text.IndexOf("---\n\n## Return Chart", StringComparison.Ordinal);
         from.Should().BeGreaterThan(-1, "the export carries the profection section");
         to.Should().BeGreaterThan(from, "the return chart follows the time-lord sections");
 
-        return text[from..to];
+        string sections = text[from..to];
+        sections.Split('\n').Where(l => l.StartsWith("## ", StringComparison.Ordinal)).Should().Equal(
+            [ProfectionHeading(suffix), FirdariaHeading(suffix), ReleasingHeading(suffix)],
+            "the three time-lord headings stand in this order, each saying what its section reads");
+        text.Should().NotContain(OldSuffix, "no return export keeps the heading words of before 1.8.0");
+
+        return sections;
     }
 
+    /// <summary>The profection's heading in a return export.</summary>
+    /// <param name="suffix">How the export's headings end.</param>
+    /// <returns>The heading line.</returns>
+    private static string ProfectionHeading(string suffix) => $"## Annual Profection {suffix}";
+
+    /// <summary>The Firdaria's heading in a return export.</summary>
+    /// <param name="suffix">How the export's headings end.</param>
+    /// <returns>The heading line.</returns>
+    private static string FirdariaHeading(string suffix) => $"## Firdaria {suffix}";
+
+    /// <summary>The releasing's heading in a return export.</summary>
+    /// <param name="suffix">How the export's headings end.</param>
+    /// <returns>The heading line.</returns>
+    private static string ReleasingHeading(string suffix) => $"## Zodiacal Releasing (Spirit) {suffix}";
+
     /// <summary>
-    /// The three sections as the chart's own export writes them for a plain date, under the return export's
-    /// headings: each read on that day by completed birthdays, the path this branch does not change.
+    /// The three sections as the chart's own export writes them for a plain date, under the solar return
+    /// export's headings: each read on that day by completed birthdays, the path this branch does not change.
     /// </summary>
     /// <param name="natal">The natal chart.</param>
     /// <param name="day">The day the sections are read on.</param>
@@ -355,9 +388,9 @@ public sealed class ReturnTimeLordYearTests : GoldenFormatterTestBase
     private static string SectionsReadOn(ChartResult natal, DateTime day)
     {
         StringBuilder sb = new();
-        ChartMarkdownFormatter.AppendProfectionYear(sb, natal, day, ProfectionHeading);
-        ChartMarkdownFormatter.AppendFirdaria(sb, natal, day, FirdariaHeading);
-        ChartMarkdownFormatter.AppendZodiacalReleasing(sb, natal, day, ReleasingHeading);
+        ChartMarkdownFormatter.AppendProfectionYear(sb, natal, day, ProfectionHeading(SolarSuffix));
+        ChartMarkdownFormatter.AppendFirdaria(sb, natal, day, FirdariaHeading(SolarSuffix));
+        ChartMarkdownFormatter.AppendZodiacalReleasing(sb, natal, day, ReleasingHeading(SolarSuffix));
 
         return Flatten(sb.ToString());
     }

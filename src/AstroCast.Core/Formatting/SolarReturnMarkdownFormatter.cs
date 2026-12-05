@@ -68,25 +68,27 @@ public static class SolarReturnMarkdownFormatter
         // decides its age and the day it is read on, the birthday the year begins on when
         // the return falls before it. Until 1.7.2 only the profection's age was the year's,
         // and the Firdaria and the releasing read the year running on the return's own day.
+        // The three headings say so, "(for the Year the Return Opens)" (branch LabelPairs,
+        // 1.8.0; Steve's ruling 3: until then "(at Return Ingress)", as every return printed).
         ChartMarkdownFormatter.AppendProfectionYear(
             sb,
             result.NatalChart,
             referenceDate: result.ReturnChart.UtcDateTime,
-            headingOverride: "## Annual Profection (at Return Ingress)",
+            headingOverride: "## Annual Profection (for the Year the Return Opens)",
             isReturnContext: true);
 
         ChartMarkdownFormatter.AppendFirdaria(
             sb,
             result.NatalChart,
             referenceDate: result.ReturnChart.UtcDateTime,
-            headingOverride: "## Firdaria (at Return Ingress)",
+            headingOverride: "## Firdaria (for the Year the Return Opens)",
             isReturnContext: true);
 
         ChartMarkdownFormatter.AppendZodiacalReleasing(
             sb,
             result.NatalChart,
             referenceDate: result.ReturnChart.UtcDateTime,
-            headingOverride: "## Zodiacal Releasing (Spirit) (at Return Ingress)",
+            headingOverride: "## Zodiacal Releasing (Spirit) (for the Year the Return Opens)",
             isReturnContext: true);
 
         sb.AppendLine("---");
