@@ -701,6 +701,74 @@ The root holds two solution files, so a bare `dotnet build` stops with MSB1011: 
     and angles); transits by transiting body (`TransitOrbs`, 2° to 0.75°); progressions 1° (the
     five majors) and solar arcs 1° (the five majors with the semisquare and sesquiquadrate, branch
     Modes, 1.4.0); transit midpoint activations 10′; chart midpoints as in *Midpoints* below.
+- **Aspect patterns** (`AspectPatternFinder`, `AspectPattern`, `AspectPatternType`, `ChartResult.AspectPatterns`,
+  the three chart formatters; branch AspectPatterns, 1.8.0; Steve's rulings 1a, 2a, 3a and 4a of 2026-12-05):
+  yods, T-squares, grand trines, grand crosses and kites, found in a chart's own aspect list and listed in its
+  exports.
+  - *What forms a pattern* (ruling 1): only the rows of `ChartResult.Aspects`, each with the type the pattern
+    needs, so at the chart's own orbs (a quincunx at 2°) and never with an aspect the chart's table does not
+    print; and only the ten planets, the Sun to Pluto. A row that names the True Node, Chiron, the Ascendant or
+    the Midheaven is not read, and the minor points' aspects are another list.
+  - *The five,* for planets A, B, C and D: a yod, A sextile B and both quincunx C, the apex and focal planet,
+    with the point opposite C (C + 180°, brought into 0° to 360°) recorded; a T-square, A opposite B and both
+    square C, the focal planet; a grand trine, A, B and C each trine the other two, no focal planet; a grand
+    cross, A opposite C and B opposite D with the squares A to B, B to C, C to D and D to A, no focal planet; a
+    kite, a grand trine A, B, C with D opposite A and sextile B and C, where D, the fourth planet, is the focal
+    planet (ruling 3) and A, the planet it opposes, is recorded.
+  - *Overlaps* (ruling 2): each distinct pattern is found once. A kite is listed and its grand trine is not, so
+    a grand trine with two kites gives two kites and no grand trine; a grand cross is listed and its four
+    T-squares are not; T-squares that share a focal planet are each listed, and so are two that share an
+    opposition. A grand cross less one square is its two remaining T-squares, and a kite less its opposition
+    or a sextile is its grand trine.
+  - *Widest orb and order:* a pattern's widest orb is the largest orb among its aspects. The list runs by kind,
+    yod, T-square, grand trine, grand cross, kite (the enum's order); within a kind by widest orb, tightest
+    first, the orbs compared unrounded; a tie by the members' body order, planet by planet. A pattern's planets
+    are in body order with the focal planet last (J2000 NYC: Moon, Saturn, Uranus).
+  - *The model* (`AspectPattern`): `Type`; `Planets`; `FocalPlanet`, null for a grand trine and a grand cross;
+    `Aspects`, the member rows, the chart's own objects, in a stated order (a T-square's opposition, then the
+    earlier end's square and the later's; a yod's sextile, then the two quincunxes; a grand trine's 1-2, 2-3,
+    1-3; a grand cross's two oppositions, then its four squares round; a kite's three trines, its opposition
+    and its two sextiles); `WidestOrb`; `OppositeApexLongitude`, yods only; `OpposedPlanet`, kites only.
+    `AspectPatternType.DisplayName` names the kinds "Yod", "T-Square", "Grand Trine", "Grand Cross" and "Kite".
+  - *The finder* (`AspectPatternFinder.Find(aspects)`, Core/Services): static, with no state, reading nothing
+    but its argument, so the same list gives the same patterns whatever the order of its rows and whichever
+    body a row names first; a null list is refused. The yod's apex longitude is read from the apex's own row
+    (`Body1Longitude` or `Body2Longitude`).
+  - *Where it is filled:* `ChartEngine.BuildResult`, from the aspects it is handed, so every chart the engine
+    builds carries its patterns (a cast chart, an event chart, a relocated chart, an electional candidate's
+    full chart, a Davison chart), and `CompositeService`, from the composite's own aspects. The electional
+    scoring inputs carry no aspects and no pattern. `ChartResult.AspectPatterns` is `init`, empty by default
+    and not required, so no test double changed.
+  - *The chart Markdown* (ruling 4, `ChartMarkdownFormatter.AppendAspectPatterns`): `## Aspect Patterns`
+    directly after the Aspects table and its blank line, before the declination aspects (in a composite,
+    before the midpoint activations), always printed: a blank line, then
+    `| Pattern | Planets | Focal | Widest Orb | Detail |` with one row for each pattern, or the line `None.`;
+    then a blank line. J2000 NYC prints `| T-Square | Moon, Saturn, Uranus | Uranus | 4°24′ | Moon opp Saturn |`.
+    The Focal cell is `-` where the kind has none; the widest orb goes through `PositionFormatter.FormatOrb`.
+    The Detail cell: a yod `quincunxes 1°12′ and 1°40′; opposite the apex 12°30′44″ Aries` (the two orbs in the
+    body order of their outer planets, the point through `FormatLongitude`); a T-square its opposition,
+    `Moon opp Saturn`; a grand cross its two, `Sun opp Saturn; Venus opp Pluto`; a kite `Neptune opp Sun`, the
+    focal planet first; a grand trine nothing, so its row ends `|  |`. An opposition names its planets in the
+    pattern's order, whichever the chart's row names first. Every export that embeds a chart's body carries
+    the section, once for each chart it embeds.
+  - *The chart JSON:* `aspectPatterns` directly after `aspects`, always written, an empty array when the chart
+    holds none; each element `type` (the enum's name, "TSquare"), `planets`, `focalPlanet`, `widestOrb` and
+    `oppositeApexLongitude` (4 decimals), `opposedPlanet`, and `aspects`, each `{ body1, body2, aspect }` as
+    the chart's row names them; null members are left out.
+  - *The chart PDF* (`ChartPdfFormatter.ComposeAspectPatternsTable`): after the aspects table, the title
+    `ASPECT PATTERNS`, then the same five columns, the cells from the Markdown's own
+    `ChartMarkdownFormatter.AspectPatternCells`, or the line `None.`.
+  - Until 1.8.0 no export named a pattern. 34 of the 44 goldens moved, 32 Markdown and 2 JSON, by 259 added
+    lines and no other: 37 sections, 23 of them holding 30 patterns (27 T-squares, 2 grand trines and 1 kite,
+    Eleanor Hartwell's lunar return: Sun, Uranus, Pluto with Neptune focal, opposite the Sun), each held to the
+    Aspects table above it and to the read-only prediction made before the code was written.
+  - *Tests,* 89 names: `AspectPatternFinderTests` (72: the five kinds; the yod's apex read from either side of
+    its row and wrapped past 360°, 6; one aspect missing, 21, and one of the wrong type, 21; the points never
+    read, 6; the overlaps and the order), `DisplayNameTests` (1), `ChartEngineTests` (2: J2000 NYC's one
+    T-square; every built chart and the scoring inputs), `CompositeServiceTests` (1),
+    `ChartMarkdownFormatterTests` (7: the section's place, `None.`, a row of each kind, the composite, the
+    three cultures), `ChartJsonFormatterTests` (3) and `ChartPdfFormatterTests` (3, read with PdfPig).
+    `AspectPatternSamples` (tests) builds an aspect list holding one pattern of each kind.
 - **Orb format** (`PositionFormatter.FormatOrb`, branch O-D3, 1.3.4; card O-D3 option c, E1-7,
   E2-12): one function prints every orb printed in minutes, as truncated D°MM′ — the whole
   minutes `Math.Floor(|orb| × 60 + 1e-9)`, the degrees unpadded, the minutes two digits, the
@@ -2193,7 +2261,10 @@ on what a `Button` is.
   minor, the release that adds new astrology (the Egyptian terms, aspect patterns, the Vertex, the
   sidereal-day key). Branch Terms (2026-12-05) is its first: the Egyptian terms as an essential dignity, Term
   +2, with a Term column in the dignity tables (see *Essential dignities and terms* above); made on Maple,
-  not yet landed.
+  landed on `0e64e1f` and pushed on 2026-12-05. Branch AspectPatterns (2026-12-05) is its second: yods,
+  T-squares, grand trines, grand crosses and kites found in a chart's own aspect list, with an Aspect Patterns
+  section in the chart Markdown, `aspectPatterns` in the chart JSON and a table in the chart PDF (see *Aspect
+  patterns* above); made on Maple, not yet landed.
 - **Noted for 1.8.0, not in 1.7.2:** the true solar arc key read in sidereal days (asked for on the forum,
   2026-11-25; Steve: a feature, so 1.8.0); the Vertex, listed in the natal export's angles and points and in
   the synastry export, never a timing target (Steve, 2026-11-27); from the 1.7.2 code audit, N22 (the Mac's
@@ -2265,8 +2336,9 @@ on what a `Button` is.
     between samples and an ingress and return within one day are not seen; a station's
     before/beyond flag uses the detector's slowest-day date; the timeline's Events table sorts
     an ingress at 12:00 of its date; and the span-edge noon fallback.
-- **Total tests:** 4731 in `tests/AstroCast.Tests` and 149 in
-  `tests/AstroCast.UiTests` at Terms, all passing on Windows (4626 and 149 at Docs172, as at Library172 and
+- **Total tests:** 4820 in `tests/AstroCast.Tests` and 149 in
+  `tests/AstroCast.UiTests` at AspectPatterns, all passing on Windows (4731 and 149 at Terms; 4626 and 149 at
+  Docs172, as at Library172 and
   EphePath; 4612 and 149 at WindowsFit, 4604 and 146 at
   DirectionNotes, 4563 and
   146 at ExportText, 4504 and 146 at ReturnAges, 4476 and
