@@ -286,9 +286,10 @@ The root holds two solution files, so a bare `dotnet build` stops with MSB1011: 
   - *What must not be undone.* Each manifest's `activeCodePage` entry: removing it brings the fault back.
     Each manifest's `trustInfo` block (`asInvoker`, no UI access): it is the whole of the default manifest
     the build embedded until 1.7.2, repeated because a manifest of the project's own replaces the default.
-    `CharSet.Ansi` on the imports: it is what becomes UTF-8. And no display-scaling (DPI) setting is added
-    to either manifest: WPF sets its own, and changing it is finding N25, for 1.8.0. The Avalonia head's own
-    `app.manifest` holds its DPI settings and was not changed; that head is not shipped on Windows.
+    `CharSet.Ansi` on the imports: it is what becomes UTF-8. The CLI's manifest declares no display-scaling
+    (DPI) setting; the WPF head's declares per-monitor scaling since 1.8.0 (*Display scaling on Windows*,
+    the bullet below). The Avalonia head's own `app.manifest` holds its DPI settings and was not changed;
+    that head is not shipped on Windows.
   - *What the manifest does not reach:* a process that is not one of the two programs (the test host,
     `dotnet AstroCast.Cli.dll`, PowerShell loading the Core DLL, the Avalonia head run on Windows, a later
     MCP server until it has the entry too) and a Windows before 10 version 1903. There the fault is as it
@@ -297,6 +298,49 @@ The root holds two solution files, so a bare `dotnet build` stops with MSB1011: 
     CLI sets `Console.OutputEncoding` to UTF-8 itself; SQLite, Serilog, QuestPDF with Skia, and NodaTime
     take paths and text as Unicode or UTF-8. Microsoft's documentation of `activeCodePage` notes that GDI
     does not honour it per process; the heads draw their text through WPF and Skia, which take Unicode.
+- **Display scaling on Windows** (branch WindowsScale, 1.8.0; finding N25 of the 1.7.2 code audit; Steve's
+  rulings 1a, 2a and 3a of 2026-12-05). The WPF head's manifest, `src/AstroCast/app.manifest`, declares
+  per-monitor display scaling: in its one `windowsSettings`, after `activeCodePage`, the element `dpiAware`
+  (namespace `http://schemas.microsoft.com/SMI/2005/WindowsSettings`) with the value `true/pm`, and the
+  element `dpiAwareness` (namespace `http://schemas.microsoft.com/SMI/2016/WindowsSettings`) with the value
+  `PerMonitorV2, PerMonitor`.
+  - *Until 1.8.0* the manifest held no such entry, and WPF on its own made the process system aware. After a
+    change of scale while the program ran, or on a monitor at another scale, Windows stretched the window as
+    a picture, its text and lines soft, until the program was restarted.
+  - *Per-monitor, version 2:* Windows tells the window of a change of scale (`WM_DPICHANGED`), and WPF lays
+    the window out and draws it again at the new scale, its size kept in device-independent units; Windows
+    also scales the title bar, the scroll bars, the message boxes and the file dialogs. `PerMonitorV2` is
+    honoured from Windows 10 version 1703; before that the list falls back to `PerMonitor`, and before
+    Windows 10 version 1607, which does not know `dpiAwareness`, `dpiAware` asks for per-monitor.
+  - *No switch on .NET:* `Switch.System.Windows.DoNotScaleForDpiChanges`, which a .NET Framework program set
+    to false in its `app.config`, is false by default in .NET's WPF. So the manifest alone: no `app.config`,
+    no runtimeconfig entry and no code. No `.cs` file under `src` changed.
+  - *What must not be undone:* the two elements, in the one `windowsSettings` of the one `application`
+    element, beside `activeCodePage`. Removing them brings back the soft window; a second `application`
+    block would make the manifest one Windows may refuse.
+  - *Unchanged:* the CLI's manifest, which declares no display scaling (a console program draws no window),
+    and the Avalonia head's own manifest, which already holds its settings and is not shipped on Windows.
+  - *The map control:* Mapsui.Wpf 5.0.2's `MapControl` draws through SkiaSharp and asks WPF for the scale
+    (`PresentationSource.FromVisual`, `CompositionTarget.TransformToDevice`); it has no handler of its own
+    for a change of scale. Whether a map window already open follows a change of scale is what Steve's look
+    at the built program shows; what it finds is in the branch's Part C report and is recorded here when the
+    next branch records this one's landing.
+  - *The running check* (Maple, Windows 11 Pro build 26300, 2026-12-05): the head published as
+    `BuildInstaller.ps1` publishes it, from `master` and from the branch, each copy started through
+    `explorer.exe` and read from outside (`GetDpiAwarenessContextForProcess` for the process,
+    `GetWindowDpiAwarenessContext` for its main window, `GetAwarenessFromDpiAwarenessContext` and
+    `AreDpiAwarenessContextsEqual` on each). `master`'s build: awareness 1, system, and not the per-monitor
+    V2 context, for the process and the window. The branch's: awareness 2, per monitor, and the per-monitor
+    V2 context, for both. Each showed its main window, logged `Ephemeris files check passed` for its own
+    `ephe` folder and closed by itself. The built program's manifest resource holds the source's manifest
+    whole, 3,025 bytes, and the Windows SDK's `mt.exe` (10.0.26100.0) parses the source file.
+  - *Tests:* `WindowsManifestTests`, 3 names, read from the source:
+    `WpfManifest_DeclaresPerMonitorV2WithItsFallbacks` (one `dpiAwareness` in the 2016 namespace, its list
+    `PerMonitorV2` then `PerMonitor`, and one `dpiAware` in the 2005 namespace, `true/pm`),
+    `WpfManifest_HoldsItsSettingsInOneApplicationElement` (one
+    `application`, one `windowsSettings`, its children `activeCodePage`, `dpiAware` and `dpiAwareness` and
+    no other) and `CliManifest_DeclaresNoDisplayScaling` (no `dpiAware`, `dpiAwareness` or `gdiScaling` in
+    any namespace).
 - **The start-up check of the ephemeris files** (`EphemerisFilesCheck`, `Core/Services`; branch EphePath,
   1.7.2; finding N4, part 2). Directly after it makes its `EphemerisService`, each program calls
   `EphemerisFilesCheck.Run(ephemeris, folder, logger)`: it reads Chiron's position at J2000.0
@@ -318,8 +362,11 @@ The root holds two solution files, so a bare `dotnet build` stops with MSB1011: 
     message box titled `AstroCast — Startup Error`, then `Shutdown(1)`; the Avalonia head standard error and
     its start-up `MessageWindow` (see *Head Parity*), exit code 1; the CLI `ERROR: {message}` and exit code
     1. When the check passes the CLI prints `Ephemeris files read from: {folder}`.
-  - *Tests.* `WindowsManifestTests` (6 names: each of the two projects names its manifest, sets UTF-8 and
-    keeps `asInvoker`, read from the source) and `EphemerisFilesCheckTests` (8 names, in the "Ephemeris"
+  - *Tests.* `WindowsManifestTests` (9 names: each of the two projects names its manifest, sets UTF-8 and
+    keeps `asInvoker`, read from the source, 6; and since branch WindowsScale, 1.8.0, 3 for the display
+    scaling: the WPF head's manifest holds its two display-scaling elements with their values, it holds its
+    three settings in the one `windowsSettings` of one `application` element, and the CLI's manifest
+    declares no display scaling) and `EphemerisFilesCheckTests` (8 names, in the "Ephemeris"
     collection: the suite's folder passes and is logged; a folder with no files fails with the files
     message; on Windows a copy of the suite's files in a folder named with Polish, Greek and Japanese
     letters fails in the test host with the name message, or passes where the host's code page is UTF-8; the
@@ -2424,7 +2471,12 @@ on what a `Button` is.
   saved and why (see *Calculate & Save* below), and the case rule left from InputChecks, the Search box
   ignoring case and accents as the saved-charts list's sort does and the same-name check ignoring the case of
   every letter and not accents (see *Input Checks* below; Steve's rulings 1 and 2 of 2026-12-05, and his
-  decisions 1a, 2a and 3a of the same day on what Part B found); made on Maple, not yet landed.
+  decisions 1a, 2a and 3a of the same day on what Part B found); made on Maple, landed on `f5c1325` and
+  pushed on 2026-12-05. Branch WindowsScale (2026-12-05) is its seventh: finding N25 of the 1.7.2 code audit,
+  the Windows head's manifest declares per-monitor display scaling, so the window is drawn again, sharp,
+  after a change of scale and on a monitor at another scale, where Windows stretched it as a picture (see
+  *Display scaling on Windows* under *Swiss Ephemeris Conventions*; Steve's rulings 1a, 2a and 3a of
+  2026-12-05); made on Maple, not yet landed.
 - **Noted for 1.8.0, not in 1.7.2:** the true solar arc key read in sidereal days (asked for on the forum,
   2026-11-25; Steve: a feature, so 1.8.0); the Vertex, listed in the natal export's angles and points and in
   the synastry export, never a timing target (Steve, 2026-11-27); from the 1.7.2 code audit, N22 (the Mac's
@@ -2496,8 +2548,9 @@ on what a `Button` is.
     between samples and an ingress and return within one day are not seen; a station's
     before/beyond flag uses the detector's slowest-day date; the timeline's Events table sorts
     an ingress at 12:00 of its date; and the span-edge noon fallback.
-- **Total tests:** 4944 in `tests/AstroCast.Tests` and 150 in
-  `tests/AstroCast.UiTests` at SavedCharts, all passing on Windows (4910 and 150 at LabelPairs;
+- **Total tests:** 4947 in `tests/AstroCast.Tests` and 150 in
+  `tests/AstroCast.UiTests` at WindowsScale, all passing on Windows (4944 and 150 at SavedCharts;
+  4910 and 150 at LabelPairs;
   4898 and 150 at DirectionKeys;
   4883 and 149 at Vertex; 4820 and 149 at
   AspectPatterns; 4731 and 149 at
