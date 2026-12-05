@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text.Json;
 
 using Microsoft.Data.Sqlite;
@@ -32,6 +33,20 @@ public sealed class SqliteChartRepository : IChartRepository
         WriteIndented = true,
         PropertyNameCaseInsensitive = true,
     };
+
+    /// <summary>
+    /// The name of the SQL function that says whether a text contains another, ignoring case and accents
+    /// under the current culture. <see cref="RegisterContainsFunction"/> registers it on a connection; the
+    /// name search and the keyword search call it.
+    /// </summary>
+    private const string ContainsFunction = "astrocast_contains";
+
+    /// <summary>
+    /// The name of the SQL function that says whether two chart names are the same name, ignoring the case
+    /// of every letter and not accents. <see cref="RegisterSameNameFunction"/> registers it on a connection;
+    /// the name lookup calls it.
+    /// </summary>
+    private const string SameNameFunction = "astrocast_same_name";
 
     /// <summary>
     /// Initialises a new instance of <see cref="SqliteChartRepository"/>.
@@ -304,15 +319,22 @@ public sealed class SqliteChartRepository : IChartRepository
     }
 
     /// <inheritdoc />
+    /// <remarks>
+    /// The names are compared by <see cref="SameNameFunction"/>, and the row with the lowest Id is returned:
+    /// the unique index on Name compares bytes, so a database may hold two rows whose names differ only in
+    /// case. Until 1.8.0 the comparison was SQLite's <c>NOCASE</c>, which ignores the case of the letters a
+    /// to z alone.
+    /// </remarks>
     public async Task<ChartEntity?> GetByNameAsync(string name, CancellationToken ct = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(name);
 
         await using SqliteConnection connection = new(_connectionString);
         await connection.OpenAsync(ct).ConfigureAwait(false);
+        RegisterSameNameFunction(connection);
 
         await using SqliteCommand command = connection.CreateCommand();
-        command.CommandText = "SELECT * FROM Charts WHERE Name = @Name COLLATE NOCASE";
+        command.CommandText = $"SELECT * FROM Charts WHERE {SameNameFunction}(Name, @Name) ORDER BY Id LIMIT 1";
         command.Parameters.AddWithValue("@Name", name);
 
         await using SqliteDataReader reader = await command.ExecuteReaderAsync(ct).ConfigureAwait(false);
@@ -320,6 +342,11 @@ public sealed class SqliteChartRepository : IChartRepository
     }
 
     /// <inheritdoc />
+    /// <remarks>
+    /// The name is searched by <see cref="ContainsFunction"/>, the text passed as it is. Until 1.8.0 the
+    /// search was SQL <c>LIKE</c>, which ignores the case of the letters a to z alone and reads a
+    /// <c>%</c> or <c>_</c> in the text as a wildcard.
+    /// </remarks>
     public async Task<IReadOnlyList<ChartEntity>> SearchByNameAsync(
         string namePattern, CancellationToken ct = default)
     {
@@ -327,11 +354,12 @@ public sealed class SqliteChartRepository : IChartRepository
 
         await using SqliteConnection connection = new(_connectionString);
         await connection.OpenAsync(ct).ConfigureAwait(false);
+        RegisterContainsFunction(connection);
 
         await using SqliteCommand command = connection.CreateCommand();
         command.CommandText =
-            "SELECT * FROM Charts WHERE Name LIKE @Pattern COLLATE NOCASE ORDER BY Name";
-        command.Parameters.AddWithValue("@Pattern", $"%{namePattern}%");
+            $"SELECT * FROM Charts WHERE {ContainsFunction}(Name, @Pattern) ORDER BY Name";
+        command.Parameters.AddWithValue("@Pattern", namePattern);
 
         return await ReadMultipleAsync(command, ct).ConfigureAwait(false);
     }
@@ -366,6 +394,12 @@ public sealed class SqliteChartRepository : IChartRepository
     }
 
     /// <inheritdoc />
+    /// <remarks>
+    /// The keyword is searched by <see cref="ContainsFunction"/> in each of the six columns it reads, the
+    /// text passed as it is. Until 1.8.0 the search was SQL <c>LIKE</c>, which ignores the case of the
+    /// letters a to z alone and reads a <c>%</c> or <c>_</c> in the text as a wildcard. The event type is
+    /// compared as before.
+    /// </remarks>
     public async Task<IReadOnlyList<ChartEntity>> QueryAsync(
         ChartQueryOptions options, CancellationToken ct = default)
     {
@@ -381,15 +415,16 @@ public sealed class SqliteChartRepository : IChartRepository
 
         if (!string.IsNullOrWhiteSpace(options.KeywordSearch))
         {
-            clauses.Add("""
-                (Name LIKE @Keyword COLLATE NOCASE
-                 OR LocationName LIKE @Keyword COLLATE NOCASE
-                 OR Notes LIKE @Keyword COLLATE NOCASE
-                 OR EventDescription LIKE @Keyword COLLATE NOCASE
-                 OR SourceNotes LIKE @Keyword COLLATE NOCASE
-                 OR Keywords LIKE @Keyword COLLATE NOCASE)
+            RegisterContainsFunction(connection);
+            clauses.Add($"""
+                ({ContainsFunction}(Name, @Keyword)
+                 OR {ContainsFunction}(LocationName, @Keyword)
+                 OR {ContainsFunction}(Notes, @Keyword)
+                 OR {ContainsFunction}(EventDescription, @Keyword)
+                 OR {ContainsFunction}(SourceNotes, @Keyword)
+                 OR {ContainsFunction}(Keywords, @Keyword))
                 """);
-            command.Parameters.AddWithValue("@Keyword", $"%{options.KeywordSearch}%");
+            command.Parameters.AddWithValue("@Keyword", options.KeywordSearch);
         }
 
         if (!string.IsNullOrWhiteSpace(options.EventType))
@@ -434,6 +469,60 @@ public sealed class SqliteChartRepository : IChartRepository
     }
 
     #region Private Helpers
+
+    /// <summary>
+    /// Registers <see cref="ContainsFunction"/> on an open connection, for the commands that connection runs.
+    /// </summary>
+    /// <param name="connection">An open SQLite connection.</param>
+    /// <remarks>
+    /// The function takes a text and the text sought in it, and is true when the first contains the second
+    /// under the comparison of the culture current when the function is registered, by
+    /// <see cref="CompareInfo.IndexOf(string, string, CompareOptions)"/> with
+    /// <see cref="CompareOptions.IgnoreCase"/> and <see cref="CompareOptions.IgnoreNonSpace"/>: the options
+    /// the saved-charts list sorts its names with, so the search finds what the list shows together. A null
+    /// text contains nothing. The text sought is taken as it is: a <c>%</c> or <c>_</c> in it is a character
+    /// like any other (branch SavedCharts, 1.8.0; Steve's ruling 2 of 2026-12-05).
+    /// </remarks>
+    private static void RegisterContainsFunction(SqliteConnection connection)
+    {
+        CompareInfo compareInfo = CultureInfo.CurrentCulture.CompareInfo;
+        connection.CreateFunction<string?, string?, bool>(
+            ContainsFunction,
+            (text, sought) => ContainsIgnoringCaseAndAccents(compareInfo, text, sought));
+    }
+
+    /// <summary>
+    /// Says whether a text contains another, ignoring case and accents under a culture's comparison.
+    /// </summary>
+    /// <param name="compareInfo">The culture's comparison.</param>
+    /// <param name="text">The text searched; null contains nothing.</param>
+    /// <param name="sought">The text sought; null is found nowhere.</param>
+    /// <returns>True when <paramref name="text"/> contains <paramref name="sought"/>.</returns>
+    private static bool ContainsIgnoringCaseAndAccents(CompareInfo compareInfo, string? text, string? sought) =>
+        text is not null
+        && sought is not null
+        && compareInfo.IndexOf(text, sought, CompareOptions.IgnoreCase | CompareOptions.IgnoreNonSpace) >= 0;
+
+    /// <summary>
+    /// Registers <see cref="SameNameFunction"/> on an open connection, for the commands that connection runs.
+    /// </summary>
+    /// <param name="connection">An open SQLite connection.</param>
+    /// <remarks>
+    /// The function takes two names and is true when they are equal under
+    /// <see cref="StringComparison.OrdinalIgnoreCase"/>: the case of every letter is ignored, an accented
+    /// letter's included, and nothing else, so a name without its accent is another name, and the culture
+    /// plays no part. A null name is no chart's name (branch SavedCharts, 1.8.0; Steve's ruling 2 of
+    /// 2026-12-05).
+    /// </remarks>
+    private static void RegisterSameNameFunction(SqliteConnection connection)
+    {
+        connection.CreateFunction<string?, string?, bool>(
+            SameNameFunction,
+            (first, second) =>
+                first is not null
+                && second is not null
+                && string.Equals(first, second, StringComparison.OrdinalIgnoreCase));
+    }
 
     /// <summary>
     /// Add all chart column parameters to a command.

@@ -44,18 +44,30 @@ public interface IChartRepository
     Task<ChartEntity?> GetByIdAsync(long id, CancellationToken ct = default);
 
     /// <summary>
-    /// Retrieve a chart by exact name, or null if not found.
-    /// Case-insensitive comparison.
+    /// Retrieve the chart with the given name, or null if there is none.
     /// </summary>
-    /// <param name="name">The exact chart name to search for.</param>
+    /// <remarks>
+    /// Two names are the same name when they are equal ignoring the case of every letter, an accented
+    /// letter's included, and nothing else (<see cref="StringComparison.OrdinalIgnoreCase"/>): a name
+    /// without its accent is another name, and the culture plays no part. Where several charts have the
+    /// same name, the one with the lowest Id is returned. This is the same-name check of a save and of an
+    /// import.
+    /// </remarks>
+    /// <param name="name">The chart name to look for.</param>
     /// <param name="ct">Cancellation token.</param>
     /// <returns>The chart entity, or null if not found.</returns>
     Task<ChartEntity?> GetByNameAsync(string name, CancellationToken ct = default);
 
     /// <summary>
-    /// Search charts by name (partial match, case-insensitive).
+    /// Search charts by a part of their name.
     /// </summary>
-    /// <param name="namePattern">The partial name to search for.</param>
+    /// <remarks>
+    /// A chart is found when its name contains the text, ignoring case and accents under the current
+    /// culture's comparison (<see cref="System.Globalization.CompareOptions.IgnoreCase"/> with
+    /// <see cref="System.Globalization.CompareOptions.IgnoreNonSpace"/>), as the saved-charts list sorts its
+    /// names. The text is taken as it is: no character in it is a wildcard.
+    /// </remarks>
+    /// <param name="namePattern">The text to look for in the names; a part of a name, not a pattern.</param>
     /// <param name="ct">Cancellation token.</param>
     /// <returns>Matching charts, ordered by name.</returns>
     Task<IReadOnlyList<ChartEntity>> SearchByNameAsync(string namePattern, CancellationToken ct = default);
@@ -108,6 +120,14 @@ public interface IChartRepository
     /// All filter fields in <paramref name="options"/> are optional — null or empty
     /// values are ignored, resulting in no filter for that field.
     /// </summary>
+    /// <remarks>
+    /// The keyword (<see cref="ChartQueryOptions.KeywordSearch"/>) finds a chart when its name, location,
+    /// notes, event description, source notes or keywords contain the text, ignoring case and accents under
+    /// the current culture's comparison (<see cref="System.Globalization.CompareOptions.IgnoreCase"/> with
+    /// <see cref="System.Globalization.CompareOptions.IgnoreNonSpace"/>), as the saved-charts list sorts its
+    /// names. The text is taken as it is: no character in it is a wildcard. The event type is compared
+    /// whole, ignoring the case of the letters a to z.
+    /// </remarks>
     /// <param name="options">Filter and sort options.</param>
     /// <param name="ct">Cancellation token.</param>
     /// <returns>Charts matching the query criteria, in the requested sort order.</returns>
