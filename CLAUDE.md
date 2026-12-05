@@ -1175,9 +1175,17 @@ The root holds two solution files, so a bare `dotnet build` stops with MSB1011: 
   right ascension is the t days, read as years, at which the Sun's right ascension has advanced by the
   arc from the birth, the Sun forward for converse too, bisected on [0, AgeLimitYears + 20] days
   (`Bisection.Solve`, extracted from `SolarArcHitFinder`, which calls it with no change), none beyond
-  it (J2000 NYC: 25° is 23.1572 years). The bracket is read as days, so a birth within it of the
-  span's end would read the Sun past the files: `Calculate` refuses such a birth under the solar-arc
-  key at its entry, before the speculum reads anything, with an `ArgumentException` carrying no
+  it (J2000 NYC: 25° is 23.1572 years). A fourth key (branch DirectionKeys, 1.8.0; Steve's ruling 1 of
+  2026-12-05, a fourth key only), `SolarArcRightAscensionSiderealDays`, "True solar arc in right ascension
+  (sidereal days)", reads one sidereal day after the birth for a year of life: its years are the solar-arc
+  key's divided by k = 86164.0905 / 86400 = 0.99726956597, the mean sidereal day in solar days
+  (`PrimaryDirectionService.SiderealDayInSolarDays`; the forum's 0.997269676 is the day rounded to
+  23h56m04.1s), so a date falls a day later for each year of life (J2000 NYC: 25° is 23.157228 years under
+  the solar-arc key and 23.220630 under this one). The default stays Naibod, the three earlier keys are
+  unchanged, and no golden uses the fourth. The bracket is read as days, so a birth within it of the
+  span's end would read the Sun past the files: `Calculate` refuses such a birth under either solar-arc
+  key (the sidereal-day key takes the same guard, bracket, message and date) at its entry, before the
+  speculum reads anything, with an `ArgumentException` carrying no
   parameter name (the Directions catch prints the message as it is), "The solar-arc key reads the
   Sun's right ascension to {bracket} days after the birth, past the end of the ephemeris files
   (2399-12-31 23:51:20 UT); for a birth after {date} use the Naibod or Ptolemy key.", the date the
@@ -1210,7 +1218,16 @@ The root holds two solution files, so a bare `dotnet build` stops with MSB1011: 
   direct Midheaven arcs under 30° within 0.003°, its RAMC 0.0015° on for UT1.
   `PrimaryDirectionTierBTests` (7), `SpeculumTests` (6), `PrimaryDirectionKeyTests` (4),
   `PrimaryDirectionServiceTests` (10), `EphemerisServiceTests.CalculateFixedStarPosition_Regulus_CarriesItsLatitude`,
-  `BisectionTests` (1) and `DisplayNameTests` (3) hold it. The export is branch PrimaryExport's (below); the
+  `BisectionTests` (1) and `DisplayNameTests` (3) hold it. The fourth key is held by
+  `PrimaryDirectionKeyTests.SolarArcInSiderealDays_IsTheSolarDayKeysYearsOverTheMeanSiderealDay` (the two
+  figures for 25°, within 1e-6), `PrimaryDirectionServiceTests`
+  (`Calculate_SiderealDayKey_HoldsTheSolarDayKeysHitsWithTheirYearsOverTheSiderealDay` and
+  `Calculate_SiderealDayKey_BirthWithinTheBracketOfTheSpanEnd_IsRefusedWithTheSolarDayKeysMessage`), a fourth
+  case each of `DisplayNameTests.PrimaryDirectionKey_DisplayName_NamesTheKeyAndItsRate` and
+  `PrimaryDirectionSectionFormatterTests.Key_PrintsTheKeysDisplayName`, and the UI
+  `DirectionsPanelTests.KeyBox_OffersTheSiderealDayKeyByItsName`: 5 names in `AstroCast.Tests` and 1 in
+  `AstroCast.UiTests`; `DirectionsViewModelTests.AvailableKeys_AreTheFourInTheEnumsOrder` replaced
+  `AvailableKeys_AreTheThreeInOrder`. The export is branch PrimaryExport's (below); the
   panel is PrimaryPanel's.
   *The turning row and the missing figure* (branch DirectionNotes, 1.7.2; finding A5 of the 1.7.2 code audit,
   Steve's rulings: the values stay, the row is marked): three members on `PrimaryDirectionHit` say how a hit's
@@ -1222,14 +1239,42 @@ The root holds two solution files, so a bare `dotnet build` stops with MSB1011: 
   rate. The service marks it from dates it already holds, with no new ephemeris work
   (`PrimaryDirectionService.IsBetween`): the hit has its Months/min and its own date does not lie between the
   dates a minute either side of the birth, or it has its Range and its own date does not lie between the dates
-  at the window's two ends, both ends included. The test sees a turn only where it puts the row's own date
-  outside the two dates compared: person A's converse Moon to Saturn's dexter square (1984-12-15), whose date
-  turns about five minutes before her recorded time, is not turning at windows of 4 and 6 minutes and is at 8
-  and more, and her chart cast at 09:24:50 turns within the minute with no window set. A fuller test, whether
-  the governing point is on the same side of the horizon at the window's two ends, which the service could
-  make from what it already holds, is for 1.8.0 (Steve's ruling of 2026-11-28): at a window of 10 minutes the
-  three invented charts have one marked row and eight unmarked rows whose governing point crosses the horizon
-  inside the window. *The missing figure*
+  at the window's two ends, both ends included. That test of the dates sees a turn only where it puts the
+  row's own date outside the two dates compared: person A's converse Moon to Saturn's dexter square
+  (1984-12-15), whose date turns about five minutes before her recorded time, has its date outside its Range
+  at windows of 8 minutes and more and inside it at 4 and 6, and her chart cast at 09:24:50 turns within the
+  minute with no window set. *The turn at a horizon crossing* (branch DirectionKeys, 1.8.0; Steve's rulings 2
+  and 3 of 2026-12-05, in place of the fuller test 1.7.2 left for 1.8.0): beside the test of the dates, a row
+  is turning when its governing point is on opposite sides of the horizon at the two ends of a pair and the
+  direction's date at the instant the point crosses lies outside the dates at the pair's two ends. The pairs
+  are the date test's two, each tested only where its figure exists: a minute either side of the birth where
+  the row has its Months/min, the window's two ends where it has its Range. Each direction keeps the side its
+  governing point is on (the private `Direction.GoverningIsUpper`, the speculum's `IsUpper`; null for a direct
+  direction to an angle, which has none); `TurnsAtHorizonCrossing` returns false unless the two sides are known
+  and differ, then bisects the crossing between the pair's two instants to within a second
+  (`CrossingToleranceDays`), rebuilding the speculum at each step as the sensitivity does, and compares the
+  direction's date at the crossing with the pair's two by `IsBetween`; a direction with no arc at the
+  crossing, or beyond the age limit there, is not marked by it. `Calculate` ORs the answer into `IsTurning`,
+  and no date, age, arc, Months/min, Range or reason moves. The crossing alone is not a turn, which is why the
+  plain horizon test of 1.7.2's note was not built (the Part A finding): with an angle or the Part of Fortune
+  as significator the date keeps its direction and only changes its rate at the crossing, and such a row is
+  not marked. Part A counted eight rows of J2000 NYC and person A whose governing point crosses within 10
+  minutes, and two of them turn: J2000 NYC's converse Sun conjunct Mercury (2007-10-23; Mercury crosses about
+  5.5 minutes before the birth: the age 7.7982 at −10 minutes, 7.7805 at the crossing, 7.8095 at the birth and
+  7.8622 at +10), marked from a window of 6 minutes though its own date lies inside its Range, which the test
+  of the dates cannot see; and person A's Moon to Saturn's dexter square, marked from 6 minutes where the test
+  of the dates marks it from 8. Daniel Whitfield's chart has two at 10 minutes and none at 8, both converse to
+  Venus's dexter square, which crosses about 9.25 minutes before his birth: the Moon's (1971-02-08) and the
+  Sun's (2049-06-27). Turning rows at windows of 0, 4, 6, 8 and 10 minutes: J2000 NYC 0, 0, 1, 1, 1; person A
+  0, 0, 1, 1, 1 (0, 0, 0, 1, 1 under the test of the dates alone); Daniel Whitfield 0, 0, 0, 0, 2. No row of
+  the three is marked at 4 minutes or with no window, so no golden moved. A scan made apart from the service's
+  test (each chart cast again at every quarter minute from 10 before the birth to 10 after, each row's date
+  followed) finds the same rows turning at every window, and one more that no crossing causes: J2000 NYC's
+  converse Moon conjunct Alphard (2080-02-17), whose date at a window of 10 minutes is latest 9.25 minutes
+  after the birth, 0.0017 day past its Range's end; it is not marked. Not marked either: a row that crosses
+  but has no Range at the window (J2000 NYC's converse Ascendant conjunct Mercury, 2001-06-04, at 10 minutes),
+  each pair being tested only where its figure exists. `Calculate` for J2000 NYC at a window of 10 minutes
+  took a median 6.2 ms before and 15.2 ms after, each crossing row bisecting on its own. *The missing figure*
   (`NoRangeReasons`, `NoMonthsPerMinuteReasons`, the flags enum `PrimaryDirectionGapReasons`): where the Range
   is null although a window is set, or the Months/min is null, the reason is recorded from what the service
   holds at that point. `SectChange`: the hit is to the Part of Fortune and the sect at one of the two instants
@@ -1239,11 +1284,24 @@ The root holds two solution files, so a bare `dotnet build` stops with MSB1011: 
   instant's arc, the difference taken the short way round, is below zero (the arc has passed 0° and stands
   near 360°); else `BeyondAgeLimit`, the key and the age limit having dropped it. Each moved instant keeps the
   arcs of the directions it did not keep (`ShiftedHits.NotKept`), the arcs `HitsAt`'s own loop computes; only
-  arcs are compared, so nothing says how an arc becomes a date (kept in view for 1.8.0's sidereal-day option).
+  arcs are compared, so nothing says how an arc becomes a date (which is why 1.8.0's sidereal-day key changed
+  nothing here).
   Counted on the three invented charts (J2000 NYC 572 rows, Eleanor Hartwell 538, Daniel Whitfield 578) at
-  windows of 0, 4 and 10 minutes: turning rows 0, 0, 0; 0, 0, 1; 0, 0, 0; rows without a Range 7 and 15; 6
+  windows of 0, 4 and 10 minutes: turning rows 0, 0, 0; 0, 0, 1; 0, 0, 0 under 1.7.2's test of the dates (0,
+  0, 1; 0, 0, 1; 0, 0, 2 since branch DirectionKeys); rows without a Range 7 and 15; 6
   and 15; 12 and 33; rows without Months/min 0, 1 and 6 at every window. `PrimaryDirectionServiceTests`
   (the `IsTurning_*`, `NoRangeReasons_*`, `NoMonthsPerMinuteReasons_*` and `SectFlip_IsTheReason*` tests) hold it.
+  The turn at a crossing is held by nine names added in branch DirectionKeys:
+  `IsTurning_J2000ConverseSunToMercury_TurnsWhereMercuryCrossesTheHorizon` (4 cases: windows of 0, 4, 6 and
+  10), `IsTurning_J2000_NoRowWithoutAWindowOrAtFourMinutes` (2),
+  `IsTurning_J2000AtTenMinutes_ACrossingThatOnlyChangesTheRateIsNotATurn`,
+  `IsTurning_HartwellAtTenMinutes_TheMoonTurnsAndTheFortuneDoesNot` and
+  `PrimaryDirectionNotesTests.Report_MarksARowThatTurnsInsideItsOwnRange`. Two tests changed with it:
+  `IsTurning_HartwellMoonToSaturnsSquare_FollowsTheWindow` takes a third argument, whether the date is outside
+  its Range (at 6 minutes the row turns with its date inside), and
+  `IsTurning_OnTheInventedCharts_EveryRowTheDateTestMarksIsStillMarked` replaced
+  `IsTurning_OnTheInventedCharts_IsTheDateOutsideItsRange`: every row the test of the dates marks is still
+  marked, at windows of 0, 4, 6, 8 and 10 minutes.
 - **Primary directions export** (`PrimaryDirectionMarkdownFormatter`, `PrimaryDirectionSectionFormatter`
   (internal), `PositionFormatter.FormatArc`, branch PrimaryExport, 1.5.0; Steve's choices of 2026-10-18):
   Markdown only, as the transit family is. *The section*, one writer for both outputs: `## Primary
@@ -1285,8 +1343,11 @@ The root holds two solution files, so a bare `dotnet build` stops with MSB1011: 
   dash and a double dagger (U+2021), `— ‡`, in the Range cell and, for the same causes, in the Months/min
   cell; a figure missing with no reason recorded prints the em dash alone. *Footnotes*, each after a blank
   line and only when a printed row carries its mark, the dagger's first: `† This direction's date turns
-  within the birth-time window. Its Range does not bound its date and its Months/min is not a rate, so the
-  row cannot be used to correct the birth time.`, and when no uncertainty is set, where the table has no
+  within the birth-time window. Its Range does not bound its dates within the window and its Months/min is
+  not a rate, so the row cannot be used to correct the birth time.` ("its dates within the window" since
+  branch DirectionKeys, 1.8.0, Steve's ruling 3 of 2026-12-05: a row marked at a horizon crossing may have its
+  own date inside its Range; until then "does not bound its date"), and when no uncertainty is set,
+  unchanged, where the table has no
   Range, `† This direction's date turns within a minute of the recorded birth time. Its Months/min is not a
   rate, so the row cannot be used to correct the birth time.` (neither names a cause, Steve's rulings of
   2026-11-28: the point that crosses the horizon is the promissor of a converse direction and the
@@ -2343,7 +2404,11 @@ on what a `Button` is.
   section in the chart Markdown, `aspectPatterns` in the chart JSON and a table in the chart PDF (see *Aspect
   patterns* above); made on Maple, landed on `2a5a224` and pushed on 2026-12-05. Branch Vertex (2026-12-05) is
   its third: the Vertex printed under the four angles of every chart export, with its house and its contacts,
-  and a Vertex section in the synastry export (see *The Vertex* above); made on Maple, not yet landed.
+  and a Vertex section in the synastry export (see *The Vertex* above); made on Maple, landed on `2d4581d` and
+  pushed on 2026-12-05. Branch DirectionKeys (2026-12-05) is its fourth: a fourth primary-direction key, the
+  true solar arc in right ascension in sidereal days, and a primary direction that turns at a horizon crossing
+  marked as turning, with the footnote's new clause (see *Primary directions* and *Primary directions export*
+  above); made on Maple, not yet landed.
 - **Noted for 1.8.0, not in 1.7.2:** the true solar arc key read in sidereal days (asked for on the forum,
   2026-11-25; Steve: a feature, so 1.8.0); the Vertex, listed in the natal export's angles and points and in
   the synastry export, never a timing target (Steve, 2026-11-27); from the 1.7.2 code audit, N22 (the Mac's
@@ -2415,8 +2480,9 @@ on what a `Button` is.
     between samples and an ingress and return within one day are not seen; a station's
     before/beyond flag uses the detector's slowest-day date; the timeline's Events table sorts
     an ingress at 12:00 of its date; and the span-edge noon fallback.
-- **Total tests:** 4883 in `tests/AstroCast.Tests` and 149 in
-  `tests/AstroCast.UiTests` at Vertex, all passing on Windows (4820 and 149 at AspectPatterns; 4731 and 149 at
+- **Total tests:** 4897 in `tests/AstroCast.Tests` and 150 in
+  `tests/AstroCast.UiTests` at DirectionKeys, all passing on Windows (4883 and 149 at Vertex; 4820 and 149 at
+  AspectPatterns; 4731 and 149 at
   Terms; 4626 and 149 at
   Docs172, as at Library172 and
   EphePath; 4612 and 149 at WindowsFit, 4604 and 146 at
@@ -3180,8 +3246,11 @@ engine's argument): a tenth panel with the settings, the whole-life list and its
   "Primary directions key", "Add Mercury to Pluto as significators", "Primary directions age limit",
   "Birth-time uncertainty", "Calculate Directions", "Cancel Directions", "Export Directions MD", "Primary
   directions result", "Primary directions list".
-- **`DirectionsViewModel`** (`ChildViewModelBase`): `AvailableKeys` (Naibod, Ptolemy,
-  SolarArcRightAscension); `Key` (Naibod), `PlanetsAsSignificators` (false), `AgeLimitYears` (100),
+- **`DirectionsViewModel`** (`ChildViewModelBase`): `AvailableKeys` (four, in the enum's order: Naibod,
+  Ptolemy, SolarArcRightAscension and, since branch DirectionKeys, 1.8.0,
+  SolarArcRightAscensionSiderealDays, which the Key box shows as "True solar arc in right ascension (sidereal
+  days)" with no change to either head's markup); `Key` (Naibod), `PlanetsAsSignificators` (false),
+  `AgeLimitYears` (100),
   `BirthTimeUncertaintyMinutes` (0), each notifying on a change and requesting one refresh, the two numbers
   raising `HasValidSettings` (the age within 1 to 120, the uncertainty within 0 to 120; a value outside is
   held, so the box shows what was typed); `Settings`, a new `PrimaryDirectionSettings`, which throws as its
