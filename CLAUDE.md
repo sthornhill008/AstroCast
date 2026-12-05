@@ -360,6 +360,68 @@ The root holds two solution files, so a bare `dotnet build` stops with MSB1011: 
 - **Mercury's sect** (D8, `SectService`): by longitude, a morning star (behind the Sun in
   zodiacal order, the forward arc from the Sun more than 180°) is diurnal and an evening star
   nocturnal; a forward arc of exactly 0° is nocturnal.
+- **Essential dignities and terms** (`DignityService`, `DignityInfo`, the four formatters below; branch Terms,
+  1.8.0; Steve's rulings 1a, 2a, 3a and 4a of 2026-12-05): a planet's dignity is the first that applies, in
+  this order, of Domicile +5, Exalted +4, Triplicity +3, Term +2, Face +1, Detriment −5 and Fall −4, else
+  Peregrine 0 (`DignityInfo.Score` and `Label`). A positive dignity so comes before a negative one: Mercury
+  at 17° Pisces, in his detriment and fall and in his own term, is Term +2, and the JSON still flags
+  `isInDetriment` and `isInFall`. It is the app's own scheme, not Lilly's point system, which adds every
+  dignity and debility and scores a peregrine planet −5. Only the Sun to Saturn take a dignity: the outer
+  planets, Chiron and the node are always Peregrine 0.
+  - *Triplicity:* Dorothean, the ruler of the chart's sect, day then night: Fire the Sun and Jupiter, Earth
+    Venus and the Moon, Air Saturn and Mercury, Water Venus and Mars; the participating ruler is not scored.
+  - *Face:* the Chaldean decans, 10° each, from Mars for the first of Aries and on in the order Mars, Sun,
+    Venus, Mercury, Moon, Saturn, Jupiter.
+  - *Term:* the Egyptian terms (bounds), 60 in all, five to a sign, each ruled by one of Mercury, Venus, Mars,
+    Jupiter and Saturn; the Sun and the Moon rule none (`DignityService.EgyptianTerms`, read by
+    `IDignityService.GetTermRuler(longitude)`, the longitude normalised as `GetDecanRuler` normalises it).
+    The numbers are those of the table of the Egyptian terms in Ptolemy's *Tetrabiblos*, as J. M. Ashmand's
+    translation (1822) and F. E. Robbins's (1940) give it; the two agree in all 60. They are not the terms
+    Ptolemy proposed in their place, which Lilly used. A term holds the degree it starts at and not the
+    degree it ends at: 6°00′00″ Aries is Venus's. The table's checks: each sign's five rulers are the five
+    planets once each, its last term ends at 30°, and over the zodiac the planets hold Saturn 57, Jupiter 79,
+    Mars 66, Venus 82 and Mercury 76 degrees, 360 in all. By sign, each term's ruler and the degree it ends
+    at: Aries Jupiter 6, Venus 12, Mercury 20, Mars 25, Saturn 30; Taurus Venus 8, Mercury 14, Jupiter 22,
+    Saturn 27, Mars 30; Gemini Mercury 6, Jupiter 12, Venus 17, Mars 24, Saturn 30; Cancer Mars 7, Venus 13,
+    Mercury 19, Jupiter 26, Saturn 30; Leo Jupiter 6, Venus 11, Saturn 18, Mercury 24, Mars 30; Virgo Mercury
+    7, Venus 17, Jupiter 21, Mars 28, Saturn 30; Libra Saturn 6, Mercury 14, Jupiter 21, Venus 28, Mars 30;
+    Scorpio Mars 7, Venus 11, Mercury 19, Jupiter 24, Saturn 30; Sagittarius Jupiter 12, Venus 17, Mercury 21,
+    Saturn 26, Mars 30; Capricorn Mercury 7, Jupiter 14, Venus 22, Saturn 26, Mars 30; Aquarius Mercury 7,
+    Venus 13, Jupiter 20, Mars 25, Saturn 30; Pisces Venus 12, Jupiter 16, Mercury 19, Mars 28, Saturn 30.
+  - *What is set:* `GetDignityExtended`, which every cast chart, the composite and the Davison chart go
+    through (`GetDignitiesExtended`), names `TermRuler` for every body, as the dispositor is named for every
+    body, and sets `IsInOwnTerm` for a classical planet whose term it is. `GetDignity`, from the sign alone,
+    sets neither, as it sets no triplicity and no face.
+  - *Peregrine:* none of the seven: not domicile, exalted, the triplicity ruler, in its own term or in its
+    own face, and not in detriment or fall (`IsPeregrine`).
+  - *The exports* (ruling 2): a sixth column, `Term`, after `Dispositor`, naming the ruler of the term each
+    row's degree falls in, for every row, in the chart Markdown's Essential Dignities table
+    (`ChartMarkdownFormatter`), the electional export's natal dignity table (`ElectionalMarkdownFormatter`)
+    and the chart PDF's dignity table (`ChartPdfFormatter.ComposeDignityTable`); a dignity that carries no
+    term prints `-`. The chart JSON's `dignities` elements carry `termRuler` and `isInOwnTerm` directly after
+    `isInOwnDecan` (`ChartJsonFormatter`). The transit report's Transit Dignities table, computed from the
+    sign alone, is unchanged: five columns, no triplicity, term or face. Every line that prints a dignity's
+    label and score follows: a chart ruler in its own term reads `Term (+2) — moderately strong`, and a
+    profection's lord `Term (+2)` with the "A moderately dignified lord" sentence.
+  - *The electional score* (ruling 3): `ElectionalScorer` reads `DignityInfo.Score`
+    (`GetEssentialDignityScore`) and has no code of its own for the term. An angular Mars or Saturn in
+    detriment or fall but in its own term (Mars 27° to 30° Taurus, 28° to 30° Libra, 0° to 7° Cancer; Saturn
+    26° to 30° Cancer, 11° to 18° Leo, 25° to 30° Aries) so takes no debility penalty (10 points, 6 beyond 3°
+    of orb), as one in its own face already took none; +2 does not reach the +3 that halves the penalty. No
+    electional golden's candidates or scores moved.
+  - Until 1.8.0 the terms were not scored and nothing printed them: a planet in its own term read Peregrine
+    0, or by its face, detriment or fall. J2000 NYC's Mercury, 01°53′21″ Capricorn, reads
+    `| Mercury | Capricorn | Term | +2 | Saturn | Mercury |` where it read Peregrine 0. 34 of the 44 goldens
+    moved: 39 dignity tables gained the column, 34 Markdown rows and 2 JSON elements became Term +2 (27 from
+    Peregrine, 4 from Face, 5 from Detriment) and 4 Ruler Dignity lines `Term (+2)`, every changed line
+    classed and every Term cell held to the table from its chart's own positions (492 of 492).
+  - *Tests,* 105 names: `DignityServiceTests` (97: the 60 terms at their first degree and their last second;
+    each sign's five rulers and the totals; the normalisation, 3; `TermRuler` for all twelve bodies;
+    `IsInOwnTerm` on each planet's own degrees only, 12; the precedence, 7, and the dignities its cases are
+    ranked against; the sign-only path), `ElectionalScorerTests` (2: Mars angular at 28° Taurus in his own
+    term, 70 against 60 within 3° and 82 against 76 beyond), `ChartMarkdownFormatterTests` (2: J2000 NYC's
+    whole table; the hyphen), `ChartJsonFormatterTests` (1), `ChartPdfFormatterTests` (1, read with PdfPig),
+    `ElectionalMarkdownFormatterTests` (1) and `ProfectionAnalyzerTests` (1).
 - **Bodies:** Sun, Moon, Mercury, Venus, Mars, Jupiter, Saturn, Uranus, Neptune, Pluto, True Node, Chiron
 - **Angles:** Ascendant, Midheaven (MC), Descendant, IC, house cusps 1–12
 - **Minor points (asteroids and Lilith)** (`CelestialBodyId`, `EphemerisService`, `ChartInput`, `ChartResult`,
@@ -2127,6 +2189,11 @@ on what a `Button` is.
   ReturnAges `655bff5`, ExportText `a328c28`, DirectionNotes `469f6ef`, WindowsFit `ff85374`, EphePath
   `fa67061`, Library172 `64ce2ba`, Docs172 `c7840df`, SiteWords `609e957`, PromptFix172 `21db04c`,
   PromptFix172b `419a864`, Guides172 `38ad0e6`, GuideLinks172 `ccaa975`.
+  1.8.0 is open: `<Version>` 1.8.0 in all eight projects since branch Terms's bump commit (`d3eb8b5`); a
+  minor, the release that adds new astrology (the Egyptian terms, aspect patterns, the Vertex, the
+  sidereal-day key). Branch Terms (2026-12-05) is its first: the Egyptian terms as an essential dignity, Term
+  +2, with a Term column in the dignity tables (see *Essential dignities and terms* above); made on Maple,
+  not yet landed.
 - **Noted for 1.8.0, not in 1.7.2:** the true solar arc key read in sidereal days (asked for on the forum,
   2026-11-25; Steve: a feature, so 1.8.0); the Vertex, listed in the natal export's angles and points and in
   the synastry export, never a timing target (Steve, 2026-11-27); from the 1.7.2 code audit, N22 (the Mac's
@@ -2198,8 +2265,9 @@ on what a `Button` is.
     between samples and an ingress and return within one day are not seen; a station's
     before/beyond flag uses the detector's slowest-day date; the timeline's Events table sorts
     an ingress at 12:00 of its date; and the span-edge noon fallback.
-- **Total tests:** 4626 in `tests/AstroCast.Tests` and 149 in
-  `tests/AstroCast.UiTests` at Docs172, as at Library172 and EphePath, all passing on Windows (4612 and 149 at WindowsFit, 4604 and 146 at
+- **Total tests:** 4731 in `tests/AstroCast.Tests` and 149 in
+  `tests/AstroCast.UiTests` at Terms, all passing on Windows (4626 and 149 at Docs172, as at Library172 and
+  EphePath; 4612 and 149 at WindowsFit, 4604 and 146 at
   DirectionNotes, 4563 and
   146 at ExportText, 4504 and 146 at ReturnAges, 4476 and
   146 at StaleResults and 4411 and 145 at InputChecks, on Windows too; 4297 and 145 at SvgExclude,
