@@ -52,6 +52,25 @@ public sealed class PrimaryDirectionKeyTests(EphemerisFixture fixture)
         years.Should().BeApproximately(23.1572, 1e-4);
     }
 
+    /// <summary>
+    /// The true solar arc in right ascension read in sidereal days (branch DirectionKeys, 1.8.0): the solar-day key's
+    /// years divided by the mean sidereal day in solar days, 86164.0905 / 86400. From J2000 NYC 25 degrees is
+    /// 23.157228 years under the solar-day key and 23.220630 under this one (Part A, partA-keys.log); the forum's
+    /// rounded constant, 0.997269676, would give 23.220628.
+    /// </summary>
+    [Fact]
+    public void SolarArcInSiderealDays_IsTheSolarDayKeysYearsOverTheMeanSiderealDay()
+    {
+        double? solarDays = Service().YearsFor(25.0, PrimaryDirectionKey.SolarArcRightAscension, J2000, 100);
+        double? siderealDays = Service().YearsFor(25.0, PrimaryDirectionKey.SolarArcRightAscensionSiderealDays, J2000, 100);
+
+        solarDays.Should().NotBeNull();
+        solarDays.Should().BeApproximately(23.157228, 1e-6);
+        siderealDays.Should().NotBeNull();
+        siderealDays.Should().BeApproximately(23.220630, 1e-6);
+        siderealDays.Should().BeApproximately(solarDays!.Value / (86164.0905 / 86400.0), 1e-12);
+    }
+
     /// <summary>The date of a direction is the birth instant plus its years at 365.2422 days a year: 16.2330 years from J2000 is 2016-03-26 UT.</summary>
     [Fact]
     public void JulianDayAt_IsTheBirthPlusTheYears()

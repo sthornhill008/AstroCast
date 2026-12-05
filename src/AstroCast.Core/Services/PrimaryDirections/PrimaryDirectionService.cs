@@ -57,6 +57,14 @@ public sealed class PrimaryDirectionService : IPrimaryDirectionService
     /// <summary>Naibod's key: the Sun's mean motion, in degrees of arc a year.</summary>
     internal const double NaibodDegreesPerYear = 360.0 / DaysPerYear;
 
+    /// <summary>
+    /// The mean sidereal day in solar days, 86164.0905 / 86400 = 0.99726956597: the divisor of the sidereal-day key
+    /// (<see cref="PrimaryDirectionKey.SolarArcRightAscensionSiderealDays"/>; branch DirectionKeys, 1.8.0), which
+    /// reads the solar-arc key's days as sidereal days, one for a year of life. The forum's 0.997269676 is the same
+    /// day rounded to 23h56m04.1s; it would move a date by about a minute in 23 years.
+    /// </summary>
+    internal const double SiderealDayInSolarDays = 86164.0905 / 86400.0;
+
     /// <summary>The days in a month of 365.2422 / 12 days, the unit of <see cref="PrimaryDirectionHit.MonthsPerMinute"/>.</summary>
     private const double DaysPerMonth = DaysPerYear / 12.0;
 
@@ -111,8 +119,10 @@ public sealed class PrimaryDirectionService : IPrimaryDirectionService
         ArgumentNullException.ThrowIfNull(settings);
 
         // The solar-arc key reads the Sun to the end of its bracket; a birth whose bracket passes the span's end
-        // is refused here, before the speculum reads anything (1.6.1, item F, branch TiesAndGuards).
-        if (settings.Key == PrimaryDirectionKey.SolarArcRightAscension
+        // is refused here, before the speculum reads anything (1.6.1, item F, branch TiesAndGuards). The
+        // sidereal-day key reads the Sun through the same bracket, so it is refused with it (branch
+        // DirectionKeys, 1.8.0).
+        if (settings.Key is PrimaryDirectionKey.SolarArcRightAscension or PrimaryDirectionKey.SolarArcRightAscensionSiderealDays
             && natalChart.JulianDay + SolarArcBracketDays(settings.AgeLimitYears) > EphemerisSpan.LastJulianDay)
         {
             throw new ArgumentException(SolarArcKeyBeyondSpanMessage(settings.AgeLimitYears));
@@ -341,13 +351,14 @@ public sealed class PrimaryDirectionService : IPrimaryDirectionService
     /// <summary>
     /// The years an arc stands for under a key: the arc over 360 / 365.2422 for Naibod, the arc itself for Ptolemy,
     /// and for the solar arc in right ascension the days after the birth at which the Sun's right ascension has
-    /// advanced by the arc, read as years.
+    /// advanced by the arc, read as years; for the same arc in sidereal days, those days divided by
+    /// <see cref="SiderealDayInSolarDays"/> (branch DirectionKeys, 1.8.0).
     /// </summary>
     /// <param name="arc">The arc, in degrees.</param>
     /// <param name="key">The key.</param>
-    /// <param name="birthJulianDayUt">The birth instant, as a Julian Day (UT): the solar-arc key reads the Sun from it.</param>
-    /// <param name="ageLimitYears">The age limit, which bounds the solar-arc key's bracket at the limit plus 20 days.</param>
-    /// <returns>The years, or null when the solar-arc key finds no solution within its bracket.</returns>
+    /// <param name="birthJulianDayUt">The birth instant, as a Julian Day (UT): the two solar-arc keys read the Sun from it.</param>
+    /// <param name="ageLimitYears">The age limit, which bounds the two solar-arc keys' bracket at the limit plus 20 days.</param>
+    /// <returns>The years, or null when a solar-arc key finds no solution within its bracket.</returns>
     internal double? YearsFor(double arc, PrimaryDirectionKey key, double birthJulianDayUt, int ageLimitYears) =>
         YearsFor(arc, key, new SolarArcInverter(_ephemeris, birthJulianDayUt, ageLimitYears));
 
@@ -381,12 +392,17 @@ public sealed class PrimaryDirectionService : IPrimaryDirectionService
             $"The solar-arc key reads the Sun's right ascension to {bracket:0} days after the birth, past the end of the ephemeris files ({SpanEndText}); for a birth after {CalendarDateFormatter.Date(lastBirth)} use the Naibod or Ptolemy key.");
     }
 
-    /// <summary>The years for an arc under a key, the solar-arc key through an inverter built for the birth instant.</summary>
+    /// <summary>
+    /// The years for an arc under a key, the two solar-arc keys through an inverter built for the birth instant: the
+    /// inverter's days as they are for the solar-day key, and divided by <see cref="SiderealDayInSolarDays"/> for the
+    /// sidereal-day key (branch DirectionKeys, 1.8.0).
+    /// </summary>
     private static double? YearsFor(double arc, PrimaryDirectionKey key, SolarArcInverter inverter) => key switch
     {
         PrimaryDirectionKey.Naibod => arc / NaibodDegreesPerYear,
         PrimaryDirectionKey.Ptolemy => arc,
         PrimaryDirectionKey.SolarArcRightAscension => inverter.YearsFor(arc),
+        PrimaryDirectionKey.SolarArcRightAscensionSiderealDays => inverter.YearsFor(arc) / SiderealDayInSolarDays,
         _ => throw new ArgumentOutOfRangeException(nameof(key), key, "Unknown primary direction key."),
     };
 

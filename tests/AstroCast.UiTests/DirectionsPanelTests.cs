@@ -274,6 +274,27 @@ public sealed class DirectionsPanelTests
         Assert.DoesNotContain("SolarArcRightAscension", texts);
     }
 
+    /// <summary>
+    /// The key box offers the sidereal-day key (branch DirectionKeys, 1.8.0): it is among the box's items, and
+    /// selected it shows by its display name, never the enum's.
+    /// </summary>
+    [AvaloniaFact]
+    public void KeyBox_OffersTheSiderealDayKeyByItsName()
+    {
+        (MainViewModel vm, MainWindow window, StackPanel panel) = ShowDirectionsPanel();
+        ComboBox key = Named<ComboBox>(panel, "Primary directions key");
+
+        Assert.Contains(PrimaryDirectionKey.SolarArcRightAscensionSiderealDays, key.Items.OfType<PrimaryDirectionKey>());
+
+        vm.Directions.Key = PrimaryDirectionKey.SolarArcRightAscensionSiderealDays;
+        Lay(window);
+
+        Assert.Equal(PrimaryDirectionKey.SolarArcRightAscensionSiderealDays, key.SelectedItem);
+        List<string> texts = key.GetVisualDescendants().OfType<TextBlock>().Select(t => t.Text ?? string.Empty).ToList();
+        Assert.Contains("True solar arc in right ascension (sidereal days)", texts);
+        Assert.DoesNotContain("SolarArcRightAscensionSiderealDays", texts);
+    }
+
     /// <summary>With a result the list shows, read-only, unwrapped, in the crossing report's font, holding the list text.</summary>
     [AvaloniaFact]
     public void List_WithAResult_IsReadOnlyAndShowsTheListText()

@@ -211,6 +211,32 @@ public sealed class PrimaryDirectionServiceTests(EphemerisFixture fixture)
         recorder.JulianDaysAsked.Should().BeEmpty("the guard runs before the speculum reads the ephemeris");
     }
 
+    /// <summary>
+    /// The guard covers the sidereal-day key too (branch DirectionKeys, 1.8.0): it reads the Sun through the same
+    /// bracket, so a birth within the bracket of the span's end is refused before anything is read, with the
+    /// solar-day key's message, word for word.
+    /// </summary>
+    [Fact]
+    public void Calculate_SiderealDayKey_BirthWithinTheBracketOfTheSpanEnd_IsRefusedWithTheSolarDayKeysMessage()
+    {
+        double birth = EphemerisSpan.LastJulianDay - 100.0;
+        RecordingEphemerisService recorder = new(birth);
+        PrimaryDirectionService service = new(recorder);
+        PrimaryDirectionSettings solarDays = new() { Key = PrimaryDirectionKey.SolarArcRightAscension, AgeLimitYears = 100 };
+        PrimaryDirectionSettings siderealDays = new() { Key = PrimaryDirectionKey.SolarArcRightAscensionSiderealDays, AgeLimitYears = 100 };
+
+        Action underSolarDays = () => service.Calculate(ChartAt(birth), solarDays);
+        Action underSiderealDays = () => service.Calculate(ChartAt(birth), siderealDays);
+
+        string solarDayMessage = underSolarDays.Should().Throw<ArgumentException>().Which.Message;
+        ArgumentException refusal = underSiderealDays.Should().Throw<ArgumentException>().Which;
+        refusal.ParamName.Should().BeNull("the Directions catch prints the message unstripped");
+        refusal.Message.Should().Be(solarDayMessage);
+        refusal.Message.Should().Be(PrimaryDirectionService.SolarArcKeyBeyondSpanMessage(100));
+        refusal.Message.Should().Contain("2399-12-31 23:51:20 UT").And.Contain("2399-09-02").And.Contain("120 days");
+        recorder.JulianDaysAsked.Should().BeEmpty("the guard runs before the speculum reads the ephemeris");
+    }
+
     /// <summary>The guard is the solar-arc key's alone: a birth in 2399 runs under the Naibod key.</summary>
     [Fact]
     public void Calculate_NaibodKey_BirthIn2399_Runs()
@@ -293,6 +319,55 @@ public sealed class PrimaryDirectionServiceTests(EphemerisFixture fixture)
         EngineVersion = "Test 1.0.0",
         CalculatedAt = DateTime.UtcNow,
     };
+
+    #endregion
+
+    #region The sidereal-day key (branch DirectionKeys, 1.8.0)
+
+    /// <summary>
+    /// J2000 NYC under the sidereal-day key holds exactly the solar-day key's hits whose years, divided by the mean
+    /// sidereal day in solar days, are at most the age limit: each with its arc, those years, and the date that
+    /// follows from them at 365.2422 days a year. The hits the division carries past the limit are dropped, so the
+    /// list is the shorter.
+    /// </summary>
+    [Fact]
+    public void Calculate_SiderealDayKey_HoldsTheSolarDayKeysHitsWithTheirYearsOverTheSiderealDay()
+    {
+        const double siderealDayInSolarDays = 86164.0905 / 86400.0;
+        ChartResult natal = J2000Nyc();
+        PrimaryDirectionSettings solarDaySettings = new() { Key = PrimaryDirectionKey.SolarArcRightAscension };
+        PrimaryDirectionSettings siderealDaySettings = new() { Key = PrimaryDirectionKey.SolarArcRightAscensionSiderealDays };
+
+        PrimaryDirectionResult solarDays = Service().Calculate(natal, solarDaySettings);
+        PrimaryDirectionResult siderealDays = Service().Calculate(natal, siderealDaySettings);
+
+        Dictionary<(string, string, PrimaryDirectionAspect, double, PrimaryDirectionMotion), PrimaryDirectionHit> expected = solarDays.Hits
+            .Where(h => h.Years / siderealDayInSolarDays <= solarDaySettings.AgeLimitYears)
+            .ToDictionary(Identity);
+        expected.Should().NotBeEmpty();
+        expected.Count.Should().BeLessThan(solarDays.Hits.Count, "a solar-day hit in the limit's last 0.27 year passes the limit under the sidereal-day key");
+        siderealDays.Hits.Should().HaveCount(expected.Count);
+        siderealDays.LeftOutCount.Should().Be(solarDays.LeftOutCount);
+
+        foreach (PrimaryDirectionHit hit in siderealDays.Hits)
+        {
+            expected.Should().ContainKey(Identity(hit));
+            PrimaryDirectionHit solarDayHit = expected[Identity(hit)];
+            string name = $"{hit.Motion} {hit.Significator} {hit.Aspect} {hit.Promissor}";
+            double years = solarDayHit.Years / siderealDayInSolarDays;
+
+            hit.Arc.Should().Be(solarDayHit.Arc, name);
+            hit.Years.Should().BeApproximately(years, years * 1e-9, name);
+            hit.JulianDayUt.Should().BeApproximately(PrimaryDirectionService.JulianDayAt(natal.JulianDay, years), 1e-6, name);
+            hit.InstantUtc.Should().Be(JulianDayUtility.JulianDayToInstant(hit.JulianDayUt), name);
+        }
+    }
+
+    /// <summary>What names a direction: its significator, promissor, aspect, signed angle and motion.</summary>
+    /// <param name="hit">The hit.</param>
+    /// <returns>The five as a tuple.</returns>
+    private static (string, string, PrimaryDirectionAspect, double, PrimaryDirectionMotion) Identity(PrimaryDirectionHit hit) =>
+        (hit.Significator, hit.Promissor, hit.Aspect, hit.AspectAngle, hit.Motion);
 
     #endregion
 

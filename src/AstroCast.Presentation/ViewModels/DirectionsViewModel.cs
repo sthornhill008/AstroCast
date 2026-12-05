@@ -63,14 +63,16 @@ public sealed class DirectionsViewModel : ChildViewModelBase
     #region Inputs
 
     /// <summary>
-    /// Gets the keys the Key box offers, in order: Naibod, Ptolemy, the true solar arc in right ascension. Static,
-    /// so the Avalonia head binds it with <c>x:Static</c>, as it binds the house systems.
+    /// Gets the keys the Key box offers, in the enum's order: Naibod, Ptolemy, the true solar arc in right ascension,
+    /// and the same arc in sidereal days (the fourth since branch DirectionKeys, 1.8.0). Static, so the Avalonia head
+    /// binds it with <c>x:Static</c>, as it binds the house systems.
     /// </summary>
     public static IReadOnlyList<PrimaryDirectionKey> AvailableKeys { get; } =
     [
         PrimaryDirectionKey.Naibod,
         PrimaryDirectionKey.Ptolemy,
         PrimaryDirectionKey.SolarArcRightAscension,
+        PrimaryDirectionKey.SolarArcRightAscensionSiderealDays,
     ];
 
     /// <summary>

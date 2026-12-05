@@ -100,6 +100,7 @@ public sealed class DisplayNameTests
     [InlineData(PrimaryDirectionKey.Naibod, "Naibod (0\u00b059\u203208\u2033 a year)")]
     [InlineData(PrimaryDirectionKey.Ptolemy, "Ptolemy (1\u00b0 a year)")]
     [InlineData(PrimaryDirectionKey.SolarArcRightAscension, "True solar arc in right ascension")]
+    [InlineData(PrimaryDirectionKey.SolarArcRightAscensionSiderealDays, "True solar arc in right ascension (sidereal days)")]
     public void PrimaryDirectionKey_DisplayName_NamesTheKeyAndItsRate(PrimaryDirectionKey key, string name)
     {
         key.DisplayName.Should().Be(name);

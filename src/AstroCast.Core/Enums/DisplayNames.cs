@@ -101,13 +101,15 @@ public static class DisplayNames
     {
         /// <summary>
         /// Gets the key's name in words, with its rate: "Naibod (0°59′08″ a year)", "Ptolemy (1° a year)", "True solar
-        /// arc in right ascension".
+        /// arc in right ascension", "True solar arc in right ascension (sidereal days)" (the fourth since branch
+        /// DirectionKeys, 1.8.0).
         /// </summary>
         public string DisplayName => key switch
         {
             PrimaryDirectionKey.Naibod => "Naibod (0\u00b059\u203208\u2033 a year)",
             PrimaryDirectionKey.Ptolemy => "Ptolemy (1\u00b0 a year)",
             PrimaryDirectionKey.SolarArcRightAscension => "True solar arc in right ascension",
+            PrimaryDirectionKey.SolarArcRightAscensionSiderealDays => "True solar arc in right ascension (sidereal days)",
             _ => key.ToString(),
         };
     }

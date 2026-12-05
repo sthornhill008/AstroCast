@@ -39,6 +39,7 @@ public sealed class PrimaryDirectionSectionFormatterTests
     [InlineData(PrimaryDirectionKey.Naibod, "**Key:** Naibod (0°59′08″ a year)")]
     [InlineData(PrimaryDirectionKey.Ptolemy, "**Key:** Ptolemy (1° a year)")]
     [InlineData(PrimaryDirectionKey.SolarArcRightAscension, "**Key:** True solar arc in right ascension")]
+    [InlineData(PrimaryDirectionKey.SolarArcRightAscensionSiderealDays, "**Key:** True solar arc in right ascension (sidereal days)")]
     public void Key_PrintsTheKeysDisplayName(PrimaryDirectionKey key, string expected)
     {
         List<string> lines = Section(Result(settings: new PrimaryDirectionSettings { Key = key }), [], "Sub", "None.");

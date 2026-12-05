@@ -272,11 +272,18 @@ public sealed class DirectionsViewModelTests
         refreshCount.Should().Be(1, "Clear bypasses the setters and asks once at the end");
     }
 
-    /// <summary>The key box offers the three keys in order: Naibod, Ptolemy, the solar arc in right ascension.</summary>
+    /// <summary>
+    /// The key box offers the four keys in the enum's order: Naibod, Ptolemy, the solar arc in right ascension, and
+    /// the same arc in sidereal days (branch DirectionKeys, 1.8.0; three until then).
+    /// </summary>
     [Fact]
-    public void AvailableKeys_AreTheThreeInOrder()
+    public void AvailableKeys_AreTheFourInTheEnumsOrder()
     {
         DirectionsViewModel.AvailableKeys.Should().Equal(
-            PrimaryDirectionKey.Naibod, PrimaryDirectionKey.Ptolemy, PrimaryDirectionKey.SolarArcRightAscension);
+            PrimaryDirectionKey.Naibod,
+            PrimaryDirectionKey.Ptolemy,
+            PrimaryDirectionKey.SolarArcRightAscension,
+            PrimaryDirectionKey.SolarArcRightAscensionSiderealDays);
+        DirectionsViewModel.AvailableKeys.Should().Equal(Enum.GetValues<PrimaryDirectionKey>());
     }
 }
