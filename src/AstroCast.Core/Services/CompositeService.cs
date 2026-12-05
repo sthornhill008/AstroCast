@@ -222,6 +222,8 @@ public sealed class CompositeService : ICompositeService
             Positions = compositePositions,
             Houses = compositeHouses,
             Aspects = aspects,
+            // The patterns of the composite's own aspects (branch AspectPatterns, 1.8.0).
+            AspectPatterns = AspectPatternFinder.Find(aspects),
             MinorPoints = compositeMinorPoints,
             MinorPointAspects = compositeMinorPointAspects,
             Midpoints = midpoints,

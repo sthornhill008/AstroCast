@@ -49,6 +49,16 @@ public sealed class ChartResult
     public required IReadOnlyList<AspectResult> Aspects { get; init; }
 
     /// <summary>
+    /// The aspect patterns among the ten planets, the Sun to Pluto, that <see cref="Aspects"/> form: yods,
+    /// T-squares, grand trines, grand crosses and kites, found by <c>AspectPatternFinder.Find</c> from that
+    /// list alone, at the chart's own orbs (branch AspectPatterns, 1.8.0). In that order of kind, each kind
+    /// by its widest orb, tightest first. A kite is listed and its grand trine is not; a grand cross is listed
+    /// and its four T-squares are not. Empty when the aspects form none, and always empty on the electional
+    /// scoring inputs, which carry no aspects.
+    /// </summary>
+    public IReadOnlyList<AspectPattern> AspectPatterns { get; init; } = [];
+
+    /// <summary>
     /// The five minor points, in this order: Ceres, Pallas, Juno, Vesta and Lilith (Black Moon Lilith, the mean
     /// lunar apogee, <see cref="CelestialBodyId.MeanApogee"/>), each computed as the twelve bodies are, with its
     /// house by longitude between the chart's cusps (<see cref="PlanetPosition.House"/>), its direction by its

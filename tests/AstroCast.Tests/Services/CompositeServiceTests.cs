@@ -684,4 +684,35 @@ public sealed class CompositeServiceTests
     }
 
     #endregion
+
+    #region Aspect patterns (branch AspectPatterns, 1.8.0)
+
+    /// <summary>
+    /// A composite carries the patterns of its own aspects. The composite of a chart with itself has that
+    /// chart's longitudes, so J2000 NYC's composite with itself holds J2000 NYC's T-square, the Moon and Saturn
+    /// in opposition and both square Uranus, made of rows of the composite's own aspect list. The golden
+    /// pair's composite, J2000 NYC with the Secondary fixture, holds none: its aspects form no pattern among
+    /// the ten planets.
+    /// </summary>
+    [Fact]
+    public void Calculate_Composite_CarriesThePatternsOfItsOwnAspects()
+    {
+        ChartResult natal = _engine.Calculate(GoldenFixtures.J2000NycInput());
+
+        ChartResult composite = _compositeService.Calculate(natal, natal).CompositeChart;
+
+        AspectPattern square = composite.AspectPatterns.Should().ContainSingle().Subject;
+        square.Type.Should().Be(AspectPatternType.TSquare);
+        square.Planets.Should().Equal("Moon", "Saturn", "Uranus");
+        square.FocalPlanet.Should().Be("Uranus");
+        square.Aspects.Should().HaveCount(3);
+        foreach (AspectResult aspect in square.Aspects)
+        {
+            composite.Aspects.Should().Contain(row => ReferenceEquals(row, aspect), "a pattern holds the composite's own rows");
+        }
+
+        CalculateGoldenPair(chartAOn: false, chartBOn: false).CompositeChart.AspectPatterns.Should().BeEmpty();
+    }
+
+    #endregion
 }

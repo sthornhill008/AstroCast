@@ -104,4 +104,27 @@ public sealed class DisplayNameTests
     {
         key.DisplayName.Should().Be(name);
     }
+
+    /// <summary>
+    /// Every aspect pattern has a name in words, and the enum holds the five in the order the exports list
+    /// them: yod, T-square, grand trine, grand cross, kite (branch AspectPatterns, 1.8.0).
+    /// </summary>
+    [Fact]
+    public void AspectPatternType_DisplayName_NamesEveryValue_InTheExportsOrder()
+    {
+        Dictionary<AspectPatternType, string> expected = new()
+        {
+            [AspectPatternType.Yod] = "Yod",
+            [AspectPatternType.TSquare] = "T-Square",
+            [AspectPatternType.GrandTrine] = "Grand Trine",
+            [AspectPatternType.GrandCross] = "Grand Cross",
+            [AspectPatternType.Kite] = "Kite",
+        };
+
+        Enum.GetValues<AspectPatternType>().Should().Equal(expected.Keys);
+        foreach ((AspectPatternType type, string name) in expected)
+        {
+            type.DisplayName.Should().Be(name);
+        }
+    }
 }

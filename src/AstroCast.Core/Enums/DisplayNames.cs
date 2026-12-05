@@ -14,7 +14,8 @@ namespace AstroCast.Core.Enums;
 /// The election-type names were new in 1.4.0 and used on screen only; the electional export prints them since
 /// branch ExportText (1.7.2; finding N11), where until then it printed the enum name, "BusinessLaunch". The
 /// primary-direction key's names (branch Primary, 1.5.0) are for the Directions panel and the exports' Key
-/// line. The Moon's phases and the aspects have theirs since branch ExportText.
+/// line. The Moon's phases and the aspects have theirs since branch ExportText, and the aspect patterns since
+/// branch AspectPatterns (1.8.0).
 /// </para>
 /// <para>
 /// Names are English, the same under every culture, as Core's text is.
@@ -150,6 +151,26 @@ public static class DisplayNames
             AspectType.SemiSquare => "Semi-Square",
             AspectType.SemiSextile => "Semi-Sextile",
             _ => aspect.ToString(),
+        };
+    }
+
+    /// <summary>Display names for <see cref="AspectPatternType"/>.</summary>
+    /// <param name="pattern">The kind of aspect pattern.</param>
+    extension(AspectPatternType pattern)
+    {
+        /// <summary>
+        /// Gets the pattern's name in words, as the chart export's Aspect Patterns table and the chart PDF
+        /// print it: "T-Square", "Grand Trine", "Grand Cross" (branch AspectPatterns, 1.8.0). The JSON keeps
+        /// the enum name.
+        /// </summary>
+        public string DisplayName => pattern switch
+        {
+            AspectPatternType.Yod => "Yod",
+            AspectPatternType.TSquare => "T-Square",
+            AspectPatternType.GrandTrine => "Grand Trine",
+            AspectPatternType.GrandCross => "Grand Cross",
+            AspectPatternType.Kite => "Kite",
+            _ => pattern.ToString(),
         };
     }
 }

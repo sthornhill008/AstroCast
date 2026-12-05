@@ -912,7 +912,10 @@ public sealed class ChartEngine : IChartEngine
     /// <param name="obliquity">The true obliquity of the ecliptic at <paramref name="julianDay"/>, in degrees.</param>
     /// <param name="positions">The planetary positions, with their houses assigned.</param>
     /// <param name="houses">The houses and angles.</param>
-    /// <param name="aspects">The aspects.</param>
+    /// <param name="aspects">
+    /// The aspects. The chart's aspect patterns are found from this list alone
+    /// (<see cref="AspectPatternFinder.Find"/>; branch AspectPatterns, 1.8.0).
+    /// </param>
     /// <param name="midpoints">The midpoints.</param>
     /// <param name="activations">The midpoint activations.</param>
     /// <param name="fixedStarConjunctions">The fixed-star conjunctions.</param>
@@ -1031,6 +1034,7 @@ public sealed class ChartEngine : IChartEngine
             Positions = positions,
             Houses = houses,
             Aspects = aspects,
+            AspectPatterns = AspectPatternFinder.Find(aspects),
             MinorPoints = minorPoints,
             MinorPointAspects = minorPointAspects,
             Midpoints = midpoints,

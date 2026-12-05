@@ -814,4 +814,64 @@ public sealed class ChartEngineTests
     }
 
     #endregion
+
+    #region Aspect patterns (branch AspectPatterns, 1.8.0)
+
+    /// <summary>
+    /// J2000 NYC, the golden fixture, carries exactly one pattern: a T-square, the Moon and Saturn in
+    /// opposition, both square Uranus, the focal planet; its widest orb is Saturn's square, printed 4°24′. Its
+    /// aspects are rows of the chart's own list.
+    /// </summary>
+    [Fact]
+    public void Calculate_J2000Nyc_CarriesItsOneTSquare()
+    {
+        ChartResult result = _engine.Calculate(GoldenFixtures.J2000NycInput());
+
+        AspectPattern square = result.AspectPatterns.Should().ContainSingle().Subject;
+        square.Type.Should().Be(AspectPatternType.TSquare);
+        square.Planets.Should().Equal("Moon", "Saturn", "Uranus");
+        square.FocalPlanet.Should().Be("Uranus");
+        AstroCast.Core.Formatting.PositionFormatter.FormatOrb(square.WidestOrb).Should().Be("4\u00b024\u2032");
+        square.OppositeApexLongitude.Should().BeNull();
+        square.OpposedPlanet.Should().BeNull();
+
+        square.Aspects.Select(aspect => $"{aspect.Body1Name} {aspect.Aspect.Abbreviation} {aspect.Body2Name}")
+            .Should().Equal("Moon opp Saturn", "Moon sqr Uranus", "Saturn sqr Uranus");
+        foreach (AspectResult aspect in square.Aspects)
+        {
+            result.Aspects.Should().Contain(row => ReferenceEquals(row, aspect), "a pattern holds the chart's own rows");
+        }
+
+        square.WidestOrb.Should().Be(square.Aspects[2].Orb, "the widest of the three is Saturn's square to Uranus");
+    }
+
+    /// <summary>
+    /// Every chart the engine builds carries the patterns of its own aspect list: a relocated chart and an
+    /// electional candidate cast at J2000 NYC's instant hold the same T-square. The electional scoring inputs
+    /// carry no aspects and so no pattern.
+    /// </summary>
+    [Fact]
+    public void Calculate_EveryBuiltChartCarriesItsPatterns_TheScoringInputsNone()
+    {
+        ChartInput input = GoldenFixtures.J2000NycInput();
+        DateTime instant = new(2000, 1, 1, 12, 0, 0, DateTimeKind.Utc);
+        RelocationInput losAngeles = new() { Latitude = 34.0522, Longitude = -118.2437, LocationName = "Los Angeles" };
+
+        ChartResult relocated = _engine.CalculateRelocated(_engine.Calculate(input), losAngeles);
+        ChartResult candidate = _engine.CalculateForElectional(input, instant);
+        ChartResult scoringInputs = _engine.CalculateElectionalScoringInputs(input, instant);
+
+        foreach (ChartResult result in new[] { relocated, candidate })
+        {
+            AspectPattern square = result.AspectPatterns.Should().ContainSingle().Subject;
+            square.Type.Should().Be(AspectPatternType.TSquare);
+            square.Planets.Should().Equal("Moon", "Saturn", "Uranus");
+            square.Aspects.Should().OnlyContain(aspect => result.Aspects.Contains(aspect));
+        }
+
+        scoringInputs.Aspects.Should().BeEmpty();
+        scoringInputs.AspectPatterns.Should().BeEmpty();
+    }
+
+    #endregion
 }
