@@ -14,7 +14,7 @@
 
 ---
 
-## Annual Profection (at Return Ingress)
+## Annual Profection (for the Year the Return Opens)
 
 **Age:** 2 (as of YYYY-MM-DD)  
 **Profected House:** 3rd (Cancer)  
@@ -52,7 +52,7 @@
 
 At age 2, Margaret Whitfield is in a 3rd house profection year. The profected house is the 3rd (Cancer), making Moon the lord of the year. Moon is natally Detriment (-5) in Capricorn in the 9th house. This year activates themes of: Siblings, neighbors, communication, short travel, learning. A debilitated lord of the year signals significant challenges in siblings matters and areas ruled by Moon.
 
-## Firdaria (at Return Ingress)
+## Firdaria (for the Year the Return Opens)
 
 **Chart Sect:** Day  
 **Current Major Period:** Sun (1964–1974, 10y)  
@@ -88,7 +88,7 @@ At age 2, Margaret Whitfield is in a 3rd house profection year. The profected ho
 
 Age 2: Sun major period (1964–1974), Venus sub-period (1966-05-10–1967-10-14). Sun themes of authority, vitality, leadership, public recognition are the year’s background; Venus themes of relationships, pleasure, beauty, finances, harmony are the current focus.
 
-## Zodiacal Releasing (Spirit) (at Return Ingress)
+## Zodiacal Releasing (Spirit) (for the Year the Return Opens)
 
 **Lot of Spirit:** Aries  
 **Lot of Fortune:** Taurus  

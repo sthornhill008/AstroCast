@@ -14,7 +14,7 @@
 
 ---
 
-## Annual Profection (at Return Ingress)
+## Annual Profection (for the Year the Return Opens)
 
 **Age:** 48 (as of YYYY-MM-DD)  
 **Profected House:** 1st (Scorpio)  
@@ -53,7 +53,7 @@
 
 At age 48, Eleanor Hartwell is in a 1st house profection year. The profected house is the 1st (Scorpio), making Mars the lord of the year. Mars is natally Peregrine (0) in Leo in the 9th house. This year activates themes of: Self, body, identity, personal initiatives. A peregrine lord suggests a year where self themes lack a strong guiding force — outcomes depend heavily on transits and direction.
 
-## Firdaria (at Return Ingress)
+## Firdaria (for the Year the Return Opens)
 
 **Chart Sect:** Day  
 **Current Major Period:** Saturn (1987–1998, 11y)  
@@ -89,7 +89,7 @@ At age 48, Eleanor Hartwell is in a 1st house profection year. The profected hou
 
 Age 48: Saturn major period (1987–1998), Mercury sub-period (1995-08-14–1997-03-10). Saturn themes of discipline, structure, boundaries, responsibility, limitation are the year’s background; Mercury themes of communication, learning, commerce, travel, intellect are the current focus.
 
-## Zodiacal Releasing (Spirit) (at Return Ingress)
+## Zodiacal Releasing (Spirit) (for the Year the Return Opens)
 
 **Lot of Spirit:** Pisces  
 **Lot of Fortune:** Cancer  

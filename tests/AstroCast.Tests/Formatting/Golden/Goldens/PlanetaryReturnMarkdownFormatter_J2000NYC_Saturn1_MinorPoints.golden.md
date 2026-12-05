@@ -17,7 +17,7 @@
 
 ---
 
-## Annual Profection (at Return Ingress)
+## Annual Profection (at the Return)
 
 **Age:** 28 (as of YYYY-MM-DD)  
 **Profected House:** 5th (Taurus)  
@@ -55,7 +55,7 @@
 
 At age 28, J2000 NYC Fixture is in a 5th house profection year. The profected house is the 5th (Taurus), making Venus the lord of the year. Venus is natally Peregrine (0) in Sagittarius in the 11th house. This year activates themes of: Children, creativity, romance, pleasure, speculation. A peregrine lord suggests a year where children themes lack a strong guiding force — outcomes depend heavily on transits and direction.
 
-## Firdaria (at Return Ingress)
+## Firdaria (at the Return)
 
 **Chart Sect:** Night  
 **Current Major Period:** Jupiter (2020–2032, 12y)  
@@ -91,7 +91,7 @@ At age 28, J2000 NYC Fixture is in a 5th house profection year. The profected ho
 
 Age 28: Jupiter major period (2020–2032), Mercury sub-period (2026-11-09–2028-07-27). Jupiter themes of expansion, wisdom, fortune, faith, generosity are the year’s background; Mercury themes of communication, learning, commerce, travel, intellect are the current focus.
 
-## Zodiacal Releasing (Spirit) (at Return Ingress)
+## Zodiacal Releasing (Spirit) (at the Return)
 
 **Lot of Spirit:** Scorpio  
 **Lot of Fortune:** Pisces  

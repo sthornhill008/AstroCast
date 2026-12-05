@@ -15,7 +15,7 @@
 
 ---
 
-## Annual Profection (at Return Ingress)
+## Annual Profection (at the Return)
 
 **Age:** 78 (as of YYYY-MM-DD)  
 **Profected House:** 7th (Taurus)  
@@ -54,7 +54,7 @@
 
 At age 78, Eleanor Hartwell is in a 7th house profection year. The profected house is the 7th (Taurus), making Venus the lord of the year. Venus is natally Domicile (+5) in Libra in the 11th house, under the beams. This year activates themes of: Partnerships, marriage, open enemies, contracts, the other person. A dignified lord of the year suggests an empowered, productive period in partnerships matters.
 
-## Firdaria (at Return Ingress)
+## Firdaria (at the Return)
 
 **Chart Sect:** Day  
 **Current Major Period:** Sun (2022–2032, 10y)  
@@ -99,7 +99,7 @@ At age 78, Eleanor Hartwell is in a 7th house profection year. The profected hou
 
 Age 78: Sun major period (2022–2032), Mercury sub-period (2025-08-13–2027-01-17). Sun themes of authority, vitality, leadership, public recognition are the year’s background; Mercury themes of communication, learning, commerce, travel, intellect are the current focus.
 
-## Zodiacal Releasing (Spirit) (at Return Ingress)
+## Zodiacal Releasing (Spirit) (at the Return)
 
 **Lot of Spirit:** Pisces  
 **Lot of Fortune:** Cancer  

@@ -47,8 +47,8 @@
 | TR Jupiter | tri | NA Jupiter | 3 | 2026-10-27 – (beyond) |
 | TR Chiron | opp | NA MC | 10 | (before) – (beyond) |
 | TR Chiron | sxt | NA Mars | 2 | (before) – (beyond) |
-| TR North Node | tri | NA MC | 10 | (before) – 2026-10-27 |
-| TR North Node | cnj | NA Mars | 2 | (before) – (beyond) |
+| TR True Node | tri | NA MC | 10 | (before) – 2026-10-27 |
+| TR True Node | cnj | NA Mars | 2 | (before) – (beyond) |
 
 ---
 
@@ -70,8 +70,8 @@
 | TR Saturn | sqr | NA Sun | 1 | 0°18′ | Separating |
 | TR Chiron | opp | NA MC | 10 | 0°07′ | Applying |
 | TR Chiron | sxt | NA Mars | 2 | 0°38′ | Applying |
-| TR North Node | tri | NA MC | 10 | 0°24′ | Applying |
-| TR North Node | cnj | NA Mars | 2 | 0°05′ | Separating |
+| TR True Node | tri | NA MC | 10 | 0°24′ | Applying |
+| TR True Node | cnj | NA Mars | 2 | 0°05′ | Separating |
 
 ---
 
@@ -91,8 +91,8 @@
 | TR Saturn | sqr | NA Sun | 1 | 0°22′ | Separating |
 | TR Chiron | opp | NA MC | 10 | 0°05′ | Applying |
 | TR Chiron | sxt | NA Mars | 2 | 0°35′ | Applying |
-| TR North Node | tri | NA MC | 10 | 0°24′ | Separating |
-| TR North Node | cnj | NA Mars | 2 | 0°05′ | Applying |
+| TR True Node | tri | NA MC | 10 | 0°24′ | Separating |
+| TR True Node | cnj | NA Mars | 2 | 0°05′ | Applying |
 
 **Exiting orb:** TR Saturn tri NA Pluto (H11) at 23:17
 
@@ -113,8 +113,8 @@
 | TR Saturn | sqr | NA Sun | 1 | 0°27′ | Separating |
 | TR Chiron | opp | NA MC | 10 | 0°02′ | Applying |
 | TR Chiron | sxt | NA Mars | 2 | 0°32′ | Applying |
-| TR North Node | tri | NA MC | 10 | 0°26′ | Separating |
-| TR North Node | cnj | NA Mars | 2 | 0°04′ | Applying |
+| TR True Node | tri | NA MC | 10 | 0°26′ | Separating |
+| TR True Node | cnj | NA Mars | 2 | 0°04′ | Applying |
 
 ---
 
@@ -126,7 +126,7 @@
 | Transit | Aspect | Natal Target | House | Time |
 |---------|--------|--------------|-------|------|
 | TR Chiron | opp | NA MC | 10 | 07:41 |
-| TR North Node | cnj | NA Mars | 2 | 15:09 |
+| TR True Node | cnj | NA Mars | 2 | 15:09 |
 
 **Active (in orb):**
 
@@ -140,8 +140,8 @@
 | TR Saturn | sqr | NA Sun | 1 | 0°31′ | Separating |
 | TR Chiron | opp | NA MC | 10 | 0°00′ | Exact |
 | TR Chiron | sxt | NA Mars | 2 | 0°29′ | Applying |
-| TR North Node | tri | NA MC | 10 | 0°29′ | Separating |
-| TR North Node | cnj | NA Mars | 2 | 0°00′ | Exact |
+| TR True Node | tri | NA MC | 10 | 0°29′ | Separating |
+| TR True Node | cnj | NA Mars | 2 | 0°00′ | Exact |
 
 **Entering orb:** TR Uranus sxt NA True Node (H7) at 18:00
 
@@ -163,8 +163,8 @@
 | TR Saturn | sqr | NA Sun | 1 | 0°35′ | Separating |
 | TR Chiron | opp | NA MC | 10 | 0°03′ | Separating |
 | TR Chiron | sxt | NA Mars | 2 | 0°27′ | Applying |
-| TR North Node | tri | NA MC | 10 | 0°35′ | Separating |
-| TR North Node | cnj | NA Mars | 2 | 0°05′ | Separating |
+| TR True Node | tri | NA MC | 10 | 0°35′ | Separating |
+| TR True Node | cnj | NA Mars | 2 | 0°05′ | Separating |
 
 ---
 
@@ -184,8 +184,8 @@
 | TR Saturn | sqr | NA Sun | 1 | 0°39′ | Separating |
 | TR Chiron | opp | NA MC | 10 | 0°06′ | Separating |
 | TR Chiron | sxt | NA Mars | 2 | 0°24′ | Applying |
-| TR North Node | tri | NA MC | 10 | 0°44′ | Separating |
-| TR North Node | cnj | NA Mars | 2 | 0°13′ | Separating |
+| TR True Node | tri | NA MC | 10 | 0°44′ | Separating |
+| TR True Node | cnj | NA Mars | 2 | 0°13′ | Separating |
 
 ---
 
@@ -205,8 +205,8 @@
 | TR Saturn | sqr | NA Sun | 1 | 0°43′ | Separating |
 | TR Chiron | opp | NA MC | 10 | 0°08′ | Separating |
 | TR Chiron | sxt | NA Mars | 2 | 0°21′ | Applying |
-| TR North Node | tri | NA MC | 10 | 0°54′ | Separating |
-| TR North Node | cnj | NA Mars | 2 | 0°24′ | Separating |
+| TR True Node | tri | NA MC | 10 | 0°54′ | Separating |
+| TR True Node | cnj | NA Mars | 2 | 0°24′ | Separating |
 
 **Exiting orb:** TR Neptune sxt NA Neptune (H1) at 19:56
 
@@ -228,11 +228,11 @@
 | TR Jupiter | tri | NA Jupiter | 3 | 1°28′ | Applying |
 | TR Chiron | opp | NA MC | 10 | 0°11′ | Separating |
 | TR Chiron | sxt | NA Mars | 2 | 0°18′ | Applying |
-| TR North Node | cnj | NA Mars | 2 | 0°34′ | Separating |
+| TR True Node | cnj | NA Mars | 2 | 0°34′ | Separating |
 
 **Entering orb:** TR Jupiter tri NA Jupiter (H3) at 07:59
 
-**Exiting orb:** TR North Node tri NA MC (H10) at 00:38
+**Exiting orb:** TR True Node tri NA MC (H10) at 00:38
 
 ---
 
@@ -252,7 +252,7 @@
 | TR Jupiter | tri | NA Jupiter | 3 | 1°20′ | Applying |
 | TR Chiron | opp | NA MC | 10 | 0°14′ | Separating |
 | TR Chiron | sxt | NA Mars | 2 | 0°15′ | Applying |
-| TR North Node | cnj | NA Mars | 2 | 0°44′ | Separating |
+| TR True Node | cnj | NA Mars | 2 | 0°44′ | Separating |
 
 ---
 
@@ -272,7 +272,7 @@
 | TR Jupiter | tri | NA Jupiter | 3 | 1°13′ | Applying |
 | TR Chiron | opp | NA MC | 10 | 0°17′ | Separating |
 | TR Chiron | sxt | NA Mars | 2 | 0°13′ | Applying |
-| TR North Node | cnj | NA Mars | 2 | 0°52′ | Separating |
+| TR True Node | cnj | NA Mars | 2 | 0°52′ | Separating |
 
 ---
 
@@ -292,7 +292,7 @@
 | TR Jupiter | tri | NA Jupiter | 3 | 1°05′ | Applying |
 | TR Chiron | opp | NA MC | 10 | 0°20′ | Separating |
 | TR Chiron | sxt | NA Mars | 2 | 0°10′ | Applying |
-| TR North Node | cnj | NA Mars | 2 | 0°58′ | Separating |
+| TR True Node | cnj | NA Mars | 2 | 0°58′ | Separating |
 
 ---
 
@@ -312,7 +312,7 @@
 | TR Jupiter | tri | NA Jupiter | 3 | 0°58′ | Applying |
 | TR Chiron | opp | NA MC | 10 | 0°22′ | Separating |
 | TR Chiron | sxt | NA Mars | 2 | 0°07′ | Applying |
-| TR North Node | cnj | NA Mars | 2 | 1°00′ | Separating |
+| TR True Node | cnj | NA Mars | 2 | 1°00′ | Separating |
 
 ---
 
@@ -332,7 +332,7 @@
 | TR Jupiter | tri | NA Jupiter | 3 | 0°50′ | Applying |
 | TR Chiron | opp | NA MC | 10 | 0°25′ | Separating |
 | TR Chiron | sxt | NA Mars | 2 | 0°04′ | Applying |
-| TR North Node | cnj | NA Mars | 2 | 1°01′ | Separating |
+| TR True Node | cnj | NA Mars | 2 | 1°01′ | Separating |
 
 ---
 
@@ -352,7 +352,7 @@
 | TR Jupiter | tri | NA Jupiter | 3 | 0°43′ | Applying |
 | TR Chiron | opp | NA MC | 10 | 0°28′ | Separating |
 | TR Chiron | sxt | NA Mars | 2 | 0°01′ | Applying |
-| TR North Node | cnj | NA Mars | 2 | 1°01′ | Applying |
+| TR True Node | cnj | NA Mars | 2 | 1°01′ | Applying |
 
 ---
 
@@ -378,7 +378,7 @@
 | TR Jupiter | tri | NA Jupiter | 3 | 0°36′ | Applying |
 | TR Chiron | opp | NA MC | 10 | 0°31′ | Separating |
 | TR Chiron | sxt | NA Mars | 2 | 0°00′ | Exact |
-| TR North Node | cnj | NA Mars | 2 | 1°01′ | Separating |
+| TR True Node | cnj | NA Mars | 2 | 1°01′ | Separating |
 
 ---
 
@@ -398,7 +398,7 @@
 | TR Jupiter | tri | NA Jupiter | 3 | 0°29′ | Applying |
 | TR Chiron | opp | NA MC | 10 | 0°33′ | Separating |
 | TR Chiron | sxt | NA Mars | 2 | 0°03′ | Separating |
-| TR North Node | cnj | NA Mars | 2 | 1°03′ | Separating |
+| TR True Node | cnj | NA Mars | 2 | 1°03′ | Separating |
 
 ---
 
@@ -418,7 +418,7 @@
 | TR Jupiter | tri | NA Jupiter | 3 | 0°23′ | Applying |
 | TR Chiron | opp | NA MC | 10 | 0°36′ | Separating |
 | TR Chiron | sxt | NA Mars | 2 | 0°06′ | Separating |
-| TR North Node | cnj | NA Mars | 2 | 1°07′ | Separating |
+| TR True Node | cnj | NA Mars | 2 | 1°07′ | Separating |
 
 ---
 

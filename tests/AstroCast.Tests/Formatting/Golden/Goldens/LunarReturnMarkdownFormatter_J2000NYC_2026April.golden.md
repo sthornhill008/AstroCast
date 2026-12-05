@@ -15,7 +15,7 @@
 
 ---
 
-## Annual Profection (at Return Ingress)
+## Annual Profection (at the Return)
 
 **Age:** 26 (as of YYYY-MM-DD)  
 **Profected House:** 3rd (Pisces)  
@@ -54,7 +54,7 @@
 
 At age 26, J2000 NYC Fixture is in a 3rd house profection year. The profected house is the 3rd (Pisces), making Jupiter the lord of the year. Jupiter is natally Triplicity (+3) in Aries in the 3rd house. This year activates themes of: Siblings, neighbors, communication, short travel, learning. A moderately dignified lord suggests a manageable year with some support in siblings matters.
 
-## Firdaria (at Return Ingress)
+## Firdaria (at the Return)
 
 **Chart Sect:** Night  
 **Current Major Period:** Jupiter (2020–2032, 12y)  
@@ -90,7 +90,7 @@ At age 26, J2000 NYC Fixture is in a 3rd house profection year. The profected ho
 
 Age 26: Jupiter major period (2020–2032), Venus sub-period (2025-02-21–2026-11-09). Jupiter themes of expansion, wisdom, fortune, faith, generosity are the year’s background; Venus themes of relationships, pleasure, beauty, finances, harmony are the current focus.
 
-## Zodiacal Releasing (Spirit) (at Return Ingress)
+## Zodiacal Releasing (Spirit) (at the Return)
 
 **Lot of Spirit:** Scorpio  
 **Lot of Fortune:** Pisces  

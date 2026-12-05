@@ -23,7 +23,7 @@
 | Uranus | 37.02° | -142.98° | 147 | 147 | -72.98° to 72.98° |
 | Neptune | 24.98° | -155.02° | 143 | 143 | -70.79° to 70.79° |
 | Pluto | -29.04° | 150.96° | 159 | 159 | -78.61° to 78.61° |
-| North Node | -154.18° | 25.82° | 143 | 143 | -70.74° to 70.74° |
+| True Node | -154.18° | 25.82° | 143 | 143 | -70.74° to 70.74° |
 | Chiron | -29.79° | 150.21° | 145 | 145 | -71.86° to 71.86° |
 
 ## Crossing Report: New York City (40.7128°, -74.0060°)
@@ -3237,19 +3237,19 @@ Lines within 334 km of the place, by great-circle distance to the nearest point 
 | 78.00 | -10.50 |
 | 78.61 | -29.04 |
 
-### North Node MC
+### True Node MC
 | Latitude | Longitude |
 |----------|-----------|
 | -85.00 | -154.18 |
 | 85.00 | -154.18 |
 
-### North Node IC
+### True Node IC
 | Latitude | Longitude |
 |----------|-----------|
 | -85.00 | 25.82 |
 | 85.00 | 25.82 |
 
-### North Node ASC
+### True Node ASC
 | Latitude | Longitude |
 |----------|-----------|
 | -70.74 | -154.18 |
@@ -3396,7 +3396,7 @@ Lines within 334 km of the place, by great-circle distance to the nearest point 
 | 70.00 | 42.03 |
 | 70.74 | 25.82 |
 
-### North Node DSC
+### True Node DSC
 | Latitude | Longitude |
 |----------|-----------|
 | -70.74 | -154.18 |
@@ -3854,6 +3854,6 @@ Lines within 334 km of the place, by great-circle distance to the nearest point 
 | 71.86 | -29.79 |
 
 ---
-*Data from AstroCast (Swiss Ephemeris). Lines in mundo: each marks where the body itself, not its zodiac degree, is on the meridian or the horizon, from its geocentric apparent right ascension (RA) and declination on the true equator of date and the Greenwich apparent sidereal time (GAST) at the chart's instant. Geocentric, with no parallax (the Moon included), and the geometric horizon, with no refraction. Computed in closed form, with no search: the MC line at longitude RA − GAST and the IC line 180° from it; the ASC (rising) and DSC (setting) lines at RA ∓ H − GAST, where cos H = −tan(latitude) · tan(declination). MC and IC lines run from 85° S to 85° N. ASC and DSC lines have a point at every whole degree from 85° S to 85° N at which the body rises and sets, and end where it stops, at latitude ±(90° − |declination|), where the two lines meet. A crossing, listed on screen for a place clicked on the map, is the great-circle distance from the place to the nearest point of the line, on a sphere of radius 6,371.0088 km; a line is listed when it is within 334 km. Lines for: Sun, Moon, Mercury, Venus, Mars, Jupiter, Saturn, Uranus, Neptune, Pluto, North Node, Chiron.*
+*Data from AstroCast (Swiss Ephemeris). Lines in mundo: each marks where the body itself, not its zodiac degree, is on the meridian or the horizon, from its geocentric apparent right ascension (RA) and declination on the true equator of date and the Greenwich apparent sidereal time (GAST) at the chart's instant. Geocentric, with no parallax (the Moon included), and the geometric horizon, with no refraction. Computed in closed form, with no search: the MC line at longitude RA − GAST and the IC line 180° from it; the ASC (rising) and DSC (setting) lines at RA ∓ H − GAST, where cos H = −tan(latitude) · tan(declination). MC and IC lines run from 85° S to 85° N. ASC and DSC lines have a point at every whole degree from 85° S to 85° N at which the body rises and sets, and end where it stops, at latitude ±(90° − |declination|), where the two lines meet. A crossing, listed on screen for a place clicked on the map, is the great-circle distance from the place to the nearest point of the line, on a sphere of radius 6,371.0088 km; a line is listed when it is within 334 km. Lines for: Sun, Moon, Mercury, Venus, Mars, Jupiter, Saturn, Uranus, Neptune, Pluto, True Node, Chiron.*
 
 *Engine: AstroCast X.Y.Z (SwissEph VER)*

@@ -17,7 +17,7 @@
 
 ---
 
-## Annual Profection (at Return Ingress)
+## Annual Profection (at the Return)
 
 **Age:** 58 (as of YYYY-MM-DD)  
 **Profected House:** 11th (Virgo)  
@@ -54,7 +54,7 @@
 
 At age 58, Eleanor Hartwell is in an 11th house profection year. The profected house is the 11th (Virgo), making Mercury the lord of the year. Mercury is natally Peregrine (0) in Scorpio in the 12th house. This year activates themes of: Friends, groups, hopes and wishes, community, income from career. A peregrine lord suggests a year where friends themes lack a strong guiding force — outcomes depend heavily on transits and direction.
 
-## Firdaria (at Return Ingress)
+## Firdaria (at the Return)
 
 **Chart Sect:** Day  
 **Current Major Period:** Jupiter (1998–2010, 12y)  
@@ -90,7 +90,7 @@ At age 58, Eleanor Hartwell is in an 11th house profection year. The profected h
 
 Age 58: Jupiter major period (1998–2010), Mercury sub-period (2005-08-13–2007-05-01). Jupiter themes of expansion, wisdom, fortune, faith, generosity are the year’s background; Mercury themes of communication, learning, commerce, travel, intellect are the current focus.
 
-## Zodiacal Releasing (Spirit) (at Return Ingress)
+## Zodiacal Releasing (Spirit) (at the Return)
 
 **Lot of Spirit:** Pisces  
 **Lot of Fortune:** Cancer  

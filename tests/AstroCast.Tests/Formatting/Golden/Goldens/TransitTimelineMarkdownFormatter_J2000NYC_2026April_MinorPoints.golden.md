@@ -699,7 +699,7 @@ Scoring (AstroCast's own scheme): ASC sign 3pts, ASC ruler sign 2pts, Moon sign 
 - **Exit:** 2026-04-16 16:09 UTC
 - Duration: 24 days | Natal house: 11th | Transit house: 3rd
 
-### TR North Node sxt NA JUN
+### TR True Node sxt NA JUN
 
 - **Entry:** 2026-02-14 21:03 UTC *(before report period)*
 - **Exact pass 1:** 2026-04-16 20:25 UTC (0°00′)
@@ -737,7 +737,7 @@ Scoring (AstroCast's own scheme): ASC sign 3pts, ASC ruler sign 2pts, Moon sign 
 | 2026-04-02 13:30 UTC | TR Saturn sqr NA ASC | Exit | 05°44′31″ Aries | 1°30′ |
 | 2026-04-04 11:42 UTC | TR Saturn = Venus/Saturn | Midpoint exact |  | 0°00′ |
 | 2026-04-05 12:46 UTC | TR Uranus sqr NA Mars | Exit | 28°57′47″ Taurus | 1°00′ |
-| 2026-04-05 14:42 UTC | TR North Node = Mercury/Uranus | Midpoint exact |  | 0°00′ |
+| 2026-04-05 14:42 UTC | TR True Node = Mercury/Uranus | Midpoint exact |  | 0°00′ |
 | 2026-04-05 16:28 UTC | TR Saturn = Sun/Mercury | Midpoint exact |  | 0°00′ |
 | 2026-04-05 16:44 UTC | TR Neptune = Venus/Neptune | Midpoint exact |  | 0°00′ |
 | 2026-04-07 18:26 UTC | TR Saturn = Mars/Uranus | Midpoint exact |  | 0°00′ |
@@ -750,7 +750,7 @@ Scoring (AstroCast's own scheme): ASC sign 3pts, ASC ruler sign 2pts, Moon sign 
 | 2026-04-16 10:43 UTC | TR Saturn = Moon/Venus | Midpoint exact |  | 0°00′ |
 | 2026-04-18 14:38 UTC | TR Saturn = Pluto/True Node | Midpoint exact |  | 0°00′ |
 | 2026-04-19 07:00 UTC | TR Saturn = True Node/Chiron | Midpoint exact |  | 0°00′ |
-| 2026-04-19 23:51 UTC | TR North Node = Moon/Mercury | Midpoint exact |  | 0°00′ |
+| 2026-04-19 23:51 UTC | TR True Node = Moon/Mercury | Midpoint exact |  | 0°00′ |
 | 2026-04-20 01:47 UTC | TR Chiron = Sun/Moon | Midpoint exact |  | 0°00′ |
 | 2026-04-20 06:24 UTC | TR Jupiter = Mercury/Neptune | Midpoint exact |  | 0°00′ |
 | 2026-04-20 07:39 UTC | TR Chiron = Jupiter/MC | Midpoint exact |  | 0°00′ |
@@ -762,12 +762,12 @@ Scoring (AstroCast's own scheme): ASC sign 3pts, ASC ruler sign 2pts, Moon sign 
 | 2026-04-23 10:43 UTC | TR Jupiter = Mercury/True Node | Midpoint exact |  | 0°00′ |
 | 2026-04-25 01:03 UTC | TR Neptune = Mercury/ASC | Midpoint exact |  | 0°00′ |
 | 2026-04-26 | Uranus | Ingress Taurus → Gemini | 0°00' Gemini |  |
-| 2026-04-28 08:42 UTC | TR North Node = Saturn/ASC | Midpoint exact |  | 0°00′ |
+| 2026-04-28 08:42 UTC | TR True Node = Saturn/ASC | Midpoint exact |  | 0°00′ |
 | 2026-04-28 13:20 UTC | TR Saturn sqr NA Sun | Entry | 08°52′08″ Aries | 1°30′ |
 | 2026-04-28 22:21 UTC | TR Neptune sxt NA Neptune | Exact pass 1 | 03°11′34″ Aquarius | 0°00′ |
 | 2026-04-29 07:15 UTC | TR Uranus = Mercury/MC | Midpoint exact |  | 0°00′ |
 | 2026-04-29 13:42 UTC | TR Jupiter = Neptune/ASC | Midpoint exact |  | 0°00′ |
-| 2026-04-30 00:15 UTC | TR North Node = Sun/True Node | Midpoint exact |  | 0°00′ |
+| 2026-04-30 00:15 UTC | TR True Node = Sun/True Node | Midpoint exact |  | 0°00′ |
 | 2026-04-30 11:06 UTC | TR Neptune sqr NA ASC | Entry | 03°14′31″ Aries | 1°00′ |
 | 2026-05-08 | TR Chiron cpar NA Moon | Contraparallel | 11.05°N | 0°09′ |
 | 2026-05-08 | TR Chiron cpar NA Pluto | Contraparallel | 11.05°N | 0°20′ |
@@ -801,7 +801,7 @@ Scoring (AstroCast's own scheme): ASC sign 3pts, ASC ruler sign 2pts, Moon sign 
 | Date | Transit | Event | Position | Orb |
 |------|---------|-------|----------|-----|
 | 2025-03-26 00:06 UTC | TR Pluto tri NA Ceres | Entry | 03°27′10″ Aquarius | 1°00′ |
-| 2026-02-14 21:03 UTC | TR North Node sxt NA Juno | Entry | 08°59′45″ Pisces | 1°00′ |
+| 2026-02-14 21:03 UTC | TR True Node sxt NA Juno | Entry | 08°59′45″ Pisces | 1°00′ |
 | 2026-03-07 01:15 UTC | TR Saturn opp NA Ceres | Entry | 02°27′10″ Aries | 2°00′ |
 | 2026-03-19 00:30 UTC | TR Pluto sxt NA Vesta | Entry | 04°58′19″ Aquarius | 1°00′ |
 | 2026-03-23 09:02 UTC | TR Saturn tri NA Vesta | Entry | 04°28′19″ Aries | 1°30′ |
@@ -809,10 +809,10 @@ Scoring (AstroCast's own scheme): ASC sign 3pts, ASC ruler sign 2pts, Moon sign 
 | 2026-04-08 07:27 UTC | TR Saturn opp NA Ceres | Exit | 06°27′10″ Aries | 2°00′ |
 | 2026-04-08 15:50 UTC | TR Saturn sqr NA Juno | Entry | 06°29′45″ Aries | 1°30′ |
 | 2026-04-16 16:09 UTC | TR Saturn tri NA Vesta | Exit | 07°28′19″ Aries | 1°30′ |
-| 2026-04-16 20:25 UTC | TR North Node sxt NA Juno | Exact pass 1 | 07°59′45″ Capricorn | 0°00′ |
+| 2026-04-16 20:25 UTC | TR True Node sxt NA Juno | Exact pass 1 | 07°59′45″ Capricorn | 0°00′ |
 | 2026-04-21 01:25 UTC | TR Saturn sqr NA Juno | Exact pass 1 | 07°59′45″ Capricorn | 0°00′ |
 | 2026-04-21 17:05 UTC | TR Neptune opp NA Ceres | Entry | 02°57′10″ Aries | 1°30′ |
-| 2026-05-01 02:10 UTC | TR North Node sxt NA Juno | Exit | 06°59′45″ Pisces | 1°00′ |
+| 2026-05-01 02:10 UTC | TR True Node sxt NA Juno | Exit | 06°59′45″ Pisces | 1°00′ |
 | 2027-01-22 02:04 UTC | TR Saturn sqr NA Juno | Exit | 09°29′45″ Aries | 1°30′ |
 | 2027-12-12 18:58 UTC | TR Pluto tri NA Ceres | Exit | 05°27′10″ Aquarius | 1°00′ |
 | 2028-03-16 15:19 UTC | TR Neptune opp NA Ceres | Exit | 05°57′10″ Aries | 1°30′ |

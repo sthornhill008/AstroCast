@@ -482,7 +482,7 @@ Scoring (AstroCast's own scheme): ASC sign 3pts, ASC ruler sign 2pts, Moon sign 
 ## Secondary Progressions
 
 **Method:** Day-for-a-year (secondary)  
-**Progressed Date:** 2000-01-27 12:01 UT  
+**Progressed Date:** 2000-01-27 12:01 UTC  
 **Solar Arc:** 26°28'
 
 ### Progressed Positions (at report start, 2026-01-01)

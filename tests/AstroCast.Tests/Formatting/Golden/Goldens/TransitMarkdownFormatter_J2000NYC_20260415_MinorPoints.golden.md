@@ -515,7 +515,7 @@ Scoring (AstroCast's own scheme): ASC sign 3pts, ASC ruler sign 2pts, Moon sign 
 | Neptune | Aries | 2°37' | No | +0.036°/day |
 | Pluto | Aquarius | 5°22' | No | +0.011°/day |
 | Chiron | Aries | 26°23' | No | +0.060°/day |
-| North Node | Pisces | 8°06' | No | +0.023°/day |
+| True Node | Pisces | 8°06' | No | +0.023°/day |
 
 ### Transit Dignities
 
@@ -527,7 +527,7 @@ Scoring (AstroCast's own scheme): ASC sign 3pts, ASC ruler sign 2pts, Moon sign 
 | Neptune | Aries | Peregrine | 0 | Mars |
 | Pluto | Aquarius | Peregrine | 0 | Saturn |
 | Chiron | Aries | Peregrine | 0 | Mars |
-| North Node | Pisces | Peregrine | 0 | Jupiter |
+| True Node | Pisces | Peregrine | 0 | Jupiter |
 
 ### Stations During Report Period
 
@@ -663,7 +663,7 @@ Transits to the natal Ceres, Pallas, Juno, Vesta and Lilith (Black Moon Lilith, 
 
 ### TR NN sxt NA JUN
 
-- **Transit planet:** North Node at 8°06' Pisces (at report start)
+- **Transit planet:** True Node at 8°06' Pisces (at report start)
 - **Natal target:** Juno at 7°59' Capricorn (natal 1st house)
 - **Orb at report start:** 0°06′, separating
 - **Entry:** 2026-02-14 21:03 UTC (before report period)
@@ -678,7 +678,7 @@ Transits to the natal Ceres, Pallas, Juno, Vesta and Lilith (Black Moon Lilith, 
 | Natal House | Transiting Planets Present |
 |-------------|--------------------------|
 | 1st | Pluto |
-| 2nd | North Node |
+| 2nd | True Node |
 | 3rd | Neptune, Saturn, Chiron |
 | 4th | — |
 | 5th | Uranus |
@@ -838,7 +838,7 @@ Transits to the natal Ceres, Pallas, Juno, Vesta and Lilith (Black Moon Lilith, 
 ## Secondary Progressions
 
 **Method:** Day-for-a-year (secondary)  
-**Progressed Date:** 2000-01-27 18:40 UT  
+**Progressed Date:** 2000-01-27 18:40 UTC  
 **Solar Arc:** 26°45'
 
 ### Progressed Positions (at report start, 2026-04-12)

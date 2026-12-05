@@ -2,7 +2,7 @@
 
 **Generated:** YYYY-MM-DD HH:MM:SS UTC  
 **Software:** AstroCast X.Y.Z (SwissEph VER)  
-**Method:** Tropical zodiac; the chart cast for the midpoint of the two birth instants (UT) at the midpoint of the two birthplaces (the mean latitude, the mean longitude by the shorter arc); Placidus houses, Chart A's  
+**Method:** Tropical zodiac; the chart cast for the midpoint of the two birth instants (UTC) at the midpoint of the two birthplaces (the mean latitude, the mean longitude by the shorter arc); Placidus houses, Chart A's  
 **Midpoint Moment:** 1985-03-24 15:30:00 UTC (JD 2446149.145833)  
 **Midpoint Place:** Midpoint of New York City & Los Angeles (37.3825, -96.1249)  
 **Chart A:** J2000 NYC Fixture, 2000-01-01 07:00:00 (America/New_York), New York City  
