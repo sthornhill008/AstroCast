@@ -452,8 +452,8 @@ public sealed class AstrocartographyService : IAstrocartographyService
     }
 
     /// <summary>
-    /// Displayable name for a celestial body. Uses "North Node" for TrueNode
-    /// to match the astrocartography convention.
+    /// Displayable name for a celestial body, the name its lines and crossings carry. The node is
+    /// "True Node", as every chart table names it (branch LabelPairs, 1.8.0; until then "North Node").
     /// </summary>
     private static string GetBodyName(CelestialBodyId body) => body switch
     {
@@ -467,7 +467,7 @@ public sealed class AstrocartographyService : IAstrocartographyService
         CelestialBodyId.Uranus => "Uranus",
         CelestialBodyId.Neptune => "Neptune",
         CelestialBodyId.Pluto => "Pluto",
-        CelestialBodyId.TrueNode => "North Node",
+        CelestialBodyId.TrueNode => "True Node",
         CelestialBodyId.Chiron => "Chiron",
         _ => body.ToString(),
     };

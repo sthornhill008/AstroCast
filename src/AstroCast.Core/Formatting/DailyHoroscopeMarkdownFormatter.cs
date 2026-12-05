@@ -403,7 +403,8 @@ public static class DailyHoroscopeMarkdownFormatter
         }
         else
         {
-            sb.AppendLine("No transits of Jupiter, Saturn, Uranus, Neptune, Pluto, Chiron, the North Node or a slow Mars today.");
+            // The node is "the True Node", as its rows name it (branch LabelPairs, 1.8.0; until then "the North Node").
+            sb.AppendLine("No transits of Jupiter, Saturn, Uranus, Neptune, Pluto, Chiron, the True Node or a slow Mars today.");
             sb.AppendLine();
         }
 

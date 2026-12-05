@@ -512,8 +512,12 @@ public sealed class DailyHoroscopeService
     }
 
     /// <summary>
-    /// Gets the sort order from a transit planet display name like "TR Jupiter".
+    /// Gets the sort order from a transit planet display name like "TR Jupiter". The names are those
+    /// <see cref="FormatPlanetName"/> gives, so the node is keyed as "True Node" (branch LabelPairs, 1.8.0;
+    /// until then "North Node") and keeps its place after Chiron and before Mars.
     /// </summary>
+    /// <param name="transitPlanet">The snapshot's printed planet, with or without its "TR " prefix.</param>
+    /// <returns>The body's place in the order, outermost first; 99 for a name the table does not hold.</returns>
     private static int GetSortOrderFromName(string transitPlanet)
     {
         string name = transitPlanet.StartsWith("TR ", StringComparison.Ordinal)
@@ -528,7 +532,7 @@ public sealed class DailyHoroscopeService
             "Saturn" => 3,
             "Jupiter" => 4,
             "Chiron" => 5,
-            "North Node" => 6,
+            "True Node" => 6,
             "Mars" => 7,
             _ => 99,
         };
@@ -540,7 +544,10 @@ public sealed class DailyHoroscopeService
     /// slow-moving backdrop.
     /// </summary>
     /// <param name="body">The transiting body.</param>
-    /// <returns>The body's display name ("North Node" for the node).</returns>
+    /// <returns>
+    /// The body's display name: "True Node" for the node, as every chart table names it (branch LabelPairs,
+    /// 1.8.0; until then "North Node").
+    /// </returns>
     internal static string FormatPlanetName(TransitBody body) => body switch
     {
         TransitBody.Jupiter => "Jupiter",
@@ -549,7 +556,7 @@ public sealed class DailyHoroscopeService
         TransitBody.Neptune => "Neptune",
         TransitBody.Pluto => "Pluto",
         TransitBody.Chiron => "Chiron",
-        TransitBody.NorthNode => "North Node",
+        TransitBody.NorthNode => "True Node",
         TransitBody.Mars => "Mars",
         TransitBody.Mercury => "Mercury",
         TransitBody.Venus => "Venus",

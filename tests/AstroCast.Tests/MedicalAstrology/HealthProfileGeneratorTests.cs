@@ -181,7 +181,84 @@ public sealed class HealthProfileGeneratorTests
         profile.TwelfthHouseAnalysis.Should().Contain("hidden illness");
     }
 
+    /// <summary>
+    /// A hard aspect to the node reads the same whichever name the row carries: the chart names the body
+    /// "True Node", and the name lookup also takes "North Node" (branch LabelPairs, 1.8.0: the transit
+    /// exports print "True Node" from 1.8.0, and the lookup decides as before). The node has no traditional
+    /// body regions and no health role, so its side of the sentence is the general wording under its own
+    /// name, and Saturn's side is the same for both.
+    /// </summary>
+    /// <param name="nodeName">The name the aspect row gives the node.</param>
+    [Theory]
+    [Trait("Category", "Unit")]
+    [InlineData("True Node")]
+    [InlineData("North Node")]
+    public void Generate_HardAspectToTheNode_ReadsTheSameUnderEitherName(string nodeName)
+    {
+        MedicalAspectInfo aspect = HealthProfileGenerator.Generate(CreateChartWithSaturnSquare(nodeName))
+            .MedicalAspects.Should().ContainSingle().Subject;
+        MedicalAspectInfo reference = HealthProfileGenerator.Generate(CreateChartWithSaturnSquare("True Node"))
+            .MedicalAspects.Should().ContainSingle().Subject;
+
+        aspect.AspectDescription.Should().Be($"Saturn Square {nodeName}");
+        aspect.Significance.Should().Be("High");
+        aspect.Body1Regions.Should().NotBeEmpty("Saturn has traditional body regions");
+        aspect.Body2Regions.Should().BeEmpty("the node has no traditional body regions");
+        aspect.MedicalInterpretation.Should().Contain($"and general functions ({nodeName}). ")
+            .And.EndWith($" and {nodeName} functions.");
+        aspect.MedicalInterpretation.Replace(nodeName, "True Node", StringComparison.Ordinal)
+            .Should().Be(reference.MedicalInterpretation);
+    }
+
     #region Test Helpers
+
+    /// <summary>
+    /// Creates a chart whose one aspect is Saturn square a second body, named as given.
+    /// </summary>
+    /// <param name="secondBodyName">The name the aspect row gives its second body.</param>
+    /// <returns>The chart.</returns>
+    private static ChartResult CreateChartWithSaturnSquare(string secondBodyName)
+    {
+        AspectDefinition squareDef = new()
+        {
+            Type = AspectType.Square, Angle = 90, Orb = 7,
+            Category = AspectCategory.Major, Symbol = "[]", Abbreviation = "sqr"
+        };
+
+        return new ChartResult
+        {
+            Input = CreateTestInput(),
+            JulianDay = 2451545.0,
+            Obliquity = 23.4367,
+            UtcDateTime = new DateTime(2000, 1, 1, 12, 0, 0, DateTimeKind.Utc),
+            Positions =
+            [
+                CreatePosition(CelestialBodyId.Sun, 130.0, house: 5),
+                CreatePosition(CelestialBodyId.Moon, 100.0, house: 4),
+                CreatePosition(CelestialBodyId.Saturn, 220.0, house: 8),
+            ],
+            Houses = CreateHouseData(5.0),
+            Aspects =
+            [
+                new AspectResult
+                {
+                    Body1Name = "Saturn", Body1Longitude = 220.0,
+                    Body2Name = secondBodyName, Body2Longitude = 310.0,
+                    Aspect = squareDef, Orb = 0.5, IsApplying = true
+                },
+            ],
+            Midpoints = [],
+            MidpointActivations = [],
+            Dignities = [],
+            MoonCondition = null,
+            ChartContext = null,
+            FixedStarConjunctions = [],
+            ResolvedUtcOffsetHours = 0.0,
+            ResolvedOffsetLabel = "UTC",
+            EngineVersion = "Test 1.0.0",
+            CalculatedAt = DateTime.UtcNow,
+        };
+    }
 
     /// <summary>
     /// Creates a standard test chart with known positions.

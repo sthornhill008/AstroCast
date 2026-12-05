@@ -297,12 +297,34 @@ public sealed class DailyHoroscopeServiceTests
             Daily(_fixture, GoldenFixtures.N1Input(), new DateOnly(1324, 12, 8), new DateOnly(1324, 12, 14)).Days;
         DailyHoroscopeDay day = Day(days, 1324, 12, 21);
 
-        DailyTransitSnapshot row = day.ActiveTransits.Where(Row("TR North Node", "sxt", "NA Moon"))
+        DailyTransitSnapshot row = day.ActiveTransits.Where(Row("TR True Node", "sxt", "NA Moon"))
             .Should().ContainSingle().Subject;
         row.EntryTime.Should().Be("01:28");
         row.ExitTime.Should().Be("12:59");
-        day.EnteringToday.Where(Row("TR North Node", "sxt", "NA Moon")).Should().ContainSingle();
-        day.ExitingToday.Where(Row("TR North Node", "sxt", "NA Moon")).Should().ContainSingle();
+        day.EnteringToday.Where(Row("TR True Node", "sxt", "NA Moon")).Should().ContainSingle();
+        day.ExitingToday.Where(Row("TR True Node", "sxt", "NA Moon")).Should().ContainSingle();
+    }
+
+    /// <summary>
+    /// Chart 1, 2027-01-23: four transits are in orb at noon, Saturn's, Chiron's, the node's and a slow
+    /// Mars's (Mars stations retrograde that month). The Active rows run outermost body first, the node
+    /// after Chiron and before Mars, and the node's row is named "TR True Node" (branch LabelPairs, 1.8.0,
+    /// Steve's ruling 1). The order is decided from the printed name, so the name and the order are held
+    /// together: a node that printed its new name and kept the old key would sort after Mars.
+    /// </summary>
+    [Fact]
+    public void BuildDays_Chart1_20270123_Should_NameTheNodeTrueNodeAndKeepItBetweenChironAndMars()
+    {
+        IReadOnlyList<DailyHoroscopeDay> days =
+            Daily(_fixture, Chart1Input(), new DateOnly(2027, 1, 21), new DateOnly(2027, 1, 25)).Days;
+
+        Day(days, 2027, 1, 23).ActiveTransits
+            .Select(row => $"{row.TransitPlanet} {row.AspectAbbrev} {row.NatalTarget}")
+            .Should().Equal(
+                "TR Saturn tri NA ASC",
+                "TR Chiron sxt NA Sun",
+                "TR True Node sxt NA MC",
+                "TR Mars sxt NA Neptune");
     }
 
     /// <summary>

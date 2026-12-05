@@ -505,7 +505,7 @@ public sealed class TransitServiceTests
         TransitBody.Neptune => "Neptune",
         TransitBody.Pluto => "Pluto",
         TransitBody.Chiron => "Chiron",
-        TransitBody.NorthNode => "North Node",
+        TransitBody.NorthNode => "True Node",
         TransitBody.Mars => "Mars",
         _ => body.ToString(),
     };

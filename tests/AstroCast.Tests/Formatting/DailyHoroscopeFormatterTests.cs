@@ -594,8 +594,9 @@ public sealed class DailyHoroscopeFormatterTests
 
     /// <summary>
     /// A day with no transit in orb names the bodies the daily searched (E2-3): only Jupiter to Pluto, Chiron, the
-    /// North Node and Mars when it is slow are ever computed, so "No transits active today." claimed more than was
-    /// looked for.
+    /// True Node and Mars when it is slow are ever computed, so "No transits active today." claimed more than was
+    /// looked for. The node is named "the True Node", as its rows name it (branch LabelPairs, 1.8.0; until then
+    /// "the North Node").
     /// </summary>
     [Fact]
     public void Daily_NoTransits_NamesTheBodiesSearched()
@@ -609,7 +610,7 @@ public sealed class DailyHoroscopeFormatterTests
         List<string> lines = [.. DailyHoroscopeMarkdownFormatter.ToMarkdown(result, days).Split('\n').Select(l => l.TrimEnd('\r'))];
 
         lines.Should().Contain(
-            "No transits of Jupiter, Saturn, Uranus, Neptune, Pluto, Chiron, the North Node or a slow Mars today.");
+            "No transits of Jupiter, Saturn, Uranus, Neptune, Pluto, Chiron, the True Node or a slow Mars today.");
     }
 
     #endregion

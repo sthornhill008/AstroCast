@@ -252,7 +252,8 @@ internal sealed class TransitToTransitAspectFinder
     #region Formatting Helpers
 
     /// <summary>
-    /// Formats a <see cref="TransitBody"/> enum to its display name.
+    /// Formats a <see cref="TransitBody"/> enum to its display name. The node is "True Node", as every
+    /// chart table names it (branch LabelPairs, 1.8.0; until then "North Node").
     /// </summary>
     private static string FormatPlanetName(TransitBody body) => body switch
     {
@@ -262,7 +263,7 @@ internal sealed class TransitToTransitAspectFinder
         TransitBody.Neptune => "Neptune",
         TransitBody.Pluto => "Pluto",
         TransitBody.Chiron => "Chiron",
-        TransitBody.NorthNode => "North Node",
+        TransitBody.NorthNode => "True Node",
         TransitBody.Mars => "Mars",
         TransitBody.Mercury => "Mercury",
         TransitBody.Venus => "Venus",

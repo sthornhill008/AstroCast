@@ -1227,7 +1227,10 @@ public static class TransitMarkdownFormatter
     /// Formats a <see cref="TransitBody"/> enum to its display name.
     /// </summary>
     /// <param name="body">The transit body.</param>
-    /// <returns>Human-readable planet name.</returns>
+    /// <returns>
+    /// Human-readable planet name. The node is "True Node", as every chart table names it (branch LabelPairs,
+    /// 1.8.0; until then "North Node").
+    /// </returns>
     private static string FormatPlanetName(TransitBody body) => body switch
     {
         TransitBody.Jupiter => "Jupiter",
@@ -1236,7 +1239,7 @@ public static class TransitMarkdownFormatter
         TransitBody.Neptune => "Neptune",
         TransitBody.Pluto => "Pluto",
         TransitBody.Chiron => "Chiron",
-        TransitBody.NorthNode => "North Node",
+        TransitBody.NorthNode => "True Node",
         TransitBody.Mars => "Mars",
         TransitBody.Mercury => "Mercury",
         TransitBody.Venus => "Venus",

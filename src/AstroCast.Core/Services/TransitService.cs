@@ -806,7 +806,10 @@ public sealed class TransitService : ITransitService
     /// Formats a <see cref="TransitBody"/> to a display name for transit declination aspects.
     /// </summary>
     /// <param name="body">The transit body.</param>
-    /// <returns>Display name (e.g., "Jupiter", "North Node").</returns>
+    /// <returns>
+    /// Display name (e.g., "Jupiter", "True Node"). The node is "True Node", as every chart table names it
+    /// (branch LabelPairs, 1.8.0; until then "North Node").
+    /// </returns>
     private static string FormatTransitBodyName(TransitBody body) => body switch
     {
         TransitBody.Jupiter => "Jupiter",
@@ -815,7 +818,7 @@ public sealed class TransitService : ITransitService
         TransitBody.Neptune => "Neptune",
         TransitBody.Pluto => "Pluto",
         TransitBody.Chiron => "Chiron",
-        TransitBody.NorthNode => "North Node",
+        TransitBody.NorthNode => "True Node",
         TransitBody.Mars => "Mars",
         TransitBody.Mercury => "Mercury",
         TransitBody.Venus => "Venus",
