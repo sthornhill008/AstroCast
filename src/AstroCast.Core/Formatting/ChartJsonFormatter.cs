@@ -144,6 +144,29 @@ public static class ChartJsonFormatter
                 isApplying = a.IsApplying,
                 category = a.Aspect.Category.ToString(),
             }),
+            // The aspect patterns, directly after the aspects that form them and always written, an empty
+            // array when the chart holds none (branch AspectPatterns, 1.8.0; ruling 4a): one element per
+            // pattern in the chart's order, the type the enum's name, the planets with the focal planet
+            // last, and the pattern's own rows of the aspects above by their two bodies and type. A null
+            // member is left out: focalPlanet for a grand trine and a grand cross, oppositeApexLongitude for
+            // all but a yod, opposedPlanet for all but a kite.
+            aspectPatterns = result.AspectPatterns.Select(p => new
+            {
+                type = p.Type.ToString(),
+                planets = p.Planets,
+                focalPlanet = p.FocalPlanet,
+                widestOrb = Math.Round(p.WidestOrb, 4),
+                oppositeApexLongitude = p.OppositeApexLongitude.HasValue
+                    ? Math.Round(p.OppositeApexLongitude.Value, 4)
+                    : (double?)null,
+                opposedPlanet = p.OpposedPlanet,
+                aspects = p.Aspects.Select(a => new
+                {
+                    body1 = a.Body1Name,
+                    body2 = a.Body2Name,
+                    aspect = a.Aspect.Type.ToString(),
+                }),
+            }),
             dignities = result.Dignities.Select(d => new
             {
                 planet = d.PlanetName,

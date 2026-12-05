@@ -493,4 +493,68 @@ public sealed class ChartPdfFormatterTests
     }
 
     #endregion
+
+    #region Aspect patterns (branch AspectPatterns, 1.8.0)
+
+    /// <summary>
+    /// The PDF prints the aspect patterns after its aspects table and before the midpoint activations
+    /// (ruling 4a): the title, then the Markdown's five columns. J2000 NYC: its T-square, the row the Markdown
+    /// prints.
+    /// </summary>
+    [Fact]
+    public void Pdf_J2000Nyc_PrintsItsAspectPatterns_AfterTheAspectsTable()
+    {
+        ChartResult result = _engine.Calculate(GoldenFixtures.J2000NycInput());
+
+        (string text, _) = PdfText(ChartPdfFormatter.Generate(result));
+
+        text.Should().Contain("ASPECT PATTERNS");
+        text.Should().Contain("Pattern Planets Focal Widest Orb Detail");
+        text.Should().Contain("T-Square Moon, Saturn, Uranus Uranus 4\u00b024\u2032 Moon opp Saturn");
+        text.IndexOf("ASPECT PATTERNS", StringComparison.Ordinal)
+            .Should().BeGreaterThan(text.IndexOf("ASPECTS (", StringComparison.Ordinal))
+            .And.BeLessThan(text.IndexOf("MIDPOINT ACTIVATIONS", StringComparison.Ordinal));
+        Occurrences(text, "ASPECT PATTERNS").Should().Be(1);
+        ChartMarkdownFormatter.ToMarkdown(result).Should().Contain("| T-Square | Moon, Saturn, Uranus | Uranus | 4\u00b024\u2032 | Moon opp Saturn |");
+    }
+
+    /// <summary>A chart with no pattern prints the title and the line "None.", and no table.</summary>
+    [Fact]
+    public void Pdf_NoAspectPattern_PrintsNone()
+    {
+        ChartResult cast = _engine.Calculate(GoldenFixtures.J2000NycInput());
+
+        (string text, _) = PdfText(ChartPdfFormatter.Generate(AspectPatternSamples.WithAspectPatterns(cast, [])));
+
+        text.Should().Contain("ASPECT PATTERNS None.");
+        text.Should().NotContain("Pattern Planets Focal Widest Orb Detail");
+        text.IndexOf("ASPECT PATTERNS None.", StringComparison.Ordinal)
+            .Should().BeGreaterThan(text.IndexOf("ASPECTS (", StringComparison.Ordinal))
+            .And.BeLessThan(text.IndexOf("MIDPOINT ACTIVATIONS", StringComparison.Ordinal));
+    }
+
+    /// <summary>
+    /// One row for each pattern, with the Markdown's cells: the names in words, a hyphen where there is no
+    /// focal planet, the widest orb, and each kind's detail. A yod's detail is longer than its cell is wide
+    /// and is drawn on two lines, so the test reads its words and not the whole row.
+    /// </summary>
+    [Fact]
+    public void Pdf_AspectPatterns_PrintOneRowForEachPattern()
+    {
+        ChartResult cast = _engine.Calculate(GoldenFixtures.J2000NycInput());
+        ChartResult result = AspectPatternSamples.WithAspectPatterns(cast, AspectPatternSamples.OneOfEachKind());
+
+        (string text, _) = PdfText(ChartPdfFormatter.Generate(result));
+
+        text.Should().Contain("Pattern Planets Focal Widest Orb Detail");
+        text.Should().Contain("T-Square Venus, Mars, Jupiter Jupiter 4\u00b024\u2032 Venus opp Mars");
+        text.Should().Contain("Grand Trine Saturn, Uranus, Neptune - 3\u00b044\u2032");
+        text.Should().Contain("Grand Cross Sun, Venus, Saturn, Pluto - 6\u00b030\u2032 Sun opp Saturn; Venus opp Pluto");
+        text.Should().Contain("Kite Moon, Mars, Neptune, Pluto Pluto 5\u00b056\u2032 Pluto opp Moon");
+        text.Should().Contain("Yod Sun, Moon, Mercury Mercury 1\u00b040\u2032 quincunxes 1\u00b012\u2032 and 1\u00b040\u2032;");
+        text.Should().Contain("opposite the apex");
+        text.Should().Contain("12\u00b030\u203244\u2033 Aries");
+    }
+
+    #endregion
 }

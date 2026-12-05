@@ -324,6 +324,9 @@ public static class ChartPdfFormatter
             // Aspects
             column.Item().Element(c => ComposeAspectsTable(c, result));
 
+            // Aspect Patterns, as the Markdown prints them (ruling 4a; branch AspectPatterns, 1.8.0)
+            column.Item().Element(c => ComposeAspectPatternsTable(c, result));
+
             // Midpoint Activations
             column.Item().Element(c => ComposeMidpointsTable(c, result));
 
@@ -907,6 +910,62 @@ public static class ChartPdfFormatter
                 table.Cell().Padding(2).AlignCenter().Text(a.ApplyingSeparating);
                 table.Cell().Padding(2).Text(a.Aspect.Category.ToString());
             }
+        });
+    }
+
+    /// <summary>
+    /// Compose the aspect patterns: the title <c>ASPECT PATTERNS</c>, drawn as the aspects table's title is,
+    /// then the Markdown's five columns, Pattern, Planets, Focal, Widest Orb and Detail, one row for each of
+    /// the chart's patterns with the Markdown's own cells
+    /// (<see cref="ChartMarkdownFormatter.AspectPatternCells"/>), or its line <c>None.</c> when the chart holds
+    /// no pattern (branch AspectPatterns, 1.8.0; ruling 4a).
+    /// </summary>
+    /// <param name="container">The container to draw in.</param>
+    /// <param name="result">The chart.</param>
+    private static void ComposeAspectPatternsTable(IContainer container, ChartResult result)
+    {
+        container.Column(column =>
+        {
+            column.Item().Text("ASPECT PATTERNS").Bold().FontSize(10);
+
+            if (result.AspectPatterns.Count == 0)
+            {
+                column.Item().PaddingTop(4).Text(ChartMarkdownFormatter.NoAspectPatternsLine);
+                return;
+            }
+
+            column.Item().PaddingTop(4).Table(table =>
+            {
+                table.ColumnsDefinition(columns =>
+                {
+                    columns.ConstantColumn(60);   // Pattern
+                    columns.RelativeColumn(3);    // Planets
+                    columns.ConstantColumn(50);   // Focal
+                    columns.ConstantColumn(55);   // Widest Orb
+                    columns.RelativeColumn(4);    // Detail
+                });
+
+                table.Header(header =>
+                {
+                    header.Cell().BorderBottom(1).Padding(3).Text("Pattern").Bold();
+                    header.Cell().BorderBottom(1).Padding(3).Text("Planets").Bold();
+                    header.Cell().BorderBottom(1).Padding(3).Text("Focal").Bold();
+                    header.Cell().BorderBottom(1).Padding(3).AlignRight().Text("Widest Orb").Bold();
+                    header.Cell().BorderBottom(1).Padding(3).Text("Detail").Bold();
+                });
+
+                foreach (AspectPattern pattern in result.AspectPatterns)
+                {
+                    (string name, string planets, string focal, string widestOrb, string detail) =
+                        ChartMarkdownFormatter.AspectPatternCells(pattern);
+
+                    table.Cell().Padding(2).Text(name);
+                    table.Cell().Padding(2).Text(planets);
+                    table.Cell().Padding(2).Text(focal);
+                    table.Cell().Padding(2).AlignRight().Text(widestOrb);
+                    table.Cell().Padding(2).Text(detail);
+                }
+            });
         });
     }
 

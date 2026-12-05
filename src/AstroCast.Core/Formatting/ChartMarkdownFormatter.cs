@@ -425,6 +425,9 @@ public static class ChartMarkdownFormatter
 
         sb.AppendLine();
 
+        // Aspect Patterns, always printed: a composite's too, whose aspects form them as any chart's do.
+        AppendAspectPatterns(sb, result.AspectPatterns);
+
         if (!composite)
         {
             // Declination Aspects
@@ -821,6 +824,131 @@ public static class ChartMarkdownFormatter
         }
 
         sb.AppendLine();
+    }
+
+    /// <summary>
+    /// Appends the Aspect Patterns section (branch AspectPatterns, 1.8.0; ruling 4a): the heading, then one
+    /// row for each of the chart's patterns, or the line <c>None.</c> when it holds none. The section is
+    /// always printed, directly after the Aspects table, and ends with a blank line.
+    /// </summary>
+    /// <param name="sb">StringBuilder to append to.</param>
+    /// <param name="patterns">The chart's aspect patterns, <see cref="ChartResult.AspectPatterns"/>, in its order.</param>
+    private static void AppendAspectPatterns(StringBuilder sb, IReadOnlyList<AspectPattern> patterns)
+    {
+        sb.AppendLine("## Aspect Patterns");
+        sb.AppendLine();
+
+        if (patterns.Count > 0)
+        {
+            sb.AppendLine("| Pattern | Planets | Focal | Widest Orb | Detail |");
+            sb.AppendLine("|---------|---------|-------|------------|--------|");
+
+            foreach (AspectPattern pattern in patterns)
+            {
+                (string name, string planets, string focal, string widestOrb, string detail) = AspectPatternCells(pattern);
+                sb.AppendLine($"| {name} | {planets} | {focal} | {widestOrb} | {detail} |");
+            }
+        }
+        else
+        {
+            sb.AppendLine(NoAspectPatternsLine);
+        }
+
+        sb.AppendLine();
+    }
+
+    /// <summary>The line the Aspect Patterns section prints when the chart holds no pattern; the chart PDF prints it too.</summary>
+    internal const string NoAspectPatternsLine = "None.";
+
+    /// <summary>
+    /// The five cells of a pattern's row in the Aspect Patterns table, so the chart PDF prints the same text.
+    /// </summary>
+    /// <remarks>
+    /// The Detail cell by kind. A yod: <c>quincunxes 1°12′ and 1°40′; opposite the apex 12°30′44″ Aries</c>,
+    /// the two orbs in the body order of their outer planets and the point opposite the apex through
+    /// <see cref="PositionFormatter.FormatLongitude"/>. A T-square: its opposition, <c>Moon opp Saturn</c>. A
+    /// grand cross: its two oppositions, <c>Sun opp Mars; Moon opp Jupiter</c>. A kite: the focal planet and
+    /// the grand-trine planet it opposes, <c>Neptune opp Sun</c>. A grand trine: empty. An opposition names
+    /// its planets in the pattern's order, whichever the chart's row names first, with the row's own
+    /// abbreviation, and every orb goes through <see cref="PositionFormatter.FormatOrb"/>.
+    /// </remarks>
+    /// <param name="pattern">The pattern.</param>
+    /// <returns>
+    /// The pattern's name in words, its planets joined by a comma and a space, its focal planet or a hyphen,
+    /// its widest orb and its detail.
+    /// </returns>
+    internal static (string Pattern, string Planets, string Focal, string WidestOrb, string Detail) AspectPatternCells(
+        AspectPattern pattern)
+    {
+        ArgumentNullException.ThrowIfNull(pattern);
+
+        string detail = pattern.Type switch
+        {
+            AspectPatternType.Yod => YodDetail(pattern),
+            AspectPatternType.TSquare or AspectPatternType.GrandCross => string.Join(
+                "; ",
+                pattern.Aspects
+                    .Where(aspect => aspect.Aspect.Type == AspectType.Opposition)
+                    .Select(aspect => OppositionText(pattern, aspect))),
+            AspectPatternType.Kite => pattern.Aspects
+                .Where(aspect => aspect.Aspect.Type == AspectType.Opposition)
+                .Select(aspect => $"{pattern.FocalPlanet} {aspect.Aspect.Abbreviation} {pattern.OpposedPlanet}")
+                .FirstOrDefault() ?? string.Empty,
+            _ => string.Empty,
+        };
+
+        return (
+            pattern.Type.DisplayName,
+            string.Join(", ", pattern.Planets),
+            pattern.FocalPlanet ?? "-",
+            PositionFormatter.FormatOrb(pattern.WidestOrb),
+            detail);
+    }
+
+    /// <summary>A yod's detail: its two quincunx orbs, then the point opposite its apex.</summary>
+    /// <param name="pattern">The yod.</param>
+    /// <returns>The detail, as <see cref="AspectPatternCells"/> describes it.</returns>
+    private static string YodDetail(AspectPattern pattern)
+    {
+        string orbs = string.Join(
+            " and ",
+            pattern.Aspects
+                .Where(aspect => aspect.Aspect.Type == AspectType.Quincunx)
+                .Select(aspect => PositionFormatter.FormatOrb(aspect.Orb)));
+
+        return pattern.OppositeApexLongitude is double opposite
+            ? $"quincunxes {orbs}; opposite the apex {PositionFormatter.FormatLongitude(opposite)}"
+            : $"quincunxes {orbs}";
+    }
+
+    /// <summary>
+    /// One opposition of a pattern in words, <c>Moon opp Saturn</c>: its two planets in the order the pattern
+    /// lists them, with the row's own abbreviation.
+    /// </summary>
+    /// <param name="pattern">The pattern the opposition belongs to.</param>
+    /// <param name="opposition">The opposition's row.</param>
+    /// <returns>The opposition in words.</returns>
+    private static string OppositionText(AspectPattern pattern, AspectResult opposition)
+    {
+        int first = IndexIn(pattern.Planets, opposition.Body1Name);
+        int second = IndexIn(pattern.Planets, opposition.Body2Name);
+
+        return first <= second
+            ? $"{opposition.Body1Name} {opposition.Aspect.Abbreviation} {opposition.Body2Name}"
+            : $"{opposition.Body2Name} {opposition.Aspect.Abbreviation} {opposition.Body1Name}";
+
+        static int IndexIn(IReadOnlyList<string> planets, string name)
+        {
+            for (int i = 0; i < planets.Count; i++)
+            {
+                if (string.Equals(planets[i], name, StringComparison.Ordinal))
+                {
+                    return i;
+                }
+            }
+
+            return int.MaxValue;
+        }
     }
 
     /// <summary>

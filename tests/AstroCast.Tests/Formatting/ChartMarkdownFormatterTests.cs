@@ -737,6 +737,7 @@ public sealed class ChartMarkdownFormatterTests
         Positions = chart.Positions,
         Houses = chart.Houses,
         Aspects = chart.Aspects,
+        AspectPatterns = chart.AspectPatterns,
         MinorPoints = minorPoints,
         MinorPointAspects = minorPointAspects,
         Midpoints = chart.Midpoints,
@@ -914,6 +915,144 @@ public sealed class ChartMarkdownFormatterTests
         int heading = lines.IndexOf(MinorPointAspectsHeading);
         lines[heading + 4].Should().Be("| Ceres | cnj | Sun | 1°30′ | Ap |");
         lines.Should().NotContain(l => l.StartsWith("| Ceres | cnj | Sun | 8°00′", StringComparison.Ordinal));
+    }
+
+    #endregion
+
+    #region Aspect patterns (branch AspectPatterns, 1.8.0)
+
+    /// <summary>The heading of the aspect patterns' section, as the export prints it (ruling 4a).</summary>
+    private const string AspectPatternsHeading = "## Aspect Patterns";
+
+    /// <summary>The section's table header.</summary>
+    private const string AspectPatternsHeader = "| Pattern | Planets | Focal | Widest Orb | Detail |";
+
+    /// <summary>The section's table separator.</summary>
+    private const string AspectPatternsSeparator = "|---------|---------|-------|------------|--------|";
+
+    /// <summary>
+    /// The section comes directly after the Aspects table and its blank line and before the Declination
+    /// Aspects, and ends with a blank line. J2000 NYC holds one pattern, its T-square: the Moon and Saturn in
+    /// opposition, both square Uranus, the widest orb Saturn's square, 4°24′.
+    /// </summary>
+    [Fact]
+    public void ToMarkdown_J2000Nyc_PrintsItsAspectPatterns_AfterTheAspects_BeforeTheDeclinationAspects()
+    {
+        List<string> lines = Lines(ChartMarkdownFormatter.ToMarkdown(_engine.Calculate(GoldenFixtures.J2000NycInput())));
+
+        int section = lines.IndexOf(AspectPatternsHeading);
+        section.Should().BeGreaterThan(0, "the section is always printed");
+        lines.FindLastIndex(section - 1, l => l.StartsWith("## ", StringComparison.Ordinal))
+            .Should().Be(lines.IndexOf("## Aspects"), "the heading before the section is Aspects");
+        lines[section - 2].Should().Be("| Mercury | tri | Jupiter | 6\u00b038\u2032 | Sp |", "the Aspects table's last row");
+        lines[section - 1].Should().BeEmpty();
+        lines.Skip(section + 1).Take(6).Should().Equal(
+            string.Empty,
+            AspectPatternsHeader,
+            AspectPatternsSeparator,
+            "| T-Square | Moon, Saturn, Uranus | Uranus | 4\u00b024\u2032 | Moon opp Saturn |",
+            string.Empty,
+            "## Declination Aspects (\u00b11\u00b0 orb)");
+        lines.Count(l => l == AspectPatternsHeading).Should().Be(1);
+    }
+
+    /// <summary>A chart with no pattern prints the line "None." under the heading, and no table.</summary>
+    [Fact]
+    public void ToMarkdown_NoAspectPattern_PrintsNone()
+    {
+        ChartResult cast = _engine.Calculate(GoldenFixtures.J2000NycInput());
+
+        List<string> lines = Lines(ChartMarkdownFormatter.ToMarkdown(AspectPatternSamples.WithAspectPatterns(cast, [])));
+
+        int section = lines.IndexOf(AspectPatternsHeading);
+        section.Should().BeGreaterThan(0, "the section is printed when the chart holds no pattern too");
+        lines[section - 1].Should().BeEmpty();
+        lines.Skip(section + 1).Take(4).Should().Equal(
+            string.Empty,
+            "None.",
+            string.Empty,
+            "## Declination Aspects (\u00b11\u00b0 orb)");
+        lines.Should().NotContain(AspectPatternsHeader);
+    }
+
+    /// <summary>
+    /// The rows of each kind, in the order yod, T-square, grand trine, grand cross, kite. The Detail cell: a
+    /// yod's two quincunx orbs, in the body order of their outer planets, and the point opposite its apex; a
+    /// T-square's opposition; nothing for a grand trine; a grand cross's two oppositions; a kite's focal
+    /// planet and the planet it opposes. The Focal cell is a hyphen where the pattern has no focal planet,
+    /// every orb is truncated to the minute, and an opposition names its planets in body order whichever the
+    /// chart's row names first.
+    /// </summary>
+    [Fact]
+    public void ToMarkdown_AspectPatterns_PrintOneRowForEachPattern_WithItsDetail()
+    {
+        ChartResult cast = _engine.Calculate(GoldenFixtures.J2000NycInput());
+        ChartResult result = AspectPatternSamples.WithAspectPatterns(cast, AspectPatternSamples.OneOfEachKind());
+
+        List<string> lines = Lines(ChartMarkdownFormatter.ToMarkdown(result));
+
+        int section = lines.IndexOf(AspectPatternsHeading);
+        lines.Skip(section + 1).Take(10).Should().Equal(
+            string.Empty,
+            AspectPatternsHeader,
+            AspectPatternsSeparator,
+            "| Yod | Sun, Moon, Mercury | Mercury | 1\u00b040\u2032 | quincunxes 1\u00b012\u2032 and 1\u00b040\u2032; opposite the apex 12\u00b030\u203244\u2033 Aries |",
+            "| T-Square | Venus, Mars, Jupiter | Jupiter | 4\u00b024\u2032 | Venus opp Mars |",
+            "| Grand Trine | Saturn, Uranus, Neptune | - | 3\u00b044\u2032 |  |",
+            "| Grand Cross | Sun, Venus, Saturn, Pluto | - | 6\u00b030\u2032 | Sun opp Saturn; Venus opp Pluto |",
+            "| Kite | Moon, Mars, Neptune, Pluto | Pluto | 5\u00b056\u2032 | Pluto opp Moon |",
+            string.Empty,
+            "## Declination Aspects (\u00b11\u00b0 orb)");
+    }
+
+    /// <summary>
+    /// A composite prints the section too, directly after its Aspects table, which has no Ap/Sp cell, and
+    /// before the Midpoint Activations, since it prints no declination aspects.
+    /// </summary>
+    [Fact]
+    public void ToMarkdown_Composite_PrintsItsAspectPatterns_BeforeTheMidpointActivations()
+    {
+        ChartResult cast = _engine.Calculate(GoldenFixtures.J2000NycInput());
+
+        List<string> lines = Lines(ChartMarkdownFormatter.ToMarkdown(cast, composite: true));
+
+        int section = lines.IndexOf(AspectPatternsHeading);
+        section.Should().BeGreaterThan(0);
+        lines[section - 2].Should().Be("| Mercury | tri | Jupiter | 6\u00b038\u2032 |", "the composite Aspects table's last row");
+        lines[section - 1].Should().BeEmpty();
+        lines.Skip(section + 1).Take(6).Should().Equal(
+            string.Empty,
+            AspectPatternsHeader,
+            AspectPatternsSeparator,
+            "| T-Square | Moon, Saturn, Uranus | Uranus | 4\u00b024\u2032 | Moon opp Saturn |",
+            string.Empty,
+            "## Midpoint Activations (45 Dial)");
+    }
+
+    /// <summary>
+    /// The section's text does not depend on the machine's regional settings: under de-DE, sv-SE and th-TH it
+    /// is the text of en-US.
+    /// </summary>
+    /// <param name="culture">The culture the export is made under.</param>
+    [Theory]
+    [MemberData(nameof(CultureScope.OtherCultures), MemberType = typeof(CultureScope))]
+    public void ToMarkdown_AspectPatterns_AreTheSameUnderEveryCulture(string culture)
+    {
+        ChartResult cast = _engine.Calculate(GoldenFixtures.J2000NycInput());
+        ChartResult result = AspectPatternSamples.WithAspectPatterns(cast, AspectPatternSamples.OneOfEachKind());
+        List<string> expected = Section(Lines(ChartMarkdownFormatter.ToMarkdown(result)));
+        expected.Should().HaveCount(9, "the heading, a blank line, the header, the separator and five rows");
+
+        using CultureScope scope = new(culture);
+        List<string> under = Section(Lines(ChartMarkdownFormatter.ToMarkdown(result)));
+
+        under.Should().Equal(expected);
+
+        static List<string> Section(List<string> lines)
+        {
+            int start = lines.IndexOf(AspectPatternsHeading);
+            return start < 0 ? [] : [.. lines.Skip(start).Take(9)];
+        }
     }
 
     #endregion

@@ -599,4 +599,106 @@ public sealed class ChartJsonFormatterTests
     }
 
     #endregion
+
+    #region Aspect patterns (branch AspectPatterns, 1.8.0)
+
+    /// <summary>
+    /// The JSON carries <c>aspectPatterns</c> directly after <c>aspects</c> (ruling 4a). J2000 NYC: one
+    /// element, its T-square, with <c>type</c> the enum's name, the planets with the focal planet last, the
+    /// widest orb to four decimals, the orb its <c>aspects</c> row for Saturn's square carries, and its three
+    /// aspects as <c>{ body1, body2, aspect }</c>; no <c>oppositeApexLongitude</c> and no
+    /// <c>opposedPlanet</c>, which a T-square does not have.
+    /// </summary>
+    [Fact]
+    public void ToJson_J2000Nyc_AspectPatterns_FollowAspects_AndHoldTheTSquare()
+    {
+        ChartResult result = _engine.Calculate(GoldenFixtures.J2000NycInput());
+
+        using JsonDocument doc = JsonDocument.Parse(ChartJsonFormatter.ToJson(result));
+        JsonElement root = doc.RootElement;
+
+        List<string> keys = [.. root.EnumerateObject().Select(p => p.Name)];
+        keys.IndexOf("aspectPatterns").Should().Be(keys.IndexOf("aspects") + 1, "the array follows aspects");
+
+        JsonElement patterns = root.GetProperty("aspectPatterns");
+        patterns.GetArrayLength().Should().Be(1);
+        JsonElement square = patterns[0];
+        square.EnumerateObject().Select(p => p.Name).Should().Equal("type", "planets", "focalPlanet", "widestOrb", "aspects");
+        square.GetProperty("type").GetString().Should().Be("TSquare");
+        square.GetProperty("planets").EnumerateArray().Select(p => p.GetString()).Should().Equal("Moon", "Saturn", "Uranus");
+        square.GetProperty("focalPlanet").GetString().Should().Be("Uranus");
+
+        JsonElement saturnSquare = root.GetProperty("aspects").EnumerateArray().Single(a =>
+            a.GetProperty("body1").GetString() == "Saturn" && a.GetProperty("body2").GetString() == "Uranus");
+        square.GetProperty("widestOrb").GetDouble().Should().Be(saturnSquare.GetProperty("orb").GetDouble());
+        square.GetProperty("widestOrb").GetDouble().Should().BeInRange(4.4, 4.4167, "it prints as 4 degrees 24 minutes");
+
+        JsonElement aspects = square.GetProperty("aspects");
+        aspects.EnumerateArray().Select(a => string.Join(' ', a.EnumerateObject().Select(p => p.Name)))
+            .Should().OnlyContain(names => names == "body1 body2 aspect");
+        aspects.EnumerateArray()
+            .Select(a => $"{a.GetProperty("body1").GetString()} {a.GetProperty("aspect").GetString()} {a.GetProperty("body2").GetString()}")
+            .Should().Equal("Moon Opposition Saturn", "Moon Square Uranus", "Saturn Square Uranus");
+    }
+
+    /// <summary>
+    /// The member is always written: a chart with no pattern carries an empty array, not a missing key.
+    /// </summary>
+    [Fact]
+    public void ToJson_NoAspectPattern_WritesAnEmptyArray()
+    {
+        ChartResult cast = _engine.Calculate(GoldenFixtures.J2000NycInput());
+
+        using JsonDocument doc = JsonDocument.Parse(ChartJsonFormatter.ToJson(AspectPatternSamples.WithAspectPatterns(cast, [])));
+
+        doc.RootElement.TryGetProperty("aspectPatterns", out JsonElement patterns).Should().BeTrue("the key is always there");
+        patterns.ValueKind.Should().Be(JsonValueKind.Array);
+        patterns.GetArrayLength().Should().Be(0);
+    }
+
+    /// <summary>
+    /// One element for each pattern, in the chart's order, with null members left out: only a yod carries
+    /// <c>oppositeApexLongitude</c>, to four decimals; only a kite <c>opposedPlanet</c>; a grand trine and a
+    /// grand cross no <c>focalPlanet</c>. The types are the enum's names, and the widest orb is rounded to
+    /// four decimals.
+    /// </summary>
+    [Fact]
+    public void ToJson_AspectPatterns_CarryEachKindsOwnMembers_AndLeaveNullOnesOut()
+    {
+        ChartResult cast = _engine.Calculate(GoldenFixtures.J2000NycInput());
+        ChartResult result = AspectPatternSamples.WithAspectPatterns(cast, AspectPatternSamples.OneOfEachKind());
+
+        using JsonDocument doc = JsonDocument.Parse(ChartJsonFormatter.ToJson(result));
+        JsonElement patterns = doc.RootElement.GetProperty("aspectPatterns");
+
+        patterns.EnumerateArray().Select(p => p.GetProperty("type").GetString())
+            .Should().Equal("Yod", "TSquare", "GrandTrine", "GrandCross", "Kite");
+        patterns.EnumerateArray().Select(p => string.Join(' ', p.EnumerateObject().Select(member => member.Name))).Should().Equal(
+            "type planets focalPlanet widestOrb oppositeApexLongitude aspects",
+            "type planets focalPlanet widestOrb aspects",
+            "type planets widestOrb aspects",
+            "type planets widestOrb aspects",
+            "type planets focalPlanet widestOrb opposedPlanet aspects");
+
+        JsonElement yod = patterns[0];
+        yod.GetProperty("planets").EnumerateArray().Select(p => p.GetString()).Should().Equal("Sun", "Moon", "Mercury");
+        yod.GetProperty("focalPlanet").GetString().Should().Be("Mercury");
+        yod.GetProperty("widestOrb").GetDouble().Should().Be(1.6789);
+        yod.GetProperty("oppositeApexLongitude").GetDouble().Should().Be(12.5123);
+        yod.GetProperty("aspects").EnumerateArray()
+            .Select(a => $"{a.GetProperty("body1").GetString()} {a.GetProperty("aspect").GetString()} {a.GetProperty("body2").GetString()}")
+            .Should().Equal("Sun Sextile Moon", "Sun Quincunx Mercury", "Mercury Quincunx Moon");
+
+        JsonElement kite = patterns[4];
+        kite.GetProperty("planets").EnumerateArray().Select(p => p.GetString()).Should().Equal("Moon", "Mars", "Neptune", "Pluto");
+        kite.GetProperty("focalPlanet").GetString().Should().Be("Pluto");
+        kite.GetProperty("opposedPlanet").GetString().Should().Be("Moon");
+        kite.GetProperty("widestOrb").GetDouble().Should().Be(5.94);
+        kite.GetProperty("aspects").GetArrayLength().Should().Be(6);
+
+        patterns[3].GetProperty("aspects").GetArrayLength().Should().Be(6, "a grand cross has two oppositions and four squares");
+        patterns[3].GetProperty("widestOrb").GetDouble().Should().Be(6.5);
+    }
+
+    #endregion
 }
