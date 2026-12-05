@@ -314,10 +314,11 @@ internal static class PrimaryDirectionSectionFormatter
     /// <summary>
     /// The dagger's footnote, only when a row among the hits is turning (branch DirectionNotes, 1.7.2; finding
     /// A5): the dagger and "This direction's date turns within the birth-time window. Its Range does not bound
-    /// its date and its Months/min is not a rate, so the row cannot be used to correct the birth time."; with no
-    /// uncertainty set, where the table has no Range, the dagger and "This direction's date turns within a
-    /// minute of the recorded birth time. Its Months/min is not a rate, so the row cannot be used to correct the
-    /// birth time.". Neither names a cause (Steve's rulings of 2026-11-28 on decisions 2 and 7).
+    /// its dates within the window and its Months/min is not a rate, so the row cannot be used to correct the
+    /// birth time." ("its dates within the window" since branch DirectionKeys, 1.8.0; "its date" until then);
+    /// with no uncertainty set, where the table has no Range, the dagger and "This direction's date turns within
+    /// a minute of the recorded birth time. Its Months/min is not a rate, so the row cannot be used to correct
+    /// the birth time.". Neither names a cause (Steve's rulings of 2026-11-28 on decisions 2 and 7).
     /// </summary>
     /// <param name="settings">The run's settings: the uncertainty decides the words.</param>
     /// <param name="hits">The hits the table prints.</param>
