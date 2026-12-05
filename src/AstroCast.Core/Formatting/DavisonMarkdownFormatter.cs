@@ -7,7 +7,7 @@ namespace AstroCast.Core.Formatting;
 
 /// <summary>
 /// Formats a <see cref="DavisonResult"/> as a Markdown document (branch Davison, 1.7.0): a header naming both
-/// charts, the midpoint moment in UT and the midpoint place; the Davison chart's ordinary full report, nothing set
+/// charts, the midpoint moment in UTC and the midpoint place; the Davison chart's ordinary full report, nothing set
 /// aside, since the chart is a real cast; then brief summaries of both source charts, as the composite export
 /// prints them. The chart report prints "Davison" as its Type and "UTC+0 (explicit)" as its clock's label; it prints no time
 /// lords, as for every chart that is not a Birth chart.
@@ -22,7 +22,10 @@ public static class DavisonMarkdownFormatter
     /// </summary>
     /// <param name="result">The Davison result to format.</param>
     /// <param name="interpretationContext">Optional free-text context for AI interpretation.</param>
-    /// <returns>A Markdown-formatted Davison chart report.</returns>
+    /// <returns>
+    /// A Markdown-formatted Davison chart report. Its Method line names the clock of the two birth instants
+    /// "UTC", as its Midpoint Moment line does (branch LabelPairs, 1.8.0; until then "(UT)").
+    /// </returns>
     public static string ToMarkdown(DavisonResult result, string? interpretationContext = null)
     {
         ArgumentNullException.ThrowIfNull(result);
@@ -36,7 +39,7 @@ public static class DavisonMarkdownFormatter
         sb.AppendLine(Inv, $"**Generated:** {result.CalculatedAt:yyyy-MM-dd HH:mm:ss} UTC  ");
         sb.AppendLine($"**Software:** {result.EngineVersion}  ");
         sb.AppendLine(
-            "**Method:** Tropical zodiac; the chart cast for the midpoint of the two birth instants (UT) at the midpoint " +
+            "**Method:** Tropical zodiac; the chart cast for the midpoint of the two birth instants (UTC) at the midpoint " +
             "of the two birthplaces (the mean latitude, the mean longitude by the shorter arc); " +
             $"{chart.HouseSystemName} houses, Chart A's  ");
         sb.AppendLine(

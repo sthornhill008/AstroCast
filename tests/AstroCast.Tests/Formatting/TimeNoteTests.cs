@@ -35,27 +35,27 @@ namespace AstroCast.Tests.Formatting;
 public sealed class TimeNoteTests
 {
     private const string RepeatedNewYork =
-        "01:30 occurred twice on 2026-11-01 in America/New_York: at 05:30 UT on EDT (UTC−4), " +
-        "and again at 06:30 UT on EST (UTC−5). The chart is cast for the later; an explicit offset " +
+        "01:30 occurred twice on 2026-11-01 in America/New_York: at 05:30 UTC on EDT (UTC−4), " +
+        "and again at 06:30 UTC on EST (UTC−5). The chart is cast for the later; an explicit offset " +
         "of UTC−4 casts it for the earlier.";
 
     private const string RepeatedLondon =
-        "02:30 occurred twice on 1941-08-10 in Europe/London: at 00:30 UT on BDST (UTC+2), " +
-        "and again at 01:30 UT on BST (UTC+1). The chart is cast for the later; an explicit offset " +
+        "02:30 occurred twice on 1941-08-10 in Europe/London: at 00:30 UTC on BDST (UTC+2), " +
+        "and again at 01:30 UTC on BST (UTC+1). The chart is cast for the later; an explicit offset " +
         "of UTC+2 casts it for the earlier.";
 
     private const string RepeatedAlmaty =
-        "02:30 occurred twice on 2003-10-26 in Asia/Almaty: at 2003-10-25 19:30 UT on UTC+7, " +
-        "and again at 2003-10-25 20:30 UT on UTC+6. The chart is cast for the later; an explicit " +
+        "02:30 occurred twice on 2003-10-26 in Asia/Almaty: at 2003-10-25 19:30 UTC on UTC+7, " +
+        "and again at 2003-10-25 20:30 UTC on UTC+6. The chart is cast for the later; an explicit " +
         "offset of UTC+7 casts it for the earlier.";
 
     private const string SkippedNewYork =
         "02:30 did not occur on 2026-03-08 in America/New_York: the clocks went from 02:00 to 03:00. " +
-        "The chart is cast for the first instant after the gap, 03:00 EDT (UTC−4), which is 07:00 UT.";
+        "The chart is cast for the first instant after the gap, 03:00 EDT (UTC−4), which is 07:00 UTC.";
 
     private const string LocalMeanTimeNewYork =
         "Before standard time, the time in America/New_York is the local mean time of New York, " +
-        "UTC−4:56:02; the chart is cast for 16:56:02 UT. An explicit offset gives the birthplace's " +
+        "UTC−4:56:02; the chart is cast for 16:56:02 UTC. An explicit offset gives the birthplace's " +
         "own mean time.";
 
     private readonly ChartEngine _engine;
@@ -148,8 +148,8 @@ public sealed class TimeNoteTests
     [Theory]
     [InlineData("2026-11-01T06:30:00", RepeatedNewYork)]
     [InlineData("2026-11-01T05:30:00",
-        "01:30 occurred twice on 2026-11-01 in America/New_York: at 05:30 UT on EDT (UTC−4), " +
-        "and again at 06:30 UT on EST (UTC−5). The chart is cast for the earlier.")]
+        "01:30 occurred twice on 2026-11-01 in America/New_York: at 05:30 UTC on EDT (UTC−4), " +
+        "and again at 06:30 UTC on EST (UTC−5). The chart is cast for the earlier.")]
     public void ElectionalCandidate_Should_SayWhichInstantItIsCastFor(string castUtc, string expected)
     {
         DateTime at = DateTime.SpecifyKind(DateTime.Parse(castUtc, CultureInfo.InvariantCulture), DateTimeKind.Utc);

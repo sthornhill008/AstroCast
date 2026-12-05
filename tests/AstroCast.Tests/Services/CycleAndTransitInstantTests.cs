@@ -174,7 +174,9 @@ public sealed class CycleAndTransitInstantTests
         md.Should().Contain("### Progressed Positions (at report start, 1400-02-28)");
         md.Should().Contain("## Solar Arc Directions");
         md.Should().Contain("### Directed Positions (at report start, 1400-02-28)");
-        md.Should().Contain("**Progressed Date:** 1300-06-23 10:56 UT");
+        // The clock is "UTC", as every other clock time of the exports (branch LabelPairs, 1.8.0; until then
+        // "UT"); the line keeps its two trailing spaces, the Solar Arc line following it.
+        md.Split('\n').Select(l => l.TrimEnd('\r')).Should().Contain("**Progressed Date:** 1300-06-23 10:56 UTC  ");
     }
 
     /// <summary>A typed bound in 1582-10-05 to 1582-10-14 never occurred and the transits are refused.</summary>

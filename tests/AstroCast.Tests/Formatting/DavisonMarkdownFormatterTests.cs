@@ -19,7 +19,11 @@ namespace AstroCast.Tests.Formatting;
 [Trait("Category", "Integration")]
 public sealed class DavisonMarkdownFormatterTests(EphemerisFixture fixture)
 {
-    /// <summary>The header names both charts, the method, the midpoint moment in UT with its Julian Day, and the midpoint place.</summary>
+    /// <summary>
+    /// The header names both charts, the method, the midpoint moment in UTC with its Julian Day, and the midpoint
+    /// place. The Method line names the clock "UTC", as the Midpoint Moment line does (branch LabelPairs, 1.8.0;
+    /// until then "(UT)").
+    /// </summary>
     [Fact]
     public void ToMarkdown_Header_NamesBothChartsAndTheMidpoints()
     {
@@ -29,7 +33,7 @@ public sealed class DavisonMarkdownFormatterTests(EphemerisFixture fixture)
         // CRLF on Windows, where Maple runs the suite.
         md.Split('\n')[0].TrimEnd('\r').Should().Be("# Davison Chart: J2000 NYC Fixture & Secondary Fixture");
         Line(md, "**Method:**").Should().Be(
-            "**Method:** Tropical zodiac; the chart cast for the midpoint of the two birth instants (UT) at the midpoint " +
+            "**Method:** Tropical zodiac; the chart cast for the midpoint of the two birth instants (UTC) at the midpoint " +
             "of the two birthplaces (the mean latitude, the mean longitude by the shorter arc); Placidus houses, Chart A's  ");
         Line(md, "**Midpoint Moment:**").Should().Be("**Midpoint Moment:** 1985-03-24 15:30:00 UTC (JD 2446149.145833)  ");
         Line(md, "**Midpoint Place:**").Should().Be("**Midpoint Place:** Midpoint of New York City & Los Angeles (37.3825, -96.1249)  ");

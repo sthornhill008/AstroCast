@@ -827,7 +827,10 @@ public static class TransitMarkdownFormatter
     /// Appends the secondary progressions section (Section 7): the positions, Moon and aspects at the
     /// report's start, the dated hits in the period, then the sign changes and stations about the start
     /// (branch Modes, 1.4.0 item 2; until 1.4.0 a snapshot at the report's midpoint, named in the heading).
+    /// The Progressed Date line names its clock "UTC" (branch LabelPairs, 1.8.0; until then "UT").
     /// </summary>
+    /// <param name="sb">The string builder to append to.</param>
+    /// <param name="result">The transit result, whose progressions the section prints.</param>
     private static void AppendProgressionsSection(StringBuilder sb, TransitResult result)
     {
         if (result.Progressions is not ProgressionResult prog)
@@ -838,7 +841,7 @@ public static class TransitMarkdownFormatter
         sb.AppendLine("## Secondary Progressions");
         sb.AppendLine();
         sb.AppendLine("**Method:** Day-for-a-year (secondary)  ");
-        sb.AppendLine($"**Progressed Date:** {CalendarDateFormatter.Minutes(prog.ProgressedDate)} UT  ");
+        sb.AppendLine($"**Progressed Date:** {CalendarDateFormatter.Minutes(prog.ProgressedDate)} UTC  ");
         sb.AppendLine($"**Solar Arc:** {FormatDegMin(prog.SolarArcValue)}");
         sb.AppendLine();
 

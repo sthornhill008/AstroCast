@@ -142,11 +142,11 @@ public sealed class ChartEngineTimeInputTests
     /// <param name="note">The Time Note, which prints the instant on the calendar in force.</param>
     [Theory]
     [InlineData("Europe/Rome", "1582-10-15T00:30:00", "1582-10-04T23:40:04", 2299160.4861574075, "LMT (UTC+0:49:56)",
-        "Before standard time, the time in Europe/Rome is the local mean time of Rome, UTC+0:49:56; the chart is cast for 1582-10-04 23:40:04 UT. An explicit offset gives the birthplace's own mean time.")]
+        "Before standard time, the time in Europe/Rome is the local mean time of Rome, UTC+0:49:56; the chart is cast for 1582-10-04 23:40:04 UTC. An explicit offset gives the birthplace's own mean time.")]
     [InlineData("Europe/Rome", "1582-10-04T23:00:00", "1582-10-04T22:10:04", 2299160.4236574075, "LMT (UTC+0:49:56)",
-        "Before standard time, the time in Europe/Rome is the local mean time of Rome, UTC+0:49:56; the chart is cast for 22:10:04 UT. An explicit offset gives the birthplace's own mean time.")]
+        "Before standard time, the time in Europe/Rome is the local mean time of Rome, UTC+0:49:56; the chart is cast for 22:10:04 UTC. An explicit offset gives the birthplace's own mean time.")]
     [InlineData("Europe/London", "1500-03-10T12:00:00", "1500-03-10T12:01:15", 2269002.0008680555, "LMT (UTC−0:01:15)",
-        "Before standard time, the time in Europe/London is the local mean time of London, UTC−0:01:15; the chart is cast for 12:01:15 UT. An explicit offset gives the birthplace's own mean time.")]
+        "Before standard time, the time in Europe/London is the local mean time of London, UTC−0:01:15; the chart is cast for 12:01:15 UTC. An explicit offset gives the birthplace's own mean time.")]
     public void Calculate_ZoneReadingBeforeTheSwitch_Should_TakeLocalMeanTime_OnItsOwnCalendar(
         string zone, string local, string expectedUtc, double meeusJd, string label, string note)
     {
