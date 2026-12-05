@@ -201,20 +201,20 @@ Ceres, Pallas, Juno, Vesta and Lilith (Black Moon Lilith, the mean lunar apogee)
 
 ## Essential Dignities
 
-| Planet | Sign | Dignity | Score | Dispositor |
-|--------|------|---------|-------|------------|
-| Sun | Capricorn | Peregrine | 0 | Saturn |
-| Moon | Gemini | Peregrine | 0 | Mercury |
-| Mercury | Sagittarius | Detriment | -5 | Jupiter |
-| Venus | Capricorn | Triplicity | +3 | Saturn |
-| Mars | Capricorn | Exalted | +4 | Saturn |
-| Jupiter | Cancer | Exalted | +4 | Moon |
-| Saturn | Pisces | Peregrine | 0 | Jupiter |
-| Uranus | Taurus | Peregrine | 0 | Venus |
-| Neptune | Pisces | Peregrine | 0 | Jupiter |
-| Pluto | Aquarius | Peregrine | 0 | Saturn |
-| True Node | Pisces | Peregrine | 0 | Jupiter |
-| Chiron | Aries | Peregrine | 0 | Mars |
+| Planet | Sign | Dignity | Score | Dispositor | Term |
+|--------|------|---------|-------|------------|------|
+| Sun | Capricorn | Peregrine | 0 | Saturn | Jupiter |
+| Moon | Gemini | Peregrine | 0 | Mercury | Mercury |
+| Mercury | Sagittarius | Detriment | -5 | Jupiter | Mars |
+| Venus | Capricorn | Triplicity | +3 | Saturn | Jupiter |
+| Mars | Capricorn | Exalted | +4 | Saturn | Jupiter |
+| Jupiter | Cancer | Exalted | +4 | Moon | Jupiter |
+| Saturn | Pisces | Peregrine | 0 | Jupiter | Mars |
+| Uranus | Taurus | Peregrine | 0 | Venus | Mars |
+| Neptune | Pisces | Peregrine | 0 | Jupiter | Saturn |
+| Pluto | Aquarius | Peregrine | 0 | Saturn | Mercury |
+| True Node | Pisces | Peregrine | 0 | Jupiter | Venus |
+| Chiron | Aries | Peregrine | 0 | Mars | Mars |
 
 ## Planet Conditions (Bonification / Maltreatment)
 

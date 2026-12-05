@@ -179,20 +179,20 @@ No planets are out-of-bounds.
 
 ## Essential Dignities
 
-| Planet | Sign | Dignity | Score | Dispositor |
-|--------|------|---------|-------|------------|
-| Sun | Libra | Fall | -4 | Venus |
-| Moon | Aquarius | Face | +1 | Saturn |
-| Mercury | Libra | Triplicity | +3 | Venus |
-| Venus | Libra | Domicile | +5 | Venus |
-| Mars | Scorpio | Domicile | +5 | Mars |
-| Jupiter | Sagittarius | Domicile | +5 | Jupiter |
-| Saturn | Pisces | Peregrine | 0 | Jupiter |
-| Uranus | Capricorn | Peregrine | 0 | Saturn |
-| Neptune | Capricorn | Peregrine | 0 | Saturn |
-| Pluto | Scorpio | Peregrine | 0 | Mars |
-| True Node | Libra | Peregrine | 0 | Venus |
-| Chiron | Libra | Peregrine | 0 | Venus |
+| Planet | Sign | Dignity | Score | Dispositor | Term |
+|--------|------|---------|-------|------------|------|
+| Sun | Libra | Fall | -4 | Venus | Mercury |
+| Moon | Aquarius | Face | +1 | Saturn | Saturn |
+| Mercury | Libra | Triplicity | +3 | Venus | Mercury |
+| Venus | Libra | Domicile | +5 | Venus | Venus |
+| Mars | Scorpio | Domicile | +5 | Mars | Mercury |
+| Jupiter | Sagittarius | Domicile | +5 | Jupiter | Jupiter |
+| Saturn | Pisces | Peregrine | 0 | Jupiter | Mars |
+| Uranus | Capricorn | Peregrine | 0 | Saturn | Mars |
+| Neptune | Capricorn | Peregrine | 0 | Saturn | Saturn |
+| Pluto | Scorpio | Peregrine | 0 | Mars | Saturn |
+| True Node | Libra | Peregrine | 0 | Venus | Venus |
+| Chiron | Libra | Peregrine | 0 | Venus | Saturn |
 
 ## Planet Conditions (Bonification / Maltreatment)
 

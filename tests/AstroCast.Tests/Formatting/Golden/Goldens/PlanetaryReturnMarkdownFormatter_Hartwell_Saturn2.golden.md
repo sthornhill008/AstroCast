@@ -186,20 +186,20 @@ Zodiacal Releasing from Spirit (Pisces): Currently in a Cancer Level 1 period (2
 
 ## Essential Dignities
 
-| Planet | Sign | Dignity | Score | Dispositor |
-|--------|------|---------|-------|------------|
-| Sun | Virgo | Peregrine | 0 | Mercury |
-| Moon | Gemini | Peregrine | 0 | Mercury |
-| Mercury | Libra | Peregrine | 0 | Venus |
-| Venus | Virgo | Triplicity | +3 | Mercury |
-| Mars | Libra | Detriment | -5 | Venus |
-| Jupiter | Scorpio | Peregrine | 0 | Mars |
-| Saturn | Leo | Detriment | -5 | Sun |
-| Uranus | Pisces | Peregrine | 0 | Jupiter |
-| Neptune | Aquarius | Peregrine | 0 | Saturn |
-| Pluto | Sagittarius | Peregrine | 0 | Jupiter |
-| True Node | Pisces | Peregrine | 0 | Jupiter |
-| Chiron | Aquarius | Peregrine | 0 | Saturn |
+| Planet | Sign | Dignity | Score | Dispositor | Term |
+|--------|------|---------|-------|------------|------|
+| Sun | Virgo | Peregrine | 0 | Mercury | Mars |
+| Moon | Gemini | Peregrine | 0 | Mercury | Saturn |
+| Mercury | Libra | Peregrine | 0 | Venus | Saturn |
+| Venus | Virgo | Triplicity | +3 | Mercury | Venus |
+| Mars | Libra | Detriment | -5 | Venus | Saturn |
+| Jupiter | Scorpio | Peregrine | 0 | Mars | Mercury |
+| Saturn | Leo | Detriment | -5 | Sun | Mercury |
+| Uranus | Pisces | Peregrine | 0 | Jupiter | Jupiter |
+| Neptune | Aquarius | Peregrine | 0 | Saturn | Jupiter |
+| Pluto | Sagittarius | Peregrine | 0 | Jupiter | Saturn |
+| True Node | Pisces | Peregrine | 0 | Jupiter | Mars |
+| Chiron | Aquarius | Peregrine | 0 | Saturn | Mercury |
 
 ## Planet Conditions (Bonification / Maltreatment)
 

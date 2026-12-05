@@ -57,20 +57,20 @@
 
 ### Essential Dignities
 
-| Planet | Sign | Dignity | Score | Dispositor |
-|--------|------|---------|-------|------------|
-| Sun | Capricorn | Peregrine | 0 | Saturn |
-| Moon | Scorpio | Fall | -4 | Mars |
-| Mercury | Capricorn | Peregrine | 0 | Saturn |
-| Venus | Sagittarius | Peregrine | 0 | Jupiter |
-| Mars | Aquarius | Peregrine | 0 | Saturn |
-| Jupiter | Aries | Triplicity | +3 | Mars |
-| Saturn | Taurus | Peregrine | 0 | Venus |
-| Uranus | Aquarius | Peregrine | 0 | Saturn |
-| Neptune | Aquarius | Peregrine | 0 | Saturn |
-| Pluto | Sagittarius | Peregrine | 0 | Jupiter |
-| True Node | Leo | Peregrine | 0 | Sun |
-| Chiron | Sagittarius | Peregrine | 0 | Jupiter |
+| Planet | Sign | Dignity | Score | Dispositor | Term |
+|--------|------|---------|-------|------------|------|
+| Sun | Capricorn | Peregrine | 0 | Saturn | Jupiter |
+| Moon | Scorpio | Fall | -4 | Mars | Mercury |
+| Mercury | Capricorn | Term | +2 | Saturn | Mercury |
+| Venus | Sagittarius | Peregrine | 0 | Jupiter | Jupiter |
+| Mars | Aquarius | Peregrine | 0 | Saturn | Saturn |
+| Jupiter | Aries | Triplicity | +3 | Mars | Saturn |
+| Saturn | Taurus | Peregrine | 0 | Venus | Mercury |
+| Uranus | Aquarius | Peregrine | 0 | Saturn | Jupiter |
+| Neptune | Aquarius | Peregrine | 0 | Saturn | Mercury |
+| Pluto | Sagittarius | Peregrine | 0 | Jupiter | Jupiter |
+| True Node | Leo | Peregrine | 0 | Sun | Jupiter |
+| Chiron | Sagittarius | Peregrine | 0 | Jupiter | Jupiter |
 
 ### Key Aspects
 
@@ -221,20 +221,20 @@
 
 ## Essential Dignities
 
-| Planet | Sign | Dignity | Score | Dispositor |
-|--------|------|---------|-------|------------|
-| Sun | Taurus | Peregrine | 0 | Venus |
-| Moon | Cancer | Domicile | +5 | Moon |
-| Mercury | Aries | Peregrine | 0 | Mars |
-| Venus | Taurus | Domicile | +5 | Venus |
-| Mars | Aries | Domicile | +5 | Mars |
-| Jupiter | Cancer | Exalted | +4 | Moon |
-| Saturn | Aries | Fall | -4 | Mars |
-| Uranus | Taurus | Peregrine | 0 | Venus |
-| Neptune | Aries | Peregrine | 0 | Mars |
-| Pluto | Aquarius | Peregrine | 0 | Saturn |
-| True Node | Pisces | Peregrine | 0 | Jupiter |
-| Chiron | Aries | Peregrine | 0 | Mars |
+| Planet | Sign | Dignity | Score | Dispositor | Term |
+|--------|------|---------|-------|------------|------|
+| Sun | Taurus | Peregrine | 0 | Venus | Venus |
+| Moon | Cancer | Domicile | +5 | Moon | Jupiter |
+| Mercury | Aries | Term | +2 | Mars | Mercury |
+| Venus | Taurus | Domicile | +5 | Venus | Mars |
+| Mars | Aries | Domicile | +5 | Mars | Venus |
+| Jupiter | Cancer | Exalted | +4 | Moon | Mercury |
+| Saturn | Aries | Fall | -4 | Mars | Venus |
+| Uranus | Taurus | Peregrine | 0 | Venus | Mars |
+| Neptune | Aries | Peregrine | 0 | Mars | Jupiter |
+| Pluto | Aquarius | Peregrine | 0 | Saturn | Mercury |
+| True Node | Pisces | Peregrine | 0 | Jupiter | Venus |
+| Chiron | Aries | Peregrine | 0 | Mars | Saturn |
 
 ## Planet Conditions (Bonification / Maltreatment)
 
@@ -642,20 +642,20 @@ No planets are out-of-bounds.
 
 ## Essential Dignities
 
-| Planet | Sign | Dignity | Score | Dispositor |
-|--------|------|---------|-------|------------|
-| Sun | Taurus | Peregrine | 0 | Venus |
-| Moon | Cancer | Domicile | +5 | Moon |
-| Mercury | Aries | Peregrine | 0 | Mars |
-| Venus | Taurus | Domicile | +5 | Venus |
-| Mars | Aries | Domicile | +5 | Mars |
-| Jupiter | Cancer | Exalted | +4 | Moon |
-| Saturn | Aries | Fall | -4 | Mars |
-| Uranus | Taurus | Peregrine | 0 | Venus |
-| Neptune | Aries | Peregrine | 0 | Mars |
-| Pluto | Aquarius | Peregrine | 0 | Saturn |
-| True Node | Pisces | Peregrine | 0 | Jupiter |
-| Chiron | Aries | Peregrine | 0 | Mars |
+| Planet | Sign | Dignity | Score | Dispositor | Term |
+|--------|------|---------|-------|------------|------|
+| Sun | Taurus | Peregrine | 0 | Venus | Venus |
+| Moon | Cancer | Domicile | +5 | Moon | Saturn |
+| Mercury | Aries | Term | +2 | Mars | Mercury |
+| Venus | Taurus | Domicile | +5 | Venus | Mars |
+| Mars | Aries | Domicile | +5 | Mars | Venus |
+| Jupiter | Cancer | Exalted | +4 | Moon | Mercury |
+| Saturn | Aries | Fall | -4 | Mars | Venus |
+| Uranus | Taurus | Peregrine | 0 | Venus | Mars |
+| Neptune | Aries | Peregrine | 0 | Mars | Jupiter |
+| Pluto | Aquarius | Peregrine | 0 | Saturn | Mercury |
+| True Node | Pisces | Peregrine | 0 | Jupiter | Venus |
+| Chiron | Aries | Peregrine | 0 | Mars | Saturn |
 
 ## Planet Conditions (Bonification / Maltreatment)
 
@@ -1071,20 +1071,20 @@ None within 5° of angles.
 
 ## Essential Dignities
 
-| Planet | Sign | Dignity | Score | Dispositor |
-|--------|------|---------|-------|------------|
-| Sun | Taurus | Peregrine | 0 | Venus |
-| Moon | Cancer | Domicile | +5 | Moon |
-| Mercury | Aries | Peregrine | 0 | Mars |
-| Venus | Taurus | Domicile | +5 | Venus |
-| Mars | Aries | Domicile | +5 | Mars |
-| Jupiter | Cancer | Exalted | +4 | Moon |
-| Saturn | Aries | Fall | -4 | Mars |
-| Uranus | Taurus | Peregrine | 0 | Venus |
-| Neptune | Aries | Peregrine | 0 | Mars |
-| Pluto | Aquarius | Peregrine | 0 | Saturn |
-| True Node | Pisces | Peregrine | 0 | Jupiter |
-| Chiron | Aries | Peregrine | 0 | Mars |
+| Planet | Sign | Dignity | Score | Dispositor | Term |
+|--------|------|---------|-------|------------|------|
+| Sun | Taurus | Peregrine | 0 | Venus | Venus |
+| Moon | Cancer | Domicile | +5 | Moon | Mars |
+| Mercury | Aries | Peregrine | 0 | Mars | Venus |
+| Venus | Taurus | Domicile | +5 | Venus | Mars |
+| Mars | Aries | Domicile | +5 | Mars | Venus |
+| Jupiter | Cancer | Exalted | +4 | Moon | Mercury |
+| Saturn | Aries | Fall | -4 | Mars | Venus |
+| Uranus | Taurus | Peregrine | 0 | Venus | Mars |
+| Neptune | Aries | Peregrine | 0 | Mars | Jupiter |
+| Pluto | Aquarius | Peregrine | 0 | Saturn | Mercury |
+| True Node | Pisces | Peregrine | 0 | Jupiter | Venus |
+| Chiron | Aries | Peregrine | 0 | Mars | Saturn |
 
 ## Planet Conditions (Bonification / Maltreatment)
 

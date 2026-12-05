@@ -56,20 +56,20 @@
 
 ## Essential Dignities
 
-| Planet | Sign | Dignity | Score | Dispositor |
-|--------|------|---------|-------|------------|
-| Sun | Capricorn | Peregrine | 0 | Saturn |
-| Moon | Scorpio | Fall | -4 | Mars |
-| Mercury | Capricorn | Peregrine | 0 | Saturn |
-| Venus | Sagittarius | Peregrine | 0 | Jupiter |
-| Mars | Aquarius | Peregrine | 0 | Saturn |
-| Jupiter | Aries | Triplicity | +3 | Mars |
-| Saturn | Taurus | Peregrine | 0 | Venus |
-| Uranus | Aquarius | Peregrine | 0 | Saturn |
-| Neptune | Aquarius | Peregrine | 0 | Saturn |
-| Pluto | Sagittarius | Peregrine | 0 | Jupiter |
-| True Node | Leo | Peregrine | 0 | Sun |
-| Chiron | Sagittarius | Peregrine | 0 | Jupiter |
+| Planet | Sign | Dignity | Score | Dispositor | Term |
+|--------|------|---------|-------|------------|------|
+| Sun | Capricorn | Peregrine | 0 | Saturn | Jupiter |
+| Moon | Scorpio | Fall | -4 | Mars | Mercury |
+| Mercury | Capricorn | Term | +2 | Saturn | Mercury |
+| Venus | Sagittarius | Peregrine | 0 | Jupiter | Jupiter |
+| Mars | Aquarius | Peregrine | 0 | Saturn | Saturn |
+| Jupiter | Aries | Triplicity | +3 | Mars | Saturn |
+| Saturn | Taurus | Peregrine | 0 | Venus | Mercury |
+| Uranus | Aquarius | Peregrine | 0 | Saturn | Jupiter |
+| Neptune | Aquarius | Peregrine | 0 | Saturn | Mercury |
+| Pluto | Sagittarius | Peregrine | 0 | Jupiter | Jupiter |
+| True Node | Leo | Peregrine | 0 | Sun | Jupiter |
+| Chiron | Sagittarius | Peregrine | 0 | Jupiter | Jupiter |
 
 ## Planet Conditions (Bonification / Maltreatment)
 
@@ -516,20 +516,20 @@ Scoring (AstroCast's own scheme): ASC sign 3pts, ASC ruler sign 2pts, Moon sign 
 
 ## Essential Dignities
 
-| Planet | Sign | Dignity | Score | Dispositor |
-|--------|------|---------|-------|------------|
-| Sun | Gemini | Face | +1 | Mercury |
-| Moon | Scorpio | Fall | -4 | Mars |
-| Mercury | Gemini | Domicile | +5 | Mercury |
-| Venus | Cancer | Triplicity | +3 | Moon |
-| Mars | Cancer | Fall | -4 | Moon |
-| Jupiter | Libra | Face | +1 | Venus |
-| Saturn | Taurus | Peregrine | 0 | Venus |
-| Uranus | Libra | Peregrine | 0 | Venus |
-| Neptune | Scorpio | Peregrine | 0 | Mars |
-| Pluto | Virgo | Peregrine | 0 | Mercury |
-| True Node | Pisces | Peregrine | 0 | Jupiter |
-| Chiron | Aries | Peregrine | 0 | Mars |
+| Planet | Sign | Dignity | Score | Dispositor | Term |
+|--------|------|---------|-------|------------|------|
+| Sun | Gemini | Face | +1 | Mercury | Saturn |
+| Moon | Scorpio | Fall | -4 | Mars | Mars |
+| Mercury | Gemini | Domicile | +5 | Mercury | Mercury |
+| Venus | Cancer | Triplicity | +3 | Moon | Saturn |
+| Mars | Cancer | Fall | -4 | Moon | Venus |
+| Jupiter | Libra | Face | +1 | Venus | Venus |
+| Saturn | Taurus | Peregrine | 0 | Venus | Jupiter |
+| Uranus | Libra | Peregrine | 0 | Venus | Saturn |
+| Neptune | Scorpio | Peregrine | 0 | Mars | Saturn |
+| Pluto | Virgo | Peregrine | 0 | Mercury | Mars |
+| True Node | Pisces | Peregrine | 0 | Jupiter | Venus |
+| Chiron | Aries | Peregrine | 0 | Mars | Venus |
 
 ## Planet Conditions (Bonification / Maltreatment)
 

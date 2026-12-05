@@ -62,20 +62,20 @@
 
 ## Essential Dignities
 
-| Planet | Sign | Dignity | Score | Dispositor |
-|--------|------|---------|-------|------------|
-| Sun | Libra | Fall | -4 | Venus |
-| Moon | Gemini | Peregrine | 0 | Mercury |
-| Mercury | Scorpio | Peregrine | 0 | Mars |
-| Venus | Libra | Domicile | +5 | Venus |
-| Mars | Leo | Peregrine | 0 | Sun |
-| Jupiter | Scorpio | Peregrine | 0 | Mars |
-| Saturn | Leo | Detriment | -5 | Sun |
-| Uranus | Gemini | Peregrine | 0 | Mercury |
-| Neptune | Libra | Peregrine | 0 | Venus |
-| Pluto | Leo | Peregrine | 0 | Sun |
-| True Node | Taurus | Peregrine | 0 | Venus |
-| Chiron | Scorpio | Peregrine | 0 | Mars |
+| Planet | Sign | Dignity | Score | Dispositor | Term |
+|--------|------|---------|-------|------------|------|
+| Sun | Libra | Fall | -4 | Venus | Mercury |
+| Moon | Gemini | Peregrine | 0 | Mercury | Mars |
+| Mercury | Scorpio | Peregrine | 0 | Mars | Mars |
+| Venus | Libra | Domicile | +5 | Venus | Jupiter |
+| Mars | Leo | Peregrine | 0 | Sun | Jupiter |
+| Jupiter | Scorpio | Peregrine | 0 | Mars | Saturn |
+| Saturn | Leo | Detriment | -5 | Sun | Mercury |
+| Uranus | Gemini | Peregrine | 0 | Mercury | Saturn |
+| Neptune | Libra | Peregrine | 0 | Venus | Mercury |
+| Pluto | Leo | Peregrine | 0 | Sun | Saturn |
+| True Node | Taurus | Peregrine | 0 | Venus | Saturn |
+| Chiron | Scorpio | Peregrine | 0 | Mars | Venus |
 
 ## Planet Conditions (Bonification / Maltreatment)
 

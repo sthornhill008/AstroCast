@@ -36,20 +36,20 @@
 
 ## Essential Dignities
 
-| Planet | Sign | Dignity | Score | Dispositor |
-|--------|------|---------|-------|------------|
-| Sun | Aries | Exalted | +4 | Mars |
-| Moon | Scorpio | Fall | -4 | Mars |
-| Mercury | Pisces | Detriment | -5 | Jupiter |
-| Venus | Aries | Detriment | -5 | Mars |
-| Mars | Taurus | Detriment | -5 | Venus |
-| Jupiter | Capricorn | Fall | -4 | Saturn |
-| Saturn | Taurus | Peregrine | 0 | Venus |
-| Uranus | Sagittarius | Peregrine | 0 | Jupiter |
-| Neptune | Capricorn | Peregrine | 0 | Saturn |
-| Pluto | Scorpio | Peregrine | 0 | Mars |
-| True Node | Taurus | Peregrine | 0 | Venus |
-| Chiron | Aquarius | Peregrine | 0 | Saturn |
+| Planet | Sign | Dignity | Score | Dispositor | Term |
+|--------|------|---------|-------|------------|------|
+| Sun | Aries | Exalted | +4 | Mars | Jupiter |
+| Moon | Scorpio | Fall | -4 | Mars | Venus |
+| Mercury | Pisces | Term | +2 | Jupiter | Mercury |
+| Venus | Aries | Detriment | -5 | Mars | Jupiter |
+| Mars | Taurus | Detriment | -5 | Venus | Venus |
+| Jupiter | Capricorn | Fall | -4 | Saturn | Saturn |
+| Saturn | Taurus | Peregrine | 0 | Venus | Mercury |
+| Uranus | Sagittarius | Peregrine | 0 | Jupiter | Jupiter |
+| Neptune | Capricorn | Peregrine | 0 | Saturn | Mercury |
+| Pluto | Scorpio | Peregrine | 0 | Mars | Mars |
+| True Node | Taurus | Peregrine | 0 | Venus | Jupiter |
+| Chiron | Aquarius | Peregrine | 0 | Saturn | Venus |
 
 ## Moon Conditions
 

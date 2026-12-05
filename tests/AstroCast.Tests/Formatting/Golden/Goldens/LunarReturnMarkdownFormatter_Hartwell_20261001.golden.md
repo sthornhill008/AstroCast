@@ -193,20 +193,20 @@ Zodiacal Releasing from Spirit (Pisces): Currently in a Leo Level 1 period (2026
 
 ## Essential Dignities
 
-| Planet | Sign | Dignity | Score | Dispositor |
-|--------|------|---------|-------|------------|
-| Sun | Libra | Fall | -4 | Venus |
-| Moon | Gemini | Peregrine | 0 | Mercury |
-| Mercury | Scorpio | Peregrine | 0 | Mars |
-| Venus | Scorpio | Detriment | -5 | Mars |
-| Mars | Leo | Peregrine | 0 | Sun |
-| Jupiter | Leo | Triplicity | +3 | Sun |
-| Saturn | Aries | Fall | -4 | Mars |
-| Uranus | Gemini | Peregrine | 0 | Mercury |
-| Neptune | Aries | Peregrine | 0 | Mars |
-| Pluto | Aquarius | Peregrine | 0 | Saturn |
-| True Node | Aquarius | Peregrine | 0 | Saturn |
-| Chiron | Aries | Peregrine | 0 | Mars |
+| Planet | Sign | Dignity | Score | Dispositor | Term |
+|--------|------|---------|-------|------------|------|
+| Sun | Libra | Fall | -4 | Venus | Mercury |
+| Moon | Gemini | Peregrine | 0 | Mercury | Mars |
+| Mercury | Scorpio | Peregrine | 0 | Mars | Mars |
+| Venus | Scorpio | Term | +2 | Mars | Venus |
+| Mars | Leo | Peregrine | 0 | Sun | Jupiter |
+| Jupiter | Leo | Triplicity | +3 | Sun | Mercury |
+| Saturn | Aries | Fall | -4 | Mars | Venus |
+| Uranus | Gemini | Peregrine | 0 | Mercury | Mercury |
+| Neptune | Aries | Peregrine | 0 | Mars | Jupiter |
+| Pluto | Aquarius | Peregrine | 0 | Saturn | Mercury |
+| True Node | Aquarius | Peregrine | 0 | Saturn | Saturn |
+| Chiron | Aries | Peregrine | 0 | Mars | Saturn |
 
 ## Planet Conditions (Bonification / Maltreatment)
 

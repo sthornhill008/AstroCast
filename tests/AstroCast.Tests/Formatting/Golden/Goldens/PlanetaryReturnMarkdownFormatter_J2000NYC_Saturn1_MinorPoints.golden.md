@@ -211,20 +211,20 @@ Ceres, Pallas, Juno, Vesta and Lilith (Black Moon Lilith, the mean lunar apogee)
 
 ## Essential Dignities
 
-| Planet | Sign | Dignity | Score | Dispositor |
-|--------|------|---------|-------|------------|
-| Sun | Cancer | Peregrine | 0 | Moon |
-| Moon | Cancer | Domicile | +5 | Moon |
-| Mercury | Cancer | Peregrine | 0 | Moon |
-| Venus | Gemini | Peregrine | 0 | Mercury |
-| Mars | Cancer | Triplicity | +3 | Moon |
-| Jupiter | Virgo | Detriment | -5 | Mercury |
-| Saturn | Taurus | Peregrine | 0 | Venus |
-| Uranus | Gemini | Peregrine | 0 | Mercury |
-| Neptune | Aries | Peregrine | 0 | Mars |
-| Pluto | Aquarius | Peregrine | 0 | Saturn |
-| True Node | Capricorn | Peregrine | 0 | Saturn |
-| Chiron | Taurus | Peregrine | 0 | Venus |
+| Planet | Sign | Dignity | Score | Dispositor | Term |
+|--------|------|---------|-------|------------|------|
+| Sun | Cancer | Peregrine | 0 | Moon | Saturn |
+| Moon | Cancer | Domicile | +5 | Moon | Mercury |
+| Mercury | Cancer | Peregrine | 0 | Moon | Jupiter |
+| Venus | Gemini | Term | +2 | Mercury | Venus |
+| Mars | Cancer | Triplicity | +3 | Moon | Mars |
+| Jupiter | Virgo | Detriment | -5 | Mercury | Mars |
+| Saturn | Taurus | Peregrine | 0 | Venus | Mercury |
+| Uranus | Gemini | Peregrine | 0 | Mercury | Venus |
+| Neptune | Aries | Peregrine | 0 | Mars | Venus |
+| Pluto | Aquarius | Peregrine | 0 | Saturn | Venus |
+| True Node | Capricorn | Peregrine | 0 | Saturn | Saturn |
+| Chiron | Taurus | Peregrine | 0 | Venus | Mercury |
 
 ## Planet Conditions (Bonification / Maltreatment)
 

@@ -172,20 +172,20 @@ No planets are out-of-bounds.
 
 ## Essential Dignities
 
-| Planet | Sign | Dignity | Score | Dispositor |
-|--------|------|---------|-------|------------|
-| Sun | Aries | Exalted | +4 | Mars |
-| Moon | Scorpio | Fall | -4 | Mars |
-| Mercury | Pisces | Detriment | -5 | Jupiter |
-| Venus | Taurus | Domicile | +5 | Venus |
-| Mars | Pisces | Face | +1 | Jupiter |
-| Jupiter | Cancer | Exalted | +4 | Moon |
-| Saturn | Aries | Fall | -4 | Mars |
-| Uranus | Taurus | Peregrine | 0 | Venus |
-| Neptune | Aries | Peregrine | 0 | Mars |
-| Pluto | Aquarius | Peregrine | 0 | Saturn |
-| True Node | Pisces | Peregrine | 0 | Jupiter |
-| Chiron | Aries | Peregrine | 0 | Mars |
+| Planet | Sign | Dignity | Score | Dispositor | Term |
+|--------|------|---------|-------|------------|------|
+| Sun | Aries | Exalted | +4 | Mars | Mercury |
+| Moon | Scorpio | Fall | -4 | Mars | Mercury |
+| Mercury | Pisces | Term | +2 | Jupiter | Mercury |
+| Venus | Taurus | Domicile | +5 | Venus | Venus |
+| Mars | Pisces | Term | +2 | Jupiter | Mars |
+| Jupiter | Cancer | Exalted | +4 | Moon | Mercury |
+| Saturn | Aries | Fall | -4 | Mars | Jupiter |
+| Uranus | Taurus | Peregrine | 0 | Venus | Mars |
+| Neptune | Aries | Peregrine | 0 | Mars | Jupiter |
+| Pluto | Aquarius | Peregrine | 0 | Saturn | Mercury |
+| True Node | Pisces | Peregrine | 0 | Jupiter | Venus |
+| Chiron | Aries | Peregrine | 0 | Mars | Saturn |
 
 ## Planet Conditions (Bonification / Maltreatment)
 
@@ -212,7 +212,7 @@ No planets are out-of-bounds.
 | Element | Value |
 |---------|-------|
 | Chart Ruler | Mercury (Ascendant in Gemini) |
-| Ruler Dignity | Detriment (-5) — debilitated |
+| Ruler Dignity | Term (+2) — moderately strong |
 | Ruler House | 10th |
 | Ruler Retrograde | No |
 | Sect | Day chart |

@@ -608,7 +608,9 @@
       "triplicityRuler": "Moon",
       "isTriplicityRuler": false,
       "decanRuler": "Mars",
-      "isInOwnDecan": false
+      "isInOwnDecan": false,
+      "termRuler": "Jupiter",
+      "isInOwnTerm": false
     },
     {
       "planet": "Moon",
@@ -624,23 +626,27 @@
       "triplicityRuler": "Mars",
       "isTriplicityRuler": false,
       "decanRuler": "Sun",
-      "isInOwnDecan": false
+      "isInOwnDecan": false,
+      "termRuler": "Mercury",
+      "isInOwnTerm": false
     },
     {
       "planet": "Mercury",
       "sign": "Capricorn",
-      "dignity": "Peregrine",
-      "score": 0,
+      "dignity": "Term",
+      "score": 2,
       "dispositor": "Saturn",
       "isDomicile": false,
       "isExalted": false,
       "isInDetriment": false,
       "isInFall": false,
-      "isPeregrine": true,
+      "isPeregrine": false,
       "triplicityRuler": "Moon",
       "isTriplicityRuler": false,
       "decanRuler": "Jupiter",
-      "isInOwnDecan": false
+      "isInOwnDecan": false,
+      "termRuler": "Mercury",
+      "isInOwnTerm": true
     },
     {
       "planet": "Venus",
@@ -656,7 +662,9 @@
       "triplicityRuler": "Jupiter",
       "isTriplicityRuler": false,
       "decanRuler": "Mercury",
-      "isInOwnDecan": false
+      "isInOwnDecan": false,
+      "termRuler": "Jupiter",
+      "isInOwnTerm": false
     },
     {
       "planet": "Mars",
@@ -672,7 +680,9 @@
       "triplicityRuler": "Mercury",
       "isTriplicityRuler": false,
       "decanRuler": "Moon",
-      "isInOwnDecan": false
+      "isInOwnDecan": false,
+      "termRuler": "Saturn",
+      "isInOwnTerm": false
     },
     {
       "planet": "Jupiter",
@@ -688,7 +698,9 @@
       "triplicityRuler": "Jupiter",
       "isTriplicityRuler": true,
       "decanRuler": "Venus",
-      "isInOwnDecan": false
+      "isInOwnDecan": false,
+      "termRuler": "Saturn",
+      "isInOwnTerm": false
     },
     {
       "planet": "Saturn",
@@ -704,7 +716,9 @@
       "triplicityRuler": "Moon",
       "isTriplicityRuler": false,
       "decanRuler": "Moon",
-      "isInOwnDecan": false
+      "isInOwnDecan": false,
+      "termRuler": "Mercury",
+      "isInOwnTerm": false
     },
     {
       "planet": "Uranus",
@@ -720,7 +734,9 @@
       "triplicityRuler": "Mercury",
       "isTriplicityRuler": false,
       "decanRuler": "Mercury",
-      "isInOwnDecan": false
+      "isInOwnDecan": false,
+      "termRuler": "Jupiter",
+      "isInOwnTerm": false
     },
     {
       "planet": "Neptune",
@@ -736,7 +752,9 @@
       "triplicityRuler": "Mercury",
       "isTriplicityRuler": false,
       "decanRuler": "Venus",
-      "isInOwnDecan": false
+      "isInOwnDecan": false,
+      "termRuler": "Mercury",
+      "isInOwnTerm": false
     },
     {
       "planet": "Pluto",
@@ -752,7 +770,9 @@
       "triplicityRuler": "Jupiter",
       "isTriplicityRuler": false,
       "decanRuler": "Moon",
-      "isInOwnDecan": false
+      "isInOwnDecan": false,
+      "termRuler": "Jupiter",
+      "isInOwnTerm": false
     },
     {
       "planet": "True Node",
@@ -768,7 +788,9 @@
       "triplicityRuler": "Jupiter",
       "isTriplicityRuler": false,
       "decanRuler": "Saturn",
-      "isInOwnDecan": false
+      "isInOwnDecan": false,
+      "termRuler": "Jupiter",
+      "isInOwnTerm": false
     },
     {
       "planet": "Chiron",
@@ -784,7 +806,9 @@
       "triplicityRuler": "Jupiter",
       "isTriplicityRuler": false,
       "decanRuler": "Moon",
-      "isInOwnDecan": false
+      "isInOwnDecan": false,
+      "termRuler": "Jupiter",
+      "isInOwnTerm": false
     }
   ],
   "moonCondition": {
