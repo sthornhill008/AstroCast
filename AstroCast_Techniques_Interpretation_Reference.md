@@ -25,7 +25,7 @@ Every field described below is computed for **every cast chart** (Birth, Event, 
 ## 1. Extended Essential Dignities
 
 **Location in JSON:** `dignities[]`
-**Location in Markdown:** Essential Dignities table (columns: Planet, Sign, Dignity, Score, Dispositor); `triplicityRuler` and `decanRuler` are in the JSON only
+**Location in Markdown:** Essential Dignities table (columns: Planet, Sign, Dignity, Score, Dispositor, Term); `triplicityRuler` and `decanRuler` are in the JSON only
 
 ### What Changed
 
@@ -37,6 +37,8 @@ The dignity system now evaluates **five levels** of essential dignity instead of
 | `isTriplicityRuler` | bool | True if this planet IS the active triplicity ruler of its sign |
 | `decanRuler` | string | The Chaldean decan (face) ruler of the 10° segment this planet occupies |
 | `isInOwnDecan` | bool | True if this planet IS the decan ruler of its segment |
+| `termRuler` | string | The ruler of the Egyptian term (bound) this planet's degree falls in: Mercury, Venus, Mars, Jupiter or Saturn. Named for every body, as the dispositor is; the Markdown's Term column |
+| `isInOwnTerm` | bool | True if this planet IS the ruler of the term it occupies (never the Sun or the Moon, which rule no terms) |
 
 ### Updated Score and Label
 
@@ -47,16 +49,17 @@ The `score` and `dignity` fields (the Markdown's Score and Dignity columns) now 
 | Domicile | +5 | "Domicile" |
 | Exaltation | +4 | "Exalted" |
 | **Triplicity** | **+3** | **"Triplicity"** |
+| **Term** | **+2** | **"Term"** |
 | **Face (Decan)** | **+1** | **"Face"** |
 | Peregrine | 0 | "Peregrine" |
 | Fall | −4 | "Fall" |
 | Detriment | −5 | "Detriment" |
 
-The highest applicable dignity takes precedence. A planet with both domicile and triplicity scores +5 (domicile). A planet with only triplicity scores +3. A planet with only its own decan scores +1.
+The highest applicable dignity takes precedence: the first that applies, in the order Domicile, Exaltation, Triplicity, Term, Face, then Detriment, then Fall, so a positive dignity comes before a negative one. A planet with both domicile and triplicity scores +5 (domicile). A planet with only triplicity scores +3. A planet in its own term scores +2 unless it is also in its domicile, its exaltation or its triplicity; in its own term and its own decan it scores +2 (term), and in its own term and in detriment or fall it still scores +2 (Mercury at 17° Pisces). A planet with only its own decan scores +1.
 
 ### Updated Peregrine Definition
 
-A planet is peregrine only if it has **no dignity at any level** — not domicile, not exalted, not triplicity ruler, not in its own decan, not in detriment, not in fall. Previously, a planet that was the triplicity ruler of its sign still showed as peregrine; now it correctly shows as "Triplicity" with score +3.
+A planet is peregrine only if it has **no dignity at any level** — not domicile, not exalted, not triplicity ruler, not in its own term, not in its own decan, not in detriment, not in fall. Previously, a planet that was the triplicity ruler of its sign still showed as peregrine; now it correctly shows as "Triplicity" with score +3. Since AstroCast 1.8.0 a planet in its own term shows as "Term" with score +2, where an earlier export showed it as peregrine, or by its face, detriment or fall.
 
 ### Interpretation Guidance
 
@@ -64,6 +67,7 @@ A planet is peregrine only if it has **no dignity at any level** — not domicil
 - A significator with only face/decan dignity (+1) is barely above peregrine — it has minimal resources. Lilly calls face dignity "a man about to be turned out of doors."
 - The `triplicityRuler` field tells you which planet supports the sign's elemental nature for this chart's sect. In a day chart with Ascendant in Aries (fire), the triplicity ruler is the Sun — the Sun has special responsibility for carrying the chart's fire-element themes.
 - The `decanRuler` adds a sub-tone to any planet in that decan. Moon in the Saturn decan of Taurus has a more austere emotional quality than Moon in the Venus decan.
+- The `termRuler` (the Term column) names the lord of the few degrees a planet stands in, by the Egyptian terms: the table Ptolemy's *Tetrabiblos* records under that name, not the terms Ptolemy proposed in its place, which Lilly used. A planet in its own term (+2) has a modest footing of its own, more than face and less than triplicity. For any other planet the term lord colours how the planet goes about its business: Venus in a term of Saturn acts with more reserve than Venus in a term of Jupiter. The Sun and the Moon rule no terms.
 
 ---
 
