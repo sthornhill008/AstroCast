@@ -383,6 +383,10 @@
 | Venus | tri | Pluto | 6°40′ | Ap |
 | Mars | cnj | Neptune | 7°21′ | Sp |
 
+## Aspect Patterns
+
+None.
+
 ## Declination Aspects (±1° orb)
 
 | Body 1 | Dec 1 | Aspect | Body 2 | Dec 2 | Orb |
@@ -813,6 +817,12 @@ None within 5° of angles.
 | True Node | opp | ASC | 7°43′ | Ap |
 | Mars | cnj | Neptune | 7°47′ | Sp |
 
+## Aspect Patterns
+
+| Pattern | Planets | Focal | Widest Orb | Detail |
+|---------|---------|-------|------------|--------|
+| T-Square | Moon, Pluto, Sun | Sun | 6°17′ | Moon opp Pluto |
+
 ## Declination Aspects (±1° orb)
 
 | Body 1 | Dec 1 | Aspect | Body 2 | Dec 2 | Orb |
@@ -1225,6 +1235,10 @@ None within 5° of angles.
 | Uranus | tri | Pluto | 5°41′ | Ap |
 | Mars | cnj | Neptune | 6°17′ | Sp |
 | Mercury | cnj | Neptune | 6°57′ | Sp |
+
+## Aspect Patterns
+
+None.
 
 ## Declination Aspects (±1° orb)
 

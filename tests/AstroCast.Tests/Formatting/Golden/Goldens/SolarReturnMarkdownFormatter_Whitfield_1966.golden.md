@@ -347,6 +347,14 @@ None within 5° of angles.
 | Mars | cnj | Uranus | 7°03′ | Sp |
 | Mercury | opp | True Node | 7°28′ | Sp |
 
+## Aspect Patterns
+
+| Pattern | Planets | Focal | Widest Orb | Detail |
+|---------|---------|-------|------------|--------|
+| T-Square | Saturn, Pluto, Venus | Venus | 2°34′ | Saturn opp Pluto |
+| T-Square | Saturn, Uranus, Venus | Venus | 3°43′ | Saturn opp Uranus |
+| T-Square | Moon, Saturn, Venus | Venus | 6°55′ | Moon opp Saturn |
+
 ## Declination Aspects (±1° orb)
 
 | Body 1 | Dec 1 | Aspect | Body 2 | Dec 2 | Orb |

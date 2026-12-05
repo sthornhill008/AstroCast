@@ -347,6 +347,13 @@ Zodiacal Releasing from Spirit (Pisces): Currently in a Cancer Level 1 period (2
 | Moon | tri | Neptune | 6°42′ | Sp |
 | Mercury | opp | True Node | 7°40′ | Sp |
 
+## Aspect Patterns
+
+| Pattern | Planets | Focal | Widest Orb | Detail |
+|---------|---------|-------|------------|--------|
+| T-Square | Moon, Pluto, Sun | Sun | 2°32′ | Moon opp Pluto |
+| T-Square | Saturn, Neptune, Jupiter | Jupiter | 4°02′ | Saturn opp Neptune |
+
 ## Declination Aspects (±1° orb)
 
 | Body 1 | Dec 1 | Aspect | Body 2 | Dec 2 | Orb |

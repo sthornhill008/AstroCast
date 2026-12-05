@@ -362,6 +362,10 @@ Zodiacal Releasing from Spirit (Pisces): Currently in a Cancer Level 1 period (2
 | Jupiter | sqr | Saturn | 6°45′ | Sp |
 | Mars | sqr | Chiron | 6°53′ | Ap |
 
+## Aspect Patterns
+
+None.
+
 ## Declination Aspects (±1° orb)
 
 | Body 1 | Dec 1 | Aspect | Body 2 | Dec 2 | Orb |

@@ -371,6 +371,10 @@ None within 5° of angles.
 | Mars | sqr | Jupiter | 6°35′ | Sp |
 | Jupiter | opp | MC | 7°11′ | Sp |
 
+## Aspect Patterns
+
+None.
+
 ## Declination Aspects (±1° orb)
 
 | Body 1 | Dec 1 | Aspect | Body 2 | Dec 2 | Orb |

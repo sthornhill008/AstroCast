@@ -384,6 +384,10 @@ None within 5° of angles.
 | Mercury | tri | ASC | 6°34′ | Sp |
 | True Node | tri | ASC | 6°55′ | Sp |
 
+## Aspect Patterns
+
+None.
+
 ## Declination Aspects (±1° orb)
 
 | Body 1 | Dec 1 | Aspect | Body 2 | Dec 2 | Orb |
@@ -807,6 +811,10 @@ None within 5° of angles.
 | Venus | opp | Pluto | 6°51′ | Ap |
 | Sun | opp | ASC | 7°30′ | Ap |
 | Moon | cnj | Chiron | 7°53′ | Sp |
+
+## Aspect Patterns
+
+None.
 
 ## Declination Aspects (±1° orb)
 

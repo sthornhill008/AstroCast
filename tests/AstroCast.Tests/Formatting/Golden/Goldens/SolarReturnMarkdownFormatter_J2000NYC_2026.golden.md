@@ -339,6 +339,10 @@ Zodiacal Releasing from Spirit (Scorpio): Currently in a Sagittarius Level 1 per
 | Mercury | tri | Chiron | 5°45′ | Sp |
 | Moon | cnj | Uranus | 5°49′ | Sp |
 
+## Aspect Patterns
+
+None.
+
 ## Declination Aspects (±1° orb)
 
 | Body 1 | Dec 1 | Aspect | Body 2 | Dec 2 | Orb |

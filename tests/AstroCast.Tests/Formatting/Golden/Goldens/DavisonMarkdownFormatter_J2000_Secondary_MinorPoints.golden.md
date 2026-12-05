@@ -259,6 +259,13 @@ Ceres, Pallas, Juno, Vesta and Lilith (Black Moon Lilith, the mean lunar apogee)
 | Jupiter | cnj | MC | 6°18′ | Ap |
 | Saturn | opp | Chiron | 6°25′ | Sp |
 
+## Aspect Patterns
+
+| Pattern | Planets | Focal | Widest Orb | Detail |
+|---------|---------|-------|------------|--------|
+| T-Square | Moon, Pluto, Jupiter | Jupiter | 5°29′ | Moon opp Pluto |
+| T-Square | Mars, Pluto, Jupiter | Jupiter | 5°29′ | Mars opp Pluto |
+
 ## Declination Aspects (±1° orb)
 
 | Body 1 | Dec 1 | Aspect | Body 2 | Dec 2 | Orb |

@@ -177,6 +177,10 @@ Ceres, Pallas, Juno, Vesta and Lilith (Black Moon Lilith, the mean lunar apogee)
 | Moon | cnj | Pluto | 6°33′ |
 | True Node | opp | ASC | 7°09′ |
 
+## Aspect Patterns
+
+None.
+
 ## Midpoint Activations (45 Dial)
 
 | Midpoint | Activator | Harmonic | Orb |

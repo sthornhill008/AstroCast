@@ -330,6 +330,12 @@ None within 5° of angles.
 | True Node | cnj | MC | 6°53′ | Ap |
 | Moon | opp | Venus | 7°15′ | Sp |
 
+## Aspect Patterns
+
+| Pattern | Planets | Focal | Widest Orb | Detail |
+|---------|---------|-------|------------|--------|
+| Grand Trine | Moon, Mercury, Jupiter | - | 3°44′ |  |
+
 ## Declination Aspects (±1° orb)
 
 | Body 1 | Dec 1 | Aspect | Body 2 | Dec 2 | Orb |

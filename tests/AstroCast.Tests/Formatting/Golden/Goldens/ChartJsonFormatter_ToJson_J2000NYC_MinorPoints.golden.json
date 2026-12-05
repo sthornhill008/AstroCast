@@ -713,6 +713,35 @@
       "category": "Major"
     }
   ],
+  "aspectPatterns": [
+    {
+      "type": "TSquare",
+      "planets": [
+        "Moon",
+        "Saturn",
+        "Uranus"
+      ],
+      "focalPlanet": "Uranus",
+      "widestOrb": 4.4135,
+      "aspects": [
+        {
+          "body1": "Moon",
+          "body2": "Saturn",
+          "aspect": "Opposition"
+        },
+        {
+          "body1": "Moon",
+          "body2": "Uranus",
+          "aspect": "Square"
+        },
+        {
+          "body1": "Saturn",
+          "body2": "Uranus",
+          "aspect": "Square"
+        }
+      ]
+    }
+  ],
   "dignities": [
     {
       "planet": "Sun",

@@ -347,6 +347,10 @@ No planets are out-of-bounds.
 | Mercury | cnj | Chiron | 7°25′ | Ap |
 | Sun | cnj | Chiron | 7°47′ | Sp |
 
+## Aspect Patterns
+
+None.
+
 ## Declination Aspects (±1° orb)
 
 | Body 1 | Dec 1 | Aspect | Body 2 | Dec 2 | Orb |

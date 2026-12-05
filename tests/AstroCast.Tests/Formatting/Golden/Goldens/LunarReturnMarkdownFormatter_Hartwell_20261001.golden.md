@@ -366,6 +366,14 @@ None within 5° of angles.
 | Neptune | sqr | MC | 6°30′ | Sp |
 | Mercury | cnj | Venus | 6°30′ | Ap |
 
+## Aspect Patterns
+
+| Pattern | Planets | Focal | Widest Orb | Detail |
+|---------|---------|-------|------------|--------|
+| T-Square | Mars, Pluto, Mercury | Mercury | 1°10′ | Mars opp Pluto |
+| T-Square | Mars, Pluto, Venus | Venus | 6°12′ | Mars opp Pluto |
+| Kite | Sun, Uranus, Pluto, Neptune | Neptune | 5°56′ | Neptune opp Sun |
+
 ## Declination Aspects (±1° orb)
 
 | Body 1 | Dec 1 | Aspect | Body 2 | Dec 2 | Orb |
