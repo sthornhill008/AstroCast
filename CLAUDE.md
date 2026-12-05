@@ -2418,7 +2418,13 @@ on what a `Button` is.
   and "South Node" as period lords; the clock is "UTC" in the progressed date, the Davison Method line and the
   Time Note's instants, the paran table keeping "JD (UT)" and the status line's messages their words; and the
   three time-lord headings of a return export end "(at the Return)" in the lunar and planetary returns and
-  "(for the Year the Return Opens)" in the solar return; made on Maple, not yet landed.
+  "(for the Year the Return Opens)" in the solar return; made on Maple, landed on `4684441` and pushed on
+  2026-12-05. Branch SavedCharts (2026-12-05) is its sixth: finding N23 of the 1.7.2 code audit, Calculate &
+  Save shows the chart it calculated whatever becomes of the save, the status line saying when it was not
+  saved and why (see *Calculate & Save* below), and the case rule left from InputChecks, the Search box
+  ignoring case and accents as the saved-charts list's sort does and the same-name check ignoring the case of
+  every letter and not accents (see *Input Checks* below; Steve's rulings 1 and 2 of 2026-12-05); made on
+  Maple, not yet landed.
 - **Noted for 1.8.0, not in 1.7.2:** the true solar arc key read in sidereal days (asked for on the forum,
   2026-11-25; Steve: a feature, so 1.8.0); the Vertex, listed in the natal export's angles and points and in
   the synastry export, never a timing target (Steve, 2026-11-27); from the 1.7.2 code audit, N22 (the Mac's
@@ -2490,8 +2496,9 @@ on what a `Button` is.
     between samples and an ingress and return within one day are not seen; a station's
     before/beyond flag uses the detector's slowest-day date; the timeline's Events table sorts
     an ingress at 12:00 of its date; and the span-edge noon fallback.
-- **Total tests:** 4910 in `tests/AstroCast.Tests` and 150 in
-  `tests/AstroCast.UiTests` at LabelPairs, all passing on Windows (4898 and 150 at DirectionKeys;
+- **Total tests:** 4940 in `tests/AstroCast.Tests` and 150 in
+  `tests/AstroCast.UiTests` at SavedCharts, all passing on Windows (4910 and 150 at LabelPairs;
+  4898 and 150 at DirectionKeys;
   4883 and 149 at Vertex; 4820 and 149 at
   AspectPatterns; 4731 and 149 at
   Terms; 4626 and 149 at
@@ -2886,13 +2893,85 @@ What the forms accept, and what the status line says when they refuse: seven fin
   `IgnoreCase | IgnoreNonSpace`, stable, reversed by the A-Z button; the three pickers always
   read A to Z; other sort keys stay as the database reads them. Until 1.7.2 the order was
   SQLite's, by bytes: "Zoe Carter" before "anna lind", and a name with an accented capital after
-  both. **Left for 1.8.0:** the Search box (`LIKE ... COLLATE NOCASE`) and the same-name check on
-  save (`Name = @Name COLLATE NOCASE`), which ignore case for the letters a to z only.
+  both. The Search box and the same-name check on save, left then for 1.8.0, follow in the next
+  bullet.
+- **The Search box and the same-name check** (branch SavedCharts, 1.8.0; Steve's ruling 2 of
+  2026-12-05). `SqliteChartRepository` registers two functions on the connection of each method that
+  uses them (`SqliteConnection.CreateFunction`; their names are the class's constants):
+  - *The search* (`astrocast_contains`): the Search box, through `QueryAsync`'s keyword in the six
+    columns it reads (name, location, notes, event description, source notes, keywords), and
+    `SearchByNameAsync`. A text contains the text sought under `CompareInfo.IndexOf` with
+    `IgnoreCase | IgnoreNonSpace`, the list's own sort options, in the culture current when the
+    function is registered; a null text contains nothing. "élise", "ELISE" and "elise" find "Élise",
+    and "zurich" finds a place "Zürich". The text is passed as it is, with no `%` around it, so a `%`
+    or `_` typed there matches only itself: "50%" finds "50% Moon" and not "500 Moon".
+  - *The culture decides what an accent is.* Where an accented letter is a letter of its own, the
+    plain letter does not find it: under sv-SE "malmo" does not find "Malmö" (and "zurich" not
+    "Zürich"), while "elise" still finds "Élise"; under tr-TR "istanbul" does not find "ISTANBUL".
+    Punctuation counts ("maryann" does not find "Mary-Ann"), and a keyword made only of characters the
+    comparison ignores (a lone combining accent, a soft hyphen, a zero-width space) finds every chart.
+  - *The same name* (`astrocast_same_name`): `GetByNameAsync`, so Calculate & Save's check, Import
+    Backup and the CLI. `StringComparison.OrdinalIgnoreCase`: the case of every letter and not accents,
+    the same in every culture. "ÉLISE" and "élise" are the chart "Élise"; "Elise" is another, and so is
+    the name written with a combining accent (E, then U+0301). The lookup returns the lowest Id
+    (`ORDER BY Id LIMIT 1`).
+  - *The index is unchanged:* `IX_Charts_Name` compares bytes, so a database written before 1.8.0 may
+    hold two charts whose names differ only in the case of an accented letter ("Élise", Id 1, and
+    "élise", Id 2). There the lookup returns Id 1 for both names. Calculate & Save of the second under
+    its own name stops at SQLite's `UNIQUE constraint failed: Charts.Name` and saves nothing (the
+    status line is *Calculate & Save*'s "not saved" line); an Import Backup into that database of a
+    file that holds both stops there with the same error, the charts before it in the file already
+    imported; and the same file imported into an empty database leaves one chart, the second written
+    over the first. Reported to Steve with branch SavedCharts, not changed.
+  - *Unchanged:* the `EventType` comparisons (`COLLATE NOCASE`, ASCII words) and the schema. Measured
+    over 1,000 charts on Maple: the lookup 1.7 ms a call (1.1 with 1.7.2's library), the keyword
+    search 5.5 ms (1.8), an import of the 1,000 over themselves 3.8 s (3.9).
+  - Until 1.8.0 the search was SQL `LIKE` and the check `COLLATE NOCASE`, which both ignore case for
+    the letters a to z only: "elise" did not find "Élise", "élise" saved beside "Élise" as a second
+    chart, and a `%` or `_` in the Search box was a wildcard.
+  - `SqliteChartRepositoryTests` holds it, 22 names, each on a database file of its own under the
+    temporary folder: the keyword and the name search from three spellings (6), the accented place,
+    "alice" (2), `%` and `_` (4), sv-SE (1); the lookup's rule (4), tr-TR (1), the lower Id of two rows
+    (1); the import (2).
 
 `TimeOfDayEntryTests`, `MainViewModelTests` (`Electional_NatalFromTheForm_*`),
 `StatusBarErrorTextTests`, `RangeCheckTests`, `TransitServiceTests` (`Calculate_OneDay_*`),
 `PanelExportTests.DefaultNames_UnderTheThaiCalendar_CarryGregorianDates`,
 `LocationSearchStatusTests`, `ImportBackupTests` and `SavedChartsNameOrderTests` hold it.
+
+## Calculate & Save (branch SavedCharts, 1.8.0)
+
+Finding N23 of the 1.7.2 code audit, Steve's ruling 1 of 2026-12-05: Calculate & Save shows the chart
+it calculated whatever becomes of the save (`MainViewModel.CalculateAndSaveAsync`).
+
+- **The order.** The form's checks and the calculation; then at once the chart on screen (`LastResult`,
+  `HasResult`, so every result made from the earlier chart clears, by *Stale Results*' rule) and the
+  Returns panel's three time-lord lines; then, in a `try` of their own, the same-name lookup, the
+  overwrite question and the save; then the saved-charts refresh, the Relocation and Electional
+  pickers and the status line. The overwrite question so opens with the new chart already shown.
+- **The status lines.** Saved, as before: `Chart calculated and saved (ID {id}). {n} positions, {n}
+  aspects, {n} midpoint activations. Offset: {label}.` The overwrite declined: `Chart calculated but
+  not saved: "{name}" already exists and was not overwritten.`, the name as typed, logged at
+  Information. An exception from the lookup, the question or the save: `Chart calculated but not
+  saved: {message}`, the message through `DisplayText.ErrorMessage`, logged as an error.
+- **Not saved means nothing else moves:** the saved-charts list is not refreshed, and the Relocation
+  and Electional pickers keep the chart they had picked, so each panel's chart-in-use line still names
+  that chart; "(the Chart panel's chart, not saved)" reads only where no chart is picked.
+- **A calculation that fails changes nothing,** as before: `Invalid timezone: ...` or `Error: ...`,
+  with the earlier chart and its results kept.
+- **A Birth chart dated after today** (Steve's decision in the session, 2026-12-05). The time-lord
+  analyzers refuse a reference day before the birth day, and their block now runs before the save, so
+  it has a `try` of its own: on that `ArgumentOutOfRangeException` the three lines are cleared, as for
+  a chart that is not a Birth chart, a warning is logged, and the save goes on to its usual line. Any
+  other exception from the analyzers still reads `Error: ...`, now with the chart shown and not saved.
+- Until 1.8.0 the chart was shown only after the save. A save that threw read `Error: ...` and the
+  chart was never shown; a declined overwrite read `Save cancelled — chart not overwritten.` and left
+  the earlier chart on screen beside a form that held the new one; and a Birth chart dated after today
+  was saved, then read `Error: The reference date ... is before the birth day ...`, with the list not
+  refreshed.
+- `MainViewModelTests` holds it, 8 names (`CalculateAndSave_*`): each of the three calls throwing (3),
+  the overwrite declined, the calculation throwing, a save that succeeds new and overwritten (2), and
+  a Birth chart dated after today.
 
 ## Base Map (CARTO key, 1.3.3)
 
