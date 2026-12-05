@@ -59,6 +59,23 @@ public sealed class ChartResult
     public IReadOnlyList<AspectPattern> AspectPatterns { get; init; } = [];
 
     /// <summary>
+    /// The house the Vertex (<see cref="HouseData.Vertex"/>) lies in: the house its longitude has between the
+    /// chart's own cusps, by the rule every body's house follows (<c>HousePlacement.HouseOf</c>; branch
+    /// Vertex, 1.8.0). <see langword="null"/> on a chart the engine did not build, on the electional scoring
+    /// inputs, and where the cusps place no longitude.
+    /// </summary>
+    public int? VertexHouse { get; init; }
+
+    /// <summary>
+    /// The Vertex's contacts with the chart's own bodies, found by <c>VertexContactFinder.Find</c> from
+    /// <see cref="Positions"/>: a conjunction or an opposition within 2 degrees, inclusive, of the Sun to
+    /// Pluto, the True Node or Chiron, tightest first (branch Vertex, 1.8.0; Steve's ruling 2a of
+    /// 2026-12-05). Never a minor point. Empty when no body is in orb, and always empty on the electional
+    /// scoring inputs.
+    /// </summary>
+    public IReadOnlyList<VertexContact> VertexContacts { get; init; } = [];
+
+    /// <summary>
     /// The five minor points, in this order: Ceres, Pallas, Juno, Vesta and Lilith (Black Moon Lilith, the mean
     /// lunar apogee, <see cref="CelestialBodyId.MeanApogee"/>), each computed as the twelve bodies are, with its
     /// house by longitude between the chart's cusps (<see cref="PlanetPosition.House"/>), its direction by its

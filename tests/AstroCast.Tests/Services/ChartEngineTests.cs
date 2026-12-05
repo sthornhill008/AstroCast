@@ -874,4 +874,83 @@ public sealed class ChartEngineTests
     }
 
     #endregion
+
+    #region The Vertex (branch Vertex, 1.8.0)
+
+    /// <summary>
+    /// J2000 NYC, the golden fixture, has its Vertex at 134.2081, in its 8th house, and one contact: Uranus
+    /// opposite it, 0.6011 from exact (Part A's prediction, partA-vertex.log).
+    /// </summary>
+    [Fact]
+    public void Calculate_J2000Nyc_CarriesItsVertexHouseAndItsOneContact()
+    {
+        ChartResult result = _engine.Calculate(GoldenFixtures.J2000NycInput());
+
+        result.Houses.Vertex.Should().BeApproximately(134.208089, 1e-5);
+        result.VertexHouse.Should().Be(8);
+        VertexContact contact = result.VertexContacts.Should().ContainSingle().Subject;
+        contact.Body.Should().Be("Uranus");
+        contact.Aspect.Should().Be(AspectType.Opposition);
+        contact.Orb.Should().BeApproximately(0.6011, 1e-4);
+    }
+
+    /// <summary>
+    /// Every chart the engine builds carries the house and the contacts of its own Vertex: a relocated chart
+    /// (Los Angeles: the 8th house and no contact), an electional candidate and an event chart cast at J2000
+    /// NYC's instant (the natal chart's own). The electional scoring inputs carry neither.
+    /// </summary>
+    [Fact]
+    public void Calculate_EveryBuiltChartCarriesItsVertex_TheScoringInputsNone()
+    {
+        ChartInput input = GoldenFixtures.J2000NycInput();
+        DateTime instant = new(2000, 1, 1, 12, 0, 0, DateTimeKind.Utc);
+        RelocationInput losAngeles = new() { Latitude = 34.0522, Longitude = -118.2437, LocationName = "Los Angeles" };
+
+        ChartResult natal = _engine.Calculate(input);
+        ChartResult relocated = _engine.CalculateRelocated(natal, losAngeles);
+        ChartResult candidate = _engine.CalculateForElectional(input, instant);
+        ChartInput eventInput = new()
+        {
+            Name = "Event",
+            LocalDateTime = new DateTime(2000, 1, 1, 12, 0, 0),
+            TimeZone = "Etc/UTC",
+            UseExplicitOffset = true,
+            UtcOffsetHours = 0.0,
+            Latitude = input.Latitude,
+            Longitude = input.Longitude,
+            LocationName = input.LocationName,
+            EventType = "Event",
+        };
+        ChartResult atInstant = _engine.CalculateAtInstant(eventInput, natal.JulianDay);
+        ChartResult scoringInputs = _engine.CalculateElectionalScoringInputs(input, instant);
+
+        relocated.Houses.Vertex.Should().BeApproximately(107.938749, 1e-5);
+        relocated.VertexHouse.Should().Be(8);
+        relocated.VertexContacts.Should().BeEmpty("no body of the chart is within 2 degrees of the relocated Vertex's axis");
+
+        foreach (ChartResult result in new[] { candidate, atInstant })
+        {
+            result.VertexHouse.Should().Be(8);
+            VertexContact contact = result.VertexContacts.Should().ContainSingle().Subject;
+            contact.Body.Should().Be("Uranus");
+            contact.Aspect.Should().Be(AspectType.Opposition);
+            contact.Orb.Should().BeApproximately(0.6011, 1e-4);
+        }
+
+        foreach (ChartResult result in new[] { natal, relocated, candidate, atInstant })
+        {
+            result.VertexHouse.Should().Be(
+                HousePlacement.HouseOf(result.Houses.Vertex, result.Houses.Cusps),
+                "the house is the one the chart's own cusps give the Vertex's longitude");
+            result.VertexContacts.Select(contact => (contact.Body, contact.Aspect, contact.Orb)).Should().Equal(
+                VertexContactFinder.Find(result.Houses.Vertex, result.Positions)
+                    .Select(contact => (contact.Body, contact.Aspect, contact.Orb)),
+                "the contacts are those of the chart's own positions");
+        }
+
+        scoringInputs.VertexHouse.Should().BeNull();
+        scoringInputs.VertexContacts.Should().BeEmpty();
+    }
+
+    #endregion
 }

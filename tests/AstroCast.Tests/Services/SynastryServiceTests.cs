@@ -4,6 +4,7 @@ using AstroCast.Core.Models;
 using AstroCast.Core.Services;
 
 using AstroCast.Tests.Fixtures;
+using AstroCast.Tests.Formatting;
 
 using FluentAssertions;
 using AstroCast.Tests.Formatting.Golden;
@@ -377,6 +378,200 @@ public sealed class SynastryServiceTests
             result.InterChartAspects.Select(a => (a.Body1Name, a.Aspect.Type, a.Body2Name, a.Orb))
                 .Should().Equal(bothOff.InterChartAspects.Select(a => (a.Body1Name, a.Aspect.Type, a.Body2Name, a.Orb)));
         }
+    }
+
+    #endregion
+
+    #region The Vertex (branch Vertex, 1.8.0)
+
+    /// <summary>
+    /// The golden pair with each chart's Vertex, angles and bodies put where the test wants them. No golden pair
+    /// holds an inter-chart Vertex contact, so the contacts are made by hand: every body stands at 150 to 161
+    /// degrees but the ones placed.
+    /// </summary>
+    /// <param name="vertexA">Person A's Vertex.</param>
+    /// <param name="vertexB">Person B's Vertex.</param>
+    /// <param name="placedA">Person A's placed bodies, by name.</param>
+    /// <param name="placedB">Person B's placed bodies, by name.</param>
+    /// <param name="ascendantA">Person A's Ascendant, or <see langword="null"/> for 30 degrees.</param>
+    /// <param name="midheavenA">Person A's Midheaven, or <see langword="null"/> for 300 degrees.</param>
+    /// <param name="ascendantB">Person B's Ascendant, or <see langword="null"/> for 30 degrees.</param>
+    /// <param name="midheavenB">Person B's Midheaven, or <see langword="null"/> for 300 degrees.</param>
+    /// <param name="minorPointsA">Person A's minor points, or <see langword="null"/> for none.</param>
+    /// <param name="minorPointsB">Person B's minor points, or <see langword="null"/> for none.</param>
+    /// <returns>The synastry of the two shaped charts.</returns>
+    private SynastryResult CalculateShapedPair(
+        double vertexA,
+        double vertexB,
+        (string Name, double Longitude)[] placedA,
+        (string Name, double Longitude)[] placedB,
+        double? ascendantA = null,
+        double? midheavenA = null,
+        double? ascendantB = null,
+        double? midheavenB = null,
+        IReadOnlyList<PlanetPosition>? minorPointsA = null,
+        IReadOnlyList<PlanetPosition>? minorPointsB = null)
+    {
+        ChartResult castA = _engine.Calculate(GoldenFixtures.J2000NycInput());
+        ChartResult castB = _engine.Calculate(GoldenFixtures.SecondaryNatalInput());
+
+        ChartResult personA = VertexSamples.With(
+            castA,
+            houses: VertexSamples.Houses(castA.Houses, vertexA, ascendantA ?? 30.0, midheavenA ?? 300.0),
+            positions: VertexSamples.TwelvePositions(placedA),
+            minorPoints: minorPointsA ?? []);
+        ChartResult personB = VertexSamples.With(
+            castB,
+            houses: VertexSamples.Houses(castB.Houses, vertexB, ascendantB ?? 30.0, midheavenB ?? 300.0),
+            positions: VertexSamples.TwelvePositions(placedB),
+            minorPoints: minorPointsB ?? []);
+
+        return _synastryService.Calculate(personA, personB);
+    }
+
+    /// <summary>
+    /// Each person's Vertex is read with the other's twelve bodies, Ascendant and Midheaven, both ways, by
+    /// conjunction and opposition: ten contacts here, five for each Vertex, the partner's Ascendant and
+    /// Midheaven among them, the True Node and Chiron too. The note is "exact" below ten minutes of arc and
+    /// absent above. The list runs in the order of <see cref="SynastryService.CompareByOrbThenNames"/>: by orb,
+    /// and the four contacts of one degree by the Vertex's name, then the point's.
+    /// </summary>
+    [Fact]
+    public void Calculate_VertexContacts_BothWays_WithTheAnglesTheNoteAndTheOrder()
+    {
+        SynastryResult result = CalculateShapedPair(
+            vertexA: 100.0,
+            vertexB: 250.0,
+            placedA: [("Mars", 250.1), ("Pluto", 71.5)],
+            placedB: [("Sun", 100.5), ("Moon", 279.0), ("True Node", 101.9), ("Chiron", 278.2)],
+            ascendantA: 69.0,
+            midheavenA: 251.0,
+            ascendantB: 281.0,
+            midheavenB: 99.95);
+
+        result.VertexContacts.Select(contact => $"{contact.Body1Name} {contact.Aspect.Abbreviation} {contact.Body2Name}")
+            .Should().Equal(
+                "A Vertex cnj B MC",
+                "B Vertex cnj A Mars",
+                "A Vertex cnj B Sun",
+                "A Vertex opp B ASC",
+                "A Vertex opp B Moon",
+                "B Vertex opp A ASC",
+                "B Vertex cnj A MC",
+                "B Vertex opp A Pluto",
+                "A Vertex opp B Chiron",
+                "A Vertex cnj B True Node");
+
+        double[] orbs = [0.05, 0.1, 0.5, 1.0, 1.0, 1.0, 1.0, 1.5, 1.8, 1.9];
+        for (int i = 0; i < orbs.Length; i++)
+        {
+            result.VertexContacts[i].Orb.Should().BeApproximately(orbs[i], 1e-9, $"of contact {i + 1}");
+        }
+
+        result.VertexContacts.Select(contact => contact.Note).Should().Equal(
+            "exact", "exact", null, null, null, null, null, null, null, null);
+
+        List<InterChartAspect> sorted = [.. result.VertexContacts];
+        sorted.Sort(SynastryService.CompareByOrbThenNames);
+        result.VertexContacts.Should().Equal(sorted, "the list is in the order of the inter-chart lists");
+    }
+
+    /// <summary>
+    /// A contact row carries the Vertex first, with the Vertex's longitude, then the point with its own, and the
+    /// conjunction or opposition definition of <see cref="AspectDefinition.All"/> itself. The orb is 2 degrees,
+    /// inclusive, whatever the body: a Sun exactly 2 degrees from the Vertex is a contact, a Moon 2.5 degrees
+    /// from it is not, though the synastry orbs give the luminaries 8, and a Mars a ten-thousandth of a degree
+    /// beyond the orb of the opposition is not.
+    /// </summary>
+    [Fact]
+    public void Calculate_VertexContacts_TwoDegreesInclusive_NeverTheSynastryOrbs()
+    {
+        SynastryResult result = CalculateShapedPair(
+            vertexA: 100.0,
+            vertexB: 250.0,
+            placedA: [],
+            placedB: [("Sun", 102.0), ("Moon", 102.5), ("Mars", 277.9999)]);
+
+        InterChartAspect contact = result.VertexContacts.Should().ContainSingle().Subject;
+        contact.Body1Name.Should().Be("A Vertex");
+        contact.Body1Longitude.Should().Be(100.0);
+        contact.Body2Name.Should().Be("B Sun");
+        contact.Body2Longitude.Should().Be(102.0);
+        contact.Orb.Should().Be(2.0);
+        contact.Note.Should().BeNull();
+        contact.Aspect.Should().BeSameAs(AspectDefinition.All.Single(definition => definition.Type == AspectType.Conjunction));
+
+        result.InterChartAspects.Should().NotBeEmpty("the chart's own inter-chart aspects are still found, at the synastry orbs");
+        result.InterChartAspects.Should().NotContain(
+            aspect => aspect.Body1Name.EndsWith("Vertex", StringComparison.Ordinal) || aspect.Body2Name.EndsWith("Vertex", StringComparison.Ordinal),
+            "the Vertex's contacts are a list of their own");
+    }
+
+    /// <summary>
+    /// A minor point is never read, in the positions or among the five, and neither is the other Vertex: with
+    /// the two Vertices half a degree apart and a Ceres and a Lilith on each, the one contact is the Sun's.
+    /// </summary>
+    [Fact]
+    public void Calculate_VertexContacts_NeverAMinorPoint_NeverVertexToVertex()
+    {
+        ChartResult castA = _engine.Calculate(GoldenFixtures.J2000NycInput());
+        ChartResult castB = _engine.Calculate(GoldenFixtures.SecondaryNatalInput());
+        List<PlanetPosition> positionsB = VertexSamples.TwelvePositions(("Sun", 101.0));
+        positionsB.Add(VertexSamples.Position(CelestialBodyId.Ceres, "Ceres", 100.0));
+        positionsB.Add(VertexSamples.Position(CelestialBodyId.MeanApogee, "Lilith", 280.0));
+        List<PlanetPosition> five =
+        [
+            VertexSamples.Position(CelestialBodyId.Ceres, "Ceres", 100.25),
+            VertexSamples.Position(CelestialBodyId.MeanApogee, "Lilith", 280.25),
+        ];
+
+        ChartResult personA = VertexSamples.With(
+            castA,
+            houses: VertexSamples.Houses(castA.Houses, 100.0, 30.0, 300.0),
+            positions: VertexSamples.TwelvePositions(),
+            minorPoints: five);
+        ChartResult personB = VertexSamples.With(
+            castB,
+            houses: VertexSamples.Houses(castB.Houses, 100.5, 30.0, 300.0),
+            positions: positionsB,
+            minorPoints: five);
+
+        SynastryResult result = _synastryService.Calculate(personA, personB);
+
+        InterChartAspect contact = result.VertexContacts.Should().ContainSingle().Subject;
+        contact.Body1Name.Should().Be("A Vertex");
+        contact.Body2Name.Should().Be("B Sun");
+        contact.Aspect.Type.Should().Be(AspectType.Conjunction);
+        contact.Orb.Should().BeApproximately(1.0, 1e-9);
+    }
+
+    /// <summary>
+    /// The golden pair, J2000 NYC with the Secondary fixture, holds no Vertex contact either way (Part A: the
+    /// nearest point is more than 5 degrees off). With Person B's Sun moved to half a degree past Person A's
+    /// Vertex, and nothing else changed, the pair holds that one.
+    /// </summary>
+    [Fact]
+    public void Calculate_GoldenPair_HasNoVertexContact_UntilABodyIsMovedOntoAVertex()
+    {
+        ChartResult personA = _engine.Calculate(GoldenFixtures.J2000NycInput());
+        ChartResult personB = _engine.Calculate(GoldenFixtures.SecondaryNatalInput());
+        List<PlanetPosition> moved = [.. personB.Positions];
+        int sun = moved.FindIndex(position => position.Body == CelestialBodyId.Sun);
+        moved[sun] = VertexSamples.Position(CelestialBodyId.Sun, "Sun", personA.Houses.Vertex + 0.5);
+        ChartResult personBMoved = VertexSamples.With(
+            personB,
+            positions: moved,
+            vertexHouse: personB.VertexHouse,
+            vertexContacts: personB.VertexContacts);
+
+        _synastryService.Calculate(personA, personB).VertexContacts.Should().BeEmpty();
+
+        InterChartAspect contact = _synastryService.Calculate(personA, personBMoved).VertexContacts.Should().ContainSingle().Subject;
+        contact.Body1Name.Should().Be("A Vertex");
+        contact.Body1Longitude.Should().Be(personA.Houses.Vertex);
+        contact.Body2Name.Should().Be("B Sun");
+        contact.Aspect.Type.Should().Be(AspectType.Conjunction);
+        contact.Orb.Should().BeApproximately(0.5, 1e-9);
     }
 
     #endregion

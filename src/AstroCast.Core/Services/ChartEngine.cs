@@ -1035,6 +1035,10 @@ public sealed class ChartEngine : IChartEngine
             Houses = houses,
             Aspects = aspects,
             AspectPatterns = AspectPatternFinder.Find(aspects),
+            // The Vertex's house between the chart's own cusps, and its contacts among the twelve bodies
+            // (branch Vertex, 1.8.0).
+            VertexHouse = HousePlacement.HouseOf(houses.Vertex, houses.Cusps),
+            VertexContacts = VertexContactFinder.Find(houses.Vertex, positions),
             MinorPoints = minorPoints,
             MinorPointAspects = minorPointAspects,
             Midpoints = midpoints,

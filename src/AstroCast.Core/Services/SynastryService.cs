@@ -31,6 +31,12 @@ namespace AstroCast.Core.Services;
 /// the five Ptolemaic aspects at an orb of 2°, in a list of their own (<see cref="SynastryResult.MinorPointAspects"/>);
 /// never five to five, never through <see cref="SynastryOrbs"/>, and never in the house overlays.
 /// </para>
+/// <para>
+/// Each chart's Vertex is read with the other chart's Sun to Pluto, True Node, Chiron, Ascendant and Midheaven
+/// (branch Vertex, 1.8.0; Steve's ruling 2a of 2026-12-05): a conjunction or an opposition within 2°, in a list
+/// of their own (<see cref="SynastryResult.VertexContacts"/>); never through <see cref="SynastryOrbs"/>, never a
+/// minor point and never Vertex to Vertex.
+/// </para>
 /// </remarks>
 public sealed class SynastryService : ISynastryService
 {
@@ -79,6 +85,9 @@ public sealed class SynastryService : ISynastryService
                 ? CalculateMinorPointAspects(personA, personB, cancellationToken)
                 : [];
 
+        // Step 1c: each Vertex's contacts with the other chart's bodies and angles (branch Vertex, 1.8.0)
+        IReadOnlyList<InterChartAspect> vertexContacts = CalculateVertexContacts(personA, personB, cancellationToken);
+
         // Step 2: Calculate house overlays
         IReadOnlyList<HouseOverlay> aInBHouses =
             CalculateHouseOverlays(personA.Positions, personB.Houses, "A");
@@ -99,6 +108,7 @@ public sealed class SynastryService : ISynastryService
             PersonB = personB,
             InterChartAspects = interChartAspects,
             MinorPointAspects = minorPointAspects,
+            VertexContacts = vertexContacts,
             PersonAInPersonBHouses = aInBHouses,
             PersonBInPersonAHouses = bInAHouses,
             RelationshipType = relationshipType,
@@ -353,6 +363,97 @@ public sealed class SynastryService : ISynastryService
         }
 
         return null;
+    }
+
+    /// <summary>
+    /// Calculate the two Vertices' inter-chart contacts (branch Vertex, 1.8.0; Steve's ruling 2a of 2026-12-05):
+    /// "A Vertex" with Person B's twelve bodies, "B ASC" and "B MC", then "B Vertex" with Person A's twelve,
+    /// "A ASC" and "A MC", the points' names prefixed as the inter-chart aspects are. A conjunction or an
+    /// opposition only, by the rule of a chart's own contacts (<see cref="VertexContactFinder.TryGetContact"/>:
+    /// <see cref="VertexContactFinder.Orb"/>, 2°, inclusive), never through <see cref="SynastryOrbs"/>; the
+    /// aspect is the conjunction or opposition definition of <see cref="AspectDefinition.All"/>; the note
+    /// "exact" below <see cref="ExactOrbThreshold"/>, else none; sorted by <see cref="CompareByOrbThenNames"/>.
+    /// Never a minor point and never Vertex to Vertex.
+    /// </summary>
+    /// <param name="personA">Person A's chart.</param>
+    /// <param name="personB">Person B's chart.</param>
+    /// <param name="cancellationToken">Checked once per Vertex.</param>
+    /// <returns>The contacts, sorted by orb.</returns>
+    private IReadOnlyList<InterChartAspect> CalculateVertexContacts(
+        ChartResult personA, ChartResult personB, CancellationToken cancellationToken)
+    {
+        List<InterChartAspect> results = [];
+        cancellationToken.ThrowIfCancellationRequested();
+        AddVertexContacts(results, "A Vertex", personA.Houses.Vertex, personB, "B");
+        cancellationToken.ThrowIfCancellationRequested();
+        AddVertexContacts(results, "B Vertex", personB.Houses.Vertex, personA, "A");
+
+        results.Sort(CompareByOrbThenNames);
+
+        _logger.Debug("Found {Count} inter-chart Vertex contacts", results.Count);
+        return results.AsReadOnly();
+    }
+
+    /// <summary>
+    /// Adds one chart's Vertex's contacts with the other chart's points: its twelve bodies
+    /// (<see cref="VertexContactFinder.IsContactBody"/>), in its positions' order, then its Ascendant and
+    /// Midheaven.
+    /// </summary>
+    /// <param name="results">The list to add to.</param>
+    /// <param name="vertexName">The Vertex's prefixed name, "A Vertex" or "B Vertex".</param>
+    /// <param name="vertexLongitude">The Vertex's longitude.</param>
+    /// <param name="other">The other chart.</param>
+    /// <param name="targetPrefix">The other chart's prefix, "B" or "A".</param>
+    private static void AddVertexContacts(
+        List<InterChartAspect> results,
+        string vertexName,
+        double vertexLongitude,
+        ChartResult other,
+        string targetPrefix)
+    {
+        List<(string Name, double Longitude)> targets = new(other.Positions.Count + 2);
+        foreach (PlanetPosition position in other.Positions)
+        {
+            if (VertexContactFinder.IsContactBody(position.Body))
+                targets.Add(($"{targetPrefix} {position.Name}", position.Longitude));
+        }
+
+        targets.Add(($"{targetPrefix} ASC", other.Houses.Ascendant));
+        targets.Add(($"{targetPrefix} MC", other.Houses.Midheaven));
+
+        foreach ((string targetName, double targetLongitude) in targets)
+        {
+            if (!VertexContactFinder.TryGetContact(vertexLongitude, targetLongitude, out AspectType type, out double orb))
+                continue;
+
+            results.Add(new InterChartAspect
+            {
+                Body1Name = vertexName,
+                Body1Longitude = vertexLongitude,
+                Body2Name = targetName,
+                Body2Longitude = targetLongitude,
+                Aspect = VertexAspectDefinition(type),
+                Orb = orb,
+                Note = orb < ExactOrbThreshold ? "exact" : null,
+            });
+        }
+    }
+
+    /// <summary>
+    /// The definition of <see cref="AspectDefinition.All"/> for a Vertex contact's aspect, the conjunction's or
+    /// the opposition's, so a contact row prints the name and abbreviation every inter-chart row prints.
+    /// </summary>
+    /// <param name="type">The contact, <see cref="AspectType.Conjunction"/> or <see cref="AspectType.Opposition"/>.</param>
+    /// <returns>The definition.</returns>
+    private static AspectDefinition VertexAspectDefinition(AspectType type)
+    {
+        foreach (AspectDefinition definition in AspectDefinition.All)
+        {
+            if (definition.Type == type)
+                return definition;
+        }
+
+        throw new InvalidOperationException($"No aspect definition for {type}.");
     }
 
     /// <summary>

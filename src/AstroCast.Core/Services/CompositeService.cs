@@ -224,6 +224,10 @@ public sealed class CompositeService : ICompositeService
             Aspects = aspects,
             // The patterns of the composite's own aspects (branch AspectPatterns, 1.8.0).
             AspectPatterns = AspectPatternFinder.Find(aspects),
+            // The composite Vertex's house between the composite's own cusps, and its contacts among the
+            // composite's own positions (branch Vertex, 1.8.0).
+            VertexHouse = HousePlacement.HouseOf(compositeHouses.Vertex, compositeHouses.Cusps),
+            VertexContacts = VertexContactFinder.Find(compositeHouses.Vertex, compositePositions),
             MinorPoints = compositeMinorPoints,
             MinorPointAspects = compositeMinorPointAspects,
             Midpoints = midpoints,

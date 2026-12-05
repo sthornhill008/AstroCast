@@ -32,6 +32,18 @@ public sealed class SynastryResult
     /// </summary>
     public IReadOnlyList<InterChartAspect> MinorPointAspects { get; init; } = [];
 
+    /// <summary>
+    /// The inter-chart contacts of the two Vertices (branch Vertex, 1.8.0; Steve's ruling 2a of 2026-12-05):
+    /// Person A's Vertex, named "A Vertex", with Person B's Sun to Pluto, True Node and Chiron, Ascendant and
+    /// Midheaven, then Person B's Vertex, "B Vertex", with Person A's, the points' names prefixed "A " and "B "
+    /// as <see cref="InterChartAspects"/> prefixes them. A conjunction or an opposition only, at an orb of 2
+    /// degrees, inclusive, never through <see cref="Configuration.SynastryOrbs"/>; the Vertex is the row's
+    /// first point (<see cref="InterChartAspect.Body1Name"/>, <see cref="InterChartAspect.Body1Longitude"/>);
+    /// the note "exact" below ten minutes, else none; sorted as the inter-chart lists are. Never a minor point
+    /// and never Vertex to Vertex. Empty when no point is in orb.
+    /// </summary>
+    public IReadOnlyList<InterChartAspect> VertexContacts { get; init; } = [];
+
     /// <summary>Person A's planets placed in Person B's house system.</summary>
     public required IReadOnlyList<HouseOverlay> PersonAInPersonBHouses { get; init; }
 

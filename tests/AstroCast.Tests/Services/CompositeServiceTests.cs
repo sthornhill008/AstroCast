@@ -715,4 +715,45 @@ public sealed class CompositeServiceTests
     }
 
     #endregion
+
+    #region The Vertex (branch Vertex, 1.8.0)
+
+    /// <summary>
+    /// A composite's Vertex house and contacts come from its own houses and positions. The golden pair's
+    /// composite, J2000 NYC with the Secondary fixture, has its Vertex at 87.3598, in its 8th house, with no
+    /// body within 2 degrees of its axis (Part A's prediction, partA-vertex.log).
+    /// </summary>
+    [Fact]
+    public void Calculate_GoldenPair_VertexInThe8thHouse_WithNoContact()
+    {
+        ChartResult composite = CalculateGoldenPair(chartAOn: false, chartBOn: false).CompositeChart;
+
+        composite.Houses.Vertex.Should().BeApproximately(87.359757, 1e-5);
+        composite.VertexHouse.Should().Be(8);
+        composite.VertexHouse.Should().Be(HousePlacement.HouseOf(composite.Houses.Vertex, composite.Houses.Cusps));
+        composite.VertexContacts.Should().BeEmpty();
+    }
+
+    /// <summary>
+    /// The composite of a chart with itself has that chart's longitudes and Midheaven, so J2000 NYC's composite
+    /// with itself holds J2000 NYC's contact, Uranus opposite the Vertex, found among the composite's own
+    /// positions against the composite's own Vertex.
+    /// </summary>
+    [Fact]
+    public void Calculate_Composite_CarriesTheVertexContactsOfItsOwnPositions()
+    {
+        ChartResult natal = _engine.Calculate(GoldenFixtures.J2000NycInput());
+
+        ChartResult composite = _compositeService.Calculate(natal, natal).CompositeChart;
+
+        composite.VertexHouse.Should().Be(HousePlacement.HouseOf(composite.Houses.Vertex, composite.Houses.Cusps));
+        VertexContact contact = composite.VertexContacts.Should().ContainSingle().Subject;
+        contact.Body.Should().Be("Uranus");
+        contact.Aspect.Should().Be(AspectType.Opposition);
+        double uranus = composite.Positions.Single(position => position.Body == CelestialBodyId.Uranus).Longitude;
+        contact.Orb.Should().BeApproximately(
+            180.0 - AspectService.AngularSeparation(composite.Houses.Vertex, uranus), 1e-9);
+    }
+
+    #endregion
 }
