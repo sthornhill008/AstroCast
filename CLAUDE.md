@@ -769,6 +769,83 @@ The root holds two solution files, so a bare `dotnet build` stops with MSB1011: 
     `ChartMarkdownFormatterTests` (7: the section's place, `None.`, a row of each kind, the composite, the
     three cultures), `ChartJsonFormatterTests` (3) and `ChartPdfFormatterTests` (3, read with PdfPig).
     `AspectPatternSamples` (tests) builds an aspect list holding one pattern of each kind.
+- **The Vertex** (`VertexContact`, `VertexContactFinder`, `ChartResult.VertexHouse` and `VertexContacts`,
+  `SynastryResult.VertexContacts`, the three chart formatters and `SynastryMarkdownFormatter`; branch Vertex,
+  1.8.0; Steve's rulings 1a, 2a, 3a and 4a of 2026-12-05): the Vertex, which the engine has always computed
+  (Swiss Ephemeris's `ascmc[3]`, `HouseData.Vertex`, for a cast chart and for a composite's houses alike), is
+  printed under the four angles of every chart export, with its house and its contacts, and is read between two
+  charts in the synastry export. It is listed and never a timing target (Steve, 2026-11-27): no transit,
+  progression, direction or return reads it.
+  - *Always printed* (ruling 1): no box and no setting. Every chart that prints its four angles prints the
+    Vertex line (ruling 4): natal, returns, relocation, Davison, composite, horary and electional candidates.
+  - *The house:* `ChartResult.VertexHouse`, an `int?`: `HousePlacement.HouseOf(houses.Vertex, houses.Cusps)`,
+    the house the Vertex's longitude has between the chart's own cusps, by the rule every body's house follows.
+    Null on a chart the engine did not build and on the electional scoring inputs.
+  - *The contacts* (ruling 2): `VertexContactFinder.Find(vertex, positions)` (Core/Services), static, with no
+    state, reading nothing but its arguments. It reads the positions whose `Body` is one of the twelve, the Sun
+    to Pluto, the True Node and Chiron (`IsContactBody`), and never a minor point, whatever list it stands in.
+    A body whose angular separation from the Vertex is at most `VertexContactFinder.Orb`, 2.0, inclusive, is a
+    conjunction, with that separation as its orb; one for which 180° less the separation is at most 2.0 is an
+    opposition, with that as its orb (`TryGetContact`, the one rule for a chart's own contacts and for the
+    synastry's). No other aspect is a contact. The contacts run tightest first, and contacts of one orb in the
+    positions' order (a stable sort); a null list is refused. A `VertexContact` is `Body`, the name its position
+    carries, `Aspect`, `AspectType.Conjunction` or `Opposition`, and `Orb`, in degrees.
+  - *Where it is filled:* `ChartEngine.BuildResult` and `CompositeService`, beside the aspect patterns, so every
+    chart the engine builds carries both (a cast chart, an event chart, a relocated chart, an electional
+    candidate's full chart, a Davison chart), and a composite takes them from its own houses and positions. The
+    electional scoring inputs carry neither. Both members are `init`, null and empty by default and not
+    required, so no test double changed.
+  - *Synastry:* `SynastryResult.VertexContacts`, a list of `InterChartAspect`, empty by default, filled by
+    `SynastryService.CalculateVertexContacts`: "A Vertex" with Person B's twelve bodies, prefixed as the
+    inter-chart rows are, then "B ASC" and "B MC"; then "B Vertex" with Person A's. The same rule and orb, never
+    through `SynastryOrbs` (a Moon 2.5° from a Vertex is no contact, though the synastry orbs give the luminaries
+    8°); the Vertex is the row's first point, with its longitude; the aspect is the conjunction or opposition
+    definition of `AspectDefinition.All`; the note is "exact" below ten minutes, else none; the list is sorted by
+    `CompareByOrbThenNames`. Never a minor point and never Vertex to Vertex.
+  - *The chart Markdown* (ruling 3, `ChartMarkdownFormatter.VertexText`, internal, the one writer of the text
+    after the label): the House Cusps section's IC line now ends with two spaces, and the Vertex line follows
+    it directly, the last of the block, so with no hard break; then the blank line and `## Aspects`. J2000 NYC
+    prints `**Vertex:** 14°12′29″ Leo, 8th house; opposite Uranus (0°36′)`. A chart with no contact ends
+    `; no conjunction or opposition within 2°00′`; two contacts are joined with a comma and a space, as
+    `conjunct Pluto (0°38′), opposite Moon (1°50′)`; a chart whose `VertexHouse` is null leaves out the house,
+    `**Vertex:** 00°00′00″ Aries; no conjunction or opposition within 2°00′`. The position goes through
+    `PositionFormatter.FormatLongitude`, the house prints as an ordinal and each orb goes through `FormatOrb`.
+    Every export that embeds a chart's body carries the line, once for each chart it embeds. The electional
+    export's own natal summary, whose ASC to IC lines stand outside any House Cusps section, is unchanged.
+  - *The chart PDF* (`ChartPdfFormatter.ComposeHousesSection`): a second line under the line of the four
+    angles, `Vertex:` in bold and the Markdown's own text.
+  - *The chart JSON:* a root member `vertex` directly after `houses`, always written: `longitude` (4 decimals),
+    `formatted`, `house` (left out when null) and `contacts`, each `{ body, aspect, orb }` with the aspect the
+    enum's name and the orb to 4 decimals, an empty array when there is none. `houses.angles.vertex` stays.
+  - *The synastry Markdown* (`SynastryMarkdownFormatter.AppendVertexContacts`): `## Inter-Chart Contacts: Vertex`,
+    always printed, after the Inter-Chart Aspects section and its rule, after the asteroids' inter-chart section
+    when that prints, and before the house overlays: a blank line, the opening line `Each person's Vertex with
+    the other's Sun to Pluto, True Node, Chiron, Ascendant and Midheaven: conjunction and opposition only,
+    within 2°00′.` (one line), a blank line, then `| Vertex | Aspect | Point | Orb | Notes |` with one row for
+    each contact in the result's order (`| A Vertex | opp | B Uranus | 0°36′ |  |`), or the line `No point of
+    either chart is within 2°00′ of the other's Vertex.`; then a blank line, a rule and a blank line, as the
+    asteroids' section ends. The heading, the opening line and the none line are `internal const` strings
+    (`VertexContactsHeading`, `VertexContactsIntroduction`, `NoVertexContactsLine`).
+  - Until 1.8.0 only the CLI's text and the JSON's `houses.angles.vertex` named the Vertex. 34 of the 44 goldens
+    moved, 32 Markdown and 2 JSON, by 114 lines added and 37 removed and no other: 37 House Cusps sections, each
+    with its IC line's two spaces and its Vertex line; the two synastry goldens' section, 8 lines each, with the
+    none line; the two JSON goldens' member, 12 lines each. The 37 Vertex lines hold 17 contacts (J2000 NYC's
+    Uranus in 13 sections; the Davison chart's `03°30′56″ Scorpio, 6th house; conjunct Pluto (0°38′)` in 2;
+    Eleanor Hartwell's lunar return, conjunct Sun (1°27′); the Richmond election's first candidate, conjunct
+    Sun (1°29′)), and each is the line the read-only prediction gave for its chart before the code was written
+    (37 of 37, cast from the goldens' own Julian Days and places with pyswisseph).
+  - *Tests,* 63 names: `VertexContactFinderTests` (29: a conjunction and an opposition with their orbs; each of
+    the twelve read; an orb of exactly 2.0 in, 4, and a ten-thousandth over out, 4; the wrap past 0° and an
+    opposition either side of 180°, 9; another aspect never a contact; a minor point never read, 5; the order
+    and its ties; a null list and an empty one), `ChartEngineTests` (2: J2000 NYC's 8th house and its one
+    contact, Uranus, 0.6011; every built chart and the scoring inputs), `CompositeServiceTests` (2),
+    `SynastryServiceTests` (4: both ways with the angles, the note and the order; 2.0 inclusive and never the
+    synastry orbs; never a minor point or Vertex to Vertex; the golden pair none until a body is moved onto a
+    Vertex), `ChartMarkdownFormatterTests` (15: the line's place, no contact, two contacts, the null house, the
+    ordinals, 7, the composite, the three cultures), `ChartPdfFormatterTests` (2, read with PdfPig),
+    `ChartJsonFormatterTests` (3) and `SynastryMarkdownFormatterTests` (6: the section's place with the none
+    line, after the asteroids' section, a row for each contact, the three cultures). `VertexSamples` (tests)
+    builds positions, houses and chart copies by hand.
 - **Orb format** (`PositionFormatter.FormatOrb`, branch O-D3, 1.3.4; card O-D3 option c, E1-7,
   E2-12): one function prints every orb printed in minutes, as truncated D°MM′ — the whole
   minutes `Math.Floor(|orb| × 60 + 1e-9)`, the degrees unpadded, the minutes two digits, the
@@ -2264,7 +2341,9 @@ on what a `Button` is.
   landed on `0e64e1f` and pushed on 2026-12-05. Branch AspectPatterns (2026-12-05) is its second: yods,
   T-squares, grand trines, grand crosses and kites found in a chart's own aspect list, with an Aspect Patterns
   section in the chart Markdown, `aspectPatterns` in the chart JSON and a table in the chart PDF (see *Aspect
-  patterns* above); made on Maple, not yet landed.
+  patterns* above); made on Maple, landed on `2a5a224` and pushed on 2026-12-05. Branch Vertex (2026-12-05) is
+  its third: the Vertex printed under the four angles of every chart export, with its house and its contacts,
+  and a Vertex section in the synastry export (see *The Vertex* above); made on Maple, not yet landed.
 - **Noted for 1.8.0, not in 1.7.2:** the true solar arc key read in sidereal days (asked for on the forum,
   2026-11-25; Steve: a feature, so 1.8.0); the Vertex, listed in the natal export's angles and points and in
   the synastry export, never a timing target (Steve, 2026-11-27); from the 1.7.2 code audit, N22 (the Mac's
@@ -2336,8 +2415,9 @@ on what a `Button` is.
     between samples and an ingress and return within one day are not seen; a station's
     before/beyond flag uses the detector's slowest-day date; the timeline's Events table sorts
     an ingress at 12:00 of its date; and the span-edge noon fallback.
-- **Total tests:** 4820 in `tests/AstroCast.Tests` and 149 in
-  `tests/AstroCast.UiTests` at AspectPatterns, all passing on Windows (4731 and 149 at Terms; 4626 and 149 at
+- **Total tests:** 4883 in `tests/AstroCast.Tests` and 149 in
+  `tests/AstroCast.UiTests` at Vertex, all passing on Windows (4820 and 149 at AspectPatterns; 4731 and 149 at
+  Terms; 4626 and 149 at
   Docs172, as at Library172 and
   EphePath; 4612 and 149 at WindowsFit, 4604 and 146 at
   DirectionNotes, 4563 and
