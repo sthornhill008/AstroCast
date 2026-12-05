@@ -2043,6 +2043,26 @@ public sealed class MainViewModel : INotifyPropertyChanged
     /// Build a <see cref="ChartInput"/> from the form, calculate the chart,
     /// save to database, and update the saved charts list.
     /// </summary>
+    /// <remarks>
+    /// <para>
+    /// The chart is shown as soon as it is calculated, with its time-lord lines, whatever becomes of the save
+    /// (branch SavedCharts, 1.8.0; finding N23 of the 1.7.2 code audit). When the name lookup, the overwrite
+    /// question or the save throws, the status line reads <c>Chart calculated but not saved: </c> and the
+    /// error's message, and the failure is logged as an error; when the overwrite is declined it reads
+    /// <c>Chart calculated but not saved: "{name}" already exists and was not overwritten.</c>, the name as
+    /// typed. In both cases the saved-charts list is not refreshed and the Relocation and Electional pickers
+    /// keep their chart. A calculation that fails changes nothing and reads <c>Error: </c> and its message.
+    /// </para>
+    /// <para>
+    /// A Birth chart dated after today has no time lords, the analyzers refusing a reference day before the
+    /// birth day: its three lines are cleared, a warning is logged, and the save goes on. Until 1.8.0 the chart
+    /// was shown only after the save: a save that threw read <c>Error: ...</c> with no chart shown, a declined
+    /// overwrite left the earlier chart on screen, and a future-dated Birth chart was saved under an
+    /// <c>Error: ...</c> line.
+    /// </para>
+    /// </remarks>
+    /// <param name="_">The command parameter, not used.</param>
+    /// <returns>A task that completes when the chart is calculated and the save has been tried.</returns>
     private async Task CalculateAndSaveAsync(object? _)
     {
         try
@@ -2094,68 +2114,98 @@ public sealed class MainViewModel : INotifyPropertyChanged
             // Calculate chart (synchronous — Swiss Ephemeris is fast)
             ChartResult result = _chartEngine.Calculate(input);
 
-            // Save to database — check for existing chart with the same name
-            ChartEntity entity = ChartMapper.ToEntity(input, _ephemeris);
-            ChartEntity? existing = await _repository.GetByNameAsync(input.Name);
-            long id;
-
-            if (existing is not null)
-            {
-                bool overwrite = await _dialogService.ConfirmAsync(
-                    $"A chart named \"{input.Name}\" already exists.\n\nOverwrite it?",
-                    "Chart Exists");
-
-                if (!overwrite)
-                {
-                    StatusText = "Save cancelled — chart not overwritten.";
-                    return;
-                }
-
-                // Update existing record, preserving original creation date
-                entity.Id = existing.Id;
-                entity.CreatedAt = existing.CreatedAt;
-                await _repository.UpdateAsync(entity);
-                id = existing.Id;
-
-                _logger.Information("Chart updated (ID {Id})", id);
-                _logger.Debug("Chart '{Name}' updated (ID {Id})", input.Name, id);
-            }
-            else
-            {
-                id = await _repository.SaveAsync(entity);
-
-                _logger.Information("Chart saved as ID {Id}", id);
-                _logger.Debug("Chart '{Name}' saved as ID {Id}", input.Name, id);
-            }
-
+            // The chart is shown as soon as it is calculated, whatever becomes of the save (branch SavedCharts,
+            // 1.8.0; finding N23, Steve's ruling 1). Until 1.8.0 it was shown only after the save, so a save that
+            // threw, or an overwrite that was declined, left the earlier chart on screen.
             LastResult = result;
             HasResult = true;
 
             // Compute profection, firdaria, and zodiacal releasing if this is a birth chart.
             // Display state lives on Returns child (Category C absorbed in H-1.7);
             // setters are internal so this lifecycle method (same assembly) can write directly.
-            if (string.Equals(result.Input.EventType, "Birth", StringComparison.OrdinalIgnoreCase))
+            // The analyzers refuse a Birth chart dated after today, whose reference day is before its birth day:
+            // its lines are then cleared, as for a chart that is not a Birth chart, and the save goes on (Steve's
+            // decision of 2026-12-05). Until 1.8.0 the refusal came after the save and read as "Error: ...".
+            try
             {
-                ProfectionYearResult profection = ProfectionAnalyzer.Analyze(result, DateTime.Today);
-                Returns.ProfectionSummary = profection.Summary;
-                Returns.HasProfection = true;
+                if (string.Equals(result.Input.EventType, "Birth", StringComparison.OrdinalIgnoreCase))
+                {
+                    ProfectionYearResult profection = ProfectionAnalyzer.Analyze(result, DateTime.Today);
+                    Returns.ProfectionSummary = profection.Summary;
+                    Returns.HasProfection = true;
 
-                FirdariaResult firdaria = FirdariaAnalyzer.Analyze(result, DateTime.Today);
-                Returns.FirdariaSummary = $"Firdaria: {firdaria.CurrentMajorRuler} period " +
-                                          $"({CalendarDateFormatter.Format(firdaria.CurrentMajorStart, "yyyy")}\u2013{CalendarDateFormatter.Format(firdaria.CurrentMajorEnd, "yyyy")}), " +
-                                          (firdaria.CurrentSubRuler.Length == 0 ? "undivided" : $"{firdaria.CurrentSubRuler} sub-period");
+                    FirdariaResult firdaria = FirdariaAnalyzer.Analyze(result, DateTime.Today);
+                    Returns.FirdariaSummary = $"Firdaria: {firdaria.CurrentMajorRuler} period " +
+                                              $"({CalendarDateFormatter.Format(firdaria.CurrentMajorStart, "yyyy")}\u2013{CalendarDateFormatter.Format(firdaria.CurrentMajorEnd, "yyyy")}), " +
+                                              (firdaria.CurrentSubRuler.Length == 0 ? "undivided" : $"{firdaria.CurrentSubRuler} sub-period");
 
-                ZodiacalReleasingResult zr = ZodiacalReleasingAnalyzer.Analyze(result, DateTime.Today);
-                Returns.ZodiacalReleasingSummary = zr.Level1Periods.Count > 0
-                    ? $"ZR from Spirit: {zr.CurrentL1Sign} ({zr.CurrentL1Angularity}) \u2192 {zr.CurrentL2Sign} sub"
-                    : string.Empty;
+                    ZodiacalReleasingResult zr = ZodiacalReleasingAnalyzer.Analyze(result, DateTime.Today);
+                    Returns.ZodiacalReleasingSummary = zr.Level1Periods.Count > 0
+                        ? $"ZR from Spirit: {zr.CurrentL1Sign} ({zr.CurrentL1Angularity}) \u2192 {zr.CurrentL2Sign} sub"
+                        : string.Empty;
+                }
+                else
+                {
+                    Returns.ProfectionSummary = string.Empty;
+                    Returns.HasProfection = false;
+                    Returns.FirdariaSummary = string.Empty;
+                    Returns.ZodiacalReleasingSummary = string.Empty;
+                }
             }
-            else
+            catch (ArgumentOutOfRangeException ex)
             {
                 Returns.ProfectionSummary = string.Empty;
                 Returns.HasProfection = false;
                 Returns.FirdariaSummary = string.Empty;
                 Returns.ZodiacalReleasingSummary = string.Empty;
+                _logger.Warning(ex, "The time lords were not computed for this chart; their lines are cleared");
+            }
+
+            // Save to database — check for existing chart with the same name
+            // A declined overwrite, or any exception from the lookup, the question or the save, leaves the chart on
+            // screen, says on the status line that it was not saved and why, and returns before the list is
+            // refreshed and the pickers are moved.
+            long id;
+            try
+            {
+                ChartEntity entity = ChartMapper.ToEntity(input, _ephemeris);
+                ChartEntity? existing = await _repository.GetByNameAsync(input.Name);
+
+                if (existing is not null)
+                {
+                    bool overwrite = await _dialogService.ConfirmAsync(
+                        $"A chart named \"{input.Name}\" already exists.\n\nOverwrite it?",
+                        "Chart Exists");
+
+                    if (!overwrite)
+                    {
+                        StatusText = $"Chart calculated but not saved: \"{input.Name}\" already exists and was not overwritten.";
+                        _logger.Information("Chart calculated but not saved: the overwrite was declined");
+                        return;
+                    }
+
+                    // Update existing record, preserving original creation date
+                    entity.Id = existing.Id;
+                    entity.CreatedAt = existing.CreatedAt;
+                    await _repository.UpdateAsync(entity);
+                    id = existing.Id;
+
+                    _logger.Information("Chart updated (ID {Id})", id);
+                    _logger.Debug("Chart '{Name}' updated (ID {Id})", input.Name, id);
+                }
+                else
+                {
+                    id = await _repository.SaveAsync(entity);
+
+                    _logger.Information("Chart saved as ID {Id}", id);
+                    _logger.Debug("Chart '{Name}' saved as ID {Id}", input.Name, id);
+                }
+            }
+            catch (Exception ex)
+            {
+                StatusText = $"Chart calculated but not saved: {DisplayText.ErrorMessage(ex)}";
+                _logger.Error(ex, "Chart calculated but not saved");
+                return;
             }
 
             await RefreshSavedChartsAsync();

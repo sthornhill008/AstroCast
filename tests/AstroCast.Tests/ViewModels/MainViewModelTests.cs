@@ -17,6 +17,8 @@ using AstroCast.ViewModels;
 using FluentAssertions;
 
 using Serilog;
+using Serilog.Core;
+using Serilog.Events;
 
 namespace AstroCast.Tests.ViewModels;
 
@@ -52,15 +54,21 @@ public sealed class MainViewModelTests
     /// The chart repository, else a <see cref="StubChartRepository"/>, which stores nothing and cannot tell a save;
     /// a <see cref="RecordingChartRepository"/> counts the saves and updates (branch AsteroidsPanel).
     /// </param>
+    /// <param name="davisonService">The Davison service, else a <see cref="StubDavisonService"/>.</param>
+    /// <param name="logger">
+    /// The logger, else a silent one; a logger over a <see cref="RecordingLogSink"/> shows what was logged (branch
+    /// SavedCharts).
+    /// </param>
     private static MainViewModel CreateViewModel(
         TestDialogService? dialogService = null,
         ITransitService? transitService = null,
         IPrimaryDirectionService? primaryDirectionService = null,
         IChartEngine? chartEngine = null,
         IChartRepository? repository = null,
-        IDavisonService? davisonService = null)
+        IDavisonService? davisonService = null,
+        ILogger? logger = null)
     {
-        ILogger logger = new LoggerConfiguration().CreateLogger();
+        logger ??= new LoggerConfiguration().CreateLogger();
         return new MainViewModel(
             chartEngine ?? new StubChartEngine(),
             repository ?? new StubChartRepository(),
@@ -1814,6 +1822,374 @@ public sealed class MainViewModelTests
         vm.StatusText.Should().Be("Points error: " + RecordingChartEngine.ThrowMessage + "; the box is back to off.");
         vm.ChartEntry.IncludeMinorPoints.Should().BeFalse("the box is back to the chart's value");
         engine.Inputs.Should().HaveCount(2, "the reset recasts nothing");
+    }
+
+    #endregion
+
+    #region Calculate & Save: the chart is shown whatever becomes of the save (branch SavedCharts, 1.8.0)
+
+    /// <summary>The words that open the status line when a chart was calculated and its save did not happen.</summary>
+    private const string NotSavedPrefix = "Chart calculated but not saved: ";
+
+    /// <summary>A Serilog sink that keeps every event, so a test can see what was logged and at which level.</summary>
+    private sealed class RecordingLogSink : ILogEventSink
+    {
+        /// <summary>Gets the events logged, in order.</summary>
+        public List<LogEvent> Events { get; } = [];
+
+        /// <inheritdoc />
+        public void Emit(LogEvent logEvent) => Events.Add(logEvent);
+
+        /// <summary>Gets the events logged at one level.</summary>
+        /// <param name="level">The level.</param>
+        /// <returns>The events, in order.</returns>
+        public IReadOnlyList<LogEvent> At(LogEventLevel level) => Events.Where(e => e.Level == level).ToList();
+    }
+
+    /// <summary>
+    /// A repository over three saved charts, Alpha, Beta and Gamma, that counts the three calls Calculate &amp; Save
+    /// makes and can be told to throw from one of them. It finds a chart by name ignoring the case of its letters,
+    /// as the SQLite repository does, and reads through a <see cref="SavedChartsRepository"/> otherwise.
+    /// </summary>
+    private sealed class FailingSaveRepository : IChartRepository
+    {
+        /// <summary>The message the chosen call throws with.</summary>
+        public const string ThrowMessage = "The repository double was told to throw.";
+
+        private readonly SavedChartsRepository _inner = new("Alpha", "Beta", "Gamma");
+
+        /// <summary>
+        /// Gets or sets the name of the call that throws: <c>GetByNameAsync</c>, <c>SaveAsync</c> or
+        /// <c>UpdateAsync</c>; null for none.
+        /// </summary>
+        public string? ThrowFrom { get; set; }
+
+        /// <summary>Gets the number of <see cref="GetByNameAsync"/> calls.</summary>
+        public int Lookups { get; private set; }
+
+        /// <summary>Gets the number of <see cref="SaveAsync"/> calls.</summary>
+        public int Saves { get; private set; }
+
+        /// <summary>Gets the number of <see cref="UpdateAsync"/> calls.</summary>
+        public int Updates { get; private set; }
+
+        /// <summary>Gets the number of <see cref="QueryAsync"/> calls: a refresh of the saved-charts list makes one.</summary>
+        public int QueryCount => _inner.QueryCount;
+
+        /// <summary>Gets the number of charts stored.</summary>
+        public int Count => _inner.Count;
+
+        /// <summary>
+        /// Fails when the named call is the one told to throw. The exception names a parameter, so its own message
+        /// ends " (Parameter 'chart')": the status line must print it without that, as
+        /// <see cref="DisplayText.ErrorMessage"/> gives it.
+        /// </summary>
+        /// <typeparam name="T">The call's result type.</typeparam>
+        /// <param name="call">The call's name.</param>
+        /// <param name="result">The call's own work.</param>
+        /// <returns>A faulted task for the chosen call, else the call's own task.</returns>
+        private Task<T> Run<T>(string call, Func<Task<T>> result) =>
+            ThrowFrom == call
+                ? Task.FromException<T>(new ArgumentException(ThrowMessage, "chart"))
+                : result();
+
+        /// <inheritdoc />
+        public Task<long> SaveAsync(ChartEntity chart, CancellationToken ct = default)
+        {
+            Saves++;
+            return Run(nameof(SaveAsync), () => _inner.SaveAsync(chart, ct));
+        }
+
+        /// <inheritdoc />
+        public Task UpdateAsync(ChartEntity chart, CancellationToken ct = default)
+        {
+            Updates++;
+            return Run(nameof(UpdateAsync), async () =>
+            {
+                await _inner.UpdateAsync(chart, ct);
+                return true;
+            });
+        }
+
+        /// <inheritdoc />
+        public Task<ChartEntity?> GetByNameAsync(string name, CancellationToken ct = default)
+        {
+            Lookups++;
+            return Run(nameof(GetByNameAsync), async () =>
+                (await _inner.ListAllAsync(ct)).FirstOrDefault(c => string.Equals(c.Name, name, StringComparison.OrdinalIgnoreCase)));
+        }
+
+        /// <inheritdoc />
+        public Task<bool> DeleteAsync(long id, CancellationToken ct = default) => _inner.DeleteAsync(id, ct);
+
+        /// <inheritdoc />
+        public Task<ChartEntity?> GetByIdAsync(long id, CancellationToken ct = default) => _inner.GetByIdAsync(id, ct);
+
+        /// <inheritdoc />
+        public Task<IReadOnlyList<ChartEntity>> SearchByNameAsync(string namePattern, CancellationToken ct = default) =>
+            _inner.SearchByNameAsync(namePattern, ct);
+
+        /// <inheritdoc />
+        public Task<IReadOnlyList<ChartEntity>> ListAllAsync(CancellationToken ct = default) => _inner.ListAllAsync(ct);
+
+        /// <inheritdoc />
+        public Task<IReadOnlyList<ChartEntity>> ListByEventTypeAsync(string eventType, CancellationToken ct = default) =>
+            _inner.ListByEventTypeAsync(eventType, ct);
+
+        /// <inheritdoc />
+        public Task InitializeAsync(CancellationToken ct = default) => _inner.InitializeAsync(ct);
+
+        /// <inheritdoc />
+        public Task<string> ExportAllAsJsonAsync(CancellationToken ct = default) => _inner.ExportAllAsJsonAsync(ct);
+
+        /// <inheritdoc />
+        public Task<int> ImportFromJsonAsync(string json, CancellationToken ct = default) => _inner.ImportFromJsonAsync(json, ct);
+
+        /// <inheritdoc />
+        public Task<IReadOnlyList<ChartEntity>> QueryAsync(ChartQueryOptions options, CancellationToken ct = default) =>
+            _inner.QueryAsync(options, ct);
+    }
+
+    /// <summary>What a Calculate &amp; Save test works with: the view model and the doubles behind it.</summary>
+    /// <param name="Vm">The view model, its lists loaded and Alpha picked on the Relocation and Electional panels.</param>
+    /// <param name="Repository">The repository.</param>
+    /// <param name="Engine">The chart engine.</param>
+    /// <param name="Dialog">The dialog service, which answers the overwrite question.</param>
+    /// <param name="Log">What was logged.</param>
+    /// <param name="Alpha">The chart picked on the two panels before the run.</param>
+    private sealed record SaveScene(
+        MainViewModel Vm,
+        FailingSaveRepository Repository,
+        RecordingChartEngine Engine,
+        TestDialogService Dialog,
+        RecordingLogSink Log,
+        ChartEntity Alpha);
+
+    /// <summary>
+    /// Builds a view model over Alpha, Beta and Gamma with its lists loaded, Alpha picked on the Relocation and
+    /// Electional panels, and the Chart panel's form filled for a Birth chart dated today.
+    /// </summary>
+    /// <param name="name">The name typed on the Chart panel.</param>
+    /// <returns>The scene.</returns>
+    private static async Task<SaveScene> CreateSaveSceneAsync(string name)
+    {
+        FailingSaveRepository repository = new();
+        RecordingChartEngine engine = new();
+        TestDialogService dialog = new();
+        RecordingLogSink log = new();
+        MainViewModel vm = CreateViewModel(
+            dialogService: dialog,
+            chartEngine: engine,
+            repository: repository,
+            logger: new LoggerConfiguration().MinimumLevel.Verbose().WriteTo.Sink(log).CreateLogger());
+        await vm.InitializeAsync();
+
+        ChartEntity alpha = vm.AllSavedCharts.Single(c => c.Name == "Alpha");
+        vm.Relocation.SelectedNatalChart = alpha;
+        vm.Electional.SelectedNatalChart = alpha;
+
+        vm.ChartEntry.Name = name;
+        vm.ChartEntry.TimeZone = "UTC";
+        vm.ChartEntry.LocationName = "New York City";
+        vm.ChartEntry.LatitudeText = "40.7128";
+        vm.ChartEntry.LongitudeText = "-74.006";
+        return new SaveScene(vm, repository, engine, dialog, log, alpha);
+    }
+
+    /// <summary>The line a save that succeeds writes, word for word, for the chart on screen.</summary>
+    /// <param name="id">The saved chart's Id.</param>
+    /// <param name="result">The chart.</param>
+    /// <returns>The status line.</returns>
+    private static string SavedLine(long id, ChartResult result) =>
+        $"Chart calculated and saved (ID {id}). " +
+        $"{result.Positions.Count} positions, {result.Aspects.Count} aspects, " +
+        $"{result.MidpointActivations.Count} midpoint activations. " +
+        $"Offset: {result.ResolvedOffsetLabel}.";
+
+    /// <summary>
+    /// When the name lookup, the save or the update throws, the chart just calculated is on screen all the same,
+    /// with its time-lord lines, and the status line says it was not saved and why, in the error's own words
+    /// without the framework's parameter suffix. The saved-charts list is not refreshed, the Relocation and
+    /// Electional pickers keep their chart, and the failure is logged as an error (ruling 1, finding N23). Until
+    /// 1.8.0 the status line read "Error: ..." and the chart was never shown.
+    /// </summary>
+    /// <param name="throwFrom">The repository call that throws.</param>
+    /// <param name="name">The name typed: one already saved for the update, a new one otherwise.</param>
+    /// <returns>A task that completes when the assertions have run.</returns>
+    [Theory]
+    [InlineData("GetByNameAsync", "Delta")]
+    [InlineData("SaveAsync", "Delta")]
+    [InlineData("UpdateAsync", "Beta")]
+    public async Task CalculateAndSave_WhenTheSaveThrows_ShowsTheChartAndSaysItWasNotSaved(string throwFrom, string name)
+    {
+        SaveScene scene = await CreateSaveSceneAsync(name);
+        MainViewModel vm = scene.Vm;
+        scene.Repository.ThrowFrom = throwFrom;
+        int queriesBefore = scene.Repository.QueryCount;
+        ChartEntity firstListedBefore = vm.SavedCharts[0];
+
+        vm.CalculateAndSaveCommand.Execute(null);
+        await WaitAsync(vm.CalculateAndSaveCommand);
+
+        ChartResult shown = vm.LastResult
+            ?? throw new InvalidOperationException($"No chart is on screen; status: {vm.StatusText}");
+        shown.Input.Should().BeSameAs(scene.Engine.LastInput, "the chart on screen is the one just calculated");
+        shown.Input.Name.Should().Be(name);
+        vm.HasResult.Should().BeTrue();
+        vm.Returns.HasProfection.Should().BeTrue("a Birth chart's time-lord lines are filled with the chart");
+        vm.StatusText.Should().Be(NotSavedPrefix + FailingSaveRepository.ThrowMessage);
+
+        scene.Repository.QueryCount.Should().Be(queriesBefore, "the saved-charts list is not refreshed");
+        vm.SavedCharts[0].Should().BeSameAs(firstListedBefore);
+        scene.Repository.Count.Should().Be(3, "nothing was added");
+        vm.Relocation.SelectedNatalChart.Should().BeSameAs(scene.Alpha, "the Relocation picker is unchanged");
+        vm.Electional.SelectedNatalChart.Should().BeSameAs(scene.Alpha, "the Electional picker is unchanged");
+
+        LogEvent error = scene.Log.At(LogEventLevel.Error).Should().ContainSingle().Which;
+        error.Exception.Should().BeOfType<ArgumentException>();
+        error.MessageTemplate.Text.Should().Be("Chart calculated but not saved");
+    }
+
+    /// <summary>
+    /// When the overwrite is declined, the chart just calculated is on screen all the same, nothing is saved, and
+    /// the status line says so with the name as it was typed, here in another case than the saved chart's
+    /// (ruling 1). The list is not refreshed, the pickers keep their chart, and nothing is logged as an error.
+    /// Until 1.8.0 the line read "Save cancelled - chart not overwritten." (with a dash) and the chart on screen
+    /// stayed the earlier one.
+    /// </summary>
+    /// <returns>A task that completes when the assertions have run.</returns>
+    [Fact]
+    public async Task CalculateAndSave_WhenTheOverwriteIsDeclined_ShowsTheChartAndSavesNothing()
+    {
+        SaveScene scene = await CreateSaveSceneAsync("beta");
+        MainViewModel vm = scene.Vm;
+        scene.Dialog.ConfirmResult = false;
+        int queriesBefore = scene.Repository.QueryCount;
+
+        vm.CalculateAndSaveCommand.Execute(null);
+        await WaitAsync(vm.CalculateAndSaveCommand);
+
+        ChartResult shown = vm.LastResult
+            ?? throw new InvalidOperationException($"No chart is on screen; status: {vm.StatusText}");
+        shown.Input.Should().BeSameAs(scene.Engine.LastInput, "the chart on screen is the one just calculated");
+        vm.HasResult.Should().BeTrue();
+        vm.Returns.HasProfection.Should().BeTrue();
+        vm.StatusText.Should().Be(NotSavedPrefix + "\"beta\" already exists and was not overwritten.");
+
+        scene.Dialog.ConfirmCallCount.Should().Be(1, "the question was asked once");
+        scene.Repository.Saves.Should().Be(0);
+        scene.Repository.Updates.Should().Be(0);
+        scene.Repository.QueryCount.Should().Be(queriesBefore, "the saved-charts list is not refreshed");
+        vm.Relocation.SelectedNatalChart.Should().BeSameAs(scene.Alpha, "the Relocation picker is unchanged");
+        vm.Electional.SelectedNatalChart.Should().BeSameAs(scene.Alpha, "the Electional picker is unchanged");
+        scene.Log.At(LogEventLevel.Error).Should().BeEmpty("declining is not an error");
+    }
+
+    /// <summary>
+    /// A calculation that throws changes nothing, as before: the earlier chart stays on screen, the status line
+    /// is the error's, and the repository is not asked for the name.
+    /// </summary>
+    /// <returns>A task that completes when the assertions have run.</returns>
+    [Fact]
+    public async Task CalculateAndSave_WhenTheCalculationThrows_ChangesNothing()
+    {
+        SaveScene scene = await CreateSaveSceneAsync("Delta");
+        MainViewModel vm = scene.Vm;
+        vm.CalculateAndSaveCommand.Execute(null);
+        await WaitAsync(vm.CalculateAndSaveCommand);
+        ChartResult before = vm.LastResult
+            ?? throw new InvalidOperationException($"The first run cast no chart; status: {vm.StatusText}");
+        int lookupsBefore = scene.Repository.Lookups;
+        scene.Engine.ThrowOnCalculate = true;
+        vm.ChartEntry.Name = "Epsilon";
+
+        vm.CalculateAndSaveCommand.Execute(null);
+        await WaitAsync(vm.CalculateAndSaveCommand);
+
+        vm.LastResult.Should().BeSameAs(before, "the chart on screen is left as it was");
+        vm.HasResult.Should().BeTrue();
+        vm.StatusText.Should().Be("Error: " + RecordingChartEngine.ThrowMessage);
+        scene.Repository.Lookups.Should().Be(lookupsBefore, "nothing was calculated, so nothing is looked up or saved");
+        scene.Repository.Count.Should().Be(4, "only the first run's chart was added");
+    }
+
+    /// <summary>
+    /// A save that succeeds is as before, for a new chart and for an overwritten one: the chart is on screen, the
+    /// list is refreshed, both pickers hold the saved chart, and the status line is the same, word for word.
+    /// </summary>
+    /// <param name="name">The name typed: new, or one already saved.</param>
+    /// <param name="saves">The saves expected.</param>
+    /// <param name="updates">The updates expected.</param>
+    /// <returns>A task that completes when the assertions have run.</returns>
+    [Theory]
+    [InlineData("Delta", 1, 0)]
+    [InlineData("Beta", 0, 1)]
+    public async Task CalculateAndSave_WhenTheSaveSucceeds_IsAsBefore(string name, int saves, int updates)
+    {
+        SaveScene scene = await CreateSaveSceneAsync(name);
+        MainViewModel vm = scene.Vm;
+        int queriesBefore = scene.Repository.QueryCount;
+
+        vm.CalculateAndSaveCommand.Execute(null);
+        await WaitAsync(vm.CalculateAndSaveCommand);
+
+        ChartResult shown = vm.LastResult
+            ?? throw new InvalidOperationException($"No chart is on screen; status: {vm.StatusText}");
+        shown.Input.Should().BeSameAs(scene.Engine.LastInput);
+        vm.HasResult.Should().BeTrue();
+        vm.Returns.HasProfection.Should().BeTrue();
+        ChartEntity saved = await scene.Repository.GetByNameAsync(name)
+            ?? throw new InvalidOperationException($"The chart was not saved; status: {vm.StatusText}");
+        vm.StatusText.Should().Be(SavedLine(saved.Id, shown));
+
+        scene.Repository.Saves.Should().Be(saves);
+        scene.Repository.Updates.Should().Be(updates);
+        scene.Dialog.ConfirmCallCount.Should().Be(updates, "the question is asked only before an overwrite");
+        scene.Repository.QueryCount.Should().BeGreaterThan(queriesBefore, "the saved-charts list is refreshed");
+        ChartEntity listed = vm.AllSavedCharts.Single(c => c.Id == saved.Id);
+        vm.Relocation.SelectedNatalChart.Should().BeSameAs(listed, "the Relocation picker follows the saved chart");
+        vm.Electional.SelectedNatalChart.Should().BeSameAs(listed, "the Electional picker follows the saved chart");
+        scene.Log.At(LogEventLevel.Error).Should().BeEmpty();
+    }
+
+    /// <summary>
+    /// A Birth chart dated after today has no time lords: the analyzers refuse a reference day before the birth
+    /// day. Its three lines are then cleared, as for a chart that is not a Birth chart, a warning is logged, and
+    /// the save goes on to its usual line (Steve's decision of 2026-12-05, branch SavedCharts). Until 1.8.0 the
+    /// chart was saved and shown, the status line read "Error: The reference date ... is before the birth day
+    /// ...", and the list was not refreshed.
+    /// </summary>
+    /// <returns>A task that completes when the assertions have run.</returns>
+    [Fact]
+    public async Task CalculateAndSave_BirthChartDatedAfterToday_IsSavedWithItsTimeLordLinesCleared()
+    {
+        SaveScene scene = await CreateSaveSceneAsync("Delta");
+        MainViewModel vm = scene.Vm;
+        vm.CalculateAndSaveCommand.Execute(null);
+        await WaitAsync(vm.CalculateAndSaveCommand);
+        vm.Returns.HasProfection.Should().BeTrue("the first chart, dated today, has its time lords");
+        int queriesBefore = scene.Repository.QueryCount;
+        vm.ChartEntry.Name = "Epsilon";
+        vm.ChartEntry.EventDate = DateTime.Today.AddYears(3);
+
+        vm.CalculateAndSaveCommand.Execute(null);
+        await WaitAsync(vm.CalculateAndSaveCommand);
+
+        ChartResult shown = vm.LastResult
+            ?? throw new InvalidOperationException($"No chart is on screen; status: {vm.StatusText}");
+        shown.Input.Name.Should().Be("Epsilon");
+        ChartEntity saved = await scene.Repository.GetByNameAsync("Epsilon")
+            ?? throw new InvalidOperationException($"The chart was not saved; status: {vm.StatusText}");
+        vm.StatusText.Should().Be(SavedLine(saved.Id, shown));
+        vm.Returns.HasProfection.Should().BeFalse("the earlier chart's lines are cleared");
+        vm.Returns.ProfectionSummary.Should().BeEmpty();
+        vm.Returns.FirdariaSummary.Should().BeEmpty();
+        vm.Returns.ZodiacalReleasingSummary.Should().BeEmpty();
+        scene.Repository.QueryCount.Should().BeGreaterThan(queriesBefore, "the saved-charts list is refreshed");
+        vm.Relocation.SelectedNatalChart.Should().BeSameAs(vm.AllSavedCharts.Single(c => c.Id == saved.Id));
+        scene.Log.At(LogEventLevel.Warning).Should().ContainSingle()
+            .Which.Exception.Should().BeOfType<ArgumentOutOfRangeException>();
+        scene.Log.At(LogEventLevel.Error).Should().BeEmpty();
     }
 
     #endregion
