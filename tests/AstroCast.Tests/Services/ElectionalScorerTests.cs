@@ -474,6 +474,56 @@ public sealed class ElectionalScorerTests
     }
 
     /// <summary>
+    /// The scorer reads the dignity score the export prints (branch Terms, 1.8.0; ruling 3): an angular Mars in
+    /// detriment but in its own term scores Term +2, so it takes no debility penalty, where the same Mars a few
+    /// degrees back in Taurus, in another planet's term, scores Detriment -5 and takes it. Night charts, so
+    /// Mars is the malefic of the sect; Taurus rising, so Mars is not the chart ruler: the penalty is the base
+    /// 30, and 10 more for the debility, at the full rate within 3 degrees of the angle and at 60% beyond.
+    /// </summary>
+    /// <param name="ascendant">The Ascendant's longitude.</param>
+    /// <param name="marsInOwnTerm">Mars's longitude in his own term, 27 to 30 Taurus.</param>
+    /// <param name="marsInAnotherTerm">Mars's longitude at the same orb on the Ascendant's other side, in another planet's term.</param>
+    /// <param name="expectedInOwnTerm">The score with Mars in his own term.</param>
+    /// <param name="expectedInAnotherTerm">The score with Mars in another planet's term.</param>
+    [Theory]
+    [Trait("Category", "Unit")]
+    // 1.5 degrees from the Ascendant: 100 - 30 against 100 - (30 + 10), the 10-point penalty.
+    [InlineData(56.5, 58.0, 55.0, 70.0, 60.0)]
+    // 4 degrees from the Ascendant: 100 - 30 x 0.6 against 100 - (30 + 10) x 0.6, 6 points.
+    [InlineData(54.0, 58.0, 50.0, 82.0, 76.0)]
+    public void ScoreMaleficAvoidance_AngularMarsInDetrimentInHisOwnTerm_TakesNoDebilityPenalty(
+        double ascendant, double marsInOwnTerm, double marsInAnotherTerm,
+        double expectedInOwnTerm, double expectedInAnotherTerm)
+    {
+        ChartResult inOwnTerm = CreateChartForAngularityTest(
+            ascendant: ascendant,
+            midheaven: ascendant + 270.0,
+            sunHouse: 3,                // night chart
+            mars: (Longitude: marsInOwnTerm, House: 1),
+            saturn: (Longitude: 280.0, House: 8),   // far from all angles
+            withDignities: true);
+        ChartResult inAnotherTerm = CreateChartForAngularityTest(
+            ascendant: ascendant,
+            midheaven: ascendant + 270.0,
+            sunHouse: 3,
+            mars: (Longitude: marsInAnotherTerm, House: 12),
+            saturn: (Longitude: 280.0, House: 8),
+            withDignities: true);
+
+        DignityInfo marsOwn = inOwnTerm.Dignities.First(d => d.PlanetName == "Mars");
+        marsOwn.IsInDetriment.Should().BeTrue("Mars in Taurus is in detriment");
+        marsOwn.Label.Should().Be("Term");
+        marsOwn.Score.Should().Be(2);
+
+        DignityInfo marsOther = inAnotherTerm.Dignities.First(d => d.PlanetName == "Mars");
+        marsOther.Label.Should().Be("Detriment");
+        marsOther.Score.Should().Be(-5);
+
+        ElectionalScorer.ScoreMaleficAvoidance(inOwnTerm).Should().BeApproximately(expectedInOwnTerm, 1e-9);
+        ElectionalScorer.ScoreMaleficAvoidance(inAnotherTerm).Should().BeApproximately(expectedInAnotherTerm, 1e-9);
+    }
+
+    /// <summary>
     /// Calculates a full electional chart for the Doctor Visit live-run
     /// fixtures (Richmond, VA) via the production engine path.
     /// </summary>
@@ -511,13 +561,19 @@ public sealed class ElectionalScorerTests
     /// </param>
     /// <param name="mars">Mars longitude and house.</param>
     /// <param name="saturn">Saturn longitude and house.</param>
+    /// <param name="withDignities">
+    /// True to give the chart its dignities as the engine computes them (<see cref="DignityService.GetDignitiesExtended"/>,
+    /// by day when <paramref name="sunHouse"/> is 7 to 12), so the scorer reads <see cref="DignityInfo.Score"/>
+    /// and not its sign tables.
+    /// </param>
     /// <returns>A minimal chart result for malefic-angularity scoring.</returns>
     private static ChartResult CreateChartForAngularityTest(
         double ascendant,
         double midheaven,
         int sunHouse,
         (double Longitude, int House) mars,
-        (double Longitude, int House) saturn)
+        (double Longitude, int House) saturn,
+        bool withDignities = false)
     {
         double sunLongitude = (ascendant + (sunHouse - 1) * 30.0 + 15.0) % 360.0;
         List<PlanetPosition> positions =
@@ -535,6 +591,10 @@ public sealed class ElectionalScorerTests
             CreatePosition("True Node", CelestialBodyId.TrueNode, 100.0, -0.05, 12),
             CreatePosition("Chiron",    CelestialBodyId.Chiron,    50.0, 0.02,  2),
         ];
+
+        IReadOnlyList<DignityInfo> dignities = withDignities
+            ? new DignityService().GetDignitiesExtended(positions, isDayChart: sunHouse >= 7)
+            : [];
 
         return new ChartResult
         {
@@ -554,7 +614,7 @@ public sealed class ElectionalScorerTests
             Aspects = [],
             Midpoints = [],
             MidpointActivations = [],
-            Dignities = [],
+            Dignities = dignities,
             MoonCondition = null,
             ChartContext = null,
             FixedStarConjunctions = [],

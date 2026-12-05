@@ -28,6 +28,12 @@ namespace AstroCast.Core.Services;
 /// <see cref="DignityInfo.Label"/> properties give domicile precedence
 /// as the higher dignity (+5 vs +4).
 /// </para>
+/// <para>
+/// With a longitude and the chart's sect, <see cref="GetDignityExtended"/> adds the
+/// three lesser dignities: the Dorothean triplicity ruler, the ruler of the Egyptian
+/// term (bound) and the Chaldean decan (face) ruler. A planet in its own term scores
+/// +2, between the triplicity (+3) and the face (+1).
+/// </para>
 /// </remarks>
 public sealed class DignityService : IDignityService
 {
@@ -140,6 +146,50 @@ public sealed class DignityService : IDignityService
         "Venus", "Mercury", "Moon",
         // Pisces:      Saturn,  Jupiter, Mars
         "Saturn", "Jupiter", "Mars",
+    ];
+
+    /// <summary>
+    /// The Egyptian terms (bounds): each sign divided into five unequal parts, each
+    /// ruled by one of Mercury, Venus, Mars, Jupiter and Saturn. The Sun and the Moon
+    /// rule no term. Each entry is a term's ruler and the degree of the sign at which
+    /// the term ends; a term holds the degree it starts at and not the degree it ends
+    /// at, and the first term of a sign starts at 0.
+    /// Index: sign 0-11 (Aries to Pisces), then the term 0-4 in zodiacal order.
+    /// </summary>
+    /// <remarks>
+    /// The numbers are those of the table of the Egyptian terms in Ptolemy's
+    /// Tetrabiblos (book I), as J. M. Ashmand's translation (1822) and F. E. Robbins's
+    /// (1940) give it; the two agree in all 60 terms. They are not the terms Ptolemy
+    /// proposed in their place, which William Lilly used. Each sign's five rulers are
+    /// the five planets once each, and over the zodiac the planets hold Saturn 57,
+    /// Jupiter 79, Mars 66, Venus 82 and Mercury 76 degrees, 360 in all.
+    /// </remarks>
+    private static readonly (string Ruler, int End)[][] EgyptianTerms =
+    [
+        // Aries:       Jupiter 0-6, Venus 6-12, Mercury 12-20, Mars 20-25, Saturn 25-30
+        [("Jupiter", 6), ("Venus", 12), ("Mercury", 20), ("Mars", 25), ("Saturn", 30)],
+        // Taurus:      Venus 0-8, Mercury 8-14, Jupiter 14-22, Saturn 22-27, Mars 27-30
+        [("Venus", 8), ("Mercury", 14), ("Jupiter", 22), ("Saturn", 27), ("Mars", 30)],
+        // Gemini:      Mercury 0-6, Jupiter 6-12, Venus 12-17, Mars 17-24, Saturn 24-30
+        [("Mercury", 6), ("Jupiter", 12), ("Venus", 17), ("Mars", 24), ("Saturn", 30)],
+        // Cancer:      Mars 0-7, Venus 7-13, Mercury 13-19, Jupiter 19-26, Saturn 26-30
+        [("Mars", 7), ("Venus", 13), ("Mercury", 19), ("Jupiter", 26), ("Saturn", 30)],
+        // Leo:         Jupiter 0-6, Venus 6-11, Saturn 11-18, Mercury 18-24, Mars 24-30
+        [("Jupiter", 6), ("Venus", 11), ("Saturn", 18), ("Mercury", 24), ("Mars", 30)],
+        // Virgo:       Mercury 0-7, Venus 7-17, Jupiter 17-21, Mars 21-28, Saturn 28-30
+        [("Mercury", 7), ("Venus", 17), ("Jupiter", 21), ("Mars", 28), ("Saturn", 30)],
+        // Libra:       Saturn 0-6, Mercury 6-14, Jupiter 14-21, Venus 21-28, Mars 28-30
+        [("Saturn", 6), ("Mercury", 14), ("Jupiter", 21), ("Venus", 28), ("Mars", 30)],
+        // Scorpio:     Mars 0-7, Venus 7-11, Mercury 11-19, Jupiter 19-24, Saturn 24-30
+        [("Mars", 7), ("Venus", 11), ("Mercury", 19), ("Jupiter", 24), ("Saturn", 30)],
+        // Sagittarius: Jupiter 0-12, Venus 12-17, Mercury 17-21, Saturn 21-26, Mars 26-30
+        [("Jupiter", 12), ("Venus", 17), ("Mercury", 21), ("Saturn", 26), ("Mars", 30)],
+        // Capricorn:   Mercury 0-7, Jupiter 7-14, Venus 14-22, Saturn 22-26, Mars 26-30
+        [("Mercury", 7), ("Jupiter", 14), ("Venus", 22), ("Saturn", 26), ("Mars", 30)],
+        // Aquarius:    Mercury 0-7, Venus 7-13, Jupiter 13-20, Mars 20-25, Saturn 25-30
+        [("Mercury", 7), ("Venus", 13), ("Jupiter", 20), ("Mars", 25), ("Saturn", 30)],
+        // Pisces:      Venus 0-12, Jupiter 12-16, Mercury 16-19, Mars 19-28, Saturn 28-30
+        [("Venus", 12), ("Jupiter", 16), ("Mercury", 19), ("Mars", 28), ("Saturn", 30)],
     ];
 
     /// <summary>
@@ -281,6 +331,27 @@ public sealed class DignityService : IDignityService
     }
 
     /// <inheritdoc />
+    public string GetTermRuler(double longitude)
+    {
+        double normalized = ((longitude % 360.0) + 360.0) % 360.0;
+        int signIndex = (int)(normalized / 30.0);
+        if (signIndex >= 12) signIndex = 0;
+
+        double degreesInSign = normalized % 30.0;
+        (string Ruler, int End)[] terms = EgyptianTerms[signIndex];
+        foreach ((string termRuler, int end) in terms)
+        {
+            if (degreesInSign < end)
+            {
+                return termRuler;
+            }
+        }
+
+        // Not reached: a sign's last term ends at 30 and the degree within a sign is below 30.
+        return terms[^1].Ruler;
+    }
+
+    /// <inheritdoc />
     public string GetElement(ZodiacSign sign) =>
         SignElements.TryGetValue(sign, out string? element)
             ? element
@@ -295,14 +366,18 @@ public sealed class DignityService : IDignityService
     }
 
     /// <summary>
-    /// Calculate the essential dignity for a planet with triplicity and decan
+    /// Calculate the essential dignity for a planet with triplicity, term and decan
     /// analysis (requires chart sect and exact longitude).
     /// </summary>
+    /// <remarks>
+    /// The term ruler is named for every body, as the dispositor is; only a classical
+    /// planet can be in its own triplicity, term or decan.
+    /// </remarks>
     /// <param name="planetName">The planet name.</param>
     /// <param name="sign">The zodiac sign the planet occupies.</param>
-    /// <param name="longitude">The planet's ecliptic longitude for decan calculation.</param>
+    /// <param name="longitude">The planet's ecliptic longitude for the term and decan calculation.</param>
     /// <param name="isDayChart">True for day charts (triplicity ruler selection).</param>
-    /// <returns>Dignity information including triplicity and decan status.</returns>
+    /// <returns>Dignity information including triplicity, term and decan status.</returns>
     public DignityInfo GetDignityExtended(string planetName, ZodiacSign sign, double longitude, bool isDayChart)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(planetName);
@@ -320,6 +395,11 @@ public sealed class DignityService : IDignityService
         bool isTriplicityRuler = isClassical
             && string.Equals(planetName, activeTriplicityRuler, StringComparison.OrdinalIgnoreCase);
 
+        // Term
+        string termRuler = GetTermRuler(longitude);
+        bool isInOwnTerm = isClassical
+            && string.Equals(planetName, termRuler, StringComparison.OrdinalIgnoreCase);
+
         // Decan
         string decanRuler = GetDecanRuler(longitude);
         bool isInOwnDecan = isClassical
@@ -336,13 +416,15 @@ public sealed class DignityService : IDignityService
             Dispositor = ruler,
             TriplicityRuler = activeTriplicityRuler,
             IsTriplicityRuler = isTriplicityRuler,
+            TermRuler = termRuler,
+            IsInOwnTerm = isInOwnTerm,
             DecanRuler = decanRuler,
             IsInOwnDecan = isInOwnDecan,
         };
     }
 
     /// <summary>
-    /// Calculate essential dignities with triplicity and decan for all planets.
+    /// Calculate essential dignities with triplicity, term and decan for all planets.
     /// </summary>
     /// <param name="positions">The planetary positions.</param>
     /// <param name="isDayChart">True for day charts.</param>

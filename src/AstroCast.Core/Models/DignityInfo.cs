@@ -50,11 +50,13 @@ public sealed class DignityInfo
     public required bool IsInFall { get; init; }
 
     /// <summary>
-    /// True if the planet has no essential dignity or debility at any level.
+    /// True if the planet has no essential dignity or debility at any level:
+    /// not domicile, exalted, triplicity ruler, in its own term or in its own
+    /// decan, and not in detriment or fall.
     /// A peregrine planet is considered aimless and lacking resources.
     /// </summary>
     public bool IsPeregrine => !IsDomicile && !IsExalted && !IsTriplicityRuler
-                            && !IsInOwnDecan && !IsInDetriment && !IsInFall;
+                            && !IsInOwnTerm && !IsInOwnDecan && !IsInDetriment && !IsInFall;
 
     /// <summary>
     /// The planet that rules the sign this planet occupies (the dispositor).
@@ -76,6 +78,21 @@ public sealed class DignityInfo
     public bool IsTriplicityRuler { get; init; }
 
     /// <summary>
+    /// The ruler of the Egyptian term (bound) this planet's degree falls in: one of
+    /// Mercury, Venus, Mars, Jupiter or Saturn. Named for every body, as the
+    /// dispositor is. Null when the dignity was computed from the sign alone,
+    /// with no longitude to read.
+    /// </summary>
+    public string? TermRuler { get; init; }
+
+    /// <summary>
+    /// True if this planet is the ruler of the term it occupies. Only Mercury,
+    /// Venus, Mars, Jupiter and Saturn rule terms, so it is never true for the
+    /// Sun, the Moon or any other body. Score: +2.
+    /// </summary>
+    public bool IsInOwnTerm { get; init; }
+
+    /// <summary>
     /// The Chaldean decan (face) ruler of the 10° segment this planet
     /// occupies. The decan rulers follow the Chaldean order starting from
     /// Mars for the first decan of Aries.
@@ -89,11 +106,12 @@ public sealed class DignityInfo
     public bool IsInOwnDecan { get; init; }
 
     /// <summary>
-    /// The dignity score, the app's own scheme: the first of Domicile +5,
-    /// Exaltation +4, Triplicity +3, Decan (Face) +1, Detriment -5 and Fall -4
-    /// that applies, else Peregrine 0; terms are not scored. It is not Lilly's
-    /// point system, which adds every dignity and debility and scores a
-    /// peregrine planet -5.
+    /// The dignity score, the app's own scheme: the first that applies, in this
+    /// order, of Domicile +5, Exaltation +4, Triplicity +3, Term +2, Decan (Face)
+    /// +1, Detriment -5 and Fall -4, else Peregrine 0. A positive dignity so comes
+    /// before a negative one: a planet in its own term and in detriment scores +2.
+    /// It is not Lilly's point system, which adds every dignity and debility and
+    /// scores a peregrine planet -5.
     /// </summary>
     public int Score
     {
@@ -102,6 +120,7 @@ public sealed class DignityInfo
             if (IsDomicile) return 5;
             if (IsExalted) return 4;
             if (IsTriplicityRuler) return 3;
+            if (IsInOwnTerm) return 2;
             if (IsInOwnDecan) return 1;
             if (IsInDetriment) return -5;
             if (IsInFall) return -4;
@@ -111,9 +130,9 @@ public sealed class DignityInfo
 
     /// <summary>
     /// Human-readable label for the dignity status.
-    /// One of: "Domicile", "Exalted", "Triplicity", "Face",
-    /// "Detriment", "Fall", or "Peregrine".
-    /// When multiple dignities apply, the highest takes precedence.
+    /// One of: "Domicile", "Exalted", "Triplicity", "Term", "Face",
+    /// "Detriment", "Fall", or "Peregrine": the first that applies, in that
+    /// order, as <see cref="Score"/> takes it.
     /// </summary>
     public string Label
     {
@@ -122,6 +141,7 @@ public sealed class DignityInfo
             if (IsDomicile) return "Domicile";
             if (IsExalted) return "Exalted";
             if (IsTriplicityRuler) return "Triplicity";
+            if (IsInOwnTerm) return "Term";
             if (IsInOwnDecan) return "Face";
             if (IsInDetriment) return "Detriment";
             if (IsInFall) return "Fall";

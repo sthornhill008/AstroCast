@@ -985,4 +985,295 @@ public sealed class DignityServiceTests
     }
 
     #endregion
+
+    #region Term Tests
+
+    /// <summary>
+    /// The Egyptian terms, the table of record (branch Terms, 1.8.0): sixty segments, five to a sign, each
+    /// with its sign, its ruler, the degree it starts at and the degree it ends before. Written out from the
+    /// branch's table, which two public-domain translations of Ptolemy's Tetrabiblos (Ashmand, 1822; Robbins,
+    /// 1940) give alike.
+    /// </summary>
+    public static TheoryData<ZodiacSign, string, int, int> EgyptianTerms => new()
+    {
+        { ZodiacSign.Aries, "Jupiter", 0, 6 },
+        { ZodiacSign.Aries, "Venus", 6, 12 },
+        { ZodiacSign.Aries, "Mercury", 12, 20 },
+        { ZodiacSign.Aries, "Mars", 20, 25 },
+        { ZodiacSign.Aries, "Saturn", 25, 30 },
+        { ZodiacSign.Taurus, "Venus", 0, 8 },
+        { ZodiacSign.Taurus, "Mercury", 8, 14 },
+        { ZodiacSign.Taurus, "Jupiter", 14, 22 },
+        { ZodiacSign.Taurus, "Saturn", 22, 27 },
+        { ZodiacSign.Taurus, "Mars", 27, 30 },
+        { ZodiacSign.Gemini, "Mercury", 0, 6 },
+        { ZodiacSign.Gemini, "Jupiter", 6, 12 },
+        { ZodiacSign.Gemini, "Venus", 12, 17 },
+        { ZodiacSign.Gemini, "Mars", 17, 24 },
+        { ZodiacSign.Gemini, "Saturn", 24, 30 },
+        { ZodiacSign.Cancer, "Mars", 0, 7 },
+        { ZodiacSign.Cancer, "Venus", 7, 13 },
+        { ZodiacSign.Cancer, "Mercury", 13, 19 },
+        { ZodiacSign.Cancer, "Jupiter", 19, 26 },
+        { ZodiacSign.Cancer, "Saturn", 26, 30 },
+        { ZodiacSign.Leo, "Jupiter", 0, 6 },
+        { ZodiacSign.Leo, "Venus", 6, 11 },
+        { ZodiacSign.Leo, "Saturn", 11, 18 },
+        { ZodiacSign.Leo, "Mercury", 18, 24 },
+        { ZodiacSign.Leo, "Mars", 24, 30 },
+        { ZodiacSign.Virgo, "Mercury", 0, 7 },
+        { ZodiacSign.Virgo, "Venus", 7, 17 },
+        { ZodiacSign.Virgo, "Jupiter", 17, 21 },
+        { ZodiacSign.Virgo, "Mars", 21, 28 },
+        { ZodiacSign.Virgo, "Saturn", 28, 30 },
+        { ZodiacSign.Libra, "Saturn", 0, 6 },
+        { ZodiacSign.Libra, "Mercury", 6, 14 },
+        { ZodiacSign.Libra, "Jupiter", 14, 21 },
+        { ZodiacSign.Libra, "Venus", 21, 28 },
+        { ZodiacSign.Libra, "Mars", 28, 30 },
+        { ZodiacSign.Scorpio, "Mars", 0, 7 },
+        { ZodiacSign.Scorpio, "Venus", 7, 11 },
+        { ZodiacSign.Scorpio, "Mercury", 11, 19 },
+        { ZodiacSign.Scorpio, "Jupiter", 19, 24 },
+        { ZodiacSign.Scorpio, "Saturn", 24, 30 },
+        { ZodiacSign.Sagittarius, "Jupiter", 0, 12 },
+        { ZodiacSign.Sagittarius, "Venus", 12, 17 },
+        { ZodiacSign.Sagittarius, "Mercury", 17, 21 },
+        { ZodiacSign.Sagittarius, "Saturn", 21, 26 },
+        { ZodiacSign.Sagittarius, "Mars", 26, 30 },
+        { ZodiacSign.Capricorn, "Mercury", 0, 7 },
+        { ZodiacSign.Capricorn, "Jupiter", 7, 14 },
+        { ZodiacSign.Capricorn, "Venus", 14, 22 },
+        { ZodiacSign.Capricorn, "Saturn", 22, 26 },
+        { ZodiacSign.Capricorn, "Mars", 26, 30 },
+        { ZodiacSign.Aquarius, "Mercury", 0, 7 },
+        { ZodiacSign.Aquarius, "Venus", 7, 13 },
+        { ZodiacSign.Aquarius, "Jupiter", 13, 20 },
+        { ZodiacSign.Aquarius, "Mars", 20, 25 },
+        { ZodiacSign.Aquarius, "Saturn", 25, 30 },
+        { ZodiacSign.Pisces, "Venus", 0, 12 },
+        { ZodiacSign.Pisces, "Jupiter", 12, 16 },
+        { ZodiacSign.Pisces, "Mercury", 16, 19 },
+        { ZodiacSign.Pisces, "Mars", 19, 28 },
+        { ZodiacSign.Pisces, "Saturn", 28, 30 },
+    };
+
+    /// <summary>The twelve bodies a chart's dignities are computed for.</summary>
+    private static readonly string[] ChartBodies =
+    [
+        "Sun", "Moon", "Mercury", "Venus", "Mars", "Jupiter", "Saturn",
+        "Uranus", "Neptune", "Pluto", "True Node", "Chiron",
+    ];
+
+    /// <summary>The sign a longitude lies in.</summary>
+    private static ZodiacSign SignOf(double longitude) => (ZodiacSign)((int)(longitude / 30.0) + 1);
+
+    /// <summary>
+    /// Each of the sixty segments holds its first degree and its last second: a segment includes its start
+    /// and excludes its end, so 6 degrees 00 minutes 00 seconds of Aries is Venus's.
+    /// </summary>
+    [Theory]
+    [Trait("Category", "Unit")]
+    [MemberData(nameof(EgyptianTerms))]
+    public void GetTermRuler_Should_ReturnTheSegmentsRuler_AtItsFirstDegreeAndItsLastSecond(
+        ZodiacSign sign, string ruler, int start, int end)
+    {
+        double signStart = 30.0 * ((int)sign - 1);
+
+        _service.GetTermRuler(signStart + start).Should().Be(ruler, $"{start} degrees of {sign} begins the segment");
+        _service.GetTermRuler(signStart + end - (1.0 / 3600.0)).Should().Be(ruler,
+            $"the last second before {end} degrees of {sign} still lies in the segment");
+    }
+
+    /// <summary>
+    /// The table's two checks, read from the service at the middle of every whole degree: each sign's terms
+    /// belong to Mercury, Venus, Mars, Jupiter and Saturn, every one of them, and no other; and over the
+    /// zodiac Saturn holds 57 degrees, Jupiter 79, Mars 66, Venus 82 and Mercury 76.
+    /// </summary>
+    [Fact]
+    [Trait("Category", "Unit")]
+    public void GetTermRuler_Should_GiveEachSignTheFivePlanets_AndTheTraditionalTotals()
+    {
+        Dictionary<string, int> totals = [];
+
+        for (int sign = 0; sign < 12; sign++)
+        {
+            HashSet<string> rulersInSign = [];
+            for (int degree = 0; degree < 30; degree++)
+            {
+                string ruler = _service.GetTermRuler(sign * 30.0 + degree + 0.5);
+                rulersInSign.Add(ruler);
+                totals[ruler] = totals.GetValueOrDefault(ruler) + 1;
+            }
+
+            rulersInSign.Should().BeEquivalentTo(["Mercury", "Venus", "Mars", "Jupiter", "Saturn"],
+                $"sign {sign + 1} has one term for each of the five planets");
+        }
+
+        totals.Should().BeEquivalentTo(new Dictionary<string, int>
+        {
+            ["Saturn"] = 57,
+            ["Jupiter"] = 79,
+            ["Mars"] = 66,
+            ["Venus"] = 82,
+            ["Mercury"] = 76,
+        });
+    }
+
+    /// <summary>A longitude outside 0 to 360 is brought into it first, as the decan lookup brings it.</summary>
+    [Theory]
+    [Trait("Category", "Unit")]
+    [InlineData(-1.0, "Saturn")]    // 29 Pisces
+    [InlineData(366.0, "Venus")]    // 6 Aries, the start of Venus's segment
+    [InlineData(720.0, "Jupiter")]  // 0 Aries
+    public void GetTermRuler_Should_NormaliseTheLongitude(double longitude, string expected)
+    {
+        _service.GetTermRuler(longitude).Should().Be(expected);
+    }
+
+    /// <summary>
+    /// The term's ruler is named for every body, the outer planets, Chiron and the True Node included, as the
+    /// dispositor is; only a planet that rules terms can be in its own.
+    /// </summary>
+    [Theory]
+    [Trait("Category", "Unit")]
+    [InlineData("Sun", false)]
+    [InlineData("Moon", false)]
+    [InlineData("Mercury", true)]
+    [InlineData("Venus", false)]
+    [InlineData("Mars", false)]
+    [InlineData("Jupiter", false)]
+    [InlineData("Saturn", false)]
+    [InlineData("Uranus", false)]
+    [InlineData("Neptune", false)]
+    [InlineData("Pluto", false)]
+    [InlineData("True Node", false)]
+    [InlineData("Chiron", false)]
+    public void GetDignityExtended_Should_SetTermRuler_ForEveryBody(string planetName, bool expectedInOwnTerm)
+    {
+        // 1 degree 53 minutes of Capricorn, J2000 NYC's Mercury: Mercury's term, 0 to 7.
+        DignityInfo result = _service.GetDignityExtended(planetName, ZodiacSign.Capricorn, 271.8893, isDayChart: false);
+
+        result.TermRuler.Should().Be("Mercury");
+        result.IsInOwnTerm.Should().Be(expectedInOwnTerm);
+    }
+
+    /// <summary>
+    /// Over the whole zodiac a planet is in its own term on exactly the degrees it rules: the five planets
+    /// their totals, the Sun and the Moon, which rule no terms, never, and no other body ever.
+    /// </summary>
+    [Theory]
+    [Trait("Category", "Unit")]
+    [InlineData("Sun", 0)]
+    [InlineData("Moon", 0)]
+    [InlineData("Mercury", 76)]
+    [InlineData("Venus", 82)]
+    [InlineData("Mars", 66)]
+    [InlineData("Jupiter", 79)]
+    [InlineData("Saturn", 57)]
+    [InlineData("Uranus", 0)]
+    [InlineData("Neptune", 0)]
+    [InlineData("Pluto", 0)]
+    [InlineData("True Node", 0)]
+    [InlineData("Chiron", 0)]
+    public void GetDignityExtended_Should_FlagOwnTerm_OnlyOnThePlanetsOwnDegrees(string planetName, int expectedDegrees)
+    {
+        int degreesInOwnTerm = 0;
+        for (int degree = 0; degree < 360; degree++)
+        {
+            double longitude = degree + 0.5;
+            DignityInfo result = _service.GetDignityExtended(planetName, SignOf(longitude), longitude, isDayChart: true);
+
+            result.TermRuler.Should().NotBeNullOrEmpty();
+            if (result.IsInOwnTerm)
+            {
+                result.TermRuler.Should().Be(planetName);
+                degreesInOwnTerm++;
+            }
+        }
+
+        degreesInOwnTerm.Should().Be(expectedDegrees);
+    }
+
+    /// <summary>
+    /// The score and the label are the first that applies of Domicile +5, Exalted +4, Triplicity +3, Term +2,
+    /// Face +1, Detriment -5 and Fall -4: a planet in its own term keeps a higher dignity, takes Term ahead of
+    /// its face and ahead of a debility, and is never peregrine.
+    /// </summary>
+    [Theory]
+    [Trait("Category", "Unit")]
+    // Venus at 6 Taurus: her own term (0 to 8) and her domicile.
+    [InlineData("Venus", 36.0, true, "Domicile", 5)]
+    // Jupiter at 21 Cancer: his own term (19 to 26) and his exaltation.
+    [InlineData("Jupiter", 111.0, true, "Exalted", 4)]
+    // Jupiter at 3 Aries by night: his own term (0 to 6) and the fire triplicity's night ruler.
+    [InlineData("Jupiter", 3.0, false, "Triplicity", 3)]
+    // Mars at 18 Gemini: his own term (17 to 24) and his own face (10 to 20).
+    [InlineData("Mars", 78.0, true, "Term", 2)]
+    // Mercury at 17 Pisces: his own term (16 to 19), in detriment and in fall.
+    [InlineData("Mercury", 347.0, true, "Term", 2)]
+    // Mars at 3 Cancer by day: his own term (0 to 7), in fall.
+    [InlineData("Mars", 93.0, true, "Term", 2)]
+    // Mercury at 1 degree 53 minutes of Capricorn by night: his own term (0 to 7) and nothing else.
+    [InlineData("Mercury", 271.8893, false, "Term", 2)]
+    public void GetDignityExtended_Should_RankTermBetweenTriplicityAndFace(
+        string planetName, double longitude, bool isDayChart, string expectedLabel, int expectedScore)
+    {
+        DignityInfo result = _service.GetDignityExtended(planetName, SignOf(longitude), longitude, isDayChart);
+
+        result.IsInOwnTerm.Should().BeTrue();
+        result.TermRuler.Should().Be(planetName);
+        result.Label.Should().Be(expectedLabel);
+        result.Score.Should().Be(expectedScore);
+        result.IsPeregrine.Should().BeFalse("a planet in its own term is not peregrine");
+    }
+
+    /// <summary>The cases above hold what the rule says of them: the face, the detriment and the fall are there.</summary>
+    [Fact]
+    [Trait("Category", "Unit")]
+    public void GetDignityExtended_TermCases_CarryTheDignitiesTheyAreRankedAgainst()
+    {
+        DignityInfo marsInGemini = _service.GetDignityExtended("Mars", ZodiacSign.Gemini, 78.0, isDayChart: true);
+        marsInGemini.IsInOwnDecan.Should().BeTrue();
+        marsInGemini.IsTriplicityRuler.Should().BeFalse();
+
+        DignityInfo mercuryInPisces = _service.GetDignityExtended("Mercury", ZodiacSign.Pisces, 347.0, isDayChart: true);
+        mercuryInPisces.IsInDetriment.Should().BeTrue();
+        mercuryInPisces.IsInFall.Should().BeTrue();
+        mercuryInPisces.IsInOwnDecan.Should().BeFalse();
+
+        DignityInfo marsInCancer = _service.GetDignityExtended("Mars", ZodiacSign.Cancer, 93.0, isDayChart: true);
+        marsInCancer.IsInFall.Should().BeTrue();
+        marsInCancer.IsTriplicityRuler.Should().BeFalse();
+        marsInCancer.IsInOwnDecan.Should().BeFalse();
+
+        DignityInfo mercuryInCapricorn = _service.GetDignityExtended("Mercury", ZodiacSign.Capricorn, 271.8893, isDayChart: false);
+        mercuryInCapricorn.IsDomicile.Should().BeFalse();
+        mercuryInCapricorn.IsExalted.Should().BeFalse();
+        mercuryInCapricorn.IsTriplicityRuler.Should().BeFalse();
+        mercuryInCapricorn.IsInOwnDecan.Should().BeFalse();
+        mercuryInCapricorn.IsInDetriment.Should().BeFalse();
+        mercuryInCapricorn.IsInFall.Should().BeFalse();
+    }
+
+    /// <summary>
+    /// The sign-only lookup has no degree to read, so it leaves the term as it leaves the triplicity and the
+    /// face: no ruler named, and never the planet's own.
+    /// </summary>
+    [Fact]
+    [Trait("Category", "Unit")]
+    public void GetDignity_Should_LeaveTheTermUnset()
+    {
+        foreach (string planetName in ChartBodies)
+        {
+            DignityInfo result = _service.GetDignity(planetName, ZodiacSign.Capricorn);
+
+            result.TermRuler.Should().BeNull();
+            result.IsInOwnTerm.Should().BeFalse();
+            result.TriplicityRuler.Should().BeNull();
+            result.DecanRuler.Should().BeNull();
+        }
+    }
+
+    #endregion
 }

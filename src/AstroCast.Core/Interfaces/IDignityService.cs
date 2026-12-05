@@ -49,6 +49,19 @@ public interface IDignityService
     string GetDecanRuler(double longitude);
 
     /// <summary>
+    /// Get the ruler of the Egyptian term (bound) a given ecliptic longitude falls in.
+    /// </summary>
+    /// <remarks>
+    /// Each sign is divided into five unequal terms, one for each of Mercury, Venus, Mars,
+    /// Jupiter and Saturn; the Sun and the Moon rule none. A term holds the degree it starts
+    /// at and not the degree it ends at. The longitude is brought into 0-360 first, as
+    /// <see cref="GetDecanRuler"/> brings it.
+    /// </remarks>
+    /// <param name="longitude">Ecliptic longitude in degrees (0-360).</param>
+    /// <returns>Name of the term ruler planet.</returns>
+    string GetTermRuler(double longitude);
+
+    /// <summary>
     /// Get the element of a zodiac sign: "Fire", "Earth", "Air", or "Water".
     /// </summary>
     /// <param name="sign">The zodiac sign.</param>
@@ -64,11 +77,11 @@ public interface IDignityService
     string GetActiveTriplicityRuler(ZodiacSign sign, bool isDayChart);
 
     /// <summary>
-    /// Calculate essential dignity with triplicity and decan analysis.
+    /// Calculate essential dignity with triplicity, term and decan analysis.
     /// </summary>
     /// <param name="planetName">Planet name.</param>
     /// <param name="sign">Zodiac sign occupied.</param>
-    /// <param name="longitude">Ecliptic longitude for decan calculation.</param>
+    /// <param name="longitude">Ecliptic longitude for the term and decan calculation.</param>
     /// <param name="isDayChart">True for day chart.</param>
     /// <returns>Extended dignity information.</returns>
     DignityInfo GetDignityExtended(string planetName, ZodiacSign sign, double longitude, bool isDayChart);

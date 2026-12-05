@@ -721,11 +721,12 @@ public class ElectionalScorer
     }
 
     /// <summary>
-    /// Reads a planet's essential dignity score on the traditional Lilly point
-    /// scale (domicile +5, exaltation +4, triplicity +3, decan +1,
-    /// detriment -5, fall -4, peregrine 0). Prefers the chart's computed
+    /// Reads a planet's essential dignity score, the app's dignity score as
+    /// <see cref="DignityInfo.Score"/> gives it: the first that applies of
+    /// domicile +5, exaltation +4, triplicity +3, term +2, decan +1,
+    /// detriment -5 and fall -4, else peregrine 0. Prefers the chart's computed
     /// <see cref="ChartResult.Dignities"/>; falls back to the scorer's own
-    /// sign tables (major dignities only — no triplicity or decan) for charts
+    /// sign tables (major dignities only — no triplicity, term or decan) for charts
     /// without computed dignities (synthetic fixtures).
     /// </summary>
     /// <param name="chart">The election chart.</param>
