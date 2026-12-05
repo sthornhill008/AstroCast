@@ -214,7 +214,8 @@ Ceres, Pallas, Juno, Vesta and Lilith (Black Moon Lilith, the mean lunar apogee)
 **ASC:** 07°49′36″ Gemini  
 **MC:** 15°57′46″ Aquarius  
 **DSC:** 07°49′36″ Sagittarius  
-**IC:** 15°57′46″ Leo
+**IC:** 15°57′46″ Leo  
+**Vertex:** 03°30′56″ Scorpio, 6th house; conjunct Pluto (0°38′)
 
 ## Aspects
 

@@ -295,7 +295,8 @@ None within 5° of angles.
 **ASC:** 15°05′48″ Libra  
 **MC:** 17°54′45″ Cancer  
 **DSC:** 15°05′48″ Aries  
-**IC:** 17°54′45″ Capricorn
+**IC:** 17°54′45″ Capricorn  
+**Vertex:** 07°28′38″ Taurus, 7th house; no conjunction or opposition within 2°00′
 
 ## Aspects
 

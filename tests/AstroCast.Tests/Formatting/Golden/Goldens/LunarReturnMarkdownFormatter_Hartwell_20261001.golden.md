@@ -324,7 +324,8 @@ None within 5° of angles.
 **ASC:** 17°18′42″ Aries  
 **MC:** 09°20′22″ Capricorn  
 **DSC:** 17°18′42″ Libra  
-**IC:** 09°20′22″ Cancer
+**IC:** 09°20′22″ Cancer  
+**Vertex:** 07°19′31″ Libra, 6th house; conjunct Sun (1°27′)
 
 ## Aspects
 

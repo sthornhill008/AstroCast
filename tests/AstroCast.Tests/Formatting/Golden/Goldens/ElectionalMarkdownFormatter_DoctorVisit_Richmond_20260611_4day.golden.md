@@ -348,7 +348,8 @@ None within 5° of angles.
 **ASC:** 09°33′29″ Scorpio  
 **MC:** 16°18′32″ Leo  
 **DSC:** 09°33′29″ Taurus  
-**IC:** 16°18′32″ Aquarius
+**IC:** 16°18′32″ Aquarius  
+**Vertex:** 23°23′33″ Gemini, 8th house; conjunct Sun (1°29′)
 
 ## Aspects
 
@@ -772,7 +773,8 @@ None within 5° of angles.
 **ASC:** 28°37′02″ Sagittarius  
 **MC:** 19°26′28″ Libra  
 **DSC:** 28°37′02″ Gemini  
-**IC:** 19°26′28″ Aries
+**IC:** 19°26′28″ Aries  
+**Vertex:** 10°04′18″ Leo, 8th house; no conjunction or opposition within 2°00′
 
 ## Aspects
 

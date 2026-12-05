@@ -378,6 +378,18 @@
       "armc": 206.4511
     }
   },
+  "vertex": {
+    "longitude": 134.2081,
+    "formatted": "14\u00B012\u203229\u2033 Leo",
+    "house": 8,
+    "contacts": [
+      {
+        "body": "Uranus",
+        "aspect": "Opposition",
+        "orb": 0.6011
+      }
+    ]
+  },
   "aspects": [
     {
       "body1": "Sun",

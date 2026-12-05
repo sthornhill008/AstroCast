@@ -310,7 +310,8 @@ Zodiacal Releasing from Spirit (Pisces): Currently in a Cancer Level 1 period (2
 **ASC:** 26°04′40″ Scorpio  
 **MC:** 09°25′15″ Virgo  
 **DSC:** 26°04′40″ Taurus  
-**IC:** 09°25′15″ Pisces
+**IC:** 09°25′15″ Pisces  
+**Vertex:** 10°14′03″ Cancer, 8th house; no conjunction or opposition within 2°00′
 
 ## Aspects
 

@@ -302,7 +302,8 @@ Zodiacal Releasing from Spirit (Scorpio): Currently in a Sagittarius Level 1 per
 **ASC:** 07°35′58″ Gemini  
 **MC:** 13°26′49″ Aquarius  
 **DSC:** 07°35′58″ Sagittarius  
-**IC:** 13°26′49″ Leo
+**IC:** 13°26′49″ Leo  
+**Vertex:** 03°07′49″ Scorpio, 6th house; no conjunction or opposition within 2°00′
 
 ## Aspects
 

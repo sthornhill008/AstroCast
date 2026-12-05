@@ -286,7 +286,8 @@ Zodiacal Releasing from Spirit (Scorpio): Currently in a Sagittarius Level 1 per
 **ASC:** 04°14′31″ Capricorn  
 **MC:** 28°28′08″ Libra  
 **DSC:** 04°14′31″ Cancer  
-**IC:** 28°28′08″ Aries
+**IC:** 28°28′08″ Aries  
+**Vertex:** 14°12′29″ Leo, 8th house; opposite Uranus (0°36′)
 
 ## Aspects
 
@@ -766,7 +767,8 @@ Zodiacal Releasing from Spirit (Taurus): Currently in a Leo Level 1 period (2022
 **ASC:** 13°30′34″ Virgo  
 **MC:** 11°54′29″ Gemini  
 **DSC:** 13°30′34″ Pisces  
-**IC:** 11°54′29″ Sagittarius
+**IC:** 11°54′29″ Sagittarius  
+**Vertex:** 09°24′06″ Aquarius, 5th house; no conjunction or opposition within 2°00′
 
 ## Aspects
 
@@ -1020,6 +1022,14 @@ Scoring (AstroCast's own scheme): ASC sign 3pts, ASC ruler sign 2pts, Moon sign 
 | A Moon | cnj | B Moon | 7°21′ | wide |
 | B Moon | cnj | A MC | 7°29′ | wide |
 | A Mercury | opp | B Sun | 7°38′ | wide |
+
+---
+
+## Inter-Chart Contacts: Vertex
+
+Each person's Vertex with the other's Sun to Pluto, True Node, Chiron, Ascendant and Midheaven: conjunction and opposition only, within 2°00′.
+
+No point of either chart is within 2°00′ of the other's Vertex.
 
 ---
 

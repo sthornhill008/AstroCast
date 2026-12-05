@@ -116,7 +116,8 @@
 **ASC:** 12°41′06″ Scorpio  
 **MC:** 20°11′18″ Leo  
 **DSC:** 12°41′06″ Taurus  
-**IC:** 20°11′18″ Aquarius
+**IC:** 20°11′18″ Aquarius  
+**Vertex:** 27°21′35″ Gemini, 8th house; no conjunction or opposition within 2°00′
 
 ## Aspects
 

@@ -313,7 +313,8 @@ Zodiacal Releasing from Spirit (Scorpio): Currently in a Sagittarius Level 1 per
 **ASC:** 00°01′48″ Sagittarius  
 **MC:** 10°43′38″ Virgo  
 **DSC:** 00°01′48″ Gemini  
-**IC:** 10°43′38″ Pisces
+**IC:** 10°43′38″ Pisces  
+**Vertex:** 17°56′19″ Cancer, 8th house; no conjunction or opposition within 2°00′
 
 ## Aspects
 

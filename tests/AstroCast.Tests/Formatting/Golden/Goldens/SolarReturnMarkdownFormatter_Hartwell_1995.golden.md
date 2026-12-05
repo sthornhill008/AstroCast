@@ -310,7 +310,8 @@ No planets are out-of-bounds.
 **ASC:** 01°00′59″ Leo  
 **MC:** 16°39′08″ Aries  
 **DSC:** 01°00′59″ Aquarius  
-**IC:** 16°39′08″ Libra
+**IC:** 16°39′08″ Libra  
+**Vertex:** 16°46′27″ Sagittarius, 5th house; no conjunction or opposition within 2°00′
 
 ## Aspects
 

@@ -310,7 +310,8 @@ Zodiacal Releasing from Spirit (Scorpio): Currently in a Sagittarius Level 1 per
 **ASC:** 04°14′31″ Capricorn  
 **MC:** 28°28′08″ Libra  
 **DSC:** 04°14′31″ Cancer  
-**IC:** 28°28′08″ Aries
+**IC:** 28°28′08″ Aries  
+**Vertex:** 14°12′29″ Leo, 8th house; opposite Uranus (0°36′)
 
 ## Aspects
 

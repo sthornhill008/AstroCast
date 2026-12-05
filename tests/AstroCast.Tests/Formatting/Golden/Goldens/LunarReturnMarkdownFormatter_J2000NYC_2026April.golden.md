@@ -295,7 +295,8 @@ None within 5° of angles.
 **ASC:** 25°48′00″ Gemini  
 **MC:** 01°34′36″ Pisces  
 **DSC:** 25°48′00″ Sagittarius  
-**IC:** 01°34′36″ Virgo
+**IC:** 01°34′36″ Virgo  
+**Vertex:** 15°49′22″ Scorpio, 5th house; no conjunction or opposition within 2°00′
 
 ## Aspects
 

@@ -309,7 +309,8 @@ None within 5° of angles.
 **ASC:** 08°29′13″ Cancer  
 **MC:** 16°33′36″ Pisces  
 **DSC:** 08°29′13″ Capricorn  
-**IC:** 16°33′36″ Virgo
+**IC:** 16°33′36″ Virgo  
+**Vertex:** 26°00′23″ Scorpio, 5th house; no conjunction or opposition within 2°00′
 
 ## Aspects
 

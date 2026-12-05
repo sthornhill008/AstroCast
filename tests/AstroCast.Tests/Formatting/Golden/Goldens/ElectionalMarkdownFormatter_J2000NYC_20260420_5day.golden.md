@@ -342,7 +342,8 @@
 **ASC:** 29°08′53″ Sagittarius  
 **MC:** 22°40′31″ Libra  
 **DSC:** 29°08′53″ Gemini  
-**IC:** 22°40′31″ Aries
+**IC:** 22°40′31″ Aries  
+**Vertex:** 10°15′20″ Leo, 8th house; no conjunction or opposition within 2°00′
 
 ## Aspects
 
@@ -772,7 +773,8 @@ None within 5° of angles.
 **ASC:** 29°37′14″ Leo  
 **MC:** 23°55′30″ Taurus  
 **DSC:** 29°37′14″ Aquarius  
-**IC:** 23°55′30″ Scorpio
+**IC:** 23°55′30″ Scorpio  
+**Vertex:** 22°23′53″ Capricorn, 5th house; no conjunction or opposition within 2°00′
 
 ## Aspects
 
@@ -1198,7 +1200,8 @@ None within 5° of angles.
 **ASC:** 19°15′05″ Leo  
 **MC:** 10°43′02″ Taurus  
 **DSC:** 19°15′05″ Aquarius  
-**IC:** 10°43′02″ Scorpio
+**IC:** 10°43′02″ Scorpio  
+**Vertex:** 07°43′05″ Capricorn, 5th house; no conjunction or opposition within 2°00′
 
 ## Aspects
 
