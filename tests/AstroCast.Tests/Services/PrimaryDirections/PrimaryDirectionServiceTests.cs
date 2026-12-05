@@ -636,6 +636,46 @@ public sealed class PrimaryDirectionServiceTests(EphemerisFixture fixture)
         fortune.IsTurning.Should().BeFalse();
     }
 
+    /// <summary>
+    /// What Part B found, recorded (Steve's decision 2a of 2026-12-05; written after the code, so never seen
+    /// failing): Daniel Whitfield's chart has two turning rows at a window of 10 minutes and none at 8, both
+    /// converse to Venus's dexter square, which crosses the horizon about 9.25 minutes before his birth: the Moon's
+    /// (1971-02-08) and the Sun's (2049-06-27), each with its own date inside its Range. And with no window set no
+    /// row of the three invented charts is turning.
+    /// </summary>
+    [Fact]
+    public void IsTurning_WhitfieldAtTenMinutes_TwoRowsTurn_AndNoRowOfTheThreeChartsWithoutAWindow()
+    {
+        ChartResult whitfield = Whitfield();
+
+        PrimaryDirectionResult atTen = Service().Calculate(
+            whitfield, new PrimaryDirectionSettings { BirthTimeUncertaintyMinutes = 10 });
+        List<PrimaryDirectionHit> turning = atTen.Hits.Where(h => h.IsTurning).ToList();
+
+        turning.Should().HaveCount(2);
+        turning.Should().OnlyContain(h =>
+            h.Motion == PrimaryDirectionMotion.Converse
+            && h.Promissor == "Venus"
+            && h.Aspect == PrimaryDirectionAspect.Square
+            && h.AspectAngle < 0.0);
+        turning.Select(h => h.Significator).Should().BeEquivalentTo(["Moon", "Sun"]);
+        DateOnly.FromDateTime(turning.Single(h => h.Significator == "Moon").InstantUtc).Should().Be(new DateOnly(1971, 2, 8));
+        DateOnly.FromDateTime(turning.Single(h => h.Significator == "Sun").InstantUtc).Should().Be(new DateOnly(2049, 6, 27));
+        turning.Should().OnlyContain(
+            h => h.RangeStartUtc != null && h.InstantUtc >= h.RangeStartUtc && h.InstantUtc <= h.RangeEndUtc,
+            "the test of the dates cannot see either turn");
+
+        PrimaryDirectionResult atEight = Service().Calculate(
+            whitfield, new PrimaryDirectionSettings { BirthTimeUncertaintyMinutes = 8 });
+        atEight.Hits.Should().NotContain(h => h.IsTurning);
+
+        foreach (ChartResult natal in new[] { J2000Nyc(), Hartwell(), whitfield })
+        {
+            PrimaryDirectionResult withoutAWindow = Service().Calculate(natal, PrimaryDirectionSettings.Default);
+            withoutAWindow.Hits.Should().NotContain(h => h.IsTurning, natal.Input.Name);
+        }
+    }
+
     /// <summary>The converse conjunction of a significator with a promissor's own place, among a result's hits.</summary>
     /// <param name="result">The result.</param>
     /// <param name="significator">The significator's name.</param>

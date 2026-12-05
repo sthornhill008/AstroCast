@@ -1301,7 +1301,10 @@ The root holds two solution files, so a bare `dotnet build` stops with MSB1011: 
   its Range (at 6 minutes the row turns with its date inside), and
   `IsTurning_OnTheInventedCharts_EveryRowTheDateTestMarksIsStillMarked` replaced
   `IsTurning_OnTheInventedCharts_IsTheDateOutsideItsRange`: every row the test of the dates marks is still
-  marked, at windows of 0, 4, 6, 8 and 10 minutes.
+  marked, at windows of 0, 4, 6, 8 and 10 minutes. A tenth name records what was found (Steve's decision 2a
+  of 2026-12-05; written after the code, and seen failing only against a mutation that switched the crossing
+  test off): `IsTurning_WhitfieldAtTenMinutes_TwoRowsTurn_AndNoRowOfTheThreeChartsWithoutAWindow`, Daniel
+  Whitfield's two rows at 10 minutes, none at 8, and no turning row in the three charts with no window.
 - **Primary directions export** (`PrimaryDirectionMarkdownFormatter`, `PrimaryDirectionSectionFormatter`
   (internal), `PositionFormatter.FormatArc`, branch PrimaryExport, 1.5.0; Steve's choices of 2026-10-18):
   Markdown only, as the transit family is. *The section*, one writer for both outputs: `## Primary
@@ -2480,7 +2483,7 @@ on what a `Button` is.
     between samples and an ingress and return within one day are not seen; a station's
     before/beyond flag uses the detector's slowest-day date; the timeline's Events table sorts
     an ingress at 12:00 of its date; and the span-edge noon fallback.
-- **Total tests:** 4897 in `tests/AstroCast.Tests` and 150 in
+- **Total tests:** 4898 in `tests/AstroCast.Tests` and 150 in
   `tests/AstroCast.UiTests` at DirectionKeys, all passing on Windows (4883 and 149 at Vertex; 4820 and 149 at
   AspectPatterns; 4731 and 149 at
   Terms; 4626 and 149 at
