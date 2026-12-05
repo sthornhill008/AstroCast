@@ -213,9 +213,12 @@ public sealed class PrimaryDirectionSectionFormatterTests
 
     #region The turning row (branch DirectionNotes, 1.7.2)
 
-    /// <summary>The dagger's footnote when an uncertainty is set.</summary>
+    /// <summary>
+    /// The dagger's footnote when an uncertainty is set: "its dates within the window" since branch DirectionKeys
+    /// (1.8.0; Steve's ruling of 2026-12-05), "its date" until then.
+    /// </summary>
     private const string TurningFootnoteWithWindow =
-        "\u2020 This direction's date turns within the birth-time window. Its Range does not bound its date and its Months/min is not a rate, so the row cannot be used to correct the birth time.";
+        "\u2020 This direction's date turns within the birth-time window. Its Range does not bound its dates within the window and its Months/min is not a rate, so the row cannot be used to correct the birth time.";
 
     /// <summary>The dagger's footnote when no uncertainty is set.</summary>
     private const string TurningFootnoteWithoutWindow =

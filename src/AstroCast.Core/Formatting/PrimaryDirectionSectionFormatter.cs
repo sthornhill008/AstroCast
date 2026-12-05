@@ -41,11 +41,14 @@ internal static class PrimaryDirectionSectionFormatter
     /// <summary>
     /// The dagger's footnote when an uncertainty is set. It names no cause (Steve's ruling of 2026-11-28): the
     /// point that crosses the horizon is the promissor of a converse direction and the significator of a direct
-    /// one, and the footnote as first built named the promissor alone.
+    /// one, and the footnote as first built named the promissor alone. "Its dates within the window" since branch
+    /// DirectionKeys (1.8.0; Steve's ruling of 2026-12-05), "its date" until then: a row is now marked whose date
+    /// turns inside the window while its own date stays inside its Range, so what the Range fails to bound is the
+    /// dates the direction takes within the window, not always the row's own.
     /// </summary>
     private const string TurningFootnoteWithWindow =
         TurningMark + " This direction's date turns within the birth-time window. "
-        + "Its Range does not bound its date and its Months/min is not a rate, so the row cannot be used to correct the birth time.";
+        + "Its Range does not bound its dates within the window and its Months/min is not a rate, so the row cannot be used to correct the birth time.";
 
     /// <summary>
     /// The dagger's footnote when no uncertainty is set: the date turns between the dates a minute either side of

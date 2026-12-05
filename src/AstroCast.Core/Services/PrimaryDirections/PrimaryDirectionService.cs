@@ -40,6 +40,18 @@ namespace AstroCast.Core.Services.PrimaryDirections;
 /// arc or figure is changed.
 /// </para>
 /// <para>
+/// A hit is marked as turning too (branch DirectionKeys, 1.8.0; Steve's ruling of 2026-12-05) when its governing
+/// point, the point whose hemisphere sets the proportion (the promissor point of a converse direction, the
+/// significator of a direct one to a body or the Lot), is on opposite sides of the horizon at the two instants of a
+/// pair, and the direction's date at the instant that point crosses lies outside the dates at the pair's two instants
+/// (<see cref="TurnsAtHorizonCrossing"/>). The pairs are those of the date test, each tested only where its figure
+/// exists: a minute either side of the birth where the hit has its months per minute, the two ends of the
+/// uncertainty where it has its range. The crossing alone is not a turn: with a body as significator the date
+/// reverses there, while with an angle or the Part of Fortune as significator it keeps its direction and only
+/// changes its rate, so the date at the crossing is what decides. This test sees a turn the date test cannot, one
+/// that leaves the hit's own date between the two dates compared.
+/// </para>
+/// <para>
 /// Where a figure is left null its reason is recorded (<see cref="PrimaryDirectionHit.NoMonthsPerMinuteReasons"/>,
 /// <see cref="PrimaryDirectionHit.NoRangeReasons"/>; the same branch): the Part of Fortune's change of sect, or, for
 /// a hit absent at one of the two instants, what became of it there, by <see cref="GapReason"/>: before birth, beyond
@@ -96,6 +108,12 @@ public sealed class PrimaryDirectionService : IPrimaryDirectionService
     /// <summary>The seconds in a day, the quantum of <see cref="CompareHits"/>'s first key.</summary>
     private const double SecondsPerDay = 86400.0;
 
+    /// <summary>
+    /// The search for a governing point's horizon crossing stops when its bracket, in days, is under this: one
+    /// second (<see cref="TurnsAtHorizonCrossing"/>; branch DirectionKeys, 1.8.0).
+    /// </summary>
+    private const double CrossingToleranceDays = 1.0 / SecondsPerDay;
+
     #endregion
 
     private readonly IEphemerisService _ephemeris;
@@ -140,9 +158,9 @@ public sealed class PrimaryDirectionService : IPrimaryDirectionService
         ShiftedHits? earlier = null;
         ShiftedHits? later = null;
         bool sectFlipsWithinRange = false;
+        double shift = settings.BirthTimeUncertaintyMinutes * MinuteInDays;
         if (settings.BirthTimeUncertaintyMinutes > 0)
         {
-            double shift = settings.BirthTimeUncertaintyMinutes * MinuteInDays;
             earlier = HitsAtShift(natal.JulianDayUt - shift, latitude, longitude, settings, cancellationToken);
             later = HitsAtShift(natal.JulianDayUt + shift, latitude, longitude, settings, cancellationToken);
             sectFlipsWithinRange = earlier.IsDayChart != natal.IsDayChart || later.IsDayChart != natal.IsDayChart;
@@ -158,8 +176,10 @@ public sealed class PrimaryDirectionService : IPrimaryDirectionService
             bool isFortune = string.Equals(key.Significator, Speculum.PartOfFortuneName, StringComparison.Ordinal);
 
             // A hit is turning when its own date is not between the two dates found either side of the birth
-            // (branch DirectionNotes, 1.7.2; finding A5): only the dates already in hand are compared, so nothing
-            // here reads the ephemeris or says how an arc becomes a date
+            // (branch DirectionNotes, 1.7.2; finding A5): only the dates already in hand are compared. It is
+            // turning too when its governing point crosses the horizon between the two instants of a pair and
+            // the direction's date at the crossing lies outside the pair's two dates (branch DirectionKeys,
+            // 1.8.0): that reads the ephemeris, and only for a hit whose governing point changes side
             bool isTurning = false;
 
             // Where a figure is left null its reason is recorded from what is in hand: the sect at the two instants,
@@ -171,7 +191,10 @@ public sealed class PrimaryDirectionService : IPrimaryDirectionService
                 && !(isFortune && sectFlipsWithinMinute))
             {
                 monthsPerMinute = (after.JulianDayUt - before.JulianDayUt) / 2.0 / DaysPerMonth;
-                isTurning = !IsBetween(direction.JulianDayUt, before.JulianDayUt, after.JulianDayUt);
+                isTurning = !IsBetween(direction.JulianDayUt, before.JulianDayUt, after.JulianDayUt)
+                    || TurnsAtHorizonCrossing(
+                        key, before, natal.JulianDayUt - MinuteInDays, after, natal.JulianDayUt + MinuteInDays,
+                        latitude, longitude, settings, cancellationToken);
             }
             else
             {
@@ -193,7 +216,11 @@ public sealed class PrimaryDirectionService : IPrimaryDirectionService
                     double second = Math.Max(atEarlier.JulianDayUt, atLater.JulianDayUt);
                     rangeStart = JulianDayUtility.JulianDayToInstant(first);
                     rangeEnd = JulianDayUtility.JulianDayToInstant(second);
-                    isTurning |= !IsBetween(direction.JulianDayUt, first, second);
+                    isTurning = isTurning
+                        || !IsBetween(direction.JulianDayUt, first, second)
+                        || TurnsAtHorizonCrossing(
+                            key, atEarlier, natal.JulianDayUt - shift, atLater, natal.JulianDayUt + shift,
+                            latitude, longitude, settings, cancellationToken);
                 }
                 else
                 {
@@ -269,6 +296,97 @@ public sealed class PrimaryDirectionService : IPrimaryDirectionService
     /// <returns>True when the date is at or after the earlier of the two and at or before the later.</returns>
     internal static bool IsBetween(double julianDayUt, double one, double other) =>
         julianDayUt >= Math.Min(one, other) && julianDayUt <= Math.Max(one, other);
+
+    /// <summary>
+    /// Whether a direction's date turns where its governing point crosses the horizon between the two instants of a
+    /// pair (branch DirectionKeys, 1.8.0; Steve's ruling of 2026-12-05): true when the point is on opposite sides of
+    /// the horizon at the two instants and the direction's date at the instant it crosses lies outside the dates at
+    /// the two instants, both included.
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// The governing point is the one whose hemisphere sets the proportion: the promissor point of a converse
+    /// direction, found by its source, aspect and angle, and the significator of a direct one to a body or the Lot,
+    /// found by its name. A direct direction to an angle has none, and is never turning by this test.
+    /// </para>
+    /// <para>
+    /// The crossing is found by halving the pair until it is under a second, a speculum built at each step
+    /// (<see cref="Speculum.AtInstant"/>) and the point's side read from it. At the instant found the direction's
+    /// arc is taken by <see cref="PrimaryDirectionArcs"/> and dated by the key as every hit is. When it has no arc
+    /// there, or its years pass the age limit, it has no date at the crossing and the answer is no.
+    /// </para>
+    /// <para>
+    /// The crossing by itself does not turn a date. With a body as significator the date reverses there; with an
+    /// angle or the Part of Fortune as significator it runs on in the same direction at another rate, and the date
+    /// at the crossing then lies between the two dates. The date at the crossing is what tells the two apart.
+    /// </para>
+    /// </remarks>
+    /// <param name="key">The direction.</param>
+    /// <param name="atOne">The direction at the pair's first instant.</param>
+    /// <param name="julianDayOne">The pair's first instant, as a Julian Day (UT).</param>
+    /// <param name="atOther">The direction at the pair's second instant.</param>
+    /// <param name="julianDayOther">The pair's second instant, as a Julian Day (UT).</param>
+    /// <param name="latitude">The birthplace's latitude, in degrees, north positive.</param>
+    /// <param name="longitude">The birthplace's longitude, in degrees, east positive.</param>
+    /// <param name="settings">The settings: the key, the age limit and the significators.</param>
+    /// <param name="cancellationToken">A token to cancel the search.</param>
+    /// <returns>True when the governing point changes side and the date at the crossing lies outside the pair's two dates.</returns>
+    /// <exception cref="OperationCanceledException">Thrown when <paramref name="cancellationToken"/> is cancelled.</exception>
+    private bool TurnsAtHorizonCrossing(
+        HitKey key, Direction atOne, double julianDayOne, Direction atOther, double julianDayOther,
+        double latitude, double longitude, PrimaryDirectionSettings settings, CancellationToken cancellationToken)
+    {
+        if (atOne.GoverningIsUpper is not bool sideAtOne
+            || atOther.GoverningIsUpper is not bool sideAtOther
+            || sideAtOne == sideAtOther)
+        {
+            return false;
+        }
+
+        Speculum SpeculumAt(double julianDayUt) =>
+            Speculum.AtInstant(julianDayUt, latitude, longitude, _ephemeris, settings.PlanetsAsSignificators);
+
+        SpeculumSignificator SignificatorOf(Speculum speculum) =>
+            speculum.Significators.First(s => string.Equals(s.Name, key.Significator, StringComparison.Ordinal));
+
+        SpeculumPromissor PromissorOf(Speculum speculum) =>
+            speculum.Promissors.First(p =>
+                string.Equals(p.Source, key.Promissor, StringComparison.Ordinal)
+                && p.Aspect == key.Aspect
+                && p.Angle == key.Angle);
+
+        bool converse = key.Motion == PrimaryDirectionMotion.Converse;
+        double sameSide = julianDayOne;
+        double otherSide = julianDayOther;
+        while (Math.Abs(otherSide - sameSide) > CrossingToleranceDays)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+
+            double middle = (sameSide + otherSide) / 2.0;
+            Speculum atMiddle = SpeculumAt(middle);
+            bool side = converse ? PromissorOf(atMiddle).Point.IsUpper : SignificatorOf(atMiddle).Point.IsUpper;
+            if (side == sideAtOne)
+                sameSide = middle;
+            else
+                otherSide = middle;
+        }
+
+        double crossing = (sameSide + otherSide) / 2.0;
+        Speculum atCrossing = SpeculumAt(crossing);
+        SpeculumSignificator significator = SignificatorOf(atCrossing);
+        SpeculumPoint promissor = PromissorOf(atCrossing).Point;
+        double? arc = converse
+            ? PrimaryDirectionArcs.Converse(significator.Point, promissor)
+            : PrimaryDirectionArcs.Direct(significator, promissor);
+        if (arc is not double arcValue)
+            return false;
+
+        double? years = YearsFor(arcValue, settings.Key, new SolarArcInverter(_ephemeris, crossing, settings.AgeLimitYears));
+        if (years is not double yearsValue || yearsValue > settings.AgeLimitYears)
+            return false;
+
+        return !IsBetween(JulianDayAt(crossing, yearsValue), atOne.JulianDayUt, atOther.JulianDayUt);
+    }
 
     #endregion
 
@@ -464,8 +582,22 @@ public sealed class PrimaryDirectionService : IPrimaryDirectionService
     private readonly record struct HitKey(
         string Significator, string Promissor, PrimaryDirectionAspect Aspect, double Angle, PrimaryDirectionMotion Motion);
 
-    /// <summary>A direction found: its arc, its years and its instant, and what its promissor is.</summary>
-    private readonly record struct Direction(double Arc, double Years, double JulianDayUt, PrimaryDirectionPromissorKind Kind);
+    /// <summary>
+    /// A direction found: its arc, its years and its instant, what its promissor is, and the side of the horizon its
+    /// governing point is on.
+    /// </summary>
+    /// <param name="Arc">The arc, in degrees.</param>
+    /// <param name="Years">The years the arc stands for under the key.</param>
+    /// <param name="JulianDayUt">The instant the direction is exact, as a Julian Day (UT).</param>
+    /// <param name="Kind">Whether the promissor is a body or a star.</param>
+    /// <param name="GoverningIsUpper">
+    /// Whether the governing point, the one whose hemisphere sets the proportion, is above the horizon (branch
+    /// DirectionKeys, 1.8.0): the promissor point's side for a converse direction, the significator's for a direct
+    /// one to a body or the Lot, and null for a direct one to an angle, which takes no hemisphere.
+    /// <see cref="TurnsAtHorizonCrossing"/> reads it.
+    /// </param>
+    private readonly record struct Direction(
+        double Arc, double Years, double JulianDayUt, PrimaryDirectionPromissorKind Kind, bool? GoverningIsUpper);
 
     /// <summary>
     /// The directions of a birth at a moved instant: the hits, whether that instant is a day chart, and the arc of
@@ -550,7 +682,13 @@ public sealed class PrimaryDirectionService : IPrimaryDirectionService
                         continue;
                     }
 
-                    hits[key] = new Direction(arcValue, yearsValue, JulianDayAt(speculum.JulianDayUt, yearsValue), promissor.Kind);
+                    // The governing point's side of the horizon (branch DirectionKeys, 1.8.0): the hemisphere the
+                    // arc's proportion was taken in, read from the points the arc used
+                    bool? governingIsUpper = motion == PrimaryDirectionMotion.Converse
+                        ? promissor.Point.IsUpper
+                        : significator.Kind == SignificatorKind.Angle ? null : significator.Point.IsUpper;
+                    hits[key] = new Direction(
+                        arcValue, yearsValue, JulianDayAt(speculum.JulianDayUt, yearsValue), promissor.Kind, governingIsUpper);
                 }
             }
         }

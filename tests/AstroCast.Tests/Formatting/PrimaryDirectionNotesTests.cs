@@ -39,9 +39,36 @@ public sealed class PrimaryDirectionNotesTests(EphemerisFixture fixture)
     private const string TurningRowNow =
         "| 1984-12-15 | 37.20 | C | Moon | sqr dex | Saturn | 36\u00b039\u2032 | -0.2 \u2020 | 1984-10-27 to 1984-11-15 \u2020 |";
 
-    /// <summary>The dagger's footnote when an uncertainty is set.</summary>
+    /// <summary>
+    /// The dagger's footnote when an uncertainty is set: "its dates within the window" since branch DirectionKeys
+    /// (1.8.0; Steve's ruling of 2026-12-05), "its date" until then.
+    /// </summary>
     private const string TurningFootnote =
-        "\u2020 This direction's date turns within the birth-time window. Its Range does not bound its date and its Months/min is not a rate, so the row cannot be used to correct the birth time.";
+        "\u2020 This direction's date turns within the birth-time window. Its Range does not bound its dates within the window and its Months/min is not a rate, so the row cannot be used to correct the birth time.";
+
+    /// <summary>
+    /// J2000 NYC at an uncertainty of 10 minutes (branch DirectionKeys, 1.8.0): the converse Sun conjunct Mercury is
+    /// marked, each of its two figures followed by a dagger, though its own date, 2007-10-23, lies inside the Range
+    /// it prints; the footnote follows the table once. It is the report's one marked row.
+    /// </summary>
+    [Fact]
+    public void Report_MarksARowThatTurnsInsideItsOwnRange()
+    {
+        List<string> lines = Lines(Report(J2000Nyc(), window: 10));
+
+        List<string> marked = lines.Where(l => l.StartsWith('|') && l.Contains('\u2020')).ToList();
+        string row = marked.Should().ContainSingle().Subject;
+        row.Should().StartWith("| 2007-10-23 | 7.81 | C | Sun | cnj | Mercury | ");
+        row.Should().EndWith(" \u2020 |");
+        row.Count(c => c == '\u2020').Should().Be(2);
+
+        string[] cells = row.Split('|', StringSplitOptions.TrimEntries);
+        string[] range = cells[^2].Replace(" \u2020", string.Empty, StringComparison.Ordinal).Split(" to ");
+        string.CompareOrdinal(range[0], "2007-10-23").Should().BeLessThanOrEqualTo(0);
+        string.CompareOrdinal(range[1], "2007-10-23").Should().BeGreaterThanOrEqualTo(0);
+
+        lines.Count(l => l == TurningFootnote).Should().Be(1);
+    }
 
     /// <summary>
     /// The whole-life report marks the turning row and explains it once: the row's date, age, arc, Months/min and

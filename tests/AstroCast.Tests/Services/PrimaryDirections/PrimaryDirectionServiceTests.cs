@@ -421,20 +421,23 @@ public sealed class PrimaryDirectionServiceTests(EphemerisFixture fixture)
 
     /// <summary>
     /// Person A's converse Moon to Saturn's dexter square (found by script among the invented charts): the
-    /// direction's date turns about five minutes before the recorded birth time. At an uncertainty of 4 or 6
-    /// minutes its own date lies between the dates at the window's two ends and the hit is not turning; at 8, 10
-    /// and 15 it lies outside them and the hit is. The date, the age and the months per minute are the birth's own
-    /// whatever the window.
+    /// direction's date turns about five minutes before the recorded birth time, where Saturn's dexter square
+    /// crosses the horizon. At an uncertainty of 4 minutes the crossing is outside the window and the hit is not
+    /// turning. At 6 the crossing is inside it and the date there lies outside the dates at the window's two ends,
+    /// so the hit is turning though its own date still lies between them (branch DirectionKeys, 1.8.0; the 1.7.2
+    /// date test marked it from 8). At 8, 10 and 15 its own date lies outside them too. The date, the age and the
+    /// months per minute are the birth's own whatever the window.
     /// </summary>
     /// <param name="window">The birth-time uncertainty, in minutes.</param>
     /// <param name="expected">Whether the hit is turning.</param>
+    /// <param name="expectedOutsideItsRange">Whether the hit's own date lies outside its range, the 1.7.2 test.</param>
     [Theory]
-    [InlineData(4, false)]
-    [InlineData(6, false)]
-    [InlineData(8, true)]
-    [InlineData(10, true)]
-    [InlineData(15, true)]
-    public void IsTurning_HartwellMoonToSaturnsSquare_FollowsTheWindow(int window, bool expected)
+    [InlineData(4, false, false)]
+    [InlineData(6, true, false)]
+    [InlineData(8, true, true)]
+    [InlineData(10, true, true)]
+    [InlineData(15, true, true)]
+    public void IsTurning_HartwellMoonToSaturnsSquare_FollowsTheWindow(int window, bool expected, bool expectedOutsideItsRange)
     {
         PrimaryDirectionResult result = Service().Calculate(
             Hartwell(), new PrimaryDirectionSettings { BirthTimeUncertaintyMinutes = window });
@@ -452,29 +455,34 @@ public sealed class PrimaryDirectionServiceTests(EphemerisFixture fixture)
         hit.MonthsPerMinute.Should().BeApproximately(-0.2, 0.05);
         hit.RangeStartUtc.Should().NotBeNull();
         bool outsideItsRange = hit.InstantUtc < hit.RangeStartUtc || hit.InstantUtc > hit.RangeEndUtc;
-        outsideItsRange.Should().Be(expected);
+        outsideItsRange.Should().Be(expectedOutsideItsRange);
     }
 
     /// <summary>
-    /// On the three invented charts at an uncertainty of 10 minutes no direction turns within the minute, so a hit
-    /// is turning exactly when it has a range and its own date lies outside it; and with no uncertainty set no hit
-    /// of the three is turning.
+    /// Every row the 1.7.2 date test marks is still marked (branch DirectionKeys, 1.8.0): on the three invented
+    /// charts at windows of 0, 4, 6, 8 and 10 minutes, a hit that has a range and whose own date lies outside it is
+    /// turning. The crossing test only adds rows, so the reverse no longer holds: until 1.8.0 a hit of these charts
+    /// at 10 minutes was turning exactly when its date lay outside its range.
     /// </summary>
     [Fact]
-    public void IsTurning_OnTheInventedCharts_IsTheDateOutsideItsRange()
+    public void IsTurning_OnTheInventedCharts_EveryRowTheDateTestMarksIsStillMarked()
     {
         foreach (ChartResult natal in new[] { J2000Nyc(), Hartwell(), Whitfield() })
         {
-            PrimaryDirectionResult atTen = Service().Calculate(natal, new PrimaryDirectionSettings { BirthTimeUncertaintyMinutes = 10 });
-            foreach (PrimaryDirectionHit hit in atTen.Hits)
+            foreach (int window in new[] { 0, 4, 6, 8, 10 })
             {
-                bool outsideItsRange = hit.RangeStartUtc is DateTime start && hit.RangeEndUtc is DateTime end
-                    && (hit.InstantUtc < start || hit.InstantUtc > end);
-                hit.IsTurning.Should().Be(outsideItsRange, $"{natal.Input.Name}: {hit.Motion} {hit.Significator} {hit.Aspect} {hit.Promissor}");
+                PrimaryDirectionResult result = Service().Calculate(natal, new PrimaryDirectionSettings { BirthTimeUncertaintyMinutes = window });
+                foreach (PrimaryDirectionHit hit in result.Hits)
+                {
+                    bool outsideItsRange = hit.RangeStartUtc is DateTime start && hit.RangeEndUtc is DateTime end
+                        && (hit.InstantUtc < start || hit.InstantUtc > end);
+                    if (outsideItsRange)
+                    {
+                        hit.IsTurning.Should().BeTrue(
+                            $"{natal.Input.Name} at {window}: {hit.Motion} {hit.Significator} {hit.Aspect} {hit.Promissor}");
+                    }
+                }
             }
-
-            Service().Calculate(natal, PrimaryDirectionSettings.Default).Hits
-                .Should().NotContain(h => h.IsTurning, $"{natal.Input.Name} has no direction that turns within a minute of the birth");
         }
     }
 
@@ -519,6 +527,137 @@ public sealed class PrimaryDirectionServiceTests(EphemerisFixture fixture)
 
     /// <summary>The reading at which person A's converse Moon to Saturn's dexter square turns within the minute.</summary>
     private static readonly DateTime TurnWithinTheMinuteReading = new(1947, 10, 5, 9, 24, 50);
+
+    #endregion
+
+    #region The turn at a horizon crossing (branch DirectionKeys, 1.8.0)
+
+    /// <summary>
+    /// J2000 NYC's converse Sun conjunct Mercury, 2007-10-23 (Part A, partA-turning-shape.log): Mercury, the
+    /// governing point of the converse direction, crosses the horizon about five and a half minutes before the
+    /// birth, and the direction's date is at its least there, so the date turns. Its own date lies inside its range
+    /// at every window, which is why the 1.7.2 date test never marked it. With no window and at 4 minutes the
+    /// crossing is outside the tested birth times and the hit is not turning; at 6 and 10 it is.
+    /// </summary>
+    /// <param name="window">The birth-time uncertainty, in minutes.</param>
+    /// <param name="expected">Whether the hit is turning.</param>
+    [Theory]
+    [InlineData(0, false)]
+    [InlineData(4, false)]
+    [InlineData(6, true)]
+    [InlineData(10, true)]
+    public void IsTurning_J2000ConverseSunToMercury_TurnsWhereMercuryCrossesTheHorizon(int window, bool expected)
+    {
+        PrimaryDirectionResult result = Service().Calculate(
+            J2000Nyc(), new PrimaryDirectionSettings { BirthTimeUncertaintyMinutes = window });
+
+        PrimaryDirectionHit hit = ConverseConjunction(result, "Sun", "Mercury");
+
+        hit.IsTurning.Should().Be(expected);
+        DateOnly.FromDateTime(hit.InstantUtc).Should().Be(new DateOnly(2007, 10, 23));
+        hit.Years.Should().BeApproximately(7.81, 0.005);
+        hit.MonthsPerMinute.Should().NotBeNull();
+        if (window > 0)
+        {
+            hit.RangeStartUtc.Should().NotBeNull();
+            bool insideItsRange = hit.InstantUtc >= hit.RangeStartUtc && hit.InstantUtc <= hit.RangeEndUtc;
+            insideItsRange.Should().BeTrue("the row's own date never leaves its range: only the crossing shows the turn");
+        }
+    }
+
+    /// <summary>J2000 NYC has no turning row with no window and at a window of 4 minutes: no governing point crosses the horizon there.</summary>
+    /// <param name="window">The birth-time uncertainty, in minutes.</param>
+    [Theory]
+    [InlineData(0)]
+    [InlineData(4)]
+    public void IsTurning_J2000_NoRowWithoutAWindowOrAtFourMinutes(int window)
+    {
+        PrimaryDirectionResult result = Service().Calculate(
+            J2000Nyc(), new PrimaryDirectionSettings { BirthTimeUncertaintyMinutes = window });
+
+        result.Hits.Should().NotContain(h => h.IsTurning);
+    }
+
+    /// <summary>
+    /// A crossing alone is not a turn. At a window of 10 minutes J2000 NYC's Mercury crosses the horizon for four
+    /// converse directions. With the Sun as significator the date turns, and that row is the chart's one turning
+    /// row. With the Part of Fortune (2048-11-11) and the IC (2083-09-07) the date keeps its direction and only
+    /// changes its rate at the crossing, so neither is turning. With the Ascendant (2001-06-04) the direction falls
+    /// before birth at one end of the window: it prints no range, so the window's pair is not tested for it.
+    /// </summary>
+    [Fact]
+    public void IsTurning_J2000AtTenMinutes_ACrossingThatOnlyChangesTheRateIsNotATurn()
+    {
+        PrimaryDirectionResult result = Service().Calculate(
+            J2000Nyc(), new PrimaryDirectionSettings { BirthTimeUncertaintyMinutes = 10 });
+
+        PrimaryDirectionHit sun = ConverseConjunction(result, "Sun", "Mercury");
+        PrimaryDirectionHit fortune = ConverseConjunction(result, "Part of Fortune", "Mercury");
+        PrimaryDirectionHit ic = ConverseConjunction(result, "IC", "Mercury");
+        PrimaryDirectionHit ascendant = ConverseConjunction(result, "Ascendant", "Mercury");
+
+        sun.IsTurning.Should().BeTrue();
+        result.Hits.Where(h => h.IsTurning).Should().ContainSingle().Which.Should().BeSameAs(sun);
+
+        DateOnly.FromDateTime(fortune.InstantUtc).Should().Be(new DateOnly(2048, 11, 11));
+        fortune.RangeStartUtc.Should().NotBeNull();
+        fortune.IsTurning.Should().BeFalse();
+
+        DateOnly.FromDateTime(ic.InstantUtc).Should().Be(new DateOnly(2083, 9, 7));
+        ic.RangeStartUtc.Should().NotBeNull();
+        ic.IsTurning.Should().BeFalse();
+
+        DateOnly.FromDateTime(ascendant.InstantUtc).Should().Be(new DateOnly(2001, 6, 4));
+        ascendant.RangeStartUtc.Should().BeNull("the direction falls before birth at one end of the window");
+        ascendant.NoRangeReasons.Should().Be(PrimaryDirectionGapReasons.BeforeBirth);
+        ascendant.IsTurning.Should().BeFalse();
+    }
+
+    /// <summary>
+    /// Person A at a window of 10 minutes: Saturn's dexter square crosses the horizon about five minutes before the
+    /// birth. The converse Moon to it (1984-12-15) turns and is her one turning row, as before; the converse Part of
+    /// Fortune to the same point (2023-08-05) only changes its rate and is not turning.
+    /// </summary>
+    [Fact]
+    public void IsTurning_HartwellAtTenMinutes_TheMoonTurnsAndTheFortuneDoesNot()
+    {
+        PrimaryDirectionResult result = Service().Calculate(
+            Hartwell(), new PrimaryDirectionSettings { BirthTimeUncertaintyMinutes = 10 });
+
+        PrimaryDirectionHit moon = result.Hits.Single(h => IsConverseToSaturnsDexterSquare(h, "Moon"));
+        PrimaryDirectionHit fortune = result.Hits.Single(h => IsConverseToSaturnsDexterSquare(h, "Part of Fortune"));
+
+        DateOnly.FromDateTime(moon.InstantUtc).Should().Be(new DateOnly(1984, 12, 15));
+        moon.IsTurning.Should().BeTrue();
+        result.Hits.Where(h => h.IsTurning).Should().ContainSingle().Which.Should().BeSameAs(moon);
+
+        DateOnly.FromDateTime(fortune.InstantUtc).Should().Be(new DateOnly(2023, 8, 5));
+        fortune.RangeStartUtc.Should().NotBeNull();
+        fortune.IsTurning.Should().BeFalse();
+    }
+
+    /// <summary>The converse conjunction of a significator with a promissor's own place, among a result's hits.</summary>
+    /// <param name="result">The result.</param>
+    /// <param name="significator">The significator's name.</param>
+    /// <param name="promissor">The promissor's name.</param>
+    /// <returns>The hit.</returns>
+    private static PrimaryDirectionHit ConverseConjunction(PrimaryDirectionResult result, string significator, string promissor) =>
+        result.Hits.Single(h =>
+            h.Motion == PrimaryDirectionMotion.Converse
+            && h.Significator == significator
+            && h.Promissor == promissor
+            && h.Aspect == PrimaryDirectionAspect.Conjunction);
+
+    /// <summary>Whether a hit is the converse direction of a significator to Saturn's dexter square.</summary>
+    /// <param name="hit">The hit.</param>
+    /// <param name="significator">The significator's name.</param>
+    /// <returns>True when it is.</returns>
+    private static bool IsConverseToSaturnsDexterSquare(PrimaryDirectionHit hit, string significator) =>
+        hit.Motion == PrimaryDirectionMotion.Converse
+        && hit.Significator == significator
+        && hit.Promissor == "Saturn"
+        && hit.Aspect == PrimaryDirectionAspect.Square
+        && hit.AspectAngle < 0.0;
 
     #endregion
 

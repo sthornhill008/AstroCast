@@ -76,6 +76,18 @@ public sealed class PrimaryDirectionHit
     /// the arc and the two figures are as the engine found them: the flag only says how to read them. The exports
     /// mark such a row with a dagger.
     /// </summary>
+    /// <remarks>
+    /// Since branch DirectionKeys (1.8.0; Steve's ruling of 2026-12-05) a turn is found a second way, beside the
+    /// test of the dates: the governing point, the one whose hemisphere sets the proportion (the promissor point of
+    /// a converse direction, the significator of a direct one to a body or the Lot), is on opposite sides of the
+    /// horizon at the two instants of a pair, and the direction's date at the instant it crosses lies outside the
+    /// dates at those two instants. The pairs are the same two, each tested only where its figure exists: a minute
+    /// either side of the birth where <see cref="MonthsPerMinute"/> has a figure, the two ends of the birth-time
+    /// uncertainty where the range has its dates. This marks a turn that leaves the direction's own date between the
+    /// two dates compared, which the test of the dates cannot see. The crossing alone is not a turn: where the
+    /// significator is an angle or the Part of Fortune the date keeps its direction and only changes its rate there,
+    /// and such a row is not marked.
+    /// </remarks>
     public bool IsTurning { get; init; }
 
     /// <summary>
