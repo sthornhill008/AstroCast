@@ -759,7 +759,10 @@ The voice is that of a wise friend who happens to know astrology.
   not templated. Day-opening variety per Voice Convention rule #3.
 - **Specificity over vagueness.** Reference the life areas
   (houses) where transits land. "Your professional reputation"
-  (10th house) rather than "your life in general."
+  (10th house) rather than "your life in general." The house is the
+  one in the row's House cell: the natal target's house. The export
+  prints no house for a transiting planet's own place, nor for the
+  day's Moon; give none, and do not work one out.
 
 HONESTY REGISTER: Apply Shared operating rules.
 

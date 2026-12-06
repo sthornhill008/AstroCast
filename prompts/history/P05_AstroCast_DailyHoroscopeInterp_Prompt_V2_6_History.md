@@ -19,10 +19,13 @@ The 1.8.0 library run, first half. Source: the exports of AstroCast 1.8.0 (branc
 - **:298, transiting planet dignity (T).** `term (+2) modest` stands between triplicity and face/decan in the list of dignities.
 - **:416-417, per-day length (P9, item 14).** "Never exceed 450 words per day total" gains "unless an Extended request sets more"; the configuration table (:50) offers `"Extended: 500 words/day"`.
 - **:437-438, dated timing windows (R7, finding 3).** Each backdrop transit marked "(before)" or "(beyond)" is named by its planets; a theme alone does not name it.
-- **:775-776, cover page (P9, item 10; R7, finding 4).** The method note reads "Daily Horoscope v{version}", the version in the prompt's header; it read "v2.0".
-- **:796-797, colophon (R7, finding 4).** When the Birth Time Source is `Unknown`, the method line ends at "Tropical Zodiac", with no house system.
-- **:852-853, :884-885, Compliance Gate (R7, finding 4).** The Scan 2 line adds "(sect left out when the birth time is not confirmed)"; the sect line ends "when the birth time is confirmed".
-- **:945-948, PDF Generation Enforcement (PDF, ruling 8a).** The PDF is the default, and an "Output as Markdown" or "Respond in chat" request replaces it; what no request changes is the rule against a silent substitution. It said "Output as a PDF file is mandatory".
+- **:760-765, Voice and Tone, specificity (the 1.8.0 test pack's finding 4).** The house a day's text names is the one in the row's House cell, the natal target's house; the export prints no house for a transiting planet's own place, nor for the day's Moon, so the reading gives none and works none out.
+- **:778-779, cover page (P9, item 10; R7, finding 4).** The method note reads "Daily Horoscope v{version}", the version in the prompt's header; it read "v2.0".
+- **:799-800, colophon (R7, finding 4).** When the Birth Time Source is `Unknown`, the method line ends at "Tropical Zodiac", with no house system.
+- **:855-856, :887-888, Compliance Gate (R7, finding 4).** The Scan 2 line adds "(sect left out when the birth time is not confirmed)"; the sect line ends "when the birth time is confirmed".
+- **:948-951, PDF Generation Enforcement (PDF, ruling 8a).** The PDF is the default, and an "Output as Markdown" or "Respond in chat" request replaces it; what no request changes is the rule against a silent substitution. It said "Output as a PDF file is mandatory".
+
+The bullets marked "the 1.8.0 test pack's finding" or "ruling on the run's report" were added on 2026-12-06, after this version's blind tests and before its release; the version number did not change.
 
 The User Guide 1.3 says the same for its user: the export of AstroCast 1.8.0 and its True Node, a report of a single day, the method line without a house system for an Unknown time, and the backdrop transits named by their planets.
 
