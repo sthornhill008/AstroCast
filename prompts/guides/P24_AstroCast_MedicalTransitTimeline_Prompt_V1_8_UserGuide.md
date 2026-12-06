@@ -1,8 +1,8 @@
-# P24 AstroCast_MedicalTransitTimeline_Prompt_V1_7 — User Guide
+# P24 AstroCast_MedicalTransitTimeline_Prompt_V1_8 — User Guide
 
-Version: 1.2. Date: 2026-11-28.
+Version: 1.3. Date: 2026-12-06.
 
-Use the [complete current prompt](<../Medical/P24_AstroCast_MedicalTransitTimeline_Prompt_V1_7.md>), followed by the two exports it reads and your request: the Medical export (Medical panel, **Export Medical Report (Markdown)**) and the Transit Timeline export (Transits panel, **Export Timeline MD**) of the same chart. A plain chart export is not enough. All operational rules are embedded in that file. Historical excerpts are retained separately; they are not submission instructions.
+Use the [complete current prompt](<../Medical/P24_AstroCast_MedicalTransitTimeline_Prompt_V1_8.md>), followed by the two exports it reads and your request: the Medical export (Medical panel, **Export Medical Report (Markdown)**) and the Transit Timeline export (Transits panel, **Export Timeline MD**) of the same chart. A plain chart export is not enough. All operational rules are embedded in that file. Historical excerpts are retained separately; they are not submission instructions. Version 1.8 reads the Medical export and the Transit Timeline of AstroCast 1.8.0. Your request must ask for an educational study in so many words (for example "an educational study of the traditional medical correspondences for this period"): without that request the prompt writes no reading, says in two sentences what it is for, and asks for the request. A 1.8.0 timeline names the transiting node the True Node (`TR True Node`), an older one the North Node, and the prompt reads both. It names an aspect pattern only as a chart's own `## Aspect Patterns` table lists it and leaves the `**Vertex:**` line aside. An assistant that cannot save a file gives the reading in the chat or as a file it can offer; the revision history lists the changes.
 
 ## Submission
 

@@ -1,10 +1,26 @@
 # P24 Revision History and Extracted Records
 
-Current release: 1.7 (2026-11-28). Previous release: 1.6 (2026-10-15).
+Current release: 1.8 (2026-12-06). Previous release: 1.7 (2026-11-28).
 
-Source: P24_AstroCast_MedicalTransitTimeline_Prompt_V1_6.md (in Prompts.zip). The source remains unchanged.
+Source: P24_AstroCast_MedicalTransitTimeline_Prompt_V1_7.md (in Prompts.zip). The source remains unchanged.
 
 ## Current changes
+
+The 1.8.0 library run, second half. Source: the exports of AstroCast 1.8.0 (branches Terms, AspectPatterns, Vertex, DirectionKeys and LabelPairs), the 1.7.2 test pack's findings, the prompt review's part 9 and Q30, and Steve's rulings of 2026-12-06. This version reads the medical export and the transit timeline of AstroCast 1.8.0: the chart inside each gains the Term column, a `**Vertex:**` line and an `## Aspect Patterns` table, and the timeline names the transiting node the True Node. Line numbers are v1.8's; the replaced v1.7 passages are in the v1.7 prompt (in Prompts.zip, and in the repository's history). The changes:
+
+- **:1, :3, :5, :6, header.** The title reads v1.8, the documentation line links the V1_8 guide and history, the Version line reads 1.8 and the Date line 2026-12-06.
+- **:7, Compatible Export (CE, NODE).** AstroCast 1.8.0; the line says what an older export lacks or prints differently: the Term column, the `**Vertex:**` line and the `## Aspect Patterns` table of the chart inside each export print from 1.8.0, and the timeline names the transiting node `TR True Node`, where an older export says `TR North Node`. The medical export that holds a second copy of its tables is now named as one older than 1.7.2, and the list of earlier exports reads "1.3.4 to 1.7.2".
+- **:19, Context Fit (CF).** "Preserve hedges" becomes "Preserve hedges and who made each claim ("his family says")" (the 1.7.2 test pack's finding, carried into every prompt that has the paragraph).
+- **:21, shared operating rules (TN; S, ruling 1a).** A Time Note names its instant in UTC (an export older than AstroCast 1.8.0 says UT). After "do not silently add a scoring tradition.", the sentence shared by the prompts whose export carries a chart: a pattern is named only as a chart's `## Aspect Patterns` table lists it, and the Vertex is read only where the prompt gives it a place. This prompt gives it none.
+- **:35, Configuration and use (EDU, ruling 10a).** After the sentence that asks for an explicit educational research request: "Without that request, write no reading: say in two sentences what this prompt is for, and ask for the request."
+- **:47, under the configuration table (SAVE, ruling 9a of the first half).** An assistant that cannot save a file where it runs gives the whole reading in the chat, or as the file its platform lets it offer, and states the file name; the folder is the operator's to choose.
+- **:73, :81, :83, Transit Orbs (NODE).** The heading loses its "(AstroCast 1.3.4)": the allowances are the same in 1.8.0. The table's second row names the True Node where it named the North Node, and under the table stands the library's sentence: the transiting node is "True Node" from AstroCast 1.8.0 (`TR True Node`); an older export names it "North Node" (`TR North Node`).
+
+The User Guide 1.3 says the same for its user: the education request is needed for a reading at all, the transiting node's name in a 1.8.0 timeline and in an older one, and what happens when a file cannot be saved.
+
+Unchanged, by instruction: every other rule of v1.7.
+
+## Previous changes — 1.7 (2026-11-28)
 
 The 1.7.2 library run. Source: the 1.7.2 library review of 2026-11-27 and Steve's rulings of 2026-11-27 and 2026-11-28. One of the review's findings (Q21); the guide also takes Q22. Line numbers are v1.7's; the replaced v1.6 passages are in the v1.6 prompt (in Prompts.zip, and in the repository's history). The changes:
 
