@@ -1,12 +1,14 @@
-# P01 AstroCast_EnhancedBirthInterp_Prompt_v3_7 — User Guide
+# P01 AstroCast_EnhancedBirthInterp_Prompt_v3_8 — User Guide
 
-Version: 1.2. Date: 2026-10-20.
+Version: 1.3. Date: 2026-12-06.
 
-Use the [complete current prompt](<../Natal/P01_AstroCast_EnhancedBirthInterp_Prompt_v3_7.md>), followed by the matching chart export and your request. All operational rules are embedded in that file. Historical excerpts are retained separately; they are not submission instructions. Version 3.7 reads the asteroids and Lilith when the export carries them; the revision history lists the changes.
+Use the [complete current prompt](<../Natal/P01_AstroCast_EnhancedBirthInterp_Prompt_v3_8.md>), followed by the matching chart export and your request. All operational rules are embedded in that file. Historical excerpts are retained separately; they are not submission instructions. Version 3.8 reads what the chart export of AstroCast 1.8.0 adds: a planet in its own term, the Vertex, and the aspect patterns the export lists, naming no pattern the export does not list. It reads the asteroids and Lilith when the export carries them, as before; the revision history lists the changes.
 
 ## Producing the export (AstroCast 1.6.0)
 
 On the Chart panel, in the Houses section, tick **Points**, "Include asteroids and Lilith". The box is off at every launch; ticking it recasts the chart on screen without saving it, and Clear Form and Load keep it. Then export the chart's Markdown (**Save Markdown** under the Chart panel's Actions, or **Export Markdown** in the Export & Backup panel's Chart Export group). The export then carries a `## Asteroids and Lilith` section directly after the Out-of-Bounds Planets table: Ceres, Pallas, Juno, Vesta and Black Moon Lilith (the mean lunar apogee), with their aspects within 2°00′. A horary chart never carries them. With the box unticked, the default, the export is as before and the reading says nothing about them.
+
+From AstroCast 1.8.0 the chart export always prints the Term column in its Essential Dignities table, a `**Vertex:**` line under the angles and an `## Aspect Patterns` section after the Aspects table; no switch turns them on or off. The prompt reads them as its parts say. An export made before 1.8.0 has none of the three, and the reading then names no Vertex and no pattern.
 
 ## Submission
 
