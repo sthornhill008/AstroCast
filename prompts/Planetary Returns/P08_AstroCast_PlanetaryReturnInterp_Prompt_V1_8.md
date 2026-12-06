@@ -723,7 +723,7 @@ Topic-grouped, basic reader level, curated to terms actually used.
 - **Domicile (+5):** Maximum functional strength.
 - **Exaltation (+4):** Elevated strength (printed "Exalted").
 - **Triplicity (+3):** Moderate strength.
-- **Term (+2):** The fourth tier of essential dignity. The planet stands in its own Egyptian term (bound), one of five unequal parts of each sign, each ruled by Mercury, Venus, Mars, Jupiter or Saturn. The export's Term column names the lord of the term each planet stands in; a planet in its own term prints Term and +2, even in its detriment or fall.
+- **Term (+2):** The fourth tier of essential dignity. The planet stands in its own Egyptian term (bound), one of five unequal parts of each sign, each ruled by Mercury, Venus, Mars, Jupiter or Saturn. The export's Term column names the lord of the term each planet stands in; a planet in its own term prints Term and +2 when it holds no higher dignity, even in its detriment or fall; with a higher dignity it prints that dignity alone.
 - **Face (+1):** Barely above peregrine.
 - **Peregrine (0):** No essential dignity.
 - **Fall (−4):** Opposite of exaltation; structural register under strain.
