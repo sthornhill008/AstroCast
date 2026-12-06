@@ -122,6 +122,9 @@ python3 -I tools/make_prompt_zip.py . GUIDE_PDF tools/READ_ME_FIRST.txt OUT_ZIP
 
 - It reads `prompts/` and `docs/PROMPT_LIBRARY_GUIDE.md` from the commit at `HEAD`, not from
   the working folder, so commit first.
+- The entries read from the commit are its stored bytes, the same on Windows and macOS whatever
+  git's line-ending settings are; the script checks every one against its blob in the commit
+  and stops if one differs.
 - `GUIDE_PDF` is the Prompt Library Guide as a PDF, which goes into the zip as
   `AstroCast_Prompt_Library_Guide.pdf`.
 - `OUT_ZIP` must not exist, and its name must end with the manifest's release date; the script

@@ -20,6 +20,12 @@ of READ_ME_FIRST is written with it: the line must read ``... (library release o
 of READ_ME_FIRST is taken as given, with its line endings made LF, so the zip is the same on
 Windows and macOS.
 
+The entries read from the commit are its stored bytes.  The ``git archive`` call carries
+``-c core.autocrlf=input``, because git otherwise writes a checkout's line endings into the
+archive (CRLF on Windows, where ``core.autocrlf`` is ``true``).  Every file read is then checked
+against the commit: the same paths as ``git ls-tree`` lists there, and each file's bytes giving
+its blob's own id.  A difference stops the run before anything is written.
+
 Entries are sorted and carry that one timestamp, so the same inputs give the same zip.  ``--pin``
 names a ``sha256  path`` list that every entry except the PDF must equal.  The zip is read back
 and compared before the script prints its entry count and SHA-256.
@@ -67,8 +73,39 @@ def read_me_first(raw: bytes, date: str) -> bytes:
     return (first + separator + rest).encode("utf-8")
 
 
+def check_against_commit(repo: str, commit: str, entries: dict[str, bytes]) -> None:
+    """Stop unless the files read from the archive are the commit's blobs: same paths, same bytes.
+
+    Lists the blobs of ``commit`` under ``prompts`` and ``docs/PROMPT_LIBRARY_GUIDE.md`` with
+    ``git ls-tree`` and gives each of ``entries`` git's own object id: the SHA-1 of
+    ``blob <length>``, a NUL and the bytes, or the SHA-256 of the same when the commit's ids are
+    64 hexadecimal digits.  A path in one and not in the other, or bytes whose id is not the
+    blob's, stops the run and names the first such path.
+    """
+    listed = subprocess.run(
+        ["git", "-C", repo, "ls-tree", "-r", "-z", commit, "--",
+         "prompts", "docs/PROMPT_LIBRARY_GUIDE.md"],
+        check=True, capture_output=True).stdout
+    blobs: dict[str, str] = {}
+    for record in listed.split(b"\0"):
+        if record:
+            meta, path = record.split(b"\t", 1)
+            kind, object_id = meta.split()[1:3]
+            if kind == b"blob":
+                blobs[path.decode("utf-8")] = object_id.decode("ascii")
+    for name in sorted(set(blobs) | set(entries)):
+        if name not in entries:
+            stop("the archive lacks a file of the commit: " + name)
+        if name not in blobs:
+            stop("the archive holds a file the commit does not list: " + name)
+        data = entries[name]
+        digest = hashlib.sha256 if len(blobs[name]) == 64 else hashlib.sha1
+        if digest(b"blob %d\0" % len(data) + data).hexdigest() != blobs[name]:
+            stop("an entry is not the commit's stored bytes (its blob id differs): " + name)
+
+
 def main() -> None:
-    """Collect, check against the pin, write, read back."""
+    """Collect, check against the commit and the pin, write, read back."""
     parser = argparse.ArgumentParser()
     parser.add_argument("repo")
     parser.add_argument("pdf")
@@ -79,8 +116,11 @@ def main() -> None:
     if os.path.exists(args.out):
         stop("the output exists: " + args.out)
     top = os.path.splitext(os.path.basename(args.out))[0]
+    commit = subprocess.run(
+        ["git", "-C", args.repo, "rev-parse", "HEAD"],
+        check=True, capture_output=True, text=True).stdout.strip()
     tar_bytes = subprocess.run(
-        ["git", "-C", args.repo, "archive", "--format=tar", "HEAD",
+        ["git", "-c", "core.autocrlf=input", "-C", args.repo, "archive", "--format=tar", commit,
          "prompts", "docs/PROMPT_LIBRARY_GUIDE.md"],
         check=True, capture_output=True).stdout
     entries: dict[str, bytes] = {}
@@ -88,6 +128,7 @@ def main() -> None:
         for member in tar.getmembers():
             if member.isfile():
                 entries[member.name] = tar.extractfile(member).read()
+    check_against_commit(args.repo, commit, entries)
     if MANIFEST not in entries:
         stop("the commit holds no " + MANIFEST)
     date = release_date(entries[MANIFEST])
