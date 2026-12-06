@@ -1,10 +1,28 @@
 # P30 Revision History and Extracted Records
 
-Current release: 1.0 (2026-10-22). First release; no previous release.
+Current release: 1.1 (2026-12-06). Previous release: 1.0 (2026-10-22).
 
-Source: P13_AstroCast_CompositeInterp_Prompt_V1_12.md (in the library's `Composite\` folder), the model this prompt is recast from. The source remains unchanged.
+Source: P30_AstroCast_DavisonInterp_Prompt_V1_0.md (in Prompts.zip). The source remains unchanged.
 
 ## Current changes
+
+The 1.8.0 library run, second half. Source: the exports of AstroCast 1.8.0 (branches Terms, AspectPatterns, Vertex, DirectionKeys and LabelPairs), the 1.7.2 test pack's findings, the prompt review's part 9 and Q30, and Steve's rulings of 2026-12-06. This version reads the Davison Chart Export of AstroCast 1.8.0: the Davison chart's Term column, its `**Vertex:**` line and its `## Aspect Patterns` table, and a Method line that says "(UTC)". Line numbers are v1.1's; the replaced v1.0 passages are in the v1.0 prompt (in Prompts.zip, and in the repository's history). The changes:
+
+- **:1, :3, :5, :6, header.** The title reads v1.1, the documentation line links the V1_1 guide and history, the Version line reads 1.1 and the Date line 2026-12-06.
+- **:9, Compatible Export (CE).** AstroCast 1.8.0: the Davison chart's Term column, `**Vertex:**` line and `## Aspect Patterns` table print from 1.8.0, and its Method line says "(UTC)" where an older export says "(UT)". The exports of AstroCast 1.7.0, the first release to make it, to 1.7.2 still read, and have none of the three.
+- **:23, Context Fit (CF).** "Preserve hedges" becomes "Preserve hedges and who made each claim ("his family says")" (the 1.7.2 test pack's finding, carried into every prompt that has the paragraph).
+- **:25, shared operating rules (S, ruling 1a).** After "do not silently add a scoring tradition.", the sentence shared by the prompts whose export carries a chart: a pattern is named only as the chart's `## Aspect Patterns` table lists it, and the Vertex is read only where the prompt gives it a place. This prompt gives it none.
+- **:157-160, Source comparison notation (part 9, item 2).** v1.0 said the slow planets "usually fall between the two source positions, since the sky at the midpoint moment lies between the two births". That holds only when the two births are close in time (between births seventeen years apart Saturn passes more than half the zodiac), so the sentence now reads: the slow planets fall between the two source positions only when the two births are close in time; never assume it: read the Davison position as printed. The rest of the paragraph, to :166, is rewrapped and says what it said.
+- **:335-337, the chart ruler's dignity (T).** `term (+2)` stands between triplicity and face/decan: modest strength, the planet in its own Egyptian term; the Term column names each term lord, and a Davison chart's terms are read as a natal chart's. The glossary has no Triplicity line, so it gains no Term line.
+- **:848, :875, :881-884, the safety-gating lists and the PDF paragraph (PDF, ruling 8a of the first half).** In the Compliance Gate's list and in Safety-Gating (No Override), the item "PDF Generation Enforcement" becomes "No silent change of format (the PDF itself yields to an output request)". Under the second list stands the library's PDF paragraph: the PDF is the default, an "Output as Markdown" or "Respond in chat" request replaces it, and when a PDF cannot be made the assistant says so and asks, or delivers the format the request named.
+- **:906-908, Output File (SAVE, ruling 9a of the first half).** After the Directory and Example lines: an assistant that cannot save a file where it runs gives the whole reading in the chat, or as the file its platform lets it offer, and states the file name; the folder is the operator's to choose.
+- **:934, Standard Submission (UTC).** "in UT" becomes "in UTC", as the export's Method line says from 1.8.0.
+
+The User Guide 1.1 says the same for its user: what the 1.8.0 export adds, the slow planets read as printed, and what happens when a file cannot be saved. The former entry, below, records how v1.0 was recast from P13 v1.12, its source.
+
+Unchanged, by instruction: every other rule of v1.0.
+
+## Previous changes — 1.0 (2026-10-22)
 
 A new family for the Davison relationship chart, which AstroCast 1.7.0 adds (branches Davison and DavisonPanel, landed on master `d85441f` and `9e227eb`; `src\AstroCast.Core\Services\DavisonService.cs`, `src\AstroCast.Core\Formatting\DavisonMarkdownFormatter.cs`; the golden `DavisonMarkdownFormatter_J2000_Secondary.golden.md` and its `_MinorPoints` twin). It rests on Steve's decisions of 2026-10-21, the eight topics of the 1.7.0 list (`v170-items.md` in the maintainer's archive): any two saved charts; the midpoint moment the mean of the two birth instants in UT (the mean of the two Julian Days), the midpoint place the mean latitude and the mean longitude by the shorter arc; a Davison Chart section on the Synastry panel, shown and exported only; the export in the composite's shape with the chart printed complete; a new P30 from P13 with its own History and User Guide; the header's clock in UT and the houses Chart A's; the asteroids and Lilith as every real chart's, read as P01 reads them. The prompt is P13 v1.12 with every composite-specific rule recast for a real chart, drafted by Claude (Fable 5.1) and delivered for the 1.7.0 library run on 2026-10-22.
 

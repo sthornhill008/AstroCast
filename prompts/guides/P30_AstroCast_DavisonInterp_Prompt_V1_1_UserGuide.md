@@ -1,8 +1,8 @@
-# P30 AstroCast_DavisonInterp_Prompt_V1_0 — User Guide
+# P30 AstroCast_DavisonInterp_Prompt_V1_1 — User Guide
 
-Version: 1.0. Date: 2026-10-22.
+Version: 1.1. Date: 2026-12-06.
 
-Use the [complete current prompt](<../Davison/P30_AstroCast_DavisonInterp_Prompt_V1_0.md>), followed by the matching chart export and your request. All operational rules are embedded in that file. Version 1.0 is the first release: it reads the Davison Chart Export new in AstroCast 1.7.0, the relationship's chart cast for the midpoint of the two births in time and place, as a real chart with every technique a birth chart carries; the revision history records how it was recast from P13, the composite prompt.
+Use the [complete current prompt](<../Davison/P30_AstroCast_DavisonInterp_Prompt_V1_1.md>), followed by the matching chart export and your request. All operational rules are embedded in that file. Version 1.1 reads the Davison Chart Export of AstroCast 1.8.0, the relationship's chart cast for the midpoint of the two births in time and place, as a real chart with every technique a birth chart carries: its dignity table's Term column, with the term (+2) in the dignity scale, its `**Vertex:**` line and its `## Aspect Patterns` table (a pattern is named only as that table lists it, and this prompt leaves the Vertex aside); an export of AstroCast 1.7.0 to 1.7.2, which lacks them, still reads. A slow planet is no longer taken to fall between the two source positions: the Davison position is read as printed. The PDF remains the default and gives way to an output request, and an assistant that cannot save a file gives the whole reading in the chat and states the file name. The revision history lists the changes and records how version 1.0 was recast from P13, the composite prompt.
 
 ## Producing the export (AstroCast 1.7.0)
 
