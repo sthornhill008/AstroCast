@@ -505,8 +505,12 @@ Cast Event Type B chart for:
   Base Location:  {Latitude, Longitude} (use natal location)
   Natal Target:   {name, house, house rulership role, fixed star if any}
   Cluster:        {Cluster ID and priority, if part of a cluster}
-  Source Timeline: {this timeline's own file name, as the Filename row of the Prompt Configuration gives it, with the extension of the format delivered: .pdf, or .md under a Markdown request}
+  Source Timeline: {this timeline's own file name}
 ```
+
+Shown unfilled, the template is reproduced as written, placeholders included. Filled in, its Source
+Timeline line names this timeline's own file as the Filename row of the Prompt Configuration gives it,
+with the extension of the format delivered: .pdf, or .md under a Markdown request.
 
 ### Data Flow
 
