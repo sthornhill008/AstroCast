@@ -1,10 +1,32 @@
 # P04 Revision History and Extracted Records
 
-Current release: 2.13 (2026-11-28). Previous release: 2.12 (2026-10-20).
+Current release: 2.14 (2026-12-06). Previous release: 2.13 (2026-11-28).
 
-Source: P04_AstroCast_TransitTimeline_Prompt_V2_12.md (in Prompts.zip). The source remains unchanged.
+Source: P04_AstroCast_TransitTimeline_Prompt_V2_13.md (in Prompts.zip). The source remains unchanged.
 
 ## Current changes
+
+The 1.8.0 library run, first half. Source: the exports of AstroCast 1.8.0 (branches Terms, AspectPatterns, Vertex and LabelPairs), the 1.7.2 test pack's findings, the prompt review's part 9, and Steve's rulings of 2026-12-06. This version reads the timeline AstroCast 1.8.0 writes, which names the transiting node True Node and whose natal chart carries the Term column, a `**Vertex:**` line and an `## Aspect Patterns` table, and it gives the Transit Windows Block and the Cluster Analysis Block a fixed layout (R9): V2.13 named each block's contents and not its layout, so each assistant drew them its own way. Line numbers are V2.14's; the replaced V2.13 passages are in the V2.13 prompt (in Prompts.zip, and in the repository's history). The changes:
+
+- **:1, :3, :5, :6, header (HDR).** The title reads v2.14, the documentation line links the V2_14 guide and history, the Version line reads 2.14 and the Date line 2026-12-06.
+- **:9, Compatible Export (CE, NODE).** AstroCast 1.8.0; the line says what an older export prints or lacks: it names the transiting node `North Node` (`TR North Node`, `TR North Node = ...`) where 1.8.0 prints `True Node`, and its natal chart has no Term column, no `**Vertex:**` line and no `## Aspect Patterns` table. The 1.7.2 export joins the list of earlier exports.
+- **:25, shared operating rules (TN, S; ruling 1a).** The Time Note names its instant in UTC, where an export older than AstroCast 1.8.0 says UT. A new sentence says what every chart in a 1.8.0 export carries, a `**Vertex:**` line under its House Cusps and an `## Aspect Patterns` table after its Aspects: a pattern is named only as that table lists it, never from the aspect list, and the Vertex is read only where a prompt gives it a place. This prompt gives it none.
+- **:62, a file that cannot be saved (SAVE, ruling 9a).** After the configuration table, whose Filename row gives the file name: an assistant that cannot save a file gives the whole reading in the chat, or as the file its platform lets it offer, and states the file name; the folder is the operator's to choose.
+- **:299, :301-302, Transit Orbs (NODE).** The table's second row names the True Node, and a sentence under the table says the transiting node is "True Node" from AstroCast 1.8.0 (`TR True Node`) and "North Node" in an older export (`TR North Node`).
+- **:316, Description Guidelines, the transit planet's action (NODE).** "The True Node (named North Node in an export before 1.8.0) connects to destiny and karmic purpose."
+- **:318, Description Guidelines, the house (R6: the 1.7.2 test pack's re-run, finding 10).** A station or ingress row carries no house either, and none is worked out for it from a cusp or an angle. The re-run's reading had placed a station that has no window by comparing its degree with an angle's.
+- **:486, When to Skip It (NODE).** "True Node stations" for "North Node stations".
+- **:508, Standard Submission Template (R5).** `Source Timeline` is the timeline's own file name, as the Filename row gives it, with the extension of the format delivered (.pdf, or .md under a Markdown request). It read `{ChartName}_TransitTimeline_{StartDate}_{EndDate}.pdf`, which lacked the row's `{AI}` and had no Markdown form.
+- **:547, :550, Output PDF Structure (R9).** Rows 3 and 5 point at the fixed layouts of the two subsections.
+- **:574-597, Transit Windows Block (R9).** A new subsection after the Key Points Block; the block had a row in the structure table and no subsection. One two-column table, `Contact` and `Exported lifecycle`, a row for each of the chart's own windows in the export's order. The lifecycle cell holds the window's lines as the export prints them, one per line: the Entry, each Exact pass, each Station and the Exit, each with the export's own `*(before report period)*` or `*(beyond report period)*` note, then the Duration, the Natal house and the Transit house. One window of an export made for this run is shown as the cell's lines.
+- **:621-627, Cluster Analysis Block (R9).** Each cluster, in the export's order: a heading with its number, its Priority rank, its date range and its member count; a two-column table, `UTC moment` and `Cluster member`, one row per member event as the export prints it; one line for the priority criteria met; one line for the recommended Event Type B dates, the export's own kept apart from any the reading adds. The block listed a label, a date range, an event count "and member event summary", the dates and the criteria, with no layout. Its closing sentence on the asteroids and Lilith (:629) is unchanged.
+- **:735, Safety-Gating, PDF Generation Enforcement (PDF, ruling 8a).** The PDF is the default, and an "Output as Markdown" or "Respond in chat" request replaces it; what no request changes is the rule against a silent substitution. The item said "Output as PDF is mandatory", beside the configuration table's own Markdown and chat overrides.
+
+The User Guide 1.7 says the same for its user in three sentences: the True Node, the two fixed layouts, and a file that cannot be saved.
+
+Unchanged, by instruction: every other rule of V2.13.
+
+## Previous changes — 2.13 (2026-11-28)
 
 The 1.7.2 library run. Source: the 1.7.2 library review of 2026-11-27 and Steve's rulings of 2026-11-27 and 2026-11-28. One item of the run's list B (the downstream prompts named by number) and three of the review's findings (Q10, Q11, Q12). Line numbers are V2.13's; the replaced V2.12 passages are in the V2.12 prompt (in Prompts.zip, and in the repository's history). The changes:
 

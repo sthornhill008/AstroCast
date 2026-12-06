@@ -1,8 +1,8 @@
-# P04 AstroCast_TransitTimeline_Prompt_V2_13 — User Guide
+# P04 AstroCast_TransitTimeline_Prompt_V2_14 — User Guide
 
-Version: 1.6. Date: 2026-11-28.
+Version: 1.7. Date: 2026-12-06.
 
-Use the [complete current prompt](<../Timeline/P04_AstroCast_TransitTimeline_Prompt_V2_13.md>), followed by the matching chart export and your request. All operational rules are embedded in that file. Version 2.13 keeps the timeline to what the export prints: a transiting planet's house and a declination flag are given only where the export carries them, the export's recommended dates are kept apart from any the reading adds, and the three follow-on prompts are named (P03, P16, P17). The revision history lists the changes.
+Use the [complete current prompt](<../Timeline/P04_AstroCast_TransitTimeline_Prompt_V2_14.md>), followed by the matching chart export and your request. All operational rules are embedded in that file. Version 2.14 reads the exports of AstroCast 1.8.0, which name the transiting node True Node (an older export says North Node, and is still read). It gives the Transit Windows and the Cluster Analysis a fixed layout: one row for each window, with its lifecycle as the export prints it, and for each cluster a heading, a table of its members, the criteria met and the Event Type B dates. If the assistant cannot save a file, it gives the timeline in the chat and states the file name. The revision history lists the changes.
 
 ## Producing the export (AstroCast 1.6.0)
 
