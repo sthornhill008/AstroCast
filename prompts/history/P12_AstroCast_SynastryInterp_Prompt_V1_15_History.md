@@ -25,8 +25,10 @@ The 1.8.0 library run, first half. Source: the exports of AstroCast 1.8.0 (branc
 - **:885-888, Compliance Gate, Safety-gating (PDF, ruling 8a).** The library's one wording: the PDF is the default, an "Output as Markdown" or "Respond in chat" request replaces it, and what no request changes is the rule against a silent substitution. v1.14 said "never silently substitute format".
 - **:906-908, Output File (SAVE, ruling 9a).** After the file-name rule: an assistant that cannot save a file gives the whole reading in the chat, or as the file its platform lets it offer, and states the file name; the folder is the operator's to choose. Nothing was replaced.
 - **:937-938, template 3A (V).** The template's account of what the export contains gains the contacts to each person's Vertex.
-- **:1050, Default Glossary, group 1 (T).** A new entry, Term (+2), the fourth tier, between Triplicity and Face / Decan, whose "Fifth tier" is then right.
+- **:1050, Default Glossary, group 1 (T).** A new entry, Term (+2), the fourth tier, between Triplicity and Face / Decan, whose "Fifth tier" is then right. Its last sentence now reads: a planet in its own term prints Term and +2 when it holds no higher dignity, even in its detriment or fall; with a higher dignity it prints that dignity alone (the 1.8.0 test pack's finding 5 and the ruling on the run's report: the export prints the first dignity that applies).
 - **:1088, :1114, Default Glossary, groups 6 and 10 (P9, ruling 4a).** The Antiscia entry loses its sentence on inter-chart antiscia, and the entry Inter-Chart Antiscia, which followed Inter-Chart Aspect (:1114; v1.14 :1064), is removed.
+
+The bullets marked "the 1.8.0 test pack's finding" or "ruling on the run's report" were added on 2026-12-06, after this version's blind tests and before its release; the version number did not change.
 
 The User Guide 1.4 says what the new version does for its user: the contacts to each person's Vertex, each person's Vertex line and the Term column are read from a 1.8.0 export, with no switch, and no antiscia between the two charts are worked out.
 
