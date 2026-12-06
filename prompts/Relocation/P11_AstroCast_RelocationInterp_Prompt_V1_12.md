@@ -1,12 +1,12 @@
-# AstroCast Relocation Chart Interpretation Prompt — v1.11
+# AstroCast Relocation Chart Interpretation Prompt — v1.12
 
-**Operator documentation:** [P11 guide](<../guides/P11_AstroCast_RelocationInterp_Prompt_V1_11_UserGuide.md>) · [Revision history](<../history/P11_AstroCast_RelocationInterp_Prompt_V1_11_History.md>). These are optional references.
+**Operator documentation:** [P11 guide](<../guides/P11_AstroCast_RelocationInterp_Prompt_V1_12_UserGuide.md>) · [Revision history](<../history/P11_AstroCast_RelocationInterp_Prompt_V1_12_History.md>). These are optional references.
 
-**Version:** 1.11
-**Date:** 2026-11-28
+**Version:** 1.12
+**Date:** 2026-12-06
 **Method:** Life-domain relocation framework (Locational astrology / Jim Lewis tradition / Classical dignity integration)
 **Target Audience:** General audience with basic astrology knowledge
-**Compatible Export:** AstroCast Relocation Markdown Export, AstroCast 1.7.2 (older relocation exports still read; the header's Event and Question labels print from AstroCast 1.6.1, and an export of 1.6.0 or earlier reads Birth Location and Birth Date/Time for every chart, so there the chart's kind is taken from the relocated chart's `**Type:**` line; the asteroids and Lilith appear only in exports from AstroCast 1.6.0 made with the Points switch on; earlier exports: AstroCast 1.3.4, 1.4.0, 1.5.0 and 1.6.0 to 1.7.1; v1.0.115+)
+**Compatible Export:** AstroCast Relocation Markdown Export, AstroCast 1.8.0 (older relocation exports still read; the relocated chart's Term column, `**Vertex:**` line and `## Aspect Patterns` table print from AstroCast 1.8.0, and an older export has none of the three; the header's Event and Question labels print from AstroCast 1.6.1, and an export of 1.6.0 or earlier reads Birth Location and Birth Date/Time for every chart, so there the chart's kind is taken from the relocated chart's `**Type:**` line; the asteroids and Lilith appear only in exports from AstroCast 1.6.0 made with the Points switch on; earlier exports: AstroCast 1.3.4, 1.4.0, 1.5.0 and 1.6.0 to 1.7.2; v1.0.115+)
 
 ---
 
@@ -22,7 +22,7 @@ Act as a consulting astrologer exercising editorial judgment: prioritize the few
 
 **Context Fit / evidentiary firewall:** consider every relevant supplied claim internally. Explain plausible correspondences proportionately; acknowledge a material lack of fit without forcing a match or reciting every note. Practical constraints govern feasibility without requiring chart signatures. The evidence base is Note/Notes, documented context fields, and explicit facts/corrections in this conversation. Source describes provenance and birth-data reliability; it does not verify every note. Preserve hedges and distinguish supplied claims, symbolism, hypotheses, and independently sourced facts. Prior AI interpretations are not new facts. Exclude memory, earlier conversations, and external biography unless the operator explicitly requests **Use public biographical knowledge** for a public figure. Verify and cite permitted external claims; if verification is unavailable, omit them and explain the gap. Blind readings exclude identifying biography while retaining calculation settings and birth-time reliability.
 
-Check chart identity, chart roles, zodiac, houses, coordinates, precision, and time reliability before prose. If the header carries `**Calendar:** dates before 1582-10-15 are on the Julian calendar`, every date in the export is on the calendar in force on that date (Julian before 1582-10-15, Gregorian from it). Read the dates as printed; there is nothing to convert. Preserve source conventions. Resolve orb units per export and column from schema and available longitudes; an AstroCast 1.3.4 export prints every orb as degrees and minutes, truncated, with the prime (`1°47′`, `0°03′`); a compact `147'` or a decimal belongs to an older export, where `147'` may mean 1°47' or 147 arcminutes. Mark unresolved ambiguities; never invent missing data. Follow the export's dignity/terms/bounds convention and scores; do not silently add a scoring tradition. Recognize dispositor loops or multiple endpoints instead of forcing a single final dispositor. Part/Lot of Fortune and Part/Lot of Spirit are synonym pairs, not separate factors.
+Check chart identity, chart roles, zodiac, houses, coordinates, precision, and time reliability before prose. If the header carries `**Calendar:** dates before 1582-10-15 are on the Julian calendar`, every date in the export is on the calendar in force on that date (Julian before 1582-10-15, Gregorian from it). Read the dates as printed; there is nothing to convert. Preserve source conventions. Resolve orb units per export and column from schema and available longitudes; an AstroCast 1.3.4 export prints every orb as degrees and minutes, truncated, with the prime (`1°47′`, `0°03′`); a compact `147'` or a decimal belongs to an older export, where `147'` may mean 1°47' or 147 arcminutes. Mark unresolved ambiguities; never invent missing data. Follow the export's dignity/terms/bounds convention and scores; do not silently add a scoring tradition. From AstroCast 1.8.0 every chart in an export ends its House Cusps with a `**Vertex:**` line and follows its Aspects table with an `## Aspect Patterns` table. Name a pattern only as that table lists it, never one found from the aspect list (an older export has no such table, and then no pattern is named); read the Vertex only where this prompt gives it a place, and otherwise leave it aside. Recognize dispositor loops or multiple endpoints instead of forcing a single final dispositor. Part/Lot of Fortune and Part/Lot of Spirit are synonym pairs, not separate factors.
 
 Separate report date, export generation date, calculation/as-of date, and requested forecast period. Label past windows and snapshots; do not imply recalculation. Keep distinct timing techniques, levels, chart owners, and period boundaries separate. Exact dates require supplied data or a supported calculation.
 
@@ -170,8 +170,10 @@ calculation provenance; do not describe health crises or healing windows.
 Use one prominent basis note: "This section studies traditional astrological
 symbolism. It is not medical diagnosis, prognosis, advice, or a basis for
 healthcare decisions." Where the export's medical correspondences are
-brought in, the export's own disclaimer stays with them verbatim and this
-note follows it, once. Keep health-only requests within this educational scope.
+brought in, they are copied as printed (the rows the section reads, with no
+value changed and none added), the export's own disclaimer stays with them
+verbatim and this note follows it, once. Keep health-only requests within
+this educational scope.
 
 ## Inheritance Architecture (Relocation Position)
 
@@ -398,13 +400,15 @@ ruler in a finance house. Part of Fortune.
 (siblings, neighbours). 7th house ruler's condition. Venus angular
 or in relationship houses. Part of Marriage.
 
-**Health houses:** 6th (daily health, acute illness), 8th (chronic
-conditions, surgery), 12th (hidden illness, immunity), 1st
-(physical body, constitution). Mars angular = physical
-energy/risk. Sun's house = vitality. Moon's house = emotional
-health. Chiron angular = wound made visible. Medical
-correspondences data if present (handled per Medical Correspondence
-Safety Protocol).
+**Health houses:** by default, vitality and energy: 1st
+(constitution and vitality), 6th (daily routines). Sun's house =
+vitality. Moon's house = emotional wellbeing. Mars angular =
+physical energy and drive. Chiron angular = wound made visible.
+Only when the Medical Correspondence Safety Protocol is triggered,
+the illness readings: 6th (daily health, acute illness), 8th
+(chronic conditions, surgery), 12th (hidden illness, immunity),
+Mars angular = physical energy/risk, and the medical
+correspondences data if present (handled per that protocol).
 
 ---
 
@@ -572,9 +576,11 @@ EVIDENTIARY FIREWALL: Apply Shared operating rules.
   city's climate, cultural scene, or local industries unless the
   operator supplied that context.
 - **Compliance checklist does not appear in PDF output.**
-- **PDF Generation Enforcement:** if PDF cannot be generated, state
-  this limitation explicitly and ask the operator how to proceed;
-  never silently substitute another format.
+- **PDF Generation Enforcement:** the PDF is the default. An "Output
+  as Markdown" or "Respond in chat" request replaces it. What no
+  request changes is the rule against a silent substitution: when a
+  PDF cannot be made, say so and ask, or deliver the format the
+  request named.
 
 ---
 
@@ -674,22 +680,26 @@ colophon, compliance checklist absence from output.
 | Data Section | Status | Interpretive Use |
 |---|---|---|
 | **Planetary Positions** | IDENTICAL | Use for reference; do NOT re-interpret |
-| **Essential Dignities** | IDENTICAL | Use for assessing planet quality in new house positions |
+| **Essential Dignities** | IDENTICAL, the Term column too (it prints from AstroCast 1.8.0) | Use for assessing planet quality in new house positions |
 | **House Cusps** | DIFFERENT | Core of all relocation interpretation |
 | **Planet Conditions** | IDENTICAL | Significance changes when a combust planet becomes angular |
 | **Chart Context** | DIFFERENT in part | Chart ruler, angular planets and Ascendant triplicity rulers reflect the new angles; mutual receptions come from the signs with the birth's sect, so they are identical |
 | **Planetary Sect** | IDENTICAL | House placement of out-of-sect malefic may have changed |
 | **Arabic Parts** | DIFFERENT | Ascendant changed → Part formulas produce different results |
+| **Lot of Spirit** | Printed twice: the natal one, by sign, in the `**Lot of Spirit:**` line of `## Zodiacal Releasing (Spirit)`; the relocated one in the Arabic Parts / Lots table | The releasing runs from the natal lot and is IDENTICAL; the table's lot is the place's. Say which one is meant; the two are not a contradiction |
 | **Moon Mansion** | IDENTICAL | Same Moon longitude |
 | **Planetary Hour** | IDENTICAL | The birth chart's own hour; none is computed at the place |
 | **Antiscia** | IDENTICAL | Same positions |
 | **Stations** | IDENTICAL | Same speeds |
 | **Aspects (planet-to-planet)** | IDENTICAL | — |
 | **Aspects (planet-to-angle)** | DIFFERENT | Core relocation signal |
+| **Aspect Patterns** (from AstroCast 1.8.0) | IDENTICAL (planets only) | Built from the planet-to-planet aspects, so the same at every place; do NOT re-interpret as though changed |
+| **Vertex** (from AstroCast 1.8.0) | DIFFERENT | It moves with the place; only the relocated chart's `**Vertex:**` line prints, so there is no natal one to compare |
 | **Asteroids and Lilith** | Positions IDENTICAL; houses and aspects to the angles DIFFERENT; no House Changes rows | Minor colour; read an angular placement at the new place |
 | **Fixed Stars** | Star positions IDENTICAL; **conjunctions to relocated angles are NEW** | Interpret stars on relocated angles |
 | **Parans** | DIFFERENT | Different latitude/longitude = different rise/set/transit times |
 | **Declination Aspects** | IDENTICAL | Same declinations |
+| **Midpoint Activations** | DIFFERENT for the rows that hold the ASC or MC (in the midpoint or as its activator); IDENTICAL for the planets' rows | Read an ASC or MC row as the place's own; do NOT re-interpret the planets' rows as though changed |
 | **Medical Correspondences** | Houses DIFFERENT; planetary body regions IDENTICAL; no Temperament block on a relocated chart (from AstroCast 1.3.3) | Medical Safety Protocol applies |
 | **Profection / Firdaria / Zodiacal Releasing** | IDENTICAL (time-based systems) | Provide temporal backdrop; do NOT re-interpret as though changed |
 
@@ -766,6 +776,10 @@ Zodiacal Anatomy, Body Region (astrological correspondence).
   - `{AI}` = name of the AI generating the interpretation
 - **Directory:** `{AstroCast folder}\Interp\Relocation` (local) / `/mnt/user-data/outputs/` (AI)
 - **Example:** `Eleanor_Hartwell_Relocation_Boulder_CO_Claude.pdf`
+
+If you cannot save a file where you run, give the whole reading in
+the chat, or as the file your platform lets you offer, and state the
+file name above; the folder is the operator's to choose.
 
 Navy/gold PDF styling: Navy `#1B2A4A`, Gold `#C5A55A`. White page
 background. Colour for headings, rules, and highlights only.

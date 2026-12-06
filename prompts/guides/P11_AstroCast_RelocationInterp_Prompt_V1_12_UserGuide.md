@@ -1,8 +1,8 @@
-# P11 AstroCast_RelocationInterp_Prompt_V1_11 — User Guide
+# P11 AstroCast_RelocationInterp_Prompt_V1_12 — User Guide
 
-Version: 1.4. Date: 2026-11-28.
+Version: 1.5. Date: 2026-12-06.
 
-Use the [complete current prompt](<../Relocation/P11_AstroCast_RelocationInterp_Prompt_V1_11.md>), followed by the Relocation export and your request. All operational rules are embedded in that file. Historical excerpts are retained separately; they are not submission instructions. Version 1.11 keeps the reading's Health and Vitality section to vitality and energy; the traditional medical correspondences are read only when your request asks for a health or medical reading. The title page still labels its subject line by the chart's type (Born, Event or Asked); the export's own Event and Question labels print from AstroCast 1.6.1. The revision history lists the changes.
+Use the [complete current prompt](<../Relocation/P11_AstroCast_RelocationInterp_Prompt_V1_12.md>), followed by the Relocation export and your request. All operational rules are embedded in that file. Historical excerpts are retained separately; they are not submission instructions. Version 1.12 reads the export of AstroCast 1.8.0: it knows the relocated chart's Term column, `**Vertex:**` line and `## Aspect Patterns` table, names a pattern only as that table lists it, and tells the natal Lot of Spirit of the releasing section from the relocated one of the Lots table. The Health and Vitality section keeps to vitality and energy as before; when your request asks for a health or medical reading, the export's medical correspondence tables are copied as printed, under the export's own disclaimer. The title page still labels its subject line by the chart's type (Born, Event or Asked); the export's own Event and Question labels print from AstroCast 1.6.1. The revision history lists the changes.
 
 ## Producing the export (AstroCast 1.6.0)
 
