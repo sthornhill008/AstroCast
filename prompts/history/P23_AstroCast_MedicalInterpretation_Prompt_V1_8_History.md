@@ -1,10 +1,27 @@
 # P23 Revision History and Extracted Records
 
-Current release: 1.7 (2026-10-15). Previous release: 1.6.
+Current release: 1.8 (2026-12-06). Previous release: 1.7 (2026-10-15).
 
-Source: AstroCast_MedicalInterpretation_Prompt_V1_6.md (in Prompts.zip). The source remains unchanged.
+Source: P23_AstroCast_MedicalInterpretation_Prompt_V1_7.md (in Prompts.zip). The source remains unchanged.
 
 ## Current changes
+
+The 1.8.0 library run, second half. Source: the exports of AstroCast 1.8.0 (branches Terms, AspectPatterns, Vertex, DirectionKeys and LabelPairs), the 1.7.2 test pack's findings, the prompt review's part 9 and Q30, and Steve's rulings of 2026-12-06. This version reads the medical export of AstroCast 1.8.0. The prompt was not re-versioned for 1.7.2 (only its guide was), so its export line had stood at 1.3.4: it now says what 1.7.2 changed in the medical export as well as what 1.8.0 adds, both checked on the medical export's golden. Line numbers are v1.8's; the replaced v1.7 passages are in the v1.7 prompt (in Prompts.zip, and in the repository's history). The changes:
+
+- **:1, :3, :5, :6, header.** The title reads v1.8, the documentation line links the V1_8 guide and history, the Version line reads 1.8 and the Date line 2026-12-06.
+- **:7, Compatible Export (CE).** AstroCast 1.8.0. From 1.8.0 the natal chart inside the export has a Term column in its dignity table, a `**Vertex:**` line and an `## Aspect Patterns` table. From 1.7.2 the line "*Traditional correspondences for educational and historical study. Not medical advice.*" stands once, in the header, and the chart inside prints no `## Medical Astrology Correspondences` section of its own. An export of 1.3.4 to 1.7.1 still reads, with that line before its Temperament Assessment and that section inside its chart.
+- **:19, Context Fit (CF).** "Preserve hedges" becomes "Preserve hedges and who made each claim ("his family says")" (the 1.7.2 test pack's finding, carried into every prompt that has the paragraph).
+- **:21, shared operating rules (TN; S, ruling 1a).** A Time Note names its instant in UTC (an export older than AstroCast 1.8.0 says UT). After "do not silently add a scoring tradition.", the sentence shared by the prompts whose export carries a chart: a pattern is named only as the chart's `## Aspect Patterns` table lists it, and the Vertex is read only where the prompt gives it a place. This prompt gives it none.
+- **:35, Configuration and use (EDU; part 9, item 21; ruling 10a).** After the sentence that asks for an explicit educational research request: "Without that request, write no reading: say in two sentences what this prompt is for, and ask for the request." The shared rules already said that medical analysis requires an explicit request; the prompt had no word for what to do without one.
+- **:47, under the configuration table (SAVE, ruling 9a of the first half).** An assistant that cannot save a file where it runs gives the whole reading in the chat, or as the file its platform lets it offer, and states the file name; the folder is the operator's to choose.
+- **:62, Vital-force symbolism (T).** One clause after "dignity": a planet in its own term prints Term (+2) from AstroCast 1.8.0, a modest dignity.
+- **:64, House and affliction detail (part 9, item 22).** An empty cell of the Hard Aspects table is read as "none printed" and is never filled. (The table's two region columns are empty for the Ascendant, the Midheaven, the True Node and Chiron.)
+
+The User Guide 1.3 says the same for its user: the education request is needed for a reading at all, the Term column is counted, a pattern is named only as the chart's own table lists it, and what happens when a file cannot be saved.
+
+Unchanged, by instruction: every other rule of v1.7.
+
+## Previous changes — 1.7 (2026-10-15)
 
 Aligned with the AstroCast 1.3.4 exports; a Compatible Export line names 1.3.4 (R3). O-D3 (R1): every orb prints as truncated degrees and minutes with the prime; a compact `147'` or a decimal belongs to an older export. The Hard Aspects orb was a decimal before 1.3.4. R2: a header carrying `**Calendar:** dates before 1582-10-15 are on the Julian calendar` means every date is on the calendar in force; nothing to convert. Older line made true: a Hyleg only when the operator supplies one.
 
