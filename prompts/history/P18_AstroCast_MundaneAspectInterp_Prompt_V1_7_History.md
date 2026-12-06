@@ -1,10 +1,26 @@
 # P18 Revision History and Extracted Records
 
-Current release: 1.6 (2026-10-15). Previous release: 1.5.
+Current release: 1.7 (2026-12-06). Previous release: 1.6 (2026-10-15).
 
-Source: AstroCast_MundaneAspectInterp_Prompt_V1_5.md (in Prompts.zip). The source remains unchanged.
+Source: P18_AstroCast_MundaneAspectInterp_Prompt_V1_6.md (in Prompts.zip). The source remains unchanged.
 
 ## Current changes
+
+The 1.8.0 library run, second half. Source: the exports of AstroCast 1.8.0 (branches Terms, AspectPatterns, Vertex, DirectionKeys and LabelPairs), the 1.7.2 test pack's findings, the prompt review's part 9 and Q30, and Steve's rulings of 2026-12-06. The mundane aspect series prints in AstroCast 1.8.0 as it has since 1.3.4 (its golden is unchanged), so nothing this prompt reads is new; this version gives the one rule for naming a past event. Line numbers are v1.7's; the replaced v1.6 passages are in the v1.6 prompt (in Prompts.zip, and in the repository's history). The changes:
+
+- **:1, :3, :5, :6, header.** The title reads v1.7, the documentation line links the V1_7 guide and history, the Version line reads 1.7 and the Date line 2026-12-06.
+- **:9, Compatible Export (CE).** AstroCast 1.8.0; the line says that the series prints as it has since 1.3.4, so an export of 1.3.4 to 1.7.2 reads the same. The clauses on the earlier exports are kept.
+- **:24, Context Fit (CF).** "Preserve hedges" becomes "Preserve hedges and who made each claim ("his family says")" (the 1.7.2 test pack's finding, carried into every prompt that has the paragraph).
+- **:36, family routing, a past event (HIST, ruling 5a).** After the sentence on historical research: a past event is named in one of three ways only: from this prompt's own reference list, named as the prompt's and not checked here; from a source the operator supplied; or, when the request asks for historical research, from a source found, verified and cited. With none of the three the reading gives the earlier dates the export prints and says that no event is named for them. An event is never named from memory.
+- **:380-386, :389-391, Step 5, Historical Correlation (HIST, ruling 5a).** Step 5 names an event only in one of the three ways the family routing allows, and where none applies gives the contact's dates and says that no event is named for them. The list under it is headed as this prompt's own reference list: an event taken from it is named as the prompt's reference, and an event from outside it needs a source. The list itself is unchanged.
+- **:543-547, PDF Generation Enforcement (PDF, ruling 8a of the first half).** The library's PDF wording: the PDF is the default, an "Output as Markdown" or "Respond in chat" request replaces it, and what no request changes is the rule against a silent substitution.
+- **:744-746, Output File (SAVE, ruling 9a of the first half).** After the example: an assistant that cannot save a file where it runs gives the whole reading in the chat, or as the file its platform lets it offer, and states the file name; the folder is the operator's to choose.
+
+The User Guide 1.2 says the same for its user: a past event is named from the prompt's own list, from a source supplied with the request, or from research the request asks for, and otherwise the dates stand without one.
+
+Unchanged, by instruction: every other rule of v1.6, among them Protocol 1, the Historical Correlation Discipline, whose documented events are now named by the family routing's rule.
+
+## Previous changes — 1.6 (2026-10-15)
 
 Aligned with the AstroCast 1.3.4 exports; the Compatible Export line names 1.3.4 (R3). R2: a header carrying `**Calendar:** dates before 1582-10-15 are on the Julian calendar` means every date is on the calendar in force; nothing to convert. R1 not applied: the series prints no orb. Older lines made true: a conjunction prints as Conjunction with Cycle° 0° or 360°, never "Next Conjunction", and an opposition's Phase is Waxing or Waning by which side of exact.
 
