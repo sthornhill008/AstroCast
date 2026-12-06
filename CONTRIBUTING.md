@@ -94,6 +94,11 @@ including every astrological rule the engine follows and the reasons behind them
 
 - The prompt library in `prompts/` is prose under CC BY-SA 4.0 (`prompts/LICENSE.md`), not the
   AGPL; a contribution to it is licensed the same way.
+- `prompts/tools/` is the exception: it holds software under the MIT licence (the chart wheel
+  script `astrocast_wheel.py`, the notice in the file's own header), and a contribution to it is
+  licensed the same way. Its glyphs are paths drawn for the script, never traced, copied or
+  converted from a font or another program's; its tests are in `tests/StandardWheel/`
+  (`docs/BUILDING.md`, *Testing*).
 - A prompt is changed by releasing a new version of it: the file name carries the version, the
   prompt's History in `prompts/history/` gains an entry saying what moved and why, and
   `prompts/MANIFEST.md` and the prompt's guide in `prompts/guides/` are brought into step. Open

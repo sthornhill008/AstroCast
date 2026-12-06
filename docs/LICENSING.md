@@ -60,9 +60,14 @@ under the **Creative Commons Attribution-ShareAlike 4.0 International** licence 
 you may share and adapt them, with attribution, under the same licence. The notice is
 [prompts/LICENSE.md](../prompts/LICENSE.md), with the licence's full text beside it.
 
+One folder of the library is software and not prose: `prompts/tools/` holds the chart wheel
+script `astrocast_wheel.py`, under the **MIT licence**, the whole notice in the file's own
+header, so that it stays licensed when the file is copied on its own into an AI chat. That
+licence makes no claim on the wheels the script draws: they are the user's, as the readings are.
+
 ## Contributions
 
 By contributing to AstroCast you agree that your contribution is licensed under the same
 AGPL-3.0-or-later terms as the rest of the project, or, for a contribution to the prompt
-library in `prompts/`, under CC BY-SA 4.0. There is no contributor licence agreement and no
-copyright assignment.
+library in `prompts/`, under CC BY-SA 4.0 (under the MIT licence for the software in
+`prompts/tools/`). There is no contributor licence agreement and no copyright assignment.

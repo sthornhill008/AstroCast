@@ -2,9 +2,9 @@
 
 Copyright © 2026 Thornhill Computer Software.
 
-The AstroCast prompt library, meaning every file in this `prompts/` folder and its subfolders,
-is licensed under the **Creative Commons Attribution-ShareAlike 4.0 International** licence
-(CC BY-SA 4.0).
+The AstroCast prompt library, meaning every file in this `prompts/` folder and its subfolders
+except `prompts/tools/`, is licensed under the **Creative Commons Attribution-ShareAlike 4.0
+International** licence (CC BY-SA 4.0).
 
 - The licence in summary: <https://creativecommons.org/licenses/by-sa/4.0/>
 - The full legal text: [LICENSE-CC-BY-SA-4.0.txt](LICENSE-CC-BY-SA-4.0.txt) in this folder, as
@@ -36,6 +36,10 @@ On these conditions:
 
 - **The readings.** The licence covers the prompts. It makes no claim on the text an AI writes
   when you use one.
+- **The software in `prompts/tools/`.** That folder holds software, not prose: the chart wheel
+  script `astrocast_wheel.py`, under the MIT licence, whose whole notice is in the file's own
+  header. That licence makes no claim on the wheels the script draws: they are yours, as the
+  readings are.
 - **The program.** AstroCast itself is licensed under the GNU Affero General Public License,
   version 3 or later; see [LICENSE](../LICENSE) and [docs/LICENSING.md](../docs/LICENSING.md).
 

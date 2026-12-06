@@ -67,6 +67,7 @@ Each file name begins with the prompt's ID and ends with its version.
 | `guides/` | A one-page User Guide for each prompt: making its export, what the request needs, what to check |
 | `history/` | Each prompt's revision history, for whoever maintains the library |
 | `helpers/` | Four optional aids: a fill-in request, a short wrapper that holds the AI to the prompt's method, the voice defaults, and the request for the three medical prompts |
+| `tools/` | Software, under the MIT licence: `astrocast_wheel.py` draws a standard chart wheel, or a synastry bi-wheel, from an AstroCast export's own values and calculates nothing. Run it as `python -I astrocast_wheel.py EXPORT OUT.svg` (Python 3.9 or later, no packages; `OUT.pdf` needs ReportLab). P26 and P27 will call it from the next library release |
 
 ## Things to know
 
@@ -90,8 +91,9 @@ Each file name begins with the prompt's ID and ends with its version.
 
 ## Licence
 
-The prompt library (everything in this folder) is licensed under the Creative Commons
-Attribution-ShareAlike 4.0 International licence (CC BY-SA 4.0): you may copy, adapt and share
-it, with credit and under the same licence. See [LICENSE.md](LICENSE.md). The AstroCast program
+The prompt library (everything in this folder but `tools/`) is licensed under the Creative
+Commons Attribution-ShareAlike 4.0 International licence (CC BY-SA 4.0): you may copy, adapt and
+share it, with credit and under the same licence. See [LICENSE.md](LICENSE.md). The script in
+`tools/` is software under the MIT licence, the notice in its own header. The AstroCast program
 is licensed separately, under the GNU Affero General Public License;
 [docs/LICENSING.md](../docs/LICENSING.md) has both in plain terms.

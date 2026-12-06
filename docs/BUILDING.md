@@ -59,6 +59,17 @@ program writes once the line endings and the values that change with each run (t
 report was generated, the engine's version) are set aside. A change that moves a golden must
 be able to say why each line moved.
 
+The prompt library's chart wheel script, `prompts/tools/astrocast_wheel.py`, has tests of its
+own in Python, which read the same golden files where they are:
+
+```
+python -I -m unittest discover -s tests/StandardWheel
+```
+
+They need Python 3.9 or later and no packages; the PDF test needs ReportLab and is skipped
+without it. Their count is a third figure, kept apart from the two above. They pin the SHA-256
+of each wheel's SVG, which must be the same on Windows and macOS.
+
 ## The Windows installer
 
 `BuildInstaller.ps1`, at the root, makes the MSI with the WiX 6 command-line tools. Install
@@ -121,7 +132,8 @@ python3 -I tools/make_prompt_zip.py . GUIDE_PDF tools/READ_ME_FIRST.txt OUT_ZIP
 ```
 
 - It reads `prompts/` and `docs/PROMPT_LIBRARY_GUIDE.md` from the commit at `HEAD`, not from
-  the working folder, so commit first.
+  the working folder, so commit first. `prompts/tools/` is part of `prompts/`, so the zip
+  carries the chart wheel script.
 - The entries read from the commit are its stored bytes, the same on Windows and macOS whatever
   git's line-ending settings are; the script checks every one against its blob in the commit
   and stops if one differs.
