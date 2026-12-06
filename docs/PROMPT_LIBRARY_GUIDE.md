@@ -39,7 +39,7 @@ folder, with this guide as a PDF. The installers do not carry the prompts. The l
   `Horary/`, `Event_Type_A/`, `Event_Type_B/`, `Mundane/`, `Medical/`, `Directions/` and
   `Chart Wheel/`. Twenty-eight of them interpret; two (P26 and P27) draw and tabulate without
   interpreting. Each file name begins with the prompt's ID and ends with its version, so
-  `Natal/P01_AstroCast_EnhancedBirthInterp_Prompt_v3_7.md` is P01 at version 3.7.
+  `Natal/P01_AstroCast_EnhancedBirthInterp_Prompt_v3_8.md` is P01 at version 3.8.
 - **A User Guide for each prompt** in `prompts/guides/` and a **revision History** in
   `prompts/history/`, named like the prompt. The User Guide is the one-page reference for that
   prompt: how to make its export, what it needs in the request, what it treats as its subject. The
@@ -62,9 +62,14 @@ long instruction and a pasted document. They are long — the shortest is 12 KB 
 reading, the checks the AI must pass before it answers, a glossary, and the templates for your
 request. You never need to read a prompt to use it, but you may; nothing in them is hidden.
 
+The library is an aid to an astrologer or a student of astrology, not a replacement for one: what
+a prompt writes is a draft to weigh against the chart (chapter 9).
+
 The prompts are licensed under the Creative Commons Attribution-ShareAlike 4.0 licence, so you
 may copy, adapt and share them, with credit and under the same terms. The program itself is under
-the GNU Affero General Public License; `LICENSING.md`, beside this guide, has both in plain terms.
+the GNU Affero General Public License; `docs/LICENSING.md` in the repository
+(<https://github.com/sthornhill008/AstroCast/blob/master/docs/LICENSING.md>) has both in plain
+terms.
 
 ---
 
@@ -322,7 +327,11 @@ thing the library does.
 
 The prompts ask for a PDF with a named file and a layout they specify; most of what they ask can
 be changed in one line of the request. `Output as Markdown instead of PDF` gives you text you can
-keep in any editor. `Use 1,500 words maximum` shortens a reading and the prompt says which
+keep in any editor, and `Respond in chat` gives the reading in the conversation; the PDF is the
+default, not a rule, and what no request changes is that the format is never swapped silently:
+an assistant that cannot make a PDF says so and asks, or delivers the format you named. One that
+cannot save a file gives the whole reading in the chat, or as the file its platform offers, and
+states the file name; the folder is yours to choose. `Use 1,500 words maximum` shortens a reading and the prompt says which
 sections give way first. `Full glossary`, `Alphabetical glossary` and `Beginner reader` or
 `Professional reader` set the glossary and the level. The prompts' safety rules — the medical
 boundaries, the evidentiary firewall, the refusal to predict death — are not overridable, and
@@ -385,13 +394,17 @@ signature, the planets by sign, house and aspect, the midpoints and dignities, t
 the timing techniques when the export carries them), with a fifth, health-and-wellbeing layer that
 switches on only when you ask. About 4,000 to 5,500 words before its tables and glossary. Templates
 for a standard reading, focus areas, a blind test, a health focus, a health-only brief and
-personal research. Reads the five.
+personal research. From an export of AstroCast 1.8.0 it also reads the chart's `**Vertex:**` line,
+briefly, and names an aspect pattern (a T-square, a grand trine, a yod, a grand cross or a kite)
+only as the export's Aspect Patterns table lists it. Reads the five.
 
 **P02 — Birth Chart Interpretation** [`Natal/`]. Reads the same export. A shorter natal reading,
 2,000 to 3,000 words, in one of three preambles you choose when you paste: 1A Blended (the
 default), 1B Ebertin's cosmobiology (midpoints and planetary pictures), or 1C Traditional
 (dignities, sect, rulerships). Supply the whole prompt and say which; the shared rules apply to
-all three. Reads the five under 1A; 1B and 1C set them aside.
+all three. From an export of AstroCast 1.8.0, 1A reads the Vertex line and the Aspect Patterns
+table as P01 does, 1C reads the patterns and sets the Vertex aside, and 1B sets both aside. Reads
+the five under 1A; 1B and 1C set them aside.
 
 **P26 — Basic Chart PDF** [`Natal/`]. Reads the Chart export (Markdown or JSON). Not a reading:
 a factual chart document in six sections — header and wheel, planetary positions, essential
@@ -436,7 +449,9 @@ return-to-natal overlay, and the profection year from birthday to birthday. Read
 five.
 
 **P07 — Lunar Return** [`Lunar Return/`]. Reads the Lunar Return export. The month ahead, with
-once-per-series explanations so a run of months reads cleanly. Reads the return's own five.
+once-per-series explanations so a run of months reads cleanly. The reading's file is named by the
+return's date (`{Name}_LunarReturn_{YYYYMMDD}_Interp{AI}.pdf`), since two returns can fall in one
+calendar month. Reads the return's own five.
 
 **P08 — Planetary Return** [`Planetary Returns/`]. Reads the Planetary Return export: a planet's
 return to its natal place — Jupiter at twelve-year intervals, Saturn at twenty-nine, and the
@@ -458,8 +473,10 @@ line follows the chart's type: Born, Event or Asked. Reads the five in their rel
 
 **P12 — Synastry** [`Synastry/`]. Reads the Synastry export of two people. Submitted whole,
 with one of its own templates (chapter 5). Both people with balanced attention and the direction of
-each contact kept straight; research names both in third person. Reads both people's five and the
-contacts between them.
+each contact kept straight; research names both in third person. From an export of AstroCast
+1.8.0 it reads the section of contacts to each person's Vertex: a listed contact gets a sentence
+or two, as a meeting that felt timely, and never a section of its own. Reads both people's five
+and the contacts between them.
 
 **P13 — Composite** [`Composite/`]. Reads the Composite export: the relationship's midpoint chart.
 The relationship is the grammatical subject in every voice, and the prompt is careful that
@@ -890,9 +907,9 @@ words.
 
 ## 10. Versions, and keeping up to date
 
-**Every prompt carries its version in its file name** (`_v3_7`, `_V1_14`, `_1_7`) and in its
+**Every prompt carries its version in its file name** (`_v3_8`, `_V1_15`, `_1_7`) and in its
 header, with its date and the AstroCast release whose export it was written against
-(`**Compatible Export:** AstroCast Chart Markdown Export, AstroCast 1.6.0`). Older exports are
+(`**Compatible Export:** AstroCast Chart Markdown Export, AstroCast 1.8.0`). Older exports are
 still read: a prompt written for 1.6.0 reads a 1.3.4 export, and simply finds no asteroids
 section in it. The other way round is the one to watch: an export from a newer AstroCast may carry
 a section an older prompt does not know, and the prompt will set it aside.
