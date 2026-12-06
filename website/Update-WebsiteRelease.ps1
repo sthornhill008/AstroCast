@@ -55,6 +55,9 @@
 .NOTES
     Sizes are printed in megabytes of 1,000,000 bytes to one decimal place, as the page shows
     them (73,884,348 bytes is 73.9 MB).
+
+    The script runs under Windows PowerShell 5.1 and PowerShell 7, and computes the checksums
+    itself.
 #>
 [CmdletBinding(SupportsShouldProcess = $true)]
 param(
@@ -227,6 +230,33 @@ function Update-OneLine {
     return [regex]::Replace($Text, $Pattern, $evaluator)
 }
 
+function Get-Sha256 {
+    <#
+    .SYNOPSIS
+        The SHA-256 of a file, as lower-case hexadecimal. Computed with .NET and not with
+        Get-FileHash, which under Windows PowerShell 5.1 returns nothing in a run with -WhatIf.
+    .PARAMETER Path
+        The file to read.
+    .OUTPUTS
+        The checksum: 64 lower-case hexadecimal digits.
+    #>
+    param([Parameter(Mandatory = $true)][string]$Path)
+    $algorithm = [System.Security.Cryptography.SHA256]::Create()
+    try {
+        $stream = [System.IO.File]::OpenRead($Path)
+        try {
+            [byte[]]$hash = $algorithm.ComputeHash($stream)
+        }
+        finally {
+            $stream.Dispose()
+        }
+    }
+    finally {
+        $algorithm.Dispose()
+    }
+    return ([System.BitConverter]::ToString($hash) -replace '-', '').ToLowerInvariant()
+}
+
 # --- The release files -----------------------------------------------------------------------
 
 if (-not (Test-Path -LiteralPath $ReleaseFolder -PathType Container)) { Stop-Refused "The release folder does not exist: $ReleaseFolder" }
@@ -242,7 +272,7 @@ foreach ($kind in $wanted.Keys) {
     $matched = @(Get-ChildItem -LiteralPath $ReleaseFolder -File -Filter $wanted[$kind])
     if ($matched.Count -ne 1) { Stop-Refused "Expected one file named $($wanted[$kind]) in $ReleaseFolder and found $($matched.Count)." }
     $file = $matched[0]
-    [string]$sha = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+    [string]$sha = Get-Sha256 -Path $file.FullName
     [string]$size = ($file.Length / 1000000.0).ToString('0.0', $invariant) + ' MB'
     $values["$kind-url"] = "$downloadBase/v$Version/$($file.Name)"
     $values["$kind-name"] = $file.Name

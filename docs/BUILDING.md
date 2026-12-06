@@ -146,6 +146,6 @@ that make the PDFs are not in this repository.
 - The three files of a release are the MSI, the disk image and the prompt library's zip.
 - The website: `website/Update-WebsiteRelease.ps1 -Version <version> -ReleaseFolder <folder>`
   writes the release's version, file names, sizes, addresses and checksums into the pages from
-  those three files (`-WhatIf` shows the changes without writing). `website/README.md` says how
-  the site is built, checked and uploaded, and `website/tools/Build-Samples.ps1` renders its
-  sample pages.
+  those three files (`-WhatIf` shows the changes without writing). It runs under Windows
+  PowerShell 5.1 and under PowerShell 7. `website/README.md` says how the site is built, checked
+  and uploaded, and `website/tools/Build-Samples.ps1` renders its sample pages.

@@ -109,7 +109,8 @@ The first line lists what would change and writes nothing. The script reads the 
 names and sizes, computes their SHA-256, and rewrites `index.html`, any marked value in the help
 pages, and `llms.txt`. It makes no network call. It refuses, changing nothing, if a file is
 missing, if a marker is missing or occurs an unexpected number of times, or if a value of the
-old release would be left somewhere unmarked. Then commit, and upload the changed files.
+old release would be left somewhere unmarked. It runs under Windows PowerShell 5.1 and under
+PowerShell 7, `-WhatIf` included. Then commit, and upload the changed files.
 
 If a new marked value is added to `index.html`, add its expected count to `$indexExpected` at
 the top of the script.
