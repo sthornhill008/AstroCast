@@ -1,10 +1,35 @@
 # P03 Revision History and Extracted Records
 
-Current release: 3.13 (2026-11-28). Previous release: 3.12 (2026-10-22).
+Current release: 3.14 (2026-12-06). Previous release: 3.13 (2026-11-28).
 
-Source: P03_AstroCast_TransitInterp_Prompt_v3_12.md (in Prompts.zip). The source remains unchanged.
+Source: P03_AstroCast_TransitInterp_Prompt_v3_13.md (in Prompts.zip). The source remains unchanged.
 
 ## Current changes
+
+The 1.8.0 library run, first half. Source: the exports of AstroCast 1.8.0 (branches Terms, AspectPatterns, Vertex and LabelPairs), the 1.7.2 test pack's findings, the prompt review's part 9, and Steve's rulings of 2026-12-06. This version reads the Transit Report of AstroCast 1.8.0, whose natal chart carries the Term column, the Vertex line and the Aspect Patterns table and whose transiting node is named True Node; it corrects the dignity of transiting planets to what the Transit Dignities table prints, and takes up two findings of the test pack's re-run (the one-day reading's length and the Fixed Stars Referenced table) and two items of the prompt review's part 9. Line numbers are v3.14's; the replaced v3.13 passages are in the v3.13 prompt (in Prompts.zip, and in the repository's history). The changes:
+
+- **:1, :3, :5, :6, header (HDR).** The title reads v3.14, the documentation line links the v3_14 guide and history, the Version line reads 3.14 and the Date line 2026-12-06.
+- **:9, Compatible Export (CE, NODE).** AstroCast 1.8.0; the line says what an export older than 1.8.0 lacks or prints differently: in its natal chart the Term column, the `**Vertex:**` line and the `## Aspect Patterns` table; the transiting node named `North Node` (`TR North Node`) where 1.8.0 prints `True Node`; the progressed date ending in `UT` where 1.8.0 prints `UTC`. The 1.7.2 and 1.6.0 clauses are kept as they were.
+- **:25, shared operating rules (TN, S).** The Time Note names its instant in UTC (an export older than AstroCast 1.8.0 says UT). After "do not silently add a scoring tradition." the shared sentence of this run: from AstroCast 1.8.0 every chart in an export ends its House Cusps with a `**Vertex:**` line and follows its Aspects table with an `## Aspect Patterns` table; a pattern is named only as that table lists it, never one found from the aspect list, and the Vertex is read only where the prompt gives it a place. This prompt gives the Vertex no place, so a transit reading leaves it aside.
+- **:152-164, the dignity of transiting planets (TX).** The paragraph reads the dignity as the Transit Dignities table gives it, from the sign alone: domicile (+5), exaltation (+4), peregrine (0), fall (−4), detriment (−5). The words "the five-level system" and the glosses of triplicity (+3) and face/decan (+1) are gone: the table prints no triplicity, term or face, which belong to the natal Essential Dignities table. This corrects the Terms branch's report, which asked for a term gloss here.
+- **:769, :771-772, Transit Orbs (NODE).** The table's second row names the True Node, and a sentence under the table says the transiting node is "True Node" from AstroCast 1.8.0 (`TR True Node`) and "North Node" (`TR North Node`) in an older export. The natal nodes' own lines (:294-326, :1496) are astrology, not export labels, and are unchanged.
+- **:1018-1024, Transit Clusters and Themes (AP).** The bullet on transits to natal planets that are themselves in aspect keeps its sense and adds: where the natal chart's Aspect Patterns table lists a pattern that holds the transited planet, name it as the table gives it (its planets and focal planet) and say whether the transit reaches the focal planet; name no pattern the table does not list.
+- **:1063-1077, Declination Cluster Scan (P9, part 9 item 13).** A cluster's zone is reached only by a row of the Transit-to-Natal Declination Aspects table, a transiting planet parallel or contraparallel a cluster member; the export prints no transiting declination between rows, so no crossing of a zone is inferred. It read "When a transiting planet's declination crosses the cluster's zone", which needed declinations the export does not print.
+- **:1211, Interpretation Structure (P9, part 9 item 10).** "a v3.3 transit interpretation" becomes "a transit interpretation by this prompt".
+- **:1229, Section 6 (R7, the re-run's finding 1).** For a report of one day the section holds the day's own events in time order and the time-lord periods the day falls within by name only, their dates stated once where they are first read; it read "the day's own events and what the day falls within".
+- **:1233, Section 10 (R7, finding 2).** The table lists only the stars the body names; when the body names none, the section is one line saying so; a star's lore stays attributed symbolism, and no bodily counsel comes from it (Layer 7).
+- **:1253-1254, one-day length (R7, finding 1).** "at most about 1,000 words of prose" becomes a count: at most 1,000 words of prose, counted before delivery.
+- **:1307-1308, Compliance Gate (R7, finding 2).** The Fixed Stars Referenced item reads "included, holding only the stars the body names, or its one line".
+- **:1331, Compliance Gate (P9, part 9 item 10).** The group label "v3.3-specific:" becomes "Voice, context and framing:".
+- **:1375-1382, Override Protocol, the safety-gating paragraph (PDF, ruling 8a).** The PDF is the default, and an "Output as Markdown" or "Respond in chat" request replaces it; what no request changes is the rule against a silent substitution. In the paragraph's list "PDF Generation Enforcement" becomes "No silent change of format (the PDF itself yields to an output request)"; the Zero Fabrication Rule and the Layer 7 item stay as they were. It read "output as PDF is mandatory", beside the Markdown override the same section lists.
+- **:1397-1399, Output Delivery (SAVE, ruling 9a).** After the file-name and directory lines: where no file can be saved, the whole reading is given in the chat, or as the file the platform lets the assistant offer, with the file name stated; the folder is the operator's to choose.
+- **:1480-1482, Glossary Specification (TX).** The Essential Dignity (Transiting Planets) group lists domicile, exaltation, peregrine, detriment and fall, and says the Transit Dignities table is by sign alone; triplicity and face/decan are gone from it.
+
+The User Guide 1.7 says the same for its user: the Transit Report of AstroCast 1.8.0, a natal aspect pattern named only as the export's table lists it, the transiting node as the True Node, a transiting planet's dignity from its sign alone, the one-day reading's count of 1,000 words and its Fixed Stars Referenced table, and the reading given in the chat where no file can be saved.
+
+Unchanged, by instruction: every other rule of v3.13.
+
+## Previous changes — 3.13 (2026-11-28)
 
 The 1.7.2 library run. Source: the 1.7.2 library review of 2026-11-27 and Steve's rulings of 2026-11-27 and 2026-11-28. Three of the review's findings (Q1, Q16, Q26) and two changes of AstroCast 1.7.2: the marks, footnotes and natures table of the Primary Directions section (code finding A5), and a transit report of a single day (N6). Line numbers are v3.13's; the replaced v3.12 passages are in the v3.12 prompt (in Prompts.zip, and in the repository's history). The changes:
 
@@ -15,10 +40,10 @@ The 1.7.2 library run. Source: the 1.7.2 library review of 2026-11-27 and Steve'
 - **:558.** "The Month Ahead" becomes "the Opening Overview (Section 1)", since Section 1 is now titled for the period.
 - **:705-707, Handling Interpretation Context (Q1).** Layer 7 remains inactive and activates on an operator's request only.
 - **:746-756, the Primary Directions section under an unconfirmed time (A5).** The Range's `—` is explained by its own conditions (it read "on the same two conditions" as Months/min); from 1.7.2 the `—` carries `‡` with a footnote giving the reason; a row marked `†` is read by its year, with no timing taken from either figure.
-- **:1212, :1218, :1238-1243, Interpretation Structure (Q16, N6).** Section 1 is "The Period Ahead", titled for the report's period; Section 6 builds "toward the period's end"; a closing paragraph sizes the reading to the Report Period, lifts the 2,500-word floor for a week or less, and allows a page or two for a single day.
+- **:1212, :1218, :1238-1248, Interpretation Structure (Q16, N6).** Section 1 is "The Period Ahead", titled for the report's period; Section 6 builds "toward the period's end"; a closing paragraph sizes the reading to the Report Period, lifts the 2,500-word floor for a week or less, and allows a page or two for a single day.
 - **:1221, Section 9 (Q16).** A primary direction is listed by its year, not its day, with its Range when printed; the prompt's own Timing rule (:446-448) already reads it as a span of about a year.
 - **:1222, Section 10 (Q26).** A promissor star's nature comes from the export's table, or reads "not given in the export".
-- **:1288-1289, :1320-1321, Compliance Gate (Q16, Q1).** The gate's line on primary directions follows Section 9; the Layer 7 line reads "on an operator's request only".
+- **:1293-1294, :1325-1326, Compliance Gate (Q16, Q1).** The gate's line on primary directions follows Section 9; the Layer 7 line reads "on an operator's request only".
 
 The User Guide 1.6 says the same for its user: the health layer on request only, a report of a single day, the marks and the natures table.
 

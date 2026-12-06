@@ -1,8 +1,8 @@
-# P03 AstroCast_TransitInterp_Prompt_v3_13 — User Guide
+# P03 AstroCast_TransitInterp_Prompt_v3_14 — User Guide
 
-Version: 1.6. Date: 2026-11-28.
+Version: 1.7. Date: 2026-12-06.
 
-Use the [complete current prompt](<../Transit/P03_AstroCast_TransitInterp_Prompt_v3_13.md>), followed by the matching chart export and your request. All operational rules are embedded in that file. Version 3.13 reads the Transit Report of AstroCast 1.7.2: the health layer is written only when you ask for it; a primary direction is listed by its year; the reading is sized to the report's period, which may now be a single day; and a promissor star's nature comes from the export's own table. The revision history lists the changes.
+Use the [complete current prompt](<../Transit/P03_AstroCast_TransitInterp_Prompt_v3_14.md>), followed by the matching chart export and your request. All operational rules are embedded in that file. Version 3.14 reads the Transit Report of AstroCast 1.8.0: it names a natal aspect pattern only as the natal chart's Aspect Patterns table lists it, calls the transiting node the True Node, and takes a transiting planet's dignity from its sign alone, as the Transit Dignities table prints it. A reading of a single day holds at most 1,000 words of prose and lists only the fixed stars it names; where the assistant cannot save a file, it gives the reading in the chat and states the file name. The revision history lists the changes.
 
 ## Producing the export (AstroCast 1.6.0)
 
