@@ -1,10 +1,26 @@
 # P13 Revision History and Extracted Records
 
-Current release: 1.12 (2026-10-20). Previous release: 1.11 (2026-10-15).
+Current release: 1.13 (2026-12-06). Previous release: 1.12 (2026-10-20).
 
-Source: AstroCast_CompositeInterp_Prompt_V1_11.md (in Prompts.zip). The source remains unchanged.
+Source: P13_AstroCast_CompositeInterp_Prompt_V1_12.md (in Prompts.zip). The source remains unchanged.
 
 ## Current changes
+
+The 1.8.0 library run, first half. Source: the exports of AstroCast 1.8.0 (branches Terms, AspectPatterns, Vertex and LabelPairs), the 1.7.2 test pack's findings, the prompt review's part 9, and Steve's rulings of 2026-12-06. This version reads the composite export of AstroCast 1.8.0, whose dignity table gains the Term column and whose composite chart gains a `**Vertex:**` line and an `## Aspect Patterns` table, and it stops reading combustion and the Sun's beams, which a composite export does not print (the review's part 9). Line numbers are v1.13's; the replaced v1.12 passages are in the v1.12 prompt (in Prompts.zip, and in the repository's history). The changes:
+
+- **:1, :3, :5, :6, header.** The title reads v1.13, the documentation line links the V1_13 guide and history, the Version line reads 1.13 and the Date line 2026-12-06.
+- **:9, Compatible Export (CE).** AstroCast 1.8.0; the line says what an older export lacks: the composite's Term column, its `**Vertex:**` line and its `## Aspect Patterns` table print from 1.8.0. The clauses on the asteroids and Lilith, the earlier exports and the declination data are kept as they were.
+- **:25, shared operating rules (S, ruling 1a).** After "do not silently add a scoring tradition.", the sentence shared by the prompts whose export carries a chart: from 1.8.0 every chart ends its House Cusps with a `**Vertex:**` line and follows its Aspects table with an `## Aspect Patterns` table; a pattern is named only as that table lists it, never one found from the aspect list, and the Vertex is read only where the prompt gives it a place. This prompt gives it none (ruling 2a), so the composite's Vertex is left aside.
+- **:302-304, Layer 1, the chart ruler's dignity (T).** `term (+2)` stands between triplicity and face/decan: modest strength, the planet in its own Egyptian term; the Term column names each term lord, and a composite planet's is read from its midpoint's degree, as its face is. The glossary has no Triplicity line, so it gains no Term line.
+- **:324-326, Layer 1, combustion and the Sun's beams (part 9, ruling 5a).** One sentence stands in place of the paragraph that read "under the Sun's beams" from the composite longitudes, with its Venus example (v1.12 :321-330): the export prints no planet conditions for a composite (its `**Not shown:**` line), so combustion and the Sun's beams are not read. The lines that asked for the condition follow: the Compliance Gate's item "Under-the-beams flagged where applicable" becomes "No combustion or Sun's-beams claim" (:720-721), and the glossary's Under the Beams and Cazimi entries each end "Not printed for a composite, so not read." (:917, :918).
+- **:744, :772, the safety-gating lists (PDF, ruling 8a).** In the Compliance Gate's list and in Safety-Gating (No Override), the item "PDF Generation Enforcement" becomes "No silent change of format (the PDF itself yields to an output request)": the PDF is the default and an output request replaces it; what no request changes is the rule against a silent substitution.
+- **:798-800, Output File (SAVE, ruling 9a).** After the file-name rule: an assistant that cannot save a file where it runs gives the whole reading in the chat, or as the file its platform lets it offer, and states the file name; the folder is the operator's to choose.
+
+The User Guide 1.3 says the same for its user: the Term column counted, a pattern named only as the export's table lists it, the Vertex left aside, no combustion or Sun's beams read, and what happens when a file cannot be saved.
+
+Unchanged, by instruction: every other rule of v1.12.
+
+## Previous changes — 1.12 (2026-10-20)
 
 Aligned with AstroCast 1.6.0 as landed (master `fe6e238`), whose composite export, when both charts carry Ceres, Pallas, Juno, Vesta and Black Moon Lilith (the Points switch on), prints the composite five (branches Asteroids and AsteroidsExport). This is run 4 of 4 of the 1.6.0 library work, which it completes (Steve's decision L1: P12, P13, P16 and P17 here; runs 1 to 3 accepted). The decisions it rests on: topic 6d and L2, the shared block, drafted by Claude and approved by Steve, 2026-10-20 (`v160-shared-block.md` in the maintainer's archive, 37 lines, SHA-256 fc43adedaf8f4a2e7db64ba5f272fc747ce70fdf06ef427d8610722b027106d5; B below), pasted verbatim; and topic 6d's families (Steve, 2026-10-20): composite reads the composite five, with a note on Juno (commitment and the terms of the bond) and Lilith (never a prediction of infidelity). The truth, at fe6e238, under `tests\AstroCast.Tests\Formatting\Golden\Goldens\`: the golden `CompositeMarkdownFormatter_J2000_Secondary_MinorPoints.golden.md` (CG); and CLAUDE.md's *Minor points (asteroids and Lilith)* entry, its exports and Points row parts (CL); every quoted export value below is on the line cited, and a script checked each against its line. Line numbers are v1.12's; the replaced v1.11 passages follow as extracted records with their v1.11 line numbers. The changes:
 

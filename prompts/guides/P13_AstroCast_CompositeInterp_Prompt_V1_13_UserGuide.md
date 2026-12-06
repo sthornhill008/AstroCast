@@ -1,8 +1,8 @@
-# P13 AstroCast_CompositeInterp_Prompt_V1_12 — User Guide
+# P13 AstroCast_CompositeInterp_Prompt_V1_13 — User Guide
 
-Version: 1.2. Date: 2026-10-20.
+Version: 1.3. Date: 2026-12-06.
 
-Use the [complete current prompt](<../Composite/P13_AstroCast_CompositeInterp_Prompt_V1_12.md>), followed by the matching chart export and your request. All operational rules are embedded in that file. Historical excerpts are retained separately; they are not submission instructions. Version 1.12 reads the composite asteroids and Lilith when the export carries them; the revision history lists the changes.
+Use the [complete current prompt](<../Composite/P13_AstroCast_CompositeInterp_Prompt_V1_13.md>), followed by the matching chart export and your request. All operational rules are embedded in that file. Historical excerpts are retained separately; they are not submission instructions. Version 1.13 reads the composite export of AstroCast 1.8.0: it counts a composite planet in its own term (the Essential Dignities table's Term column), names an aspect pattern only as the export's `## Aspect Patterns` table lists it, and leaves the composite's `**Vertex:**` line aside. It no longer reads combustion or the Sun's beams, which a composite export does not print, and an assistant that cannot save a file gives the reading in the chat or as a file it can offer; the revision history lists the changes.
 
 ## Producing the export (AstroCast 1.6.0)
 
