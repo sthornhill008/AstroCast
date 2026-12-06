@@ -1,8 +1,8 @@
-# P16 AstroCast_EventChartInterp_Prompt_V3_8 — User Guide
+# P16 AstroCast_EventChartInterp_Prompt_V3_9 — User Guide
 
-Version: 1.2. Date: 2026-10-20.
+Version: 1.3. Date: 2026-12-06.
 
-Use the [complete current prompt](<../Event_Type_A/P16_AstroCast_EventChartInterp_Prompt_V3_8.md>), followed by the matching chart export and your request. All operational rules are embedded in that file. Historical excerpts are retained separately; they are not submission instructions. Version 3.8 sets the asteroids and Lilith aside when the export carries them; the revision history lists the changes.
+Use the [complete current prompt](<../Event_Type_A/P16_AstroCast_EventChartInterp_Prompt_V3_9.md>), followed by the matching chart export and your request. All operational rules are embedded in that file. Historical excerpts are retained separately; they are not submission instructions. Version 3.9 reads the event chart export of AstroCast 1.8.0: it counts a planet in its own term (the Essential Dignities table's Term column), names an aspect pattern only as the export's `## Aspect Patterns` table lists it, and leaves the chart's `**Vertex:**` line aside. It takes the kind of event from your request and the chart's Notes before the export's Type line (a chart made in AstroCast now is saved as Birth, Event, Horary or Electional), so say in the request what the event was. It still sets the asteroids and Lilith aside, and an assistant that cannot save a file gives the reading in the chat or as a file it can offer; the revision history lists the changes.
 
 ## Producing the export (AstroCast 1.6.0)
 

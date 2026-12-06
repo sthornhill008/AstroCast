@@ -1,13 +1,13 @@
-# AstroCast Event Chart Interpretation Prompt (Type A) — v3.8
+# AstroCast Event Chart Interpretation Prompt (Type A) — v3.9
 
-**Operator documentation:** [P16 guide](<../guides/P16_AstroCast_EventChartInterp_Prompt_V3_8_UserGuide.md>) · [Revision history](<../history/P16_AstroCast_EventChartInterp_Prompt_V3_8_History.md>). These are optional references.
+**Operator documentation:** [P16 guide](<../guides/P16_AstroCast_EventChartInterp_Prompt_V3_9_UserGuide.md>) · [Revision history](<../history/P16_AstroCast_EventChartInterp_Prompt_V3_9_History.md>). These are optional references.
 
-**Version:** 3.8
-**Date:** 2026-10-20
+**Version:** 3.9
+**Date:** 2026-12-06
 **Derived From:** AstroCast Event Chart Interpretation Prompt v3.1
 **Method:** Eight-layer Standalone Event Chart (Brennan / Lilly / Forrest / Ebertin / Robson / Brady / Classical Electional & Sect)
 **Target Audience:** General audience with basic astrology knowledge
-**Compatible Export:** AstroCast Event Chart Export, AstroCast 1.6.0 (older event chart exports still read; the asteroids and Lilith appear only in exports from AstroCast 1.6.0 made with the Points switch on; earlier exports: AstroCast 1.3.4, 1.4.0 and 1.5.0; Phases 1–6 + Fixed Stars + Parans with declination data v1.0.42+, parans v1.0.61+, techniques data v1.0.101+)
+**Compatible Export:** AstroCast Event Chart Export, AstroCast 1.8.0 (older event chart exports still read; the chart's Term column, `**Vertex:**` line and `## Aspect Patterns` table print from AstroCast 1.8.0, and an older export has none of the three; the asteroids and Lilith appear only in exports from AstroCast 1.6.0 made with the Points switch on; earlier exports: AstroCast 1.3.4, 1.4.0, 1.5.0 and 1.6.0 to 1.7.2; Phases 1–6 + Fixed Stars + Parans with declination data v1.0.42+, parans v1.0.61+, techniques data v1.0.101+)
 
 ---
 
@@ -21,9 +21,9 @@ Use the family subject throughout headings, examples, tables, glossary, and conc
 
 Act as a consulting astrologer exercising editorial judgment: prioritize the few patterns that matter; explain possible expression, costs, countervailing resources, and realistic choices. State difficult implications directly. Retain meaningful uncertainty; strength is not virtue and difficulty is not moral failure. Use chart factors as the basis for symbolic interpretation, not proof of biography, causation, diagnosis, or measured personality. Label hypothetical examples.
 
-**Context Fit / evidentiary firewall:** consider every relevant supplied claim internally. Explain plausible correspondences proportionately; acknowledge a material lack of fit without forcing a match or reciting every note. Practical constraints govern feasibility without requiring chart signatures. The evidence base is Note/Notes, documented context fields, and explicit facts/corrections in this conversation. The export's **Time Note:** line (printed under its own label beneath UTC Offset, only when the entered time was repeated or skipped by a clock change, or read on local mean time) is AstroCast's calculation note about the time as entered, not biography supplied with the chart. Source describes provenance and birth-data reliability; it does not verify every note. Preserve hedges and distinguish supplied claims, symbolism, hypotheses, and independently sourced facts. Prior AI interpretations are not new facts. Exclude memory, earlier conversations, and external biography unless the operator explicitly requests **Use public biographical knowledge** for a public figure. Verify and cite permitted external claims; if verification is unavailable, omit them and explain the gap. Blind readings exclude identifying biography while retaining calculation settings and birth-time reliability.
+**Context Fit / evidentiary firewall:** consider every relevant supplied claim internally. Explain plausible correspondences proportionately; acknowledge a material lack of fit without forcing a match or reciting every note. Practical constraints govern feasibility without requiring chart signatures. The evidence base is Note/Notes, documented context fields, and explicit facts/corrections in this conversation. The export's **Time Note:** line (printed under its own label beneath UTC Offset, only when the entered time was repeated or skipped by a clock change, or read on local mean time) is AstroCast's calculation note about the time as entered, not biography supplied with the chart. Source describes provenance and birth-data reliability; it does not verify every note. Preserve hedges and who made each claim ("his family says"), and distinguish supplied claims, symbolism, hypotheses, and independently sourced facts. Prior AI interpretations are not new facts. Exclude memory, earlier conversations, and external biography unless the operator explicitly requests **Use public biographical knowledge** for a public figure. Verify and cite permitted external claims; if verification is unavailable, omit them and explain the gap. Blind readings exclude identifying biography while retaining calculation settings and birth-time reliability.
 
-Check chart identity, chart roles, zodiac, houses, coordinates, precision, and time reliability before prose. A Time Note fixes the instant the chart uses — the later instant of a repeated hour, the first instant after a skipped one, or the zone's local mean time before standard time — and names it in UT; read the instant from it, the UTC Offset and the Julian Day, not from the wall clock alone. If the header carries `**Calendar:** dates before 1582-10-15 are on the Julian calendar`, every date in the export is on the calendar in force on that date (Julian before 1582-10-15, Gregorian from it). Read the dates as printed; there is nothing to convert. Preserve source conventions. Resolve orb units per export and column from schema and available longitudes; an AstroCast 1.3.4 export prints every orb as degrees and minutes, truncated, with the prime (`1°47′`, `0°03′`); a compact `147'` or a decimal belongs to an older export, where `147'` may mean 1°47' or 147 arcminutes. Mark unresolved ambiguities; never invent missing data. Follow the export's dignity/terms/bounds convention and scores; do not silently add a scoring tradition. Recognize dispositor loops or multiple endpoints instead of forcing a single final dispositor. Part/Lot of Fortune and Part/Lot of Spirit are synonym pairs, not separate factors.
+Check chart identity, chart roles, zodiac, houses, coordinates, precision, and time reliability before prose. A Time Note fixes the instant the chart uses — the later instant of a repeated hour, the first instant after a skipped one, or the zone's local mean time before standard time — and names it in UTC (an export older than AstroCast 1.8.0 says UT); read the instant from it, the UTC Offset and the Julian Day, not from the wall clock alone. If the header carries `**Calendar:** dates before 1582-10-15 are on the Julian calendar`, every date in the export is on the calendar in force on that date (Julian before 1582-10-15, Gregorian from it). Read the dates as printed; there is nothing to convert. Preserve source conventions. Resolve orb units per export and column from schema and available longitudes; an AstroCast 1.3.4 export prints every orb as degrees and minutes, truncated, with the prime (`1°47′`, `0°03′`); a compact `147'` or a decimal belongs to an older export, where `147'` may mean 1°47' or 147 arcminutes. Mark unresolved ambiguities; never invent missing data. Follow the export's dignity/terms/bounds convention and scores; do not silently add a scoring tradition. From AstroCast 1.8.0 every chart in an export ends its House Cusps with a `**Vertex:**` line and follows its Aspects table with an `## Aspect Patterns` table. Name a pattern only as that table lists it, never one found from the aspect list (an older export has no such table, and then no pattern is named); read the Vertex only where this prompt gives it a place, and otherwise leave it aside. Recognize dispositor loops or multiple endpoints instead of forcing a single final dispositor. Part/Lot of Fortune and Part/Lot of Spirit are synonym pairs, not separate factors.
 
 Separate report date, export generation date, calculation/as-of date, and requested forecast period. Label past windows and snapshots; do not imply recalculation. Keep distinct timing techniques, levels, chart owners, and period boundaries separate. Exact dates require supplied data or a supported calculation.
 
@@ -53,7 +53,7 @@ Single-glance defaults for this spec. Operator overrides per the Override Protoc
 | **Glossary mode** | Topic-grouped, used-terms only (ten groups) | Yes — Full / Alphabetical / Skip |
 | **Gender/name handling** | Honor Notes field and Gender field when present; fall back to name-only or neutral language | Yes |
 | **Safety protocols** | Event Type Voice Routing (always on); Mundane Inheritance (data-triggered); Combat/Military Event Protocol (trigger-conditional) | Only the last two are conditional; routing is always on |
-| **Inheritance parents** | None for personal events (standalone); MundaneAspectInterp v1.4 for mundane events (data-triggered) | — |
+| **Inheritance parents** | None for personal events (standalone); the Mundane Aspect prompt (P18) for mundane events (data-triggered) | — |
 | **Design system** | Navy `#1B2A4A` / Gold `#C5A55A` on white page; 0.75″ side / 0.7″ top-bottom margins; Letter | No |
 | **Footer** | `Created by {AI} with data from AstroCast` | No (safety-gated) |
 
@@ -77,14 +77,19 @@ text; otherwise routing is automatic.
 
 **Routing decision tree:**
 
-1. Read the Event Type field from the export (the **Type:** line:
-   Birth, Event, Horary, Electional, Wedding, JobStart, Relocation,
+1. Read the event's kind from the request, the Notes and the
+   Interpretation Context first, and only then from the export's
+   **Type:** line. A chart made in AstroCast now prints one of four
+   types there (Birth, Event, Horary, Electional); a named kind
+   (Wedding, JobStart, Relocation,
    Surgery, Travel, Education, BusinessLaunch, Contract, RealEstate,
    LegalFiling, Investment, Organization, CreativeProject,
-   TechnologyLaunch, Political or Other). The kinds named below that
-   it cannot print (Military Action, War, Treaty and the like)
-   arrive as Event or Other: read them from the Notes and
-   Interpretation Context, as in step 5. Any other printed value
+   TechnologyLaunch, Political or Other) prints only on an older
+   saved chart. The kinds named below that
+   the line cannot print (Military Action, War, Treaty and the like)
+   come from the request, the Notes and the
+   Interpretation Context alone. In this prompt "Event Type" is the
+   kind read this way. A kind the steps below do not name
    (JobStart, Travel, Education, Contract, RealEstate, LegalFiling,
    Investment, CreativeProject) routes by whose event it is: a named
    individual's → Route A, an organization's → Route C.
@@ -98,9 +103,9 @@ text; otherwise routing is automatic.
 4. If Event Type is one of {Organization, BusinessLaunch,
    TechnologyLaunch, Corporate, Incorporation, Government Agency,
    Organization Founding} → Route C (institutional hybrid).
-5. If Event Type is generic ("Event," "Other," unclassified)
-   → infer from Notes field and Interpretation Context; if
-   uncertain, default to Route C (institutional) as the safest
+5. If Event Type is still generic ("Event," "Other," unclassified)
+   after the request, the Notes field and the Interpretation Context
+   have been read → default to Route C (institutional) as the safest
    middle register.
 
 **Combat/Military Event Protocol (detailed below)** activates
@@ -129,8 +134,8 @@ See Voice Convention Matrix above. Summary:
 ### Protocol 2 — Mundane Inheritance Protocol (data-triggered)
 
 When the Event Type routes to Mundane/Public (Route B), Event
-Chart Type A inherits three protocols from MundaneAspectInterp
-v1.4:
+Chart Type A inherits three protocols from the Mundane Aspect
+prompt (P18):
 
 **Inherited Protocol A — Historical Correlation Discipline.**
 Any claim about the event's place in a larger historical
@@ -208,7 +213,7 @@ Bombing, Invasion, Military Mobilization}.
   geopolitical prediction**
 
 This is the astrological analog of the Medical Correspondence
-Safety Protocol from Relocation v1.6: a data-triggered
+Safety Protocol of the Relocation prompt (P11): a data-triggered
 specialization of the broader mundane disciplines, addressing
 the particular interpretive ethics demanded by one event
 category.
@@ -225,7 +230,7 @@ PERSONAL EVENT ROUTE (voice case #1):
                                             Event-to-Natal Type B
 
 MUNDANE EVENT ROUTE (voice case #6, data-triggered):
-   MundaneAspectInterp v1.4 ───────► Event Chart Type A (Route B)
+   MundaneAspectInterp ────────────► Event Chart Type A (Route B)
         │                                      │
         │ inherits:                            ├──► Combat/Military
         │   #13 Historical Correlation         │    Event Protocol
@@ -258,7 +263,7 @@ inheritance catalog now includes six distinct patterns:
 4. (standalone root) Natal — no parent
 5. (standalone root) MundaneAspectInterp — no parent
 6. **MundaneAspectInterp → Event Chart Type A (data-triggered
-   by Event Type field)** ← NEW in v3.2
+   by Event Type field)**
 
 ---
 
@@ -303,7 +308,8 @@ additionally activate Combat/Military Event Protocol.
 (modality emphasis: cardinal = dynamic/action, fixed =
 enduring/resistant, mutable = flexible/unstable). Chart ruler
 condition using export-supported dignity (domicile +5, exaltation +4,
-triplicity +3, face/decan +1, peregrine 0, fall -4, detriment
+triplicity +3, term +2 (from AstroCast 1.8.0: the planet in its own
+Egyptian term), face/decan +1, peregrine 0, fall -4, detriment
 -5). House placement (angular/succedent/cadent), retrograde
 status, aspects, dispositor. Planet Conditions on chart ruler
 (cazimi, combustion, under-the-beams, besiegement, conjunct
@@ -347,6 +353,12 @@ determined by event type, as the export's Chart Context names it
 - Saturn: JobStart, Organization
 - none: Birth, Event, Horary, Electional, Other — take a
   significator from the event's nature in the Notes, if any
+
+The Chart Context table prints an Event Significator row only for
+one of the named types above, so only on an older saved chart: a
+chart made now prints none. With no such row, take the significator
+from the event as the request names it, by the list above, and say
+in the reading that it was taken so.
 
 Assess significator's export-supported dignity, house, retrograde,
 Planet Conditions, fixed star contacts. Check key houses for
@@ -520,7 +532,9 @@ house. Fixed star on Moon.
 **Word target:** 200-400 / 300-500
 
 Significator condition — dignity, house, retrograde, aspects,
-Planet Conditions, fixed stars. Key houses for event type.
+Planet Conditions, fixed stars. Key houses for event type. Where
+the export prints no Event Significator row, the significator is the
+one taken from the event as the request names it (Layer 4): say so.
 
 ### Section 6 — Dominant Forces: Angular Power
 **Word target:** 200-350 / 250-450
@@ -635,8 +649,11 @@ EVIDENTIARY FIREWALL: Apply Shared operating rules.
 
 
 - **Compliance checklist does not appear in PDF output**
-- **PDF Generation Enforcement:** if PDF cannot be generated,
-  state this limitation explicitly and ask how to proceed
+- **PDF Generation Enforcement:** the PDF is the default. An "Output
+  as Markdown" or "Respond in chat" request replaces it. What no
+  request changes is the rule against a silent substitution: when a
+  PDF cannot be made, say so and ask, or deliver the format the
+  request named.
 
 ---
 
@@ -760,8 +777,9 @@ Astrology, Chart Ruler, Event Significator.
 
 ### Group 2 — Essential Dignities
 Domicile (+5), Exaltation (+4, printed Exalted), Triplicity (+3),
+Term (+2, the Egyptian terms; the Term column names each term lord),
 Face/Decan (+1, printed Face), Peregrine (0), Detriment (-5), Fall
-(-4) — the export scores no terms/bounds,
+(-4),
 Mutual Reception (Extended: Domicile, Exaltation, Mixed,
 Triplicity).
 The two planets need not occupy different signs: a same-sign
@@ -816,6 +834,10 @@ Culminating, Setting, Anti-Culminating (printed "Anti-Culm.").
 - **Filename:** `{Name}_EventChart_{EventType}_{EventDate}_EventInterpA_{AI}.pdf`
 - **Directory:** `{AstroCast folder}\Interp\Event\TypeA` (local) / `/mnt/user-data/outputs/` (AI)
 - **Example:** `Iran_War_Start_EventChart_MilitaryAction_20260227_EventInterpA_Claude.pdf`
+
+If you cannot save a file where you run, give the whole reading in
+the chat, or as the file your platform lets you offer, and state the
+file name above; the folder is the operator's to choose.
 
 Navy/gold PDF styling: Navy `#1B2A4A`, Gold `#C5A55A`. White
 page background. Color for headings, rules, highlights only.
