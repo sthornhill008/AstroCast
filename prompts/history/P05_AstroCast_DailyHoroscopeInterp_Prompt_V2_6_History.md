@@ -1,17 +1,41 @@
 # P05 Revision History and Extracted Records
 
-Current release: 2.5 (2026-11-28). Previous release: 2.4 (2026-10-15).
+Current release: 2.6 (2026-12-06). Previous release: 2.5 (2026-11-28).
 
-Source: P05_AstroCast_DailyHoroscopeInterp_Prompt_V2_4.md (in Prompts.zip). The source remains unchanged.
+Source: P05_AstroCast_DailyHoroscopeInterp_Prompt_V2_5.md (in Prompts.zip). The source remains unchanged.
 
 ## Current changes
+
+The 1.8.0 library run, first half. Source: the exports of AstroCast 1.8.0 (branches Terms, AspectPatterns, Vertex and LabelPairs), the 1.7.2 test pack's findings, the prompt review's part 9, and Steve's rulings of 2026-12-06. V2.6 reads the daily export of AstroCast 1.8.0, which names the transiting node "True Node", and answers what the 1.7.2 test pack's third run found in the prompt's wording (its findings 3, 4 and 5) and what the prompt review's part 9 lists for P05 (the single day and the two limits of its item 14, the method note's version of its item 10); the PDF rule and the sentence on saving a file take the library's one wording (rulings 8a and 9a). Line numbers are V2.6's; the replaced V2.5 passages are in the V2.5 prompt (in Prompts.zip, and in the repository's history). The changes:
+
+- **:1, :3, :5, :6, header.** The title reads v2.6, the documentation line links the V2_6 guide and history, the Version line reads 2.6 and the Date line 2026-12-06.
+- **:8, Input (CE, NODE).** AstroCast 1.8.0, older exports still read; the line says that an export older than 1.8.0 names the transiting node `North Node` (`TR North Node`) in its backdrop and Active rows, where 1.8.0 prints `True Node`. The 1.7.2 clause on an Unknown source stays.
+- **:56, Natal sect calibration (R7, finding 4).** "Always on" becomes "On, except when the Birth Time Source is Unknown or Not specified", as the Birth Time Source part (:242-263) already ruled.
+- **:64-66, saving the file (SAVE, ruling 9a), new.** After the configuration table: an assistant that cannot save a file where it runs gives the whole reading in the chat, or as the file its platform lets it offer, and states the file name; the folder is the operator's to choose.
+- **:170-171, Daily Repetition Discipline (P9, item 14).** A report may be a single day; the rules against days blurring into each other apply from two days on. V2.5 assumed several days.
+- **:177, :234, :269, the transiting node (NODE).** "North Node" becomes "True Node" in rule 1 of the Daily Repetition Discipline, in the orb table's row and in Scan 1's list of the backdrop bodies.
+- **:236-237, Transit Orbs (NODE), new.** Under the orb table: the transiting node is "True Node" from AstroCast 1.8.0 (`TR True Node`); an older export names it "North Node" (`TR North Node`).
+- **:277-280, Scan 1 (R7, finding 5).** The rule on an Entering orb or Exiting orb line between passes gains its wording: the reading says plainly that the transit returns to orb, or leaves it, between passes, and that its passage began before the report or runs past it, and never calls it the transit's arrival or departure. V2.5 explained the line and gave no wording.
+- **:298, transiting planet dignity (T).** `term (+2) modest` stands between triplicity and face/decan in the list of dignities.
+- **:416-417, per-day length (P9, item 14).** "Never exceed 450 words per day total" gains "unless an Extended request sets more"; the configuration table (:50) offers `"Extended: 500 words/day"`.
+- **:437-438, dated timing windows (R7, finding 3).** Each backdrop transit marked "(before)" or "(beyond)" is named by its planets; a theme alone does not name it.
+- **:775-776, cover page (P9, item 10; R7, finding 4).** The method note reads "Daily Horoscope v{version}", the version in the prompt's header; it read "v2.0".
+- **:796-797, colophon (R7, finding 4).** When the Birth Time Source is `Unknown`, the method line ends at "Tropical Zodiac", with no house system.
+- **:852-853, :884-885, Compliance Gate (R7, finding 4).** The Scan 2 line adds "(sect left out when the birth time is not confirmed)"; the sect line ends "when the birth time is confirmed".
+- **:945-948, PDF Generation Enforcement (PDF, ruling 8a).** The PDF is the default, and an "Output as Markdown" or "Respond in chat" request replaces it; what no request changes is the rule against a silent substitution. It said "Output as a PDF file is mandatory".
+
+The User Guide 1.3 says the same for its user: the export of AstroCast 1.8.0 and its True Node, a report of a single day, the method line without a house system for an Unknown time, and the backdrop transits named by their planets.
+
+Unchanged, by instruction: every other rule of V2.5.
+
+## Previous changes — 2.5 (2026-11-28)
 
 The 1.7.2 library run. Source: the 1.7.2 library review of 2026-11-27 and Steve's rulings of 2026-11-27 and 2026-11-28. Two of the review's findings (Q8, Q9), the first with a change of AstroCast 1.7.2 (code finding N15: with a Birth Time Source of Unknown the daily export prints no house anywhere). Line numbers are V2.5's; the replaced V2.4 passages are in the V2.4 prompt (in Prompts.zip, and in the repository's history). The changes:
 
 - **:1, :3, :5, :6, header.** The title reads v2.5, the documentation line links the V2_5 guide and history, the Version line reads 2.5 and the Date line 2026-11-28.
 - **:8, Input.** AstroCast 1.7.2, older exports still read; the line says what an older export with an Unknown source still printed (a House column in the backdrop table, `(H7)` in the Entering orb and Exiting orb lines).
 - **:233-255, Birth Time Source (Q8), new.** V2.4 named the Birth Time Source nowhere and required houses, angles and the sect throughout. With `Unknown` or `Not specified` they are not known. With `Unknown` the export prints no house, and each day is written by planet, sign and theme; with `Not specified` the printed houses are unconfirmed and softened or left out, as P03 reads that source; in both the sect calibration is not applied.
-- **:413-421, Dated timing windows (Q9).** The rule is limited to the dates the daily export prints. "(before)" and "(beyond)" are said in plain words, and no entry or exit date is supplied. V2.4 required dated profection, firdaria and releasing periods, which the daily export does not carry.
+- **:417-428, Dated timing windows (Q9).** The rule is limited to the dates the daily export prints. "(before)" and "(beyond)" are said in plain words, and no entry or exit date is supplied. V2.4 required dated profection, firdaria and releasing periods, which the daily export does not carry.
 
 The User Guide 1.2 names the Daily Horoscope export (it said "the matching chart export") and says what the reading does with an unconfirmed birth time.
 

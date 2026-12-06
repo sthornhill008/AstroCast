@@ -1,11 +1,11 @@
-# AstroCast Daily Horoscope Interpretation Prompt — v2.5
+# AstroCast Daily Horoscope Interpretation Prompt — v2.6
 
-**Operator documentation:** [P05 guide](<../guides/P05_AstroCast_DailyHoroscopeInterp_Prompt_V2_5_UserGuide.md>) · [Revision history](<../history/P05_AstroCast_DailyHoroscopeInterp_Prompt_V2_5_History.md>). These are optional references.
+**Operator documentation:** [P05 guide](<../guides/P05_AstroCast_DailyHoroscopeInterp_Prompt_V2_6_UserGuide.md>) · [Revision history](<../history/P05_AstroCast_DailyHoroscopeInterp_Prompt_V2_6_History.md>). These are optional references.
 
-**Version:** 2.5
-**Date:** 2026-11-28
+**Version:** 2.6
+**Date:** 2026-12-06
 **Chart Type:** Daily Horoscope (transit-to-natal, per-day digest)
-**Input:** AstroCast Daily Horoscope Markdown export (AstroCast 1.7.2; older exports still read. From 1.7.2 an export whose Birth Time Source is Unknown prints no house value (the Natal Chart Summary's House cells read `N/A`); an older one still printed a House column in its backdrop table and `(H7)` in its Entering orb and Exiting orb lines, which are not read)
+**Input:** AstroCast Daily Horoscope Markdown export (AstroCast 1.8.0; older exports still read. An export older than 1.8.0 names the transiting node `North Node` (`TR North Node`) in its backdrop and Active rows, where 1.8.0 prints `True Node`. From 1.7.2 an export whose Birth Time Source is Unknown prints no house value (the Natal Chart Summary's House cells read `N/A`); an older one still printed a House column in its backdrop table and `(H7)` in its Entering orb and Exiting orb lines, which are not read)
 **Output:** Professional PDF — cover page + per-day sections + colophon
 
 ---
@@ -53,13 +53,17 @@ text. Overrides combine across distinct fields. Resolve them using Shared operat
 | Moon Phase Degree Sensitivity | Always on (early/mid/late qualifier modulates daily language) | Preserved as safety-gating — no override |
 | VoC Moon handling | Business-hour window detection with timezone awareness from export header | Preserved as safety-gating — no override |
 | Transiting planet dignity | When a supplied source gives it (the daily export prints no transiting positions or dignities) — subtly calibrates prose tone (never named) | Preserved as safety-gating — no override |
-| Natal sect calibration | Always on — subtly calibrates Mars/Saturn/Jupiter/Venus framing (never named) | Preserved as safety-gating — no override |
+| Natal sect calibration | On, except when the Birth Time Source is Unknown or Not specified — subtly calibrates Mars/Saturn/Jupiter/Venus framing (never named) | Preserved as safety-gating — no override |
 | Lunar Lore & Health Tip | Default on — three-factor construction (sign region + phase timing + transit context) | `"Skip the Lunar Lore tips"` |
 | Gender handling | Use Gender field when present for pronoun selection; default to name or gender-neutral | Operator override per voice convention |
 | Daily Voice Convention | Automatic  — 4 concrete rules | Preserved as safety-gating — no override |
 | Daily Repetition Discipline | Automatic  — always on — 6 concrete rules | Preserved as safety-gating — no override |
 | Directional Context  | Operator priority threads the report; may reorder per-day emphasis (all five sections remain) | Always on when a clear priority is stated |
 | Reader-facing time display  | Local timezone per export header; 12-hour for US; qualitative phrasing preferred | — |
+
+If you cannot save a file where you run, give the whole reading in the
+chat, or as the file your platform lets you offer, and state the file
+name above; the folder is the operator's to choose.
 
 **Glossary Section Note :** Daily horoscopes produce no output glossary by design. The reader-facing prose uses plain language exclusively; astrological mechanisms live in the Pre-Writing Analytical Scan, not in the reader-facing text. If the operator overrides with `Full Glossary`, the horoscope's style guarantee (no jargon in reader-facing prose) is preserved — the glossary becomes a reference appendix, and the reader-facing prose remains jargon-free. The default `N/A with justification` is the recommended setting for daily-horoscope output.
 
@@ -163,12 +167,14 @@ horoscopes but possible (media/celebrity columns).
 ## 2. Daily Repetition Discipline 
 
 Daily Horoscope reports cover multi-day periods — typically 7, 14, or
-28 days. The structural challenge is that the same backdrop transits
-persist across the full period. Without discipline, days blur into
-each other. Six concrete rules address this:
+28 days. A report may also be a single day; the rules against days
+blurring into each other apply from two days on. The structural
+challenge is that the same backdrop transits persist across the full
+period. Without discipline, days blur into each other. Six concrete
+rules address this:
 
 1. **Backdrop referenced, not repeated.** Slow-moving transits
-   (outer planets, North Node, Chiron) provide the period's
+   (outer planets, True Node, Chiron) provide the period's
    undercurrent. Each day references them through different
    phrasing, different life-area applications, or different
    emotional registers — never the same sentence twice across
@@ -225,7 +231,10 @@ The export prints no orb table; an Active row is listed when its transit is in o
 | Transiting body | Conjunction, opposition | Other majors | Minors |
 |-----------------|-------------------------|--------------|--------|
 | Jupiter, Saturn | 2° | 1.5° | 1° |
-| Mars, Uranus, Neptune, Pluto, Chiron, North Node | 1.5° | 1° | 0°45′ |
+| Mars, Uranus, Neptune, Pluto, Chiron, True Node | 1.5° | 1° | 0°45′ |
+
+The transiting node is "True Node" from AstroCast 1.8.0 (`TR True Node`);
+an older export names it "North Node" (`TR North Node`).
 
 A Mars transit is listed only while Mars, in orb, moves slower than 0.3°/day, as it does near a station, so a
 report may hold no Mars transit.
@@ -257,7 +266,7 @@ chart) are not known:
 
 Read the **Slow-Moving Transit Backdrop** section in the export.
 These are the outer planet transits (Jupiter, Saturn, Uranus,
-Neptune, Pluto, Chiron, North Node) in orb at some point in the
+Neptune, Pluto, Chiron, True Node) in orb at some point in the
 report period. The In Orb cell gives each passage's entry and exit
 dates, "(before)" or "(beyond)" when they fall outside the report;
 between passes a transit can be out of orb, so read each day's
@@ -265,7 +274,10 @@ Active rows for what is in orb that day. An **Entering orb** or
 **Exiting orb** line for a transit whose In Orb cell reads "(before)"
 or "(beyond)" is a re-entry or an exit between passes, not the start
 or end of the passage: the passage still began before the report, or
-ends after it, and the export is not inconsistent.
+ends after it, and the export is not inconsistent. In the reading,
+say plainly that the transit returns to orb, or leaves it, between
+passes, and that its passage began before the report or runs past it;
+never call it the transit's arrival or departure.
 
 - Identify the 1–3 most significant backdrop transits by tightness
   of orb (the Active rows' Orb at 12:00 each day; the backdrop table
@@ -283,7 +295,7 @@ ends after it, and the export is not inconsistent.
   essential dignity of each backdrop transit planet using the
   export-supported dignity convention: domicile
   (+5) delivers at full strength; exaltation (+4) elevated;
-  triplicity (+3) moderate; face/decan (+1) weak delivery;
+  triplicity (+3) moderate; term (+2) modest; face/decan (+1) weak delivery;
   peregrine (0) unfocused; fall (−4) or detriment (−5) struggles to
   deliver. A transiting Jupiter in domicile produces genuinely
   expansive days; a transiting Jupiter in detriment produces days
@@ -402,7 +414,7 @@ For EACH day in the report period, produce the following sections.
 Keep the total per day to **200–350 words** (roughly half a page)
 plus approximately 30–50 words for the Lunar Lore & Health Tip.
 Quiet days may run 150–200 words (plus lore). Never exceed 450
-words per day total.
+words per day total unless an Extended request sets more.
 
 Framing: clarity and depth over brevity. Days with rich exact-
 transit activations can expand; quiet days stay short without
@@ -422,8 +434,9 @@ reads "(before)" or "(beyond)", say in plain words that the transit
 was already in orb before the report began, or stays in orb after it
 ends. Say it for every backdrop transit so marked, the ones the
 reading does not feature included; one plain sentence that names them
-may cover them all. Never supply an entry or exit date the export does
-not print.
+may cover them all. Name each such transit by its planets; a theme
+alone does not name it. Never supply an entry or exit date the export
+does not print.
 The daily export carries no profection, firdaria or zodiacal
 releasing periods, so none is dated.
 
@@ -759,7 +772,8 @@ HONESTY REGISTER: Apply Shared operating rules.
 - **Subtitle:** "[Start Date] to [End Date]"
 - **Natal data summary:** name, birth date/time/location
 - **Generated date**
-- **Method note:** "Three-scan method · Daily Horoscope v2.0"
+- **Method note:** "Three-scan method · Daily Horoscope v{version}"
+  (the version in this prompt's header)
 
 ### Per-Day Sections (one per day in report period)
 
@@ -779,7 +793,8 @@ Horizontal rule between each day.
 - Footer attribution: `Created by {AI} with data from AstroCast`
 - Method line: "Generated by AstroCast • Swiss Ephemeris • Tropical
   Zodiac • {House System} Houses" (the house system the export's
-  Software line names)
+  Software line names). When the Birth Time Source is `Unknown`, the
+  line ends at "Tropical Zodiac", with no house system.
 - Lore tip disclaimer: "Action Tips include traditional lunar lore
   and health-practical guidance based on Moon sign and phase.
   These suggestions draw on folk tradition and are offered for
@@ -834,7 +849,8 @@ the PDF output.
 
 **Pre-Writing Scan:**
 - [ ] Scan 1 (Backdrop Assessment) complete
-- [ ] Scan 2 (Natal Profile with sect) complete
+- [ ] Scan 2 (Natal Profile with sect) complete (sect left out when
+      the birth time is not confirmed)
 - [ ] Scan 3 (Exact-Day Mapping) complete
 - [ ] All scans complete BEFORE any prose is drafted
 
@@ -865,7 +881,8 @@ the PDF output.
 **Methodology:**
 - [ ] Backdrop transit dignity subtly informs prose tone (when a
       supplied source gives it; the daily export prints none)
-- [ ] Natal sect calibrates Mars/Saturn/Jupiter/Venus framing
+- [ ] Natal sect calibrates Mars/Saturn/Jupiter/Venus framing when
+      the birth time is confirmed
 - [ ] Moon phase qualifier (early/mid/late) modulates language
 - [ ] VoC periods during the reader’s active hours noted with timezone
       awareness
@@ -925,10 +942,9 @@ When an override is present: follow it for the specific requirement
 named; all other requirements remain in full effect; acknowledge
 briefly.
 
-**PDF Generation Enforcement:** Output as a PDF file is mandatory.
-Some AI platforms may fail to generate PDFs and silently substitute
-Markdown or chat text. If you cannot generate a PDF, state this
-limitation explicitly and ask the operator how to proceed. Do not
-silently substitute another format.
+**PDF Generation Enforcement:** the PDF is the default. An "Output as
+Markdown" or "Respond in chat" request replaces it. What no request
+changes is the rule against a silent substitution: when a PDF cannot
+be made, say so and ask, or deliver the format the request named.
 
 ---
