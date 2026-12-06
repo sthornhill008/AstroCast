@@ -1,10 +1,27 @@
 # P15 Revision History and Extracted Records
 
-Current release: 2.11 (2026-11-28). Previous release: 2.10 (2026-10-15).
+Current release: 2.12 (2026-12-06). Previous release: 2.11 (2026-11-28).
 
-Source: P15_AstroCast_HoraryInterp_Prompt_V2_10.md (in Prompts.zip). The source remains unchanged.
+Source: P15_AstroCast_HoraryInterp_Prompt_V2_11.md (in Prompts.zip). The source remains unchanged.
 
 ## Current changes
+
+The 1.8.0 library run, first half. Source: the exports of AstroCast 1.8.0 (branches Terms, AspectPatterns, Vertex and LabelPairs), the 1.7.2 test pack's findings, the prompt review's part 9, and Steve's rulings of 2026-12-06. v2.12 reads the horary chart export of AstroCast 1.8.0, which adds a Term column to the Essential Dignities table, a `**Vertex:**` line under the House Cusps and an `## Aspect Patterns` table after the Aspects; and it takes the library's one wording for the PDF and for a file that cannot be saved (rulings 8a and 9a). The prompt's own "What changed in v2.12" lists what the export adds. Line numbers are v2.12's; the replaced v2.11 passages are in the v2.11 prompt (in Prompts.zip, and in the repository's history). The changes:
+
+- **:1, :3, :5, :6, header (HDR).** The title reads v2.12, the documentation line links the V2_12 guide and history, the Version line reads 2.12 and the Date line 2026-12-06.
+- **:8-13, What changed in v2.12, new (CE).** The block names AstroCast 1.8.0 and its three additions (the Term column, with the Egyptian terms; the `**Vertex:**` line; the `## Aspect Patterns` table), and says that an older export lacks them and reads as before. It stands before "What changed in v2.11", which stays as a record with the three blocks under it; this prompt has no Compatible Export line, and the newest block serves as one.
+- **:61, shared operating rules (TN, S).** A Time Note names its instant in UTC (an export older than AstroCast 1.8.0 says UT). After "do not silently add a scoring tradition.", one sentence for the two things every chart in a 1.8.0 export carries: a pattern is named only as the Aspect Patterns table lists it, never one found from the aspect list, and none from an older export; the Vertex is read only where the prompt gives it a place, and this prompt gives it none.
+- **:461-463, Step 3a (T).** A tier "Term (+2)" between Triplicity (+3) and Face/Decan (+1): the planet in its own Egyptian term, modest strength. v2.11's list went from triplicity to face, as the exports before 1.8.0 did.
+- **:640-646, Step 3d, after the Convention Note (T15).** The export's terms are the Egyptian terms, not the terms of Lilly's table, so a term lord looked up there can differ from the export's Term column; the reading judges by the export's column and recomputes no term. The export's Mutual Receptions list and its perfection analysis count no reception by term.
+- **:1345-1348, Override Protocol, PDF Generation Enforcement (PDF, ruling 8a).** The PDF is the default, and an "Output as Markdown" or "Respond in chat" request replaces it; what no request changes is the rule against a silent substitution. v2.11 called the PDF mandatory and the paragraph safety-gating, beside the two overrides the same list offers (:1329-1330).
+- **:1362-1364, Output File (SAVE, ruling 9a).** Where no file can be saved, the whole reading is given in the chat, or as the file the platform offers, with the file name stated; the folder is the operator's to choose.
+- **:1589, embedded glossary source (T).** A "Term Dignity" entry, fourth tier (+2), between Triplicity Dignity and Face/Decan Dignity, which already read "Fifth tier".
+
+The User Guide 1.5 says what the 1.8.0 export adds and how v2.12 reads it, and no longer sends a 1.3.1 export to v2.7, which is not in the library: such an export lacks what v2.8 lists and is read with care (the prompt review's part 9).
+
+Unchanged, by instruction: every other rule of v2.11.
+
+## Previous changes (2.11, 2026-11-28)
 
 The 1.7.2 library run. Source: the 1.7.2 library review of 2026-11-27 and Steve's rulings of 2026-11-27 and 2026-11-28. Three of the review's findings (Q3, Q4, Q5) and Steve's ruling 4 on the timing; the prompt's own "What changed in v2.11" lists them. Line numbers are v2.11's; the replaced v2.10 passages are in the v2.10 prompt (in Prompts.zip, and in the repository's history). The changes:
 
