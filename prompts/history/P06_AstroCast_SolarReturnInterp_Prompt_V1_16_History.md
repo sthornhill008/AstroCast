@@ -1,10 +1,38 @@
 # P06 Revision History and Extracted Records
 
-Current release: 1.15 (2026-11-28). Previous release: 1.14 (2026-10-20).
+Current release: 1.16 (2026-12-06). Previous release: 1.15 (2026-11-28).
 
-Source: P06_AstroCast_SolarReturnInterp_Prompt_V1_14.md (in Prompts.zip). The source remains unchanged.
+Source: P06_AstroCast_SolarReturnInterp_Prompt_V1_15.md (in Prompts.zip). The source remains unchanged.
 
 ## Current changes
+
+The 1.8.0 library run, first half. Source: the exports of AstroCast 1.8.0 (branches Terms, AspectPatterns, Vertex and LabelPairs), the 1.7.2 test pack's findings, the prompt review's part 9, and Steve's rulings of 2026-12-06. This version reads the solar return export of AstroCast 1.8.0 (the new heading of its three time-lord sections, the Term column, the Vertex line and the Aspect Patterns table), settles three findings of the 1.7.2 test pack's re-run (6, 7 and 8: the orbs, the name in the third person, the place of the timing passage) and the review's part 9 for this prompt (a title page never defined, no word for a return with no angular planet), and takes the rulings on the PDF, on a file that cannot be saved and on the examples' names. Line numbers are v1.16's; the replaced v1.15 passages are in the v1.15 prompt (in Prompts.zip, and in the repository's history). The changes:
+
+- **:1, :3, :5, :6, header (HDR).** The title reads v1.16, the documentation line links the V1_16 guide and history, the Version line reads 1.16 and the Date line 2026-12-06.
+- **:9, Compatible Export (CE, HEAD).** AstroCast 1.8.0; the line says that from 1.8.0 the three time-lord sections are headed "(for the Year the Return Opens)", in an older export "(at Return Ingress)", and that an older export lacks the Term column, the Vertex line and the Aspect Patterns table. The 1.7.2 clause and the earlier ones are kept.
+- **:25, Shared operating rules (S; rulings 1a and 3a).** One sentence after the rule on scoring traditions: from 1.8.0 every chart in an export ends its House Cusps with a `**Vertex:**` line and follows its Aspects table with an `## Aspect Patterns` table; a pattern is named only as that table lists it, never one found from the aspect list, and none from an older export; the Vertex is read only where the prompt gives it a place. This prompt gives it none.
+- **:124, :148, the public-figure voice (PUB; ruling 15a).** The example reads "Whitfield's year", an invented surname, in place of a public figure's.
+- **:265-275, Profection Year Framing, item 1 (R7, finding 7; ruling 12a).** In the third-person opening sentence "[Name]" is the name as the export prints it, in full; afterwards the surname for a public figure and the given name for a private person, unless the request names a form. v1.15 gave "[Name]" beside "surname-based" reference and did not say which form an explicit voice override takes.
+- **:286-289, item 4 (R7, finding 8).** The Firdaria period is noted "in the timing passage that opens Section 1"; it said "in the opening paragraph".
+- **:296-328, item 6 (HEAD).** The return export's section is the Annual Profection heading with a qualifier after it: "(for the Year the Return Opens)" in a solar return and "(at the Return)" in a lunar or planetary return from 1.8.0, "(at Return Ingress)" in all three before 1.8.0. Any of the three marks the return's variant, which stays authoritative for the year ahead beside a natal export's. What 1.7.2 and the older exports print under those headings is read as in v1.15.
+- **:338-340, Dated timing windows (HEAD).** The three sections are named by 1.8.0's heading, with the older one beside it.
+- **:344-345, Dated timing windows (R7, finding 8).** Each dated window is stated once "in the timing passage that opens Section 1", the name item 4 uses.
+- **:350-352, orbs (R7, finding 6).** A sentence of its own is one that says what the contact means, not one that only names it; two contacts read together in one sentence may each carry an orb.
+- **:390-392, Layer 1, the dignity list (T).** "term (+2)" between triplicity and face/decan.
+- **:532-535, Layer 5 (AP).** T-squares and grand crosses are taken from the return chart's Aspect Patterns table: a T-square's Focal cell names the planet under pressure; a grand cross has no focal planet (`-`), its pressure shared by its four planets. v1.15 sent the reader to a grand cross's focal planet.
+- **:685, Output PDF Structure, the Title Page row (P9), new.** A row T before Section 1: report title, the subject's name, the return's date, time and place, the year it opens, the Created-by attribution. The Compliance Gate asked for a title page the prompt never defined. The eleven numbered sections are unchanged.
+- **:689, Section 4 (P9).** With no angular planet the section says so in a sentence and leads with the stations and the house emphasis.
+- **:751-752, Compliance Gate (P9).** The item on angular planets gains "(or their absence stated)".
+- **:778-779, :803-804, the two safety-gating lists (PDF; ruling 8a).** The item "PDF Generation Enforcement" becomes "No silent change of format (the PDF itself yields to an output request)".
+- **:814-816, LENGTH (AP).** "T-squares" becomes "a T-square, grand cross or other pattern the Aspect Patterns table lists".
+- **:832-834, Output File (SAVE; ruling 9a), new.** When a file cannot be saved, the whole reading goes in the chat, or as the file the platform lets the assistant offer, with the file name stated; the folder is the operator's to choose.
+- **:938, Default Glossary (T), new.** "Term (+2)" after Triplicity: the fourth tier of essential dignity, the planet in its own Egyptian term, the export's Term column naming the lord of each planet's term.
+
+The User Guide 1.4 says the same for its user: the 1.8.0 export's heading, term and patterns table, the full name in the third-person opening, the title page, the word on a return with no angular planet, and the reading in the chat when a file cannot be saved.
+
+Unchanged, by instruction: every other rule of v1.15.
+
+## Previous changes — 1.15 (2026-11-28)
 
 The 1.7.2 library run. Source: the 1.7.2 library review of 2026-11-27 and Steve's rulings of 2026-11-27 and 2026-11-28. One change of AstroCast 1.7.2 (code finding A1: a solar return export reads its three time-lord sections for one year, the year the return opens), two of the review's findings (Q6, Q7) and Steve's three rulings on the voice, the data note, and orbs and dates. Line numbers are v1.15's; the replaced v1.14 passages are in the v1.14 prompt (in Prompts.zip, and in the repository's history). The changes:
 
@@ -12,7 +40,7 @@ The 1.7.2 library run. Source: the 1.7.2 library review of 2026-11-27 and Steve'
 - **:9, Compatible Export.** AstroCast 1.7.2; the line says that an older export may print two ages, the Firdaria summary's a year less than the profection's, when the return falls before the birthday.
 - **:265-272, Profection Year Framing, item 1 (Q7, ruling 1, A2).** The required opening sentence follows the voice in force: "you are" in the personal client branch, which stays the default, and "[Name] is" in the third person. It takes "a" or "an" by the ordinal, as the export's own summary does from 1.7.2 ("an 8th house profection year"). v1.14 required the third-person form under a second-person default.
 - **:302-317, item 6 (A1).** From 1.7.2 the profection's Age, the Firdaria summary's Age and the releasing's current periods are those of the birthday the return's year begins on, and the profection's "(as of ...)" date is that birthday when the return falls before it. The old convention (only the profection's Age rounded to the return; v1.13's R5) is kept for older exports. A lunar or planetary return is unchanged.
-- **:331-339, Dated timing windows (Q6, ruling 3).** The as-of date of the three sections is the date the profection prints, never the export's Generated date: the sample reading had dated them to the day the export was made. Each dated window is stated once, in the timing passage that opens Section 1, and referred to elsewhere; an orb is given for the contacts the reading builds on, not for every one named.
+- **:331-340, Dated timing windows (Q6, ruling 3).** The as-of date of the three sections is the date the profection prints, never the export's Generated date: the sample reading had dated them to the day the export was made. Each dated window is stated once, in the timing passage that opens Section 1, and referred to elsewhere; an orb is given for the contacts the reading builds on, not for every one named.
 - **:341-343, Data note (ruling 2), new.** A data note is written only for a conflict or a gap the reading actually met, quotes both values with their labels, and is left out when there is none.
 
 The User Guide 1.3 names the Solar Return export (it said "the matching chart export") and says the same for its user: one age from 1.7.2, the voice, the as-of date, the data note.

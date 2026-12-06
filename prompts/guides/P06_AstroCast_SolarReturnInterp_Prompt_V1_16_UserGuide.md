@@ -1,8 +1,8 @@
-# P06 AstroCast_SolarReturnInterp_Prompt_V1_15 — User Guide
+# P06 AstroCast_SolarReturnInterp_Prompt_V1_16 — User Guide
 
-Version: 1.3. Date: 2026-11-28.
+Version: 1.4. Date: 2026-12-06.
 
-Use the [complete current prompt](<../Solar Return/P06_AstroCast_SolarReturnInterp_Prompt_V1_15.md>), followed by the Solar Return export and your request. All operational rules are embedded in that file. Historical excerpts are retained separately; they are not submission instructions. Version 1.15 reads the Solar Return export of AstroCast 1.7.2, whose profection, Firdaria and Zodiacal Releasing sections are all read for the year the return opens and give one age; an older export may give two, and the reading then uses the profection's. The reading addresses you as "you" unless you ask for the third person, opening sentence included; it dates each timing window once; and it adds a data note only for a conflict or a gap it actually met. The revision history lists the changes.
+Use the [complete current prompt](<../Solar Return/P06_AstroCast_SolarReturnInterp_Prompt_V1_16.md>), followed by the Solar Return export and your request. All operational rules are embedded in that file. Historical excerpts are retained separately; they are not submission instructions. Version 1.16 reads the Solar Return export of AstroCast 1.8.0: its profection, Firdaria and Zodiacal Releasing sections under their new heading, "(for the Year the Return Opens)", the term among the dignities, and a T-square or other aspect pattern only as the return chart's Aspect Patterns table lists it; an older export, which has none of these, still reads. In the third person the reading opens with the subject's full name; it has a title page, says so when no planet is angular, and gives the whole reading in the chat when it cannot save a file. The revision history lists the changes.
 
 ## Producing the export (AstroCast 1.6.0)
 
