@@ -6,7 +6,7 @@
 **Date:** 2026-12-06
 **Method:** Seven-layer (Hand / Greene / Sasportas / Ebertin / Forrest / Tyl / Galenic Medical)
 **Target Audience:** General audience with basic astrology knowledge
-**Compatible Export:** AstroCast Transit Report, AstroCast 1.8.0 (older transit reports still read; an export older than AstroCast 1.8.0 lacks, in its natal chart, the Term column, the `**Vertex:**` line and the `## Aspect Patterns` table, names the transiting node `North Node` (`TR North Node`) where 1.8.0 prints `True Node`, and ends the progressed date in `UT` where 1.8.0 prints `UTC`; in the Primary Directions section the `†` and `‡` marks with their footnotes and the `### Natures of the Promissor Stars` table print only from AstroCast 1.7.2, so an older export shows a bare `—` where a figure is missing and gives no nature for a promissor star; a report of a single day comes only from 1.7.2; the asteroids and Lilith appear only in exports from AstroCast 1.6.0 made with the Points switch on) — a report whose header's `**Techniques:**` line names Transits, with or without Solar Arcs, Secondary Progressions and Primary Directions (earlier exports: AstroCast 1.6.0 to 1.7.1, the same report without the marks, the footnotes and the natures table; AstroCast 1.5.0, the same report without the asteroids and Lilith; AstroCast 1.4.0, the same report without Primary Directions; AstroCast 1.3.4 with its `**Progressions:**` line; Spec v1.1 with declination data v1.0.42+, parans v1.0.61+, medical correspondences v1.0.79+, techniques data v1.0.101+). A report of a period whose Techniques line lacks Transits — a Solar Arc, Secondary Progressions or Primary Directions Report, or one of their combinations — is read with P28, the Directions prompt; the whole-life Primary Directions Report, whose header carries a `**Span:**` line, is read with P29, the Primary Directions prompt. Neither is read with this one.
+**Compatible Export:** AstroCast Transit Report, AstroCast 1.8.0 (older transit reports still read; an export older than AstroCast 1.8.0 lacks, in its natal chart, the Term column, the `**Vertex:**` line and the `## Aspect Patterns` table, names the transiting node `North Node` where 1.8.0 prints `True Node`, and ends the progressed date in `UT` where 1.8.0 prints `UTC`; in the Primary Directions section the `†` and `‡` marks with their footnotes and the `### Natures of the Promissor Stars` table print only from AstroCast 1.7.2, so an older export shows a bare `—` where a figure is missing and gives no nature for a promissor star; a report of a single day comes only from 1.7.2; the asteroids and Lilith appear only in exports from AstroCast 1.6.0 made with the Points switch on) — a report whose header's `**Techniques:**` line names Transits, with or without Solar Arcs, Secondary Progressions and Primary Directions (earlier exports: AstroCast 1.7.2, the same report without the Term column, the Vertex line and the Aspect Patterns table, its transiting node named North Node; AstroCast 1.6.0 to 1.7.1, the same report without the marks, the footnotes and the natures table; AstroCast 1.5.0, the same report without the asteroids and Lilith; AstroCast 1.4.0, the same report without Primary Directions; AstroCast 1.3.4 with its `**Progressions:**` line; Spec v1.1 with declination data v1.0.42+, parans v1.0.61+, medical correspondences v1.0.79+, techniques data v1.0.101+). A report of a period whose Techniques line lacks Transits — a Solar Arc, Secondary Progressions or Primary Directions Report, or one of their combinations — is read with P28, the Directions prompt; the whole-life Primary Directions Report, whose header carries a `**Span:**` line, is read with P29, the Primary Directions prompt. Neither is read with this one.
 
 ---
 
@@ -768,8 +768,12 @@ The export prints no orb table; these are the allowances it lists transits withi
 | Jupiter, Saturn | 2° | 1.5° | 1° |
 | Mars, Uranus, Neptune, Pluto, Chiron, True Node | 1.5° | 1° | 0°45′ |
 
-The transiting node is "True Node" from AstroCast 1.8.0 (`TR True Node`);
-an older export names it "North Node" (`TR North Node`).
+The transiting node is "True Node" from AstroCast 1.8.0: the transit
+report prints "True Node" in its transit planet lines and its tables,
+and `TR NN` in its aspect headings. An older export prints "North Node".
+In the reading, call the transiting node what the export calls it, every
+time it is named, in the prose and in Section 9: "the transiting True
+Node" for a 1.8.0 export, never "the North Node".
 
 A midpoint activation's orb is 10′. A Mars transit is listed only while Mars, in orb, moves slower
 than 0.3°/day, as it does near a station, so a report may hold no Mars transit. The progressed and
@@ -1172,7 +1176,10 @@ its as-of date and the start/end dates of each active period it
 discusses (profection year, firdaria sub-period — the major period
 when a node's period is undivided — ZR Level 2, transit or timeline
 windows as applicable), so a reader can see at a glance
-which statements have expired.
+which statements have expired. In a report of one day each period's
+dates are stated once in the whole reading, where the period is first
+read; every later section, Section 6 and the Section 9 table
+included, names the period only.
 
 ### Gender Field Handling
 
@@ -1229,7 +1236,7 @@ pad to reach a minimum; let the chart dictate the length.
 | 6 | Timing and Flow | 150–250 words; shorter for a report of a week or less | Chronological calendar narrative, sized to the report's period: what's active now, what peaks and when, what builds toward the period's end, what fades, stations, Mercury's condition. For a report of one day, the day's own events in time order, and the time-lord periods the day falls within by name only, their dates stated once where they are first read. |
 | 7 | Synthesis — Pulling It Together | 200–350 words | Step back; describe the overall arc; what life is asking. Return to Interpretation Context when present. **Name any technique convergences per the Techniques-Convergence Synthesis Rule with counts.** |
 | 8 | Three-Sentence Portrait | — | Exactly three vivid, specific, memorable sentences that capture the essence of this transit period. |
-| 9 | Key Aspects and Contextual Events | Reference table | Two-column table: transit/event with date, contextual interpretation. Ordered chronologically; ongoing items grouped at end. A primary direction is listed by its year, not its day, with its Range when the export prints one. Named convergences noted in the contextual column. |
+| 9 | Key Aspects and Contextual Events | Reference table | Two-column table: transit/event with date, contextual interpretation. Ordered chronologically; ongoing items grouped at end. In a report of one day a time-lord period is listed by name, without the dates the body has already given. A primary direction is listed by its year, not its day, with its Range when the export prints one. Named convergences noted in the contextual column. |
 | 10 | Fixed Stars Referenced | Reference table | Every fixed star mentioned in the body, its nature, and its significance. The table lists only the stars the body names; when the body names none, the section is one line saying so. A star's lore stays attributed symbolism, and no bodily counsel comes from it (Layer 7). A promissor star's nature is the one in the export's Natures of the Promissor Stars table; where the export has no such table its nature cell reads "not given in the export". |
 | 11 | Glossary of Terms | Reference section, topic-grouped | Curated definitions of technical terms used in the body. |
 | 12 | Methodological Acknowledgements | — | Brief closing colophon naming the astrological traditions synthesized. Styled in smaller or lighter font than body text. |
