@@ -2552,7 +2552,8 @@ on what a `Button` is.
   StandardWheel (2026-12-06) is a standard chart wheel script for the prompt library,
   `prompts/tools/astrocast_wheel.py`, under the MIT licence, with its Python tests and the licence
   notices that allow for it (see *Licence* and *Documentation*; Steve's request and rulings 1a to 7a of
-  2026-12-06), with no change to the program, its tests or its goldens; made on Maple, not yet landed.
+  2026-12-06), with no change to the program, its tests or its goldens; made on Maple, landed on `78ca082`
+  and pushed on 2026-12-06.
   Next is the library run's second half (P16 to P30, with the option of P26 and P27 that calls the
   script).
 - **Noted for 1.8.0, not in 1.7.2:** the true solar arc key read in sidereal days (asked for on the forum,
