@@ -79,8 +79,8 @@ The export contains:
 - **Return metadata:** The exact UTC moment of the Moon's return, the
   return location
 - **Time-lord context:** the natal chart's Annual Profection, Firdaria
-  and Zodiacal Releasing (Spirit) sections, each headed "(at Return
-  Ingress)"
+  and Zodiacal Releasing (Spirit) sections, each headed "(at the
+  Return)" ("(at Return Ingress)" before AstroCast 1.8.0)
 - **Return-to-Natal Declination Aspects (±1° orb):** parallels and
   contraparallels between the return's bodies and the natal chart's
 
