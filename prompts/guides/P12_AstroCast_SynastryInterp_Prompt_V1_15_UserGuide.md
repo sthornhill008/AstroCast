@@ -1,8 +1,8 @@
-# P12 AstroCast_SynastryInterp_Prompt_V1_14 — User Guide
+# P12 AstroCast_SynastryInterp_Prompt_V1_15 — User Guide
 
-Version: 1.3. Date: 2026-11-28.
+Version: 1.4. Date: 2026-12-06.
 
-Use the [complete current prompt](<../Synastry/P12_AstroCast_SynastryInterp_Prompt_V1_14.md>): paste the whole of it, then one template from its Chart Submission Templates section (Section 3), with the Synastry export pasted where the template says. All operational rules are embedded in that file. Historical excerpts are retained separately; they are not submission instructions. Version 1.14 corrects the prompt's own Instructions, which told you to copy only its Preamble and pointed to the wrong section for the templates; nothing else changed. The revision history lists the changes.
+Use the [complete current prompt](<../Synastry/P12_AstroCast_SynastryInterp_Prompt_V1_15.md>): paste the whole of it, then one template from its Chart Submission Templates section (Section 3), with the Synastry export pasted where the template says. All operational rules are embedded in that file. Historical excerpts are retained separately; they are not submission instructions. Version 1.15 reads what AstroCast 1.8.0 adds to the synastry export, with no switch to set: the section `## Inter-Chart Contacts: Vertex` after the Inter-Chart Aspects (a listed contact gets a sentence or two; when the section says no point is within 2°00′, none is named), each person's `**Vertex:**` line, and the Term column of each chart's Essential Dignities table. It no longer works out antiscia between the two charts, which the export does not table; each chart's own Antiscia Connections are read as before. The revision history lists the changes.
 
 ## Producing the export (AstroCast 1.6.0)
 
