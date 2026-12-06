@@ -4,6 +4,7 @@
 [Dd]ebug/
 [Rr]elease/
 publish/
+__pycache__/
 
 # Visual Studio
 .vs/
