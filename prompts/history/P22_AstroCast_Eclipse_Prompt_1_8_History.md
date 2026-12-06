@@ -1,10 +1,29 @@
 # P22 Revision History and Extracted Records
 
-Current release: 1.7 (2026-10-15). Previous release: 1.6.
+Current release: 1.8 (2026-12-06). Previous release: 1.7 (2026-10-15).
 
-Source: AstroCast_Eclipse_Prompt_1_6.md (in Prompts.zip). The source remains unchanged.
+Source: P22_AstroCast_Eclipse_Prompt_1_7.md (in Prompts.zip). The source remains unchanged.
 
 ## Current changes
+
+The 1.8.0 library run, second half. Source: the exports of AstroCast 1.8.0 (branches Terms, AspectPatterns, Vertex, DirectionKeys and LabelPairs), the 1.7.2 test pack's findings, the prompt review's part 9 and Q30, and Steve's rulings of 2026-12-06. The eclipse series prints in AstroCast 1.8.0 as it has since 1.3.4 (its golden is unchanged); a natal chart pasted for the overlay is a chart export of 1.8.0. This version gives the natal overlay one set of orbs, removes a maintainer's note left in the prompt, and gives the one rule for naming a past event. Line numbers are v1.8's; the replaced v1.7 passages are in the v1.7 prompt (in Prompts.zip, and in the repository's history). The changes:
+
+- **:1, :3, :6, :7, header.** The title reads v1.8, the documentation line links the 1_8 guide and history, the Version line reads 1.8 and the Date line 2026-12-06.
+- **:8, Chart Types (CE).** This prompt has no Compatible Export line; its Chart Types line stands in that place. AstroCast 1.8.0; the series prints as it has since 1.3.4, so an export of 1.3.4 to 1.7.2 reads the same; a natal chart pasted for the overlay has, from 1.8.0, a Term column in its dignity table, a `**Vertex:**` line and an `## Aspect Patterns` table. The clause on the solar Duration is kept.
+- **:24, Context Fit (CF).** "Preserve hedges" becomes "Preserve hedges and who made each claim ("his family says")" (the 1.7.2 test pack's finding, carried into every prompt that has the paragraph).
+- **:26, shared operating rules (S, ruling 1a).** After "do not silently add a scoring tradition.", the sentence shared by the prompts a chart can reach: a pattern is named only as a chart's `## Aspect Patterns` table lists it, and the Vertex is read only where the prompt gives it a place. This prompt gives it none. It applies to the natal chart of the overlay; the series holds no chart.
+- **:36, family routing, a past event (HIST, ruling 5a).** After the sentence on requested historical research: a past event is named in one of three ways only: from this prompt's own reference list, named as the prompt's and not checked here; from a source the operator supplied; or, when the request asks for historical research, from a source found, verified and cited. With none of the three the reading gives the earlier dates the export prints and says that no event is named for them. An event is never named from memory.
+- **:117-119, a maintainer's note removed (part 9, item 20).** Five lines stood between the Honesty Register and the Biographical Fit Rule: a note to the library's maintainers ("This is a documented library exception, not naming drift. ...") and the closing mark of a comment, `-->`, whose opening mark was no longer in the file (none stands within ten lines either side, nor anywhere in v1.7). They were never an instruction to the assistant, and they go. The Biographical Fit Rule keeps its name.
+- **:155-157, what the reading contains, the natal overlay's orb (part 9, item 20; ruling 9a).** "within 2° of the eclipse point" becomes Section 5's orbs, named: 3° for a conjunction or opposition, 2° for a square, 3° for a trine or sextile, 3° for a conjunction to an angle. Section 5's own list and its orb policy already said so; the summary now agrees with them.
+- **:478-480, the synthesis, historical parallels (HIST, ruling 5a).** Each event of a parallel is named only in one of the three ways the family routing allows; where none applies the reading says that no parallel is named.
+- **:496, :511-512, :748, :753, version tags (VER).** "v1.4" goes from the three places that dated the glossary's reader level, and "EnhancedBirthInterp v3.4" becomes "EnhancedBirthInterp (P01)": the versions named were long passed.
+- **:682-691, PDF Generation Enforcement and a file that cannot be saved (PDF, ruling 8a of the first half; SAVE, ruling 9a).** The library's PDF wording in this prompt's capitals style: the PDF is the default, an "Output as Markdown" or "Respond in chat" request replaces it, and what no request changes is the rule against a silent substitution. After it: an assistant that cannot save a file where it runs gives the whole reading in the chat, or as the file its platform lets it offer, and states the file name; the folder is the operator's to choose.
+
+The User Guide 1.2 says the same for its user: the series read as before, the overlay's orbs, the Term column of a pasted natal chart counted, and how a past event is named.
+
+Unchanged, by instruction: every other rule of v1.7.
+
+## Previous changes — 1.7 (2026-10-15)
 
 Aligned with the AstroCast 1.3.4 exports; the Chart Types line names 1.3.4 (R3). O-D3 (R1): every orb prints as truncated degrees and minutes with the prime; a compact `147'` or a decimal belongs to an older export. The series prints no orb; the optional natal export does. R2: a header carrying `**Calendar:** dates before 1582-10-15 are on the Julian calendar` means every date is on the calendar in force; nothing to convert. Older line made true: a solar eclipse's type can be Hybrid.
 
