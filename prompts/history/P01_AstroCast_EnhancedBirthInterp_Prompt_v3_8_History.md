@@ -30,6 +30,8 @@ The 1.8.0 library run, first half. Source: the exports of AstroCast 1.8.0 (branc
 
 The bullets marked "the 1.8.0 test pack's finding" or "ruling on the run's report" were added on 2026-12-06, after this version's blind tests and before its release; the version number did not change.
 
+Added on 2026-12-06, in the library run's second half; the version number did not change: at :19, Context Fit, "Preserve hedges" becomes "Preserve hedges and who made each claim ("his family says")" (the 1.7.2 test pack's finding, carried into every prompt that has the paragraph).
+
 The User Guide 1.3 says the same for its user: *Producing the export* gains a paragraph on what the chart export prints from AstroCast 1.8.0 with no switch, the Term column, the `**Vertex:**` line and `## Aspect Patterns`.
 
 Unchanged, by instruction: every other rule of v3.7.

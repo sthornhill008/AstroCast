@@ -16,6 +16,8 @@ The 1.8.0 library run, first half. Source: the exports of AstroCast 1.8.0 (branc
 - **:1312-1315, PDF Generation Enforcement (PDF, ruling 8a).** The library's one wording: the PDF is the default, an "Output as Markdown" or "Respond in chat" request replaces it, and what no request changes is the rule against a silent substitution. v2.16 called the PDF mandatory and safety-gating beside its own Markdown and chat overrides.
 - **:1326-1328, Output File (SAVE, ruling 9a).** One sentence after the file name and the directory: an assistant that cannot save a file gives the whole reading in the chat, or as the file its platform lets it offer, and states the file name; the folder is the operator's to choose.
 
+Added on 2026-12-06, in the library run's second half; the version number did not change: at :19, Context Fit, "Preserve hedges" becomes "Preserve hedges and who made each claim ("his family says")" (the 1.7.2 test pack's finding, carried into every prompt that has the paragraph).
+
 The User Guide 1.3 says the same for its user: the 1.8.0 export's Term column, Vertex line and Aspect Patterns table, the PDF as the default, and the reading given in the chat when a file cannot be saved.
 
 Unchanged, by instruction: every other rule of v2.16.

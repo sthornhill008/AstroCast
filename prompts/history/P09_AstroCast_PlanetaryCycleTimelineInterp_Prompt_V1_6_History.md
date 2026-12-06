@@ -16,6 +16,8 @@ The 1.8.0 library run, first half. Source: the exports of AstroCast 1.8.0 (branc
 - **:433-435, Output File, a file that cannot be saved (ruling 9a).** When no file can be saved, the whole reading is given in the chat, or as the file the platform lets the assistant offer, with the file name stated above it; the folder is the operator's to choose.
 - **:507, :532-536, PDF Generation Enforcement (ruling 8a).** The PDF is the default, and an "Output as Markdown" or "Respond in chat" request replaces it; what no request changes is the rule against a silent substitution. The paragraph said "PDF output is mandatory" beside the Markdown override, and the safety-gating list named the PDF itself; its item now reads "No silent change of format (the PDF itself yields to an output request)".
 
+Added on 2026-12-06, in the library run's second half; the version number did not change: at :24, Context Fit, "Preserve hedges" becomes "Preserve hedges and who made each claim ("his family says")" (the 1.7.2 test pack's finding, carried into every prompt that has the paragraph).
+
 The User Guide 1.2 says the same for its user: a cycle timeline of AstroCast 1.8.0 reads as an older one does, the options combine, the Mars cycle is read for energy and drive unless a medical reading is asked for, the PDF gives way to a request for another format, and a reading that cannot be saved is given in the chat with its file name.
 
 Unchanged, by instruction: every other rule of v1.5.

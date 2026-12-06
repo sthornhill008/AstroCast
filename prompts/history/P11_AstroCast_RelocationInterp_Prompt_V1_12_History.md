@@ -17,6 +17,8 @@ The 1.8.0 library run, first half. Source: the exports of AstroCast 1.8.0 (branc
 - **:683, :689, :696-697, :702, Data Cross-Reference Table (P9, the review's part 9, item 18; ruling 2a).** The Essential Dignities row says the Term column is IDENTICAL too. Four rows are new: the Lot of Spirit, printed twice, the natal one by sign in the releasing section and the relocated one in the Arabic Parts / Lots table; the Aspect Patterns, IDENTICAL, being built from the planets alone; the Vertex, DIFFERENT, which moves with the place and prints for the relocated chart only; and the Midpoint Activations, DIFFERENT for the rows that hold the ASC or MC and IDENTICAL for the planets' rows.
 - **:780-782, Output File (SAVE, ruling 9a).** When no file can be saved, the whole reading goes in the chat, or as the file the platform lets the assistant offer, with the file name stated; the folder is the operator's to choose.
 
+Added on 2026-12-06, in the library run's second half; the version number did not change: at :23, Context Fit, "Preserve hedges" becomes "Preserve hedges and who made each claim ("his family says")" (the 1.7.2 test pack's finding, carried into every prompt that has the paragraph).
+
 The User Guide 1.5 says the same for its user: the three new parts of the relocated chart, the two Lots of Spirit, and the medical tables copied as printed when a health or medical reading is asked for.
 
 Unchanged, by instruction: every other rule of v1.11.

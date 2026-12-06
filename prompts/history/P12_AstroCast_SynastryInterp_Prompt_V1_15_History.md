@@ -30,6 +30,8 @@ The 1.8.0 library run, first half. Source: the exports of AstroCast 1.8.0 (branc
 
 The bullets marked "the 1.8.0 test pack's finding" or "ruling on the run's report" were added on 2026-12-06, after this version's blind tests and before its release; the version number did not change.
 
+Added on 2026-12-06, in the library run's second half; the version number did not change: at :22, Context Fit, "Preserve hedges" becomes "Preserve hedges and who made each claim ("his family says")" (the 1.7.2 test pack's finding, carried into every prompt that has the paragraph).
+
 The User Guide 1.4 says what the new version does for its user: the contacts to each person's Vertex, each person's Vertex line and the Term column are read from a 1.8.0 export, with no switch, and no antiscia between the two charts are worked out.
 
 Unchanged, by instruction: every other rule of v1.14.

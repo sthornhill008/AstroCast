@@ -29,6 +29,8 @@ The 1.8.0 library run, first half. Source: the exports of AstroCast 1.8.0 (branc
 
 The bullets marked "the 1.8.0 test pack's finding" or "ruling on the run's report" were added on 2026-12-06, after this version's blind tests and before its release; the version number did not change.
 
+Added on 2026-12-06, in the library run's second half; the version number did not change: at :23, Context Fit, "Preserve hedges" becomes "Preserve hedges and who made each claim ("his family says")" (the 1.7.2 test pack's finding, carried into every prompt that has the paragraph).
+
 The User Guide 1.7 says the same for its user: the Transit Report of AstroCast 1.8.0, a natal aspect pattern named only as the export's table lists it, the transiting node as the True Node, a transiting planet's dignity from its sign alone, the one-day reading's count of 1,000 words and its Fixed Stars Referenced table, and the reading given in the chat where no file can be saved.
 
 Unchanged, by instruction: every other rule of v3.13.

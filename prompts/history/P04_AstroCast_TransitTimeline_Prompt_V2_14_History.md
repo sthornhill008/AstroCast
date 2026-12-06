@@ -24,6 +24,8 @@ The 1.8.0 library run, first half. Source: the exports of AstroCast 1.8.0 (branc
 
 The bullets marked "the 1.8.0 test pack's finding" or "ruling on the run's report" were added on 2026-12-06, after this version's blind tests and before its release; the version number did not change.
 
+Added on 2026-12-06, in the library run's second half; the version number did not change: at :23, Context Fit, "Preserve hedges" becomes "Preserve hedges and who made each claim ("his family says")" (the 1.7.2 test pack's finding, carried into every prompt that has the paragraph); and at :318, Description Guidelines, the house, a sentence after "the window's `Transit house` line is that house": it is the planet's house on the report's first day, and where the planet changes sign inside the period the reading says that the house is the one at the period's start, and names no other (the 1.7.2 test pack's finding; the program takes the house from the planet's longitude at the report's start).
+
 The User Guide 1.7 says the same for its user in three sentences: the True Node, the two fixed layouts, and a file that cannot be saved.
 
 Unchanged, by instruction: every other rule of V2.13.

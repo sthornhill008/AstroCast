@@ -23,6 +23,8 @@ The 1.8.0 library run, first half. Source: the exports of AstroCast 1.8.0 (branc
 - **:416, PDF Generation Enforcement (PDF; ruling 8a).** The library's one wording: the PDF is the default and yields to an "Output as Markdown" or "Respond in chat" request; what no request changes is the rule against a silent substitution.
 - **:421-422, Pre-Delivery Check (V, AP).** Two items: under 1A the Vertex read as its part says when the line is printed, and neither mentioned nor worked out when it is not, the line set aside under 1B and 1C; under 1A and 1C the patterns named only as the table lists them, the table set aside under 1B.
 
+Added on 2026-12-06, in the library run's second half; the version number did not change: at :19, Context Fit, "Preserve hedges" becomes "Preserve hedges and who made each claim ("his family says")" (the 1.7.2 test pack's finding, carried into every prompt that has the paragraph).
+
 The User Guide 1.3 says the same for its user, and its *Producing the export* gains a paragraph: from AstroCast 1.8.0 the chart export always prints the Term column, the `**Vertex:**` line and the `## Aspect Patterns` table, with no switch, and the paragraph says which approach reads which.
 
 Unchanged, by instruction: every other rule of v1.5.
