@@ -1,10 +1,30 @@
 # P07 Revision History and Extracted Records
 
-Current release: 1.14 (2026-11-28). Previous release: 1.13 (2026-10-20).
+Current release: 1.15 (2026-12-06). Previous release: 1.14 (2026-11-28).
 
-Source: P07_AstroCast_LunarReturnInterp_Prompt_V1_13.md (in Prompts.zip). The source remains unchanged.
+Source: P07_AstroCast_LunarReturnInterp_Prompt_V1_14.md (in Prompts.zip). The source remains unchanged.
 
 ## Current changes
+
+The 1.8.0 library run, first half. Source: the exports of AstroCast 1.8.0 (branches Terms, AspectPatterns, Vertex and LabelPairs), the 1.7.2 test pack's findings, the prompt review's part 9, and Steve's rulings of 2026-12-06. This version reads the lunar return export as AstroCast 1.8.0 writes it (the three time-lord sections headed `(at the Return)`, the Term column, the Vertex line and the Aspect Patterns table) and closes the two points of the review's part 9 that concern this prompt (item 16: the reading's file named by month, and the natal Moon's out-of-bounds state, which the export does not print); it takes the library's one wording for the PDF default and for a file that cannot be saved (rulings 8a and 9a). Line numbers are v1.15's; the replaced v1.14 passages are in the v1.14 prompt (in Prompts.zip, and in the repository's history). The changes:
+
+- **:1, :3, :5, :6, header (HDR).** The title reads v1.15, the documentation line links the V1_15 guide and history, the Version line reads 1.15 and the Date line 2026-12-06.
+- **:9, Compatible Export (CE, HEAD).** AstroCast 1.8.0; the line says what an export before 1.8.0 prints differently or lacks: it heads its three time-lord sections "(at Return Ingress)" where 1.8.0 prints "(at the Return)", and has no Term column, no `**Vertex:**` line and no `## Aspect Patterns` table, so no term and no pattern is read from it. The clause on "a 8th" now names the exports before 1.7.2, and 1.7.2 joins the list of earlier exports.
+- **:25, Shared operating rules (S, ruling 1a).** After "do not silently add a scoring tradition.", the shared sentence: from AstroCast 1.8.0 every chart in an export ends its House Cusps with a `**Vertex:**` line and follows its Aspects table with an `## Aspect Patterns` table; a pattern is named only as that table lists it, never one found from the aspect list, and none from an older export, which has no such table; the Vertex is read only where the prompt gives it a place. This prompt gives it none (ruling 2a), so a lunar return's Vertex is left aside.
+- **:50, Prompt Configuration, Filename (part 9, item 16).** `{Name}_LunarReturn_{YYYYMMDD}_Interp{AI}.pdf`, the return's date. v1.14 named the file by year and month, so two returns in one calendar month took one name: Eleanor Hartwell's returns of 2026-10-01 and 2026-10-29.
+- **:56, Prompt Configuration, Timing Context (HEAD).** The lunar return export's time-lord sections are "(at the Return)" from AstroCast 1.8.0 and "(at Return Ingress)" before.
+- **:259-265, Lunar Return Principles, item 2 (part 9, item 16).** The lunar return export prints the natal Moon's longitude alone (`**Natal Moon:**`), not its declination or its out-of-bounds state, so the natal Moon's OOB status is noted only when a natal export supplied with the return prints it, and then once, in the first interpretation. v1.14 asked for the note with nothing in the export to take it from. The rest of the item (each return's own OOB column, each chart's own obliquity) is as it was.
+- **:300-302, Timing Context (HEAD).** As :56: the sections of the lunar return export are headed "(at the Return)" from AstroCast 1.8.0 and "(at Return Ingress)" before.
+- **:333-337, Layer 1, the chart ruler's dignity (T).** The list gains `term (+2) = modest strength` between triplicity and face/decan; the Essential Dignities table has a Term column from 1.8.0, and a planet in its own term prints Term and +2. The glossary has no Triplicity line and so takes no Term line.
+- **:556-562, Output File (part 9, item 16).** As :50: `{YYYYMMDD}` is the return's date, as the export's `**Return Date/Time:**` line gives it; the example is re-dated to the return of 2026-10-01 (`Eleanor_Hartwell_LunarReturn_20261001_InterpClaude.pdf`).
+- **:564-566, Output File (SAVE, ruling 9a).** One sentence after the file-name rule: an assistant that cannot save a file where it runs gives the whole reading in the chat, or as the file its platform lets it offer, and states the file name; the folder is the operator's to choose.
+- **:640, :664-667, Compliance Gate and Override Protocol (PDF, ruling 8a).** The PDF is the default, and an "Output as Markdown" or "Respond in chat" request replaces it; what no request changes is the rule against a silent substitution. v1.14 called the PDF mandatory beside its own Markdown and chat overrides, and listed "PDF Generation Enforcement" as safety-gating; the list item now reads "No silent change of format (the PDF itself yields to an output request)".
+
+The User Guide 1.4 says the same for its user: what the prompt reads of the 1.8.0 export, the reading's file named by the return's date, what an assistant does when it cannot save a file, and when the natal Moon's out-of-bounds state is noted.
+
+Unchanged, by instruction: every other rule of v1.14.
+
+## Previous changes — 1.14 (2026-11-28)
 
 The 1.7.2 library run. Source: the 1.7.2 library review of 2026-11-27 and Steve's rulings of 2026-11-27 and 2026-11-28. One of the review's findings (Q19) and one line for a change of AstroCast 1.7.2 (code finding A2: the export's profection summary takes "a" or "an" by the ordinal). Line numbers are v1.14's; the replaced v1.13 passages are in the v1.13 prompt (in Prompts.zip, and in the repository's history). The changes:
 

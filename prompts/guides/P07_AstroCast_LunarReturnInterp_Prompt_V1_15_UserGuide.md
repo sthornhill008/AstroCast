@@ -1,8 +1,8 @@
-# P07 AstroCast_LunarReturnInterp_Prompt_V1_14 — User Guide
+# P07 AstroCast_LunarReturnInterp_Prompt_V1_15 — User Guide
 
-Version: 1.3. Date: 2026-11-28.
+Version: 1.4. Date: 2026-12-06.
 
-Use the [complete current prompt](<../Lunar Return/P07_AstroCast_LunarReturnInterp_Prompt_V1_14.md>), followed by the Lunar Return export and your request. All operational rules are embedded in that file. Historical excerpts are retained separately; they are not submission instructions. Version 1.14 corrects what the export's Sequence number means: it counts the returns in the date range you asked for, so #1 is the first return of that range, not the first after a birthday; the reading places the month in the solar return year from the return's date and the birthday. The revision history lists the changes.
+Use the [complete current prompt](<../Lunar Return/P07_AstroCast_LunarReturnInterp_Prompt_V1_15.md>), followed by the Lunar Return export and your request. All operational rules are embedded in that file. Historical excerpts are retained separately; they are not submission instructions. Version 1.15 reads the lunar return export of AstroCast 1.8.0: the three time-lord sections now headed "(at the Return)", the Term column of the dignities table, and the `## Aspect Patterns` table, from which it names only the patterns listed; the `**Vertex:**` line has no place in a lunar return reading and is left aside. The reading's file is now named by the return's date, `{Name}_LunarReturn_{YYYYMMDD}_Interp{AI}.pdf` (for example `Eleanor_Hartwell_LunarReturn_20261001_InterpClaude.pdf`), since two returns can fall in one calendar month and would otherwise share a name; an assistant that cannot save a file gives the reading in the chat, or as a file it can offer, and states the file name. The natal Moon's out-of-bounds state is noted only when you also supply a natal export that prints it, since the lunar return export does not. The revision history lists the changes.
 
 ## Producing the export (AstroCast 1.6.0)
 
