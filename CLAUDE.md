@@ -90,10 +90,15 @@ version: AGPL-3.0-or-later (Steve, 2026-10-15; branch Licence, 1.3.5).
 - A release carries the prompt library on its own as `AstroCast_Prompt_Library_<date>.zip` (the
   `prompts/` folder, the guide and its PDF; `<date>` is the manifest's library release). The zip
   is built again and replaced on the current release whenever a prompt or the guide changes.
-- The library's present release is that of 2026-11-28, for AstroCast 1.7.2 (branch Library172):
-  thirty prompts, of which fifteen took a new version for 1.7.2's exports and after the review of
-  the whole library of 2026-11-27 (P03 v3.13, P04 v2.13, P05 v2.5, P06 v1.15, P07 v1.14, P10 v1.6,
-  P11 v1.11, P12 v1.14, P14 v2.16, P15 v2.11, P17 v1.10, P24 v1.7, P27 v1.7, P28 v1.5, P29 v1.1).
+- The library's present release is that of 2026-12-06, for AstroCast 1.8.0 (branches Library180
+  and Library180b, the run's two halves; Steve's rulings of 2026-12-06): thirty prompts, all of
+  which took a new version for 1.8.0's exports (P01 v3.8, P02 v1.6, P03 v3.14, P04 v2.14,
+  P05 v2.6, P06 v1.16, P07 v1.15, P08 v1.8, P09 v1.6, P10 v1.7, P11 v1.12, P12 v1.15, P13 v1.13,
+  P14 v2.17, P15 v2.12, P16 v3.9, P17 v1.11, P18 v1.7, P19 v1.6, P20 v1.6, P21 v1.6, P22 v1.8,
+  P23 v1.8, P24 v1.8, P25 v1.8, P26 v3.6, P27 v1.8, P28 v1.6, P29 v1.2, P30 v1.1). Four findings
+  of the 1.7.2 test pack were carried into P01 to P15 in the second half, in place and with no new
+  version, a line in each history saying so (ruling 13a). The release before it was that of
+  2026-11-28, for AstroCast 1.7.2 (branch Library172), in which fifteen prompts took a new version.
   `prompts/MANIFEST.md` is the list of record. What a library release keeps:
   - A prompt that changes is renamed, with its guide and its history, to the new version (`git mv`);
     its history takes a new entry at its head; the manifest's row, the usage map's row and every
@@ -108,6 +113,16 @@ version: AGPL-3.0-or-later (Steve, 2026-10-15; branch Licence, 1.3.5).
   - No private person's name, birth data or question, no machine's name and no machine path under
     `prompts/`: examples use the invented charts (Eleanor Hartwell, Daniel Whitfield) or published
     data. The rule holds for the script in `prompts/tools/` and for its tests.
+  - From the 1.8.0 release (rulings of 2026-12-06): a prompt whose export carries a chart names an
+    aspect pattern only as that chart's `## Aspect Patterns` table lists it, and reads the Vertex
+    only where the prompt gives it a place (P01, P02 and P12 do). The PDF is a prompt's default
+    and yields to an "Output as Markdown" or "Respond in chat" request; what no request changes
+    is that the format is never swapped silently. A mundane prompt (P18 to P22) names a past
+    event only from its own reference list, from a source the operator supplied, or, when the
+    request asks for historical research, from a source found and cited. A medical prompt (P23,
+    P24, P25) writes no reading without the education-and-research request. P19, P20 and P21 say
+    what the Returns panel writes today: the series, and the four cardinal ingress charts; no
+    button writes one great conjunction's, one lunation's or one ingress's chart alone.
 - The website for non-technical users is `website/`: `website/AstroCast/` is the folder served
   at `https://www.sthornhill.com/AstroCast/` (uploaded by hand), and `website/README.md` says
   how it is built, checked and uploaded. Every statement on it comes from the documents above.
@@ -132,8 +147,9 @@ version: AGPL-3.0-or-later (Steve, 2026-10-15; branch Licence, 1.3.5).
   5.1 returns nothing in a run with `-WhatIf` and takes no `-WhatIf:$false` in either
   PowerShell; the script, `-WhatIf` included, runs the same under Windows PowerShell 5.1 and
   PowerShell 7.
-- The standard chart wheel script, `prompts/tools/astrocast_wheel.py`, version 1.0 (branch
-  StandardWheel, 1.8.0; Steve's rulings 1a to 7a of 2026-12-06): Python 3.9 or later, the standard
+- The standard chart wheel script, `prompts/tools/astrocast_wheel.py`, version 1.1 (version 1.0
+  in branch StandardWheel, 1.8.0, Steve's rulings 1a to 7a of 2026-12-06; 1.1 in branch
+  Library180b, ruling 3a of the same evening): Python 3.9 or later, the standard
   library alone, run as `python -I astrocast_wheel.py EXPORT OUT [--chart N] [--no-name]` or
   `python -I astrocast_wheel.py --glyph-sheet OUT`, `OUT` ending `.svg` or `.pdf`.
   - *What it reads:* a chart's JSON export, its geometry from the numbers and its labels from the
@@ -166,14 +182,28 @@ version: AGPL-3.0-or-later (Steve, 2026-10-15; branch Licence, 1.3.5).
     of `M`, `L`, `C` and `Z` commands and whole circles on a 24 by 24 box, drawn for the script
     and never traced, copied or converted from a font, a website or another program's.
     `--glyph-sheet OUT` draws them all.
-  - *Tests:* `tests/StandardWheel/test_astrocast_wheel.py`, Python `unittest`, 51 names, run as
+  - *Two functions for another program's page (1.1):* `wheel_of(export, chart=None,
+    show_name=True)` reads an export as the command does and returns the drawing and the lines of
+    the table the command prints, a refusal raised as `Stop`; `place(page, drawing, x, y_top,
+    width)` draws a drawing on a ReportLab canvas with its top-left corner at (x, y_top), in
+    points, `width` points wide, the height following the drawing's own proportion (1000 by 1294
+    units), and leaves the canvas's state as it found it. The script's own PDF page is drawn
+    through `place`. The command line, its messages and its exit codes are as in 1.0; the credit
+    line prints the version, so each of the 20 pinned SVGs changed in that one line and no other.
+  - *Tests:* `tests/StandardWheel/test_astrocast_wheel.py`, Python `unittest`, 58 names (51 at
+    1.0, and 7 for the two functions), run as
     `python -I -m unittest discover -s tests/StandardWheel`. They read the .NET tests' goldens
     where they are, through a reader of their own, and pin the SHA-256 of each fixture's SVG, so
     Windows and macOS must write the same bytes; a change of the drawing changes the pins, on
-    purpose. The two PDF tests are skipped without ReportLab. The test file removes the bytecode
-    Python caches for it, so a run leaves no untracked file.
-  - P26 and P27 do not call it yet: their "Standard wheel" option is the library run's second
-    half.
+    purpose. The four tests that need ReportLab (the two PDF tests and two of `place`) are skipped
+    without it. The test file removes the bytecode Python caches for it, so a run leaves no
+    untracked file.
+  - *Who calls it* (branch Library180b; rulings 3a and 4a): P26 v3.6 and P27 v1.8, each only on
+    the request `"Standard wheel"`, with the script supplied in the request; Kerykeion stays the
+    default wheel of both. P26 imports the script and puts the wheel on a first page of its own
+    with `wheel_of` and `place`; P27 runs the command and delivers the script's own page, one for
+    each chart, as PDF or SVG, with no second page and no single image. Neither writes a script
+    of its own in its place, and a `STOP: ` line is reported as it is.
 - The private hand-over document and the continuity files stay outside the repository.
 
 ## Project Structure
@@ -2554,8 +2584,13 @@ on what a `Button` is.
   notices that allow for it (see *Licence* and *Documentation*; Steve's request and rulings 1a to 7a of
   2026-12-06), with no change to the program, its tests or its goldens; made on Maple, landed on `78ca082`
   and pushed on 2026-12-06.
-  Next is the library run's second half (P16 to P30, with the option of P26 and P27 that calls the
-  script).
+  Branch Library180b (2026-12-06) is the prompt library run, second half: P16 to P30 re-versioned for
+  1.8.0's exports, the wheel script at 1.1 with the "Standard wheel" option of P26 and P27 that calls it,
+  four findings carried into P01 to P15 in place, the manifest, the usage map, the library's README and the
+  Prompt Library Guide for the library release of 2026-12-06, and the test pack with its blind runs (see
+  *Documentation*; Steve's rulings 1a to 14a of 2026-12-06), with no change to the program, its .NET tests
+  or its goldens; made on Maple, not yet landed.
+  Next are branches MacEdges, Docs180 and Shots180, then the release.
 - **Noted for 1.8.0, not in 1.7.2:** the true solar arc key read in sidereal days (asked for on the forum,
   2026-11-25; Steve: a feature, so 1.8.0); the Vertex, listed in the natal export's angles and points and in
   the synastry export, never a timing target (Steve, 2026-11-27); from the 1.7.2 code audit, N22 (the Mac's
@@ -2628,8 +2663,8 @@ on what a `Button` is.
     before/beyond flag uses the detector's slowest-day date; the timeline's Events table sorts
     an ingress at 12:00 of its date; and the span-edge noon fallback.
 - **Total tests:** 4947 in `tests/AstroCast.Tests` and 150 in
-  `tests/AstroCast.UiTests` at StandardWheel, all passing on Windows (4947 and 150 at Tools180 and
-  at WindowsScale;
+  `tests/AstroCast.UiTests` at Library180b, all passing on Windows (4947 and 150 at StandardWheel, at
+  Tools180 and at WindowsScale;
   4944 and 150 at SavedCharts;
   4910 and 150 at LabelPairs;
   4898 and 150 at DirectionKeys;
@@ -2659,8 +2694,8 @@ on what a `Button` is.
   3801 and 96 on both Windows and macOS at O-8). Track the
   two figures separately and never sum them: they are separate projects invoked
   as separate `dotnet test` runs, and a combined number hides which suite moved. The chart
-  wheel script's Python tests are a third figure, 51 in `tests/StandardWheel` at StandardWheel,
-  stated apart and never summed with the two.
+  wheel script's Python tests are a third figure, 58 in `tests/StandardWheel` at Library180b (51 at
+  StandardWheel), stated apart and never summed with the two.
   (This line read "422+" until `v1.0.243` — stale by roughly 1,800 tests,
   because it was never updated after the suite grew.)
 
