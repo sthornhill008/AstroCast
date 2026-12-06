@@ -166,7 +166,7 @@ version: AGPL-3.0-or-later (Steve, 2026-10-15; branch Licence, 1.3.5).
     of `M`, `L`, `C` and `Z` commands and whole circles on a 24 by 24 box, drawn for the script
     and never traced, copied or converted from a font, a website or another program's.
     `--glyph-sheet OUT` draws them all.
-  - *Tests:* `tests/StandardWheel/test_astrocast_wheel.py`, Python `unittest`, 50 names, run as
+  - *Tests:* `tests/StandardWheel/test_astrocast_wheel.py`, Python `unittest`, 51 names, run as
     `python -I -m unittest discover -s tests/StandardWheel`. They read the .NET tests' goldens
     where they are, through a reader of their own, and pin the SHA-256 of each fixture's SVG, so
     Windows and macOS must write the same bytes; a change of the drawing changes the pins, on
@@ -2658,7 +2658,7 @@ on what a `Button` is.
   3801 and 96 on both Windows and macOS at O-8). Track the
   two figures separately and never sum them: they are separate projects invoked
   as separate `dotnet test` runs, and a combined number hides which suite moved. The chart
-  wheel script's Python tests are a third figure, 50 in `tests/StandardWheel` at StandardWheel,
+  wheel script's Python tests are a third figure, 51 in `tests/StandardWheel` at StandardWheel,
   stated apart and never summed with the two.
   (This line read "422+" until `v1.0.243` — stale by roughly 1,800 tests,
   because it was never updated after the suite grew.)
