@@ -25,8 +25,10 @@ The 1.8.0 library run, first half. Source: the exports of AstroCast 1.8.0 (branc
 - **:1520-1522, Output File (SAVE; ruling 9a).** One sentence after the two file-name blocks: when no file can be saved, the whole reading goes in the chat, or as the file the platform offers, with the file name stated; the folder is the operator's to choose. Nothing was replaced.
 - **:1536, :1539-1540, the generation colophon (P9, versions).** "v3.4" becomes `v{version}`, and one sentence says the first `{version}` is the version in this prompt's header.
 - **:1822, Appendix B (PUB; ruling 15a).** The orb paragraph's example names no public figure: it reads "in a tested export".
-- **:1861, embedded glossary (T).** A **Term Dignity** entry between Triplicity and Face/Decan: the fourth tier (+2), the planet in its own Egyptian term, with what the export's Term column names.
+- **:1861, embedded glossary (T).** A **Term Dignity** entry between Triplicity and Face/Decan: the fourth tier (+2), the planet in its own Egyptian term, with what the export's Term column names. Its last sentence now reads: a planet in its own term prints Term and +2 when it holds no higher dignity, even in its detriment or fall; with a higher dignity it prints that dignity alone (the 1.8.0 test pack's finding 5 and the ruling on the run's report: the export prints the first dignity that applies).
 - **:1868-1869, embedded glossary (V, AP).** Entries **Vertex** and **Aspect Pattern** (yod, T-square, grand trine, grand cross, kite, as the export lists them) after Angular Planet.
+
+The bullets marked "the 1.8.0 test pack's finding" or "ruling on the run's report" were added on 2026-12-06, after this version's blind tests and before its release; the version number did not change.
 
 The User Guide 1.3 says the same for its user: *Producing the export* gains a paragraph on what the chart export prints from AstroCast 1.8.0 with no switch, the Term column, the `**Vertex:**` line and `## Aspect Patterns`.
 
