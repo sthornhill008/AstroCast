@@ -668,7 +668,8 @@ Use the engine's analysis as the authoritative baseline:
    the ephemeris and counts it only if it actually reaches exact, and
    does so before either significator leaves its sign — unless
    reception is present: either significator in the other's domicile
-   or exaltation. Report the "**Perfects:**" time. An aspect exact
+   or exaltation. Leave the "**Perfects:**" time to Timing (Step 7),
+   which names it once. An aspect exact
    only out of sign prints no Perfects line: a Note gives its exact
    time and the sign changes, and the engine tries the other
    mechanisms. An "**Application fails:**" line
@@ -1586,7 +1587,7 @@ glossary is curated.
 - **Detriment:** Planet in the sign opposite its domicile (−5). Difficult expression.
 - **Peregrine:** No essential dignity at any level (0). Without resources. Not malefic — simply without standing.
 - **Triplicity Dignity:** Third tier of dignity (+3). Moderate strength — can act but without the authority of domicile or exaltation.
-- **Term Dignity:** Fourth tier (+2). The planet stands in its own Egyptian term (bound), one of five unequal parts of each sign, each ruled by Mercury, Venus, Mars, Jupiter or Saturn. The export's Term column names the lord of the term each planet stands in; a planet in its own term prints Term and +2, even in its detriment or fall.
+- **Term Dignity:** Fourth tier (+2). The planet stands in its own Egyptian term (bound), one of five unequal parts of each sign, each ruled by Mercury, Venus, Mars, Jupiter or Saturn. The export's Term column names the lord of the term each planet stands in; a planet in its own term prints Term and +2 when it holds no higher dignity, even in its detriment or fall; with a higher dignity it prints that dignity alone.
 - **Face/Decan Dignity:** Fifth tier (+1). Lilly: "a man about to be turned out of doors."
 - **Mutual Reception:** Two planets each in the other's dignity, enabling cooperative exchange.
 - **Dispositor Chain:** The sequence of planetary rulerships governing a placement.
