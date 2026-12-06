@@ -46,6 +46,12 @@ version: AGPL-3.0-or-later (Steve, 2026-10-15; branch Licence, 1.3.5).
 - **The MSI's licence page** shows `src/AstroCast.Installer/License.rtf`, made from `LICENSE` (one
   RTF paragraph per paragraph) and named by `WixUILicenseRtf` in `Package.wxs`. **The DMG** has no
   licence page; `LICENSE` is in the bundle beside the executable.
+- **`prompts/tools/` is software under the MIT licence** (Steve's ruling 1a of 2026-12-06; branch
+  StandardWheel, 1.8.0): the chart wheel script `astrocast_wheel.py`, the whole notice in the
+  file's own header, so that it stays licensed when it is pasted alone into an AI chat. The prompt
+  library's CC BY-SA 4.0 covers every other file under `prompts/` (`prompts/LICENSE.md`), and
+  neither licence makes a claim on the wheels the script draws. `docs/LICENSING.md`,
+  `CONTRIBUTING.md`, `prompts/README.md` and `tools/READ_ME_FIRST.txt` say the same.
 
 **Settled before AstroCast was shared** (the four items once open here):
 
@@ -101,7 +107,7 @@ version: AGPL-3.0-or-later (Steve, 2026-10-15; branch Licence, 1.3.5).
     medical reading is written only on an operator's request.
   - No private person's name, birth data or question, no machine's name and no machine path under
     `prompts/`: examples use the invented charts (Eleanor Hartwell, Daniel Whitfield) or published
-    data.
+    data. The rule holds for the script in `prompts/tools/` and for its tests.
 - The website for non-technical users is `website/`: `website/AstroCast/` is the folder served
   at `https://www.sthornhill.com/AstroCast/` (uploaded by hand), and `website/README.md` says
   how it is built, checked and uploaded. Every statement on it comes from the documents above.
@@ -126,6 +132,48 @@ version: AGPL-3.0-or-later (Steve, 2026-10-15; branch Licence, 1.3.5).
   5.1 returns nothing in a run with `-WhatIf` and takes no `-WhatIf:$false` in either
   PowerShell; the script, `-WhatIf` included, runs the same under Windows PowerShell 5.1 and
   PowerShell 7.
+- The standard chart wheel script, `prompts/tools/astrocast_wheel.py`, version 1.0 (branch
+  StandardWheel, 1.8.0; Steve's rulings 1a to 7a of 2026-12-06): Python 3.9 or later, the standard
+  library alone, run as `python -I astrocast_wheel.py EXPORT OUT [--chart N] [--no-name]` or
+  `python -I astrocast_wheel.py --glyph-sheet OUT`, `OUT` ending `.svg` or `.pdf`.
+  - *What it reads:* a chart's JSON export, its geometry from the numbers and its labels from the
+    printed positions, the two held to each other within 0.0004 degree; or any Markdown export
+    that prints a chart in full, its tables read by their header names, never by index. An export
+    of several charts needs `--chart N`, and without it the script stops with the numbered list of
+    the charts and the heading each stands under; a synastry export draws the bi-wheel, or one
+    person's own wheel with `--chart 1` or `--chart 2`.
+  - *What it draws:* a single wheel (the zodiac band tinted by element, the chart's own cusps with
+    the Ascendant at nine o'clock and the zodiac counter-clockwise, `AC` and `MC` at the angles
+    themselves, the twelve bodies and the five minor points when the export carries them, each
+    with its tick at its true longitude and its glyph, degree, sign and minutes, and `R`; a header
+    and a key of the glyphs), or the synastry bi-wheel (person A inside with A's houses, person
+    B's bodies in a ring of their own in a second colour). An aspect line is drawn only for a row
+    of the export's own table that is an opposition, square, trine or sextile between two of the
+    twelve bodies, a body of each chart in a bi-wheel: never a conjunction, a minor aspect, ASC,
+    MC or a minor point. No tables; the returns' and the transit report's bi-wheels are not built.
+  - *It calculates nothing:* no ephemeris, no houses, no aspects. A label is the export's printed
+    position with its seconds dropped, never rounded; a composite or a Davison chart is drawn
+    from the values its export gives.
+  - *The same bytes everywhere:* the SVG for one export is the same, byte for byte, on every
+    system: fixed decimals through one formatting function, line feeds written by the script,
+    nothing of the date, the path or the machine. Each tick, cusp line and aspect line carries
+    what it stands for as attributes (`class`, `data-body`, `data-house`, `data-longitude`,
+    `data-chart`, the line's two ends and its aspect), so the drawing can be turned back into
+    numbers. A PDF is one US Letter page drawn from the same shapes through ReportLab when it is
+    installed (`invariant=1`, Helvetica). A refusal is one line beginning `STOP: `, exit code 1
+    and no file; an existing output is never overwritten.
+  - *The glyphs are our own:* 29 (the 12 signs, the 12 bodies, the 5 minor points), each strokes
+    of `M`, `L`, `C` and `Z` commands and whole circles on a 24 by 24 box, drawn for the script
+    and never traced, copied or converted from a font, a website or another program's.
+    `--glyph-sheet OUT` draws them all.
+  - *Tests:* `tests/StandardWheel/test_astrocast_wheel.py`, Python `unittest`, 50 names, run as
+    `python -I -m unittest discover -s tests/StandardWheel`. They read the .NET tests' goldens
+    where they are, through a reader of their own, and pin the SHA-256 of each fixture's SVG, so
+    Windows and macOS must write the same bytes; a change of the drawing changes the pins, on
+    purpose. The two PDF tests are skipped without ReportLab. The test file removes the bytecode
+    Python caches for it, so a run leaves no untracked file.
+  - P26 and P27 do not call it yet: their "Standard wheel" option is the library run's second
+    half.
 - The private hand-over document and the continuity files stay outside the repository.
 
 ## Project Structure
@@ -154,7 +202,8 @@ AstroCast.Mac.slnx                  — every project but the WPF head (macOS)
 ├── tests/
 │   ├── AstroCast.Tests/             — xUnit tests of Core and the view models
 │   ├── AstroCast.UiTests/           — Avalonia headless UI tests
-│   └── AstroCast.TestDoubles/       — View-model factory and stubs for both test projects
+│   ├── AstroCast.TestDoubles/       — View-model factory and stubs for both test projects
+│   └── StandardWheel/               — Python tests of the chart wheel script (prompts/tools/)
 ├── lib/
 │   └── swisseph/                    — Native Swiss Ephemeris binaries and C sources
 │       ├── win-x64/                 — swedll64.dll
@@ -169,7 +218,8 @@ AstroCast.Mac.slnx                  — every project but the WPF head (macOS)
 │   ├── PROMPT_LIBRARY_GUIDE.md      — The prompt library's guide: export, choose, submit, read
 │   └── images/                      — The user guide's screenshots
 ├── prompts/                         — The prompt library (CC BY-SA 4.0): thirty prompts by family,
-│                                      guides/, history/, helpers/, the manifest and the usage map
+│                                      guides/, history/, helpers/, the manifest and the usage map,
+│                                      and tools/ (the chart wheel script, software under MIT)
 ├── website/                         — The website for sthornhill.com/AstroCast: the served folder, its sources and tools
 ├── README.md                        — The front page: what it does, install, first chart, building
 ├── CONTRIBUTING.md                  — The conventions a change must keep
@@ -2498,9 +2548,13 @@ on what a `Button` is.
   *Documentation*; Steve's rulings 1a and 2a of 2026-12-06), with no change to the program, its tests or
   its goldens; made on Maple, landed on `6209aa9` and pushed on 2026-12-06. Branch Library180
   (2026-12-06) is the prompt library run, first half: P01 to P15 re-versioned for 1.8.0's exports, with
-  the test pack and its blind runs; made on Maple, not yet landed. Next is branch `StandardWheel` (a
-  chart wheel script for P26 and P27, Steve's request of 2026-12-06), then the library run's second
-  half (P16 to P30).
+  the test pack and its blind runs; made on Maple, landed on `cff7a82` and pushed on 2026-12-06. Branch
+  StandardWheel (2026-12-06) is a standard chart wheel script for the prompt library,
+  `prompts/tools/astrocast_wheel.py`, under the MIT licence, with its Python tests and the licence
+  notices that allow for it (see *Licence* and *Documentation*; Steve's request and rulings 1a to 7a of
+  2026-12-06), with no change to the program, its tests or its goldens; made on Maple, not yet landed.
+  Next is the library run's second half (P16 to P30, with the option of P26 and P27 that calls the
+  script).
 - **Noted for 1.8.0, not in 1.7.2:** the true solar arc key read in sidereal days (asked for on the forum,
   2026-11-25; Steve: a feature, so 1.8.0); the Vertex, listed in the natal export's angles and points and in
   the synastry export, never a timing target (Steve, 2026-11-27); from the 1.7.2 code audit, N22 (the Mac's
@@ -2573,7 +2627,8 @@ on what a `Button` is.
     before/beyond flag uses the detector's slowest-day date; the timeline's Events table sorts
     an ingress at 12:00 of its date; and the span-edge noon fallback.
 - **Total tests:** 4947 in `tests/AstroCast.Tests` and 150 in
-  `tests/AstroCast.UiTests` at Tools180, all passing on Windows (4947 and 150 at WindowsScale;
+  `tests/AstroCast.UiTests` at StandardWheel, all passing on Windows (4947 and 150 at Tools180 and
+  at WindowsScale;
   4944 and 150 at SavedCharts;
   4910 and 150 at LabelPairs;
   4898 and 150 at DirectionKeys;
@@ -2602,7 +2657,9 @@ on what a `Button` is.
   3813 and 101 at Licence; 3802 and 96 at Docs-2;
   3801 and 96 on both Windows and macOS at O-8). Track the
   two figures separately and never sum them: they are separate projects invoked
-  as separate `dotnet test` runs, and a combined number hides which suite moved.
+  as separate `dotnet test` runs, and a combined number hides which suite moved. The chart
+  wheel script's Python tests are a third figure, 50 in `tests/StandardWheel` at StandardWheel,
+  stated apart and never summed with the two.
   (This line read "422+" until `v1.0.243` — stale by roughly 1,800 tests,
   because it was never updated after the suite grew.)
 
