@@ -1,8 +1,8 @@
-# P08 AstroCast_PlanetaryReturnInterp_Prompt_V1_7 — User Guide
+# P08 AstroCast_PlanetaryReturnInterp_Prompt_V1_8 — User Guide
 
-Version: 1.2. Date: 2026-10-20.
+Version: 1.3. Date: 2026-12-06.
 
-Use the [complete current prompt](<../Planetary Returns/P08_AstroCast_PlanetaryReturnInterp_Prompt_V1_7.md>), followed by the matching chart export and your request. All operational rules are embedded in that file. Historical excerpts are retained separately; they are not submission instructions. Version 1.7 reads the return chart's own asteroids and Lilith briefly, for the period the return opens, when the export carries them; the revision history lists the changes.
+Use the [complete current prompt](<../Planetary Returns/P08_AstroCast_PlanetaryReturnInterp_Prompt_V1_8.md>), followed by the matching chart export and your request. All operational rules are embedded in that file. Historical excerpts are retained separately; they are not submission instructions. Version 1.8 reads the planetary return export of AstroCast 1.8.0: its time-lord sections headed `(at the Return)` (an older export's `(at Return Ingress)` reads the same way), an aspect pattern named only as the export's `## Aspect Patterns` table lists it, and the `**Vertex:**` line left aside. The PDF is the default and yields to an "Output as Markdown" or "Respond in chat" request, and an assistant that cannot save a file gives the whole reading in the chat or as the file its platform offers; the revision history lists the changes.
 
 ## Producing the export (AstroCast 1.6.0)
 

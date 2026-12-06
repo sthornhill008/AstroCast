@@ -1,10 +1,31 @@
 # P08 Revision History and Extracted Records
 
-Current release: 1.7 (2026-10-20). Previous release: 1.6 (2026-10-15).
+Current release: 1.8 (2026-12-06). Previous release: 1.7 (2026-10-20).
 
-Source: AstroCast_PlanetaryReturnInterp_Prompt_V1_6.md (in Prompts.zip). The source remains unchanged.
+Source: P08_AstroCast_PlanetaryReturnInterp_Prompt_V1_7.md (in Prompts.zip). The source remains unchanged.
 
 ## Current changes
+
+The 1.8.0 library run, first half. Source: the exports of AstroCast 1.8.0 (branches Terms, AspectPatterns, Vertex and LabelPairs), the 1.7.2 test pack's findings, the prompt review's part 9, and Steve's rulings of 2026-12-06. This version reads the planetary return export of AstroCast 1.8.0, whose three time-lord sections are headed `(at the Return)` and whose return chart carries the Term column, a `**Vertex:**` line and an `## Aspect Patterns` table; it settles the review's four part 9 items for P08 (the overrides, the title page's natal data, the stale v1.1 in the colophon, an escape code printed as text) and takes rulings 8a, 9a and 15a. Line numbers are v1.8's; the replaced v1.7 passages are in the v1.7 prompt (in Prompts.zip, and in the repository's history). The changes:
+
+- **:1, :3, :5, :6, header (HDR).** The title reads v1.8, the documentation line links the V1_8 guide and history, the Version line reads 1.8 and the Date line 2026-12-06.
+- **:9, Compatible Export (CE, HEAD).** AstroCast 1.8.0; the line says what an older export prints differently and what it lacks: its three time-lord sections are headed `(at Return Ingress)` where 1.8.0 prints `(at the Return)`, and it has no Term column, `**Vertex:**` line or `## Aspect Patterns` table. The 1.6.0 clause on the asteroids and Lilith is kept; the 1.6.0 to 1.7.2 exports join the list of earlier exports.
+- **:26, Shared operating rules (S, ruling 1a).** After "do not silently add a scoring tradition": from AstroCast 1.8.0 every chart in an export ends its House Cusps with a `**Vertex:**` line and follows its Aspects table with an `## Aspect Patterns` table; a pattern is named only as that table lists it, never one found from the aspect list, and none for an older export; the Vertex is read only where the prompt gives it a place. P08 gives it none, so it is left aside.
+- **:41-42, Prompt Configuration (part 9).** "Overrides do not stack" becomes "Overrides combine; where two conflict the later wins, as the shared operating rules say". The old sentence stood against the shared rule that the latest of conflicting explicit settings wins (:16) and the prompt's own Override Protocol (:671-673).
+- **:91-93, Instructions (HEAD).** The natal timing sections are each headed "(at the Return)" from AstroCast 1.8.0 and "(at Return Ingress)" before, and are read as before for the year running at the return.
+- **:556-558, Title Page (part 9).** The natal date, time and place are given only when a natal export supplied with the return prints them; the planetary return export does not (it carries the natal planet's longitude only, as :83-85 say).
+- **:569, Output File (ruling 15a).** The example's file name uses the invented chart Daniel Whitfield in place of a public figure's name.
+- **:571-573, Output File (SAVE, ruling 9a).** An assistant that cannot save a file where it runs gives the whole reading in the chat, or as the file its platform lets it offer, and states the file name; the folder is the operator's to choose.
+- **:649-650 and :675-679, PDF Generation Enforcement (PDF, ruling 8a).** The PDF is the default, and an "Output as Markdown" or "Respond in chat" request replaces it; what no request changes is the rule against a silent substitution. Under Safety-gating the item reads "No silent change of format (the PDF itself yields to an output request)". v1.7 called the PDF mandatory and listed it as beyond override, beside its own Markdown override (:663).
+- **:696, Methodological Acknowledgments (part 9).** The colophon template's "per AstroCast Planetary Return Interpretation Prompt v1.1" becomes "per this AstroCast Planetary Return Interpretation Prompt": it names no version, and the generation colophon carries the current one.
+- **:726, Default Glossary (T).** Group 3, Essential Dignities and Conditions, gains Term (+2) between Triplicity and Face: the fourth tier of essential dignity, the planet in its own Egyptian term; the export's Term column names the lord of the term each planet stands in.
+- **:729-730 and :767-768, Default Glossary (part 9).** The escape code for the minus sign, which stood as six characters of text in the Fall and Detriment entries and in the formulas of the Part of Fortune and the Part of Spirit, is the minus sign itself (U+2212).
+
+The User Guide 1.3 says the same for its user: the export of AstroCast 1.8.0 and its headings, a pattern named only from the export's table, the Vertex line left aside, the PDF as a default that yields to an output request, and what an assistant does when it cannot save a file.
+
+Unchanged, by instruction: every other rule of v1.7.
+
+## Previous changes — 1.7 (2026-10-20)
 
 Aligned with AstroCast 1.6.0 as landed (master `fe6e238`), whose planetary return, when the natal input carries Ceres, Pallas, Juno, Vesta and Black Moon Lilith (the Points switch on), is cast with the return chart's own five (branches Asteroids and AsteroidsExport). This is run 3 of 4 of the 1.6.0 library work (Steve's decision L1: P06, P07, P08 and P11 here, with one correction to P04; runs 1 and 2 accepted). The decisions it rests on: topic 6d and L2, the shared block, drafted by Claude and approved by Steve, 2026-10-20 (`v160-shared-block.md` in the maintainer's archive, 37 lines, SHA-256 fc43adedaf8f4a2e7db64ba5f272fc747ce70fdf06ef427d8610722b027106d5; B below), pasted verbatim; and topic 6d's families (Steve, 2026-10-20): a return chart's own five are read as the natal ones, briefly, for the return's period. The truth, at fe6e238, under `tests\AstroCast.Tests\Formatting\Golden\Goldens\`: the golden `PlanetaryReturnMarkdownFormatter_J2000NYC_Saturn1_MinorPoints.golden.md` (PRG); and CLAUDE.md's *Minor points (asteroids and Lilith)* entry, its exports and Points row parts (CL); every quoted export value below is on the line cited, and a script checked each against its line. Line numbers are v1.7's; the replaced v1.6 passages follow as extracted records with their v1.6 line numbers. The changes:
 
