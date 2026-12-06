@@ -1,10 +1,28 @@
 # P25 Revision History and Extracted Records
 
-Current release: 1.7 (2026-10-15). Previous release: 1.6.
+Current release: 1.8 (2026-12-06). Previous release: 1.7 (2026-10-15).
 
-Source: AstroCast_DecumbitureInterp_Prompt_V1_6.md (in Prompts.zip). The source remains unchanged.
+Source: P25_AstroCast_DecumbitureInterp_Prompt_V1_7.md (in Prompts.zip). The source remains unchanged.
 
 ## Current changes
+
+The 1.8.0 library run, second half. Source: the exports of AstroCast 1.8.0 (branches Terms, AspectPatterns, Vertex, DirectionKeys and LabelPairs), the 1.7.2 test pack's findings, the prompt review's part 9 and Q30, and Steve's rulings of 2026-12-06. This version reads the event chart export of AstroCast 1.8.0 and computes nothing outside it: the house system is the export's own, and a lunar contact is read only from an export that prints it. Line numbers are v1.8's; the replaced v1.7 passages are in the v1.7 prompt (in Prompts.zip, and in the repository's history). The changes:
+
+- **:1, :3, :5, :6, header.** The title reads v1.8, the documentation line links the V1_8 guide and history, the Version line reads 1.8 and the Date line 2026-12-06.
+- **:7, Compatible Export (CE).** AstroCast 1.8.0; the line says what an older export lacks: the dignity table's Term column, the `**Vertex:**` line and the `## Aspect Patterns` table print from 1.8.0, and an export of 1.3.4 to 1.7.2 reads the same otherwise.
+- **:19, Context Fit (CF).** "Preserve hedges" becomes "Preserve hedges and who made each claim ("his family says")" (the 1.7.2 test pack's finding, carried into every prompt that has the paragraph).
+- **:21, shared operating rules (TN; S, ruling 1a).** A Time Note names its instant in UTC (an export older than AstroCast 1.8.0 says UT). After "do not silently add a scoring tradition.", the sentence shared by the prompts whose export carries a chart: a pattern is named only as the chart's `## Aspect Patterns` table lists it, and the Vertex is read only where the prompt gives it a place. This prompt gives it none.
+- **:35, Configuration and use (EDU, ruling 10a).** After the sentence that asks for an explicit educational research request: "Without that request, write no reading: say in two sentences what this prompt is for, and ask for the request."
+- **:47, under the configuration table (SAVE, ruling 9a of the first half).** An assistant that cannot save a file where it runs gives the whole reading in the chat, or as the file its platform lets it offer, and states the file name; the folder is the operator's to choose.
+- **:59, Event identity and house system (part 9, item 9; ruling 11a).** The house system is the export's own, named in its House Cusps heading: the cusps it prints are read, never recalculated or relabelled. For a Regiomontanus chart the operator casts the chart in AstroCast with that system chosen in its Houses list and supplies that export; `HouseSystem = Regiomontanus` with an export in another system is answered by asking for that export. Until now the setting "requested a genuinely recalculated chart", which no assistant can make from an export. The `R` suffix and the two output overrides are kept.
+- **:72, Timing and synthesis (ruling 11a).** Nothing is computed outside the export: an actual lunar contact is read only from an export that prints it, the decumbiture's own or a chart export the operator supplies for a later day. With no export for a later day the day is named as nominal, no contact is given for it, and the gap is identified. Until now the layer allowed contacts calculated "with a supported ephemeris".
+- **:87, the output structure (ruling 11a).** Section 6 reads "Lunar Timing Milestones — nominal days, and a dated contact only from an export supplied for that day."
+
+The User Guide 1.2 says the same for its user: the education request is needed for a reading at all, a Regiomontanus chart is cast in AstroCast and exported, a later day's contact needs that day's export, and what happens when a file cannot be saved.
+
+Unchanged, by instruction: every other rule of v1.7.
+
+## Previous changes — 1.7 (2026-10-15)
 
 Aligned with the AstroCast 1.3.4 exports; a Compatible Export line names 1.3.4 (R3). O-D3 (R1): every orb prints as truncated degrees and minutes with the prime; a compact `147'` or a decimal belongs to an older export. R2: a header carrying `**Calendar:** dates before 1582-10-15 are on the Julian calendar` means every date is on the calendar in force; nothing to convert.
 
