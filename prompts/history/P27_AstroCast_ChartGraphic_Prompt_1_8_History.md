@@ -1,10 +1,26 @@
 # P27 Revision History and Extracted Records
 
-Current release: 1.7 (2026-11-28). Previous release: 1.6 (2026-10-20).
+Current release: 1.8 (2026-12-06). Previous release: 1.7 (2026-11-28).
 
-Source: P27_AstroCast_ChartGraphic_Prompt_1_6.md (in Prompts.zip). The source remains unchanged.
+Source: P27_AstroCast_ChartGraphic_Prompt_1_7.md (in Prompts.zip). The source remains unchanged.
 
 ## Current changes
+
+The 1.8.0 library run, second half. Source: the exports of AstroCast 1.8.0 (branches Terms, AspectPatterns, Vertex, DirectionKeys and LabelPairs), the 1.7.2 test pack's findings, the prompt review's part 9 and Q30, and Steve's rulings of 2026-12-06. This version adds, on request, a wheel drawn by the library's own script, `astrocast_wheel.py`, delivered as the script's own page; it gives the Davison chart a row of its own, and says what to do with a request for Markdown or a reply in the chat. Kerykeion stays the default. Line numbers are v1.8's; the replaced v1.7 passages are in the v1.7 prompt (in Prompts.zip, and in the repository's history). The changes:
+
+- **:1, :3, :5, :6, header.** The title reads v1.8, the documentation line links the 1_8 guide and history, the Version line reads 1.8 and the Date line 2026-12-06.
+- **:7, Compatible Export (CE; part 9, item 30).** AstroCast 1.8.0; the Davison export joins the list of exports.
+- **:15, Purpose and defaults, the Standard wheel (WHEEL, ruling 4a).** A new paragraph after "Single image (on request)", "Standard wheel (on request)": on that request the chart is drawn with the library's own script, which takes every value from the export and calculates nothing; Kerykeion is not used. The script must come with the request, and none is written in its place. The paragraph gives the command (`python -I astrocast_wheel.py EXPORT OUT.pdf`, or `OUT.svg` where ReportLab is not installed) and says that the script's own page is delivered as it is, one for each chart, with no second page and no single image; that an export of several charts needs `--chart N`, the script's numbered list being shown to the operator, who chooses; what a synastry, a return, a transit, a composite and a Davison export give; `--no-name`; that the table the script prints is held against the export before delivery; that a line beginning `STOP: ` is the script's refusal and is reported as it is; what is done when Python cannot be run; that a wheel taken from inside a report is headed by its section's name; and what may truthfully be said of the picture.
+- **:72, Chart routing (part 9, item 30).** A row for the Davison chart: a real chart, cast for a moment at a place; a single chart drawn from the supplied positions and cusps, or cast for the export's `**Midpoint Moment:**` at its `**Midpoint Place:**` in the house system its Method line names; never a midpoint model of the two birth charts. Until now the table had no row for it.
+- **:91, PDF style and delivery (R4, ruling 12a; WHEEL).** After the first sentence: "A request for Markdown or for a reply in the chat cannot carry a chart: say so in one sentence, and ask which of this prompt's outputs is wanted." The first sentence names the single image and the Standard wheel's page as the other outputs the prompt defines, where it named the single image as the one other format.
+- **:93, what may be delivered (WHEEL, ruling 4a).** Five things where there were four: the Standard wheel's page, as PDF or SVG, when asked for, joins the list; and where the drawing tools cannot be run, a Standard wheel request is answered with the library's script as supplied, named, with its one command.
+- **:99, Internal checks (WHEEL).** For a Standard wheel the table the script prints is held against the export, and the delivery note says in one line that they agree.
+
+The User Guide 1.4 says the same for its user: how the Standard wheel is asked for, that the script must be supplied with the request, the Davison chart, and that a chart cannot be delivered as Markdown or in the chat.
+
+Unchanged, by instruction: every other rule of v1.7, among them the two-page PDF as the default and Kerykeion as the default renderer.
+
+## Previous changes — 1.7 (2026-11-28)
 
 The 1.7.2 library run. Source: the 1.7.2 library review of 2026-11-27 and Steve's rulings of 2026-11-27 and 2026-11-28. One item of the run's list B, the single-image option, as Steve's ruling 10 sets it, and one of the review's findings (Q18), which the ruling joins to it. Line numbers are 1.7's; the replaced 1.6 passages are in the 1.6 prompt (in Prompts.zip, and in the repository's history). The changes:
 

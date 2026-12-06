@@ -1,12 +1,16 @@
-# P27 AstroCast_ChartGraphic_Prompt_1_7 — User Guide
+# P27 AstroCast_ChartGraphic_Prompt_1_8 — User Guide
 
-Version: 1.3. Date: 2026-11-28.
+Version: 1.4. Date: 2026-12-06.
 
-Use the [complete current prompt](<../Chart Wheel/P27_AstroCast_ChartGraphic_Prompt_1_7.md>), followed by the matching chart export and your request. All operational rules are embedded in that file. Historical excerpts are retained separately; they are not submission instructions. Version 1.7 adds a single image on request and says what an assistant may deliver when it cannot draw; the revision history lists the changes.
+Use the [complete current prompt](<../Chart Wheel/P27_AstroCast_ChartGraphic_Prompt_1_8.md>), followed by the matching chart export and your request. All operational rules are embedded in that file. Historical excerpts are retained separately; they are not submission instructions. Version 1.8 adds a Standard wheel on request, drawn by the library's own script in place of Kerykeion (see The Standard wheel, below), draws a Davison chart as the real chart it is, and answers a request for Markdown or for a reply in the chat by saying that neither can carry a chart and asking which output you want; the revision history lists the changes.
 
 ## Producing the export (AstroCast 1.6.0)
 
 On the Chart panel, in the Houses section, tick **Points**, "Include asteroids and Lilith". The box is off at every launch; ticking it recasts the chart on screen without saving it, and Clear Form and Load keep it. Then export the chart's Markdown or JSON (**Save Markdown** under the Chart panel's Actions, or **Export Markdown** or **Export JSON** in the Export & Backup panel's Chart Export group). The Markdown then carries a `## Asteroids and Lilith` section directly after the Out-of-Bounds Planets table, and the JSON a `minorPoints` array after `positions`. For a relocation, return, synastry, composite or transit graphic, tick the box before you calculate on that panel: the other panels take the new chart at their next Calculate, and each chart whose export section carries the five is drawn with them. A horary chart never carries them. With the box unticked, the default, the exports and the graphics are as before.
+
+## The Standard wheel
+
+By default the chart is drawn with Kerykeion. To have it drawn by the library's own script, put the words `Standard wheel` in your request and supply the script, `astrocast_wheel.py` (it is in the library's `tools/` folder and in its zip), attached or pasted, with the prompt and the export. The script must be supplied: an assistant that does not have it asks for it and writes none of its own. It needs only Python, and ReportLab for a PDF; without ReportLab the wheel is an SVG. The script takes every value from the export and calculates nothing, and what you receive is its own page, one for each chart: there is no second page and no single image with this option. For an export that holds several charts (an electional export, for one) the assistant shows you the script's numbered list and asks which chart you want. A synastry export gives the bi-wheel, or one person's own wheel; a return export gives the return chart alone and a transit report the natal chart alone. Before delivery the assistant holds the table the script prints against your export and says in a line that they agree. If Python cannot be run, it gives you the script's name and the one command to run yourself, and says that the wheel was not drawn. The script is software under the MIT licence; the prompts are under CC BY-SA 4.0.
 
 ## Submission
 
