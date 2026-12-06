@@ -114,6 +114,18 @@ version: AGPL-3.0-or-later (Steve, 2026-10-15; branch Licence, 1.3.5).
   of Sussex): an excerpt of his primary directions report and the rectification reading made
   from it. The site presents the prompt library as an aid to an astrologer, not a replacement
   for one (Steve, 2026-11-17).
+- The two release tools as built since branch Tools180 (1.8.0; the plan's T1 and T3; Steve's
+  rulings 1a and 2a of 2026-12-06), both put right on Windows. `tools/make_prompt_zip.py` puts
+  the commit's stored bytes into the zip: it resolves `HEAD` to its commit once, its
+  `git archive` call carries `-c core.autocrlf=input` (git otherwise writes a checkout's line
+  endings, CRLF on Windows), and it checks every file it read against that commit, the same
+  paths as `git ls-tree` lists and each file's bytes giving its blob's own id, stopping at the
+  first difference before anything is written. Built on Maple, the zip equals the 1.7.2 release
+  zip the Mac made, byte for byte. `website/Update-WebsiteRelease.ps1` computes each SHA-256
+  itself with .NET (its `Get-Sha256`), not with `Get-FileHash`, which under Windows PowerShell
+  5.1 returns nothing in a run with `-WhatIf` and takes no `-WhatIf:$false` in either
+  PowerShell; the script, `-WhatIf` included, runs the same under Windows PowerShell 5.1 and
+  PowerShell 7.
 - The private hand-over document and the continuity files stay outside the repository.
 
 ## Project Structure
@@ -323,8 +335,11 @@ The root holds two solution files, so a bare `dotnet build` stops with MSB1011: 
   - *The map control:* Mapsui.Wpf 5.0.2's `MapControl` draws through SkiaSharp and asks WPF for the scale
     (`PresentationSource.FromVisual`, `CompositionTarget.TransformToDevice`); it has no handler of its own
     for a change of scale. Whether a map window already open follows a change of scale is what Steve's look
-    at the built program shows; what it finds is in the branch's Part C report and is recorded here when the
-    next branch records this one's landing.
+    at the built program shows (2026-12-05; two copies, the one built before the change and the one built
+    after): on the main monitor (1920 by 1200), its scale changed while both copies ran, the after copy
+    sharper (his screenshot measured: text edges 1.24 and 1.52 times crisper); on a 4K monitor at 150%
+    beside it, no difference he could see by eye; the map window, a drop-down list and the About window
+    right in the after copy.
   - *The running check* (Maple, Windows 11 Pro build 26300, 2026-12-05): the head published as
     `BuildInstaller.ps1` publishes it, from `master` and from the branch, each copy started through
     `explorer.exe` and read from outside (`GetDpiAwarenessContextForProcess` for the process,
@@ -2476,7 +2491,12 @@ on what a `Button` is.
   the Windows head's manifest declares per-monitor display scaling, so the window is drawn again, sharp,
   after a change of scale and on a monitor at another scale, where Windows stretched it as a picture (see
   *Display scaling on Windows* under *Swiss Ephemeris Conventions*; Steve's rulings 1a, 2a and 3a of
-  2026-12-05); made on Maple, not yet landed.
+  2026-12-05); made on Maple, landed on `740125b` and pushed on 2026-12-05. Branch Tools180 (2026-12-06)
+  is its eighth: the plan's T1 and T3, two release tools put right on Windows, the prompt library's zip
+  holding the commit's stored bytes there too and checked against the commit, and the website
+  release script's `-WhatIf` working under Windows PowerShell 5.1 as under PowerShell 7 (see
+  *Documentation*; Steve's rulings 1a and 2a of 2026-12-06), with no change to the program, its tests or
+  its goldens; made on Maple, not yet landed.
 - **Noted for 1.8.0, not in 1.7.2:** the true solar arc key read in sidereal days (asked for on the forum,
   2026-11-25; Steve: a feature, so 1.8.0); the Vertex, listed in the natal export's angles and points and in
   the synastry export, never a timing target (Steve, 2026-11-27); from the 1.7.2 code audit, N22 (the Mac's
@@ -2549,7 +2569,8 @@ on what a `Button` is.
     before/beyond flag uses the detector's slowest-day date; the timeline's Events table sorts
     an ingress at 12:00 of its date; and the span-edge noon fallback.
 - **Total tests:** 4947 in `tests/AstroCast.Tests` and 150 in
-  `tests/AstroCast.UiTests` at WindowsScale, all passing on Windows (4944 and 150 at SavedCharts;
+  `tests/AstroCast.UiTests` at Tools180, all passing on Windows (4947 and 150 at WindowsScale;
+  4944 and 150 at SavedCharts;
   4910 and 150 at LabelPairs;
   4898 and 150 at DirectionKeys;
   4883 and 149 at Vertex; 4820 and 149 at
