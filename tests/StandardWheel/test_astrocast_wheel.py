@@ -117,45 +117,45 @@ BIWHEELS = (
 # drawing changes these on purpose.
 PINS = {
     "Glyph sheet":
-        "975564d2dd7839d524e0cb48396e3de3ddd91ce3e61d0b61fd263e920256c489",
+        "22db85ccef8fc85fe82d6a960c270ea9d9f7ecd1b4adb6976ec24de5d9d47daf",
     "J2000 NYC, JSON":
-        "9231005b16ecb355a031884964c1697bf6e7d0ba663edc8bc6fa74d56cfc2ac8",
+        "fc7fd3335b351d1e21baa910e9c0f6e39871f7a651d750e2f54f431c5249028a",
     "J2000 NYC with the five, JSON":
-        "1b9a168d5aa0fa422aa56dd7276eb0015f3e63406f28ea890fcec5e27e1cb2a8",
+        "3151c2870d0e48bce92adea0d1bd4d0b64e50955f17f0689904571f9499e6b62",
     "J2000 NYC, Markdown":
-        "854bdadd77382d21196ee08aff71cc753d84bb43aa4d590ac055865b952c8442",
+        "58eea4e33f18c9d5934126f82c8673499bb35f06d86700ead306397df42cb28a",
     "J2000 NYC with the five, Markdown":
-        "16609d25a7f643a05067232db00418216d3c36a9cf1ba2f2416a3abc41076c84",
+        "808d97575bb26d8b94b684e41726835e0446da71c20f74da7d04582ea98d17f4",
     "Eleanor Hartwell":
-        "f3c2d6762c708c4a00ca1576f1e9232fb045e7a841efbf69f66ebad689ee7e73",
+        "6ebeccc1b5322beaef993169b484941b68864cd778cbd3f1a305f66737ba27f0",
     "The Whitfield solar return":
-        "dd7e970b89b0665787be6f6aa8a05e4ac63dd1d24af703d6249c1ab2132ef518",
+        "20636006bb233c2fb87109af871ec66182594de4b9784924259542dced4bf309",
     "Composite":
-        "29208bb136ae189c437451e6487be9c631cc80edbcec4db1752ce2ae8c018cc5",
+        "511c47b279316b46d86115d8f25b2504af54c4dbf036f116b403cf68b2593d25",
     "Davison":
-        "7b40746a747da1320a7cba060395bd4f11d8018b3ccea44a2578a566dfe3d38a",
+        "ce59576b556f7af5c1f3e1128422cb7997059a320eae56b54f9eb18bd632be43",
     "Synastry, chart 1":
-        "6262578dbb27b6b47f56668747498a34f9cd186d24267d0d066fddb33c10b6cf",
+        "9bb68aea7ba5f14c59c74120251820548aa8e928326be6d1fb95471a88f43e1e",
     "Synastry, chart 2":
-        "5f5e33205036feaec0654d7ce7294c8bad1da1c1c6581c919b912bc9851b2d60",
+        "3fbcc0204232f362e0f170ef0ec13147f97bd866b3234cabdba4f923f7b86427",
     "Synastry with the five, chart 1":
-        "eb919a51fdfc0d374d2b78c275ef3e07146237d943e0f859906883eece53620e",
+        "fd359c47d20a548d2fa9bbe59cf39c1dd0f64bd1469a26f6fcfb5bab018edb7f",
     "Synastry with the five, chart 2":
-        "f2c7c9aa3411f4e4b9e51bff454c252efe85d777f5c5abcd02e3e97f3f0d3d5c",
+        "a582d0b2c4c68cc16a3d309334aeb6348aa145245b324558d9989089d013e691",
     "Election of three candidates, chart 1":
-        "11ad0c3d9d8c310b9dbca71cda15b9a87bebfc1d5a60b5047b6f13e19b843eec",
+        "f5d6c6bbf17c19187baf6611c3df468d0b521f42a8f676cd77166d182e923d3d",
     "Election of three candidates, chart 2":
-        "606638240cb55cdd47b1dd06ec06178834a33017f58348a4a9d7406bc1b61c77",
+        "fd220b9d8d1bd9c1a72131564412164c35b36699ebc2754eedcfb1da1473620f",
     "Election of three candidates, chart 3":
-        "b8212f99f0e85702ac3df0c8e7cbb68427ca22b83f8a45d78b4647badcf6e80e",
+        "4ef8acff07ff1b7b0ea1138fd5886e9f25ee0c4f01c6b526dc493b47def6753c",
     "Election of two candidates, chart 1":
-        "d3691da7ea6aa9d68ab06699c63e53401f4e5f46fa80d4ac2122311a03da57dc",
+        "46bd785b82d120553ea9201cf5cd80232542ce2f6f24eed4798c84dea85574de",
     "Election of two candidates, chart 2":
-        "3a64c7bcbbf1b498f82d642f1acd03e4d43ddaf19c0c5a1092ba7a5accabaaa6",
+        "d208633dae4af956a3829fcbe94dae2e7967972b232dddb62bdd2887611915f8",
     "Synastry bi-wheel":
-        "1ffb5b5297eb72d693f117f556318a9b640fc8e90ddd61009e975475a8eeb049",
+        "104adcac39c412084665f16fcf4611b7460adb6a4ccd313a8cc482a757e13586",
     "Synastry bi-wheel with the five":
-        "491223397fe52f66d20cb37fc87e2bf2c50356afe44d5848f0f65d85e26c0d5b",
+        "587bce529e63ada8dca1790d8002cc38305a71604d052ed51fe4e20d70f16cc4",
 }
 
 # The least separation, in degrees, the script gives two stacks of one ring.

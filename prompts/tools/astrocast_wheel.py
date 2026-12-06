@@ -21,6 +21,13 @@ it drew, to hold against the export.  Otherwise it prints one line beginning ``S
 no file and ends with exit code 1.
 
 The same export gives the same SVG, byte for byte, on every system.
+
+Another Python program that draws with ReportLab can put the wheel on a page of its own.
+``wheel_of(EXPORT, chart=None, show_name=True)`` reads an export as the command does and returns
+the drawing and the lines of the table; where the command would print its STOP line it raises
+``Stop``.  ``place(page, drawing, x, y_top, width)`` draws that drawing on a ReportLab canvas with
+its top-left corner at ``(x, y_top)``, in points, ``width`` points wide, the height following the
+drawing's own proportion (1000 to 1294), and leaves the canvas's state as it found it.
 """
 
 # MIT License
@@ -57,7 +64,7 @@ import os
 import re
 import sys
 
-__version__ = "1.0"
+__version__ = "1.1"
 
 SCRIPT_NAME = "astrocast_wheel.py"
 
@@ -869,27 +876,25 @@ def pdf_text(string):
     return "".join(character if ord(character) < 256 else "?" for character in replaced)
 
 
-def to_pdf(drawing):
-    """Write a drawing as one US Letter page through ReportLab, from the same shapes."""
-    try:
-        from reportlab.pdfgen import canvas as reportlab_canvas
-    except ImportError:
-        raise Stop("a PDF needs the ReportLab package, which is not installed here; "
-                   "give an OUT ending .svg")
-    scale = PAGE_WIDTH / drawing.width
+def place(page, drawing, x, y_top, width):
+    """Draw a drawing on a ReportLab canvas with its top-left corner at (x, y_top), in points,
+    ``width`` points wide; the height follows the drawing's own proportion.  The canvas's state
+    is left as it was found."""
+    scale = width / drawing.width
 
     def colour(value):
         """Split a #rrggbb colour into its three parts, 0 to 1."""
         return tuple(int(value[index:index + 2], 16) / 255.0 for index in (1, 3, 5))
 
-    def down(y):
-        """Turn a height measured downward into the page's upward measure."""
-        return PAGE_HEIGHT - y * scale
+    def across(value):
+        """Turn a distance from the drawing's left edge into the page's measure."""
+        return x + value * scale
 
-    buffer = io.BytesIO()
-    page = reportlab_canvas.Canvas(buffer, pagesize=(PAGE_WIDTH, PAGE_HEIGHT), invariant=1)
-    page.setTitle("Chart wheel")
-    page.setCreator("%s %s" % (SCRIPT_NAME, __version__))
+    def down(value):
+        """Turn a height measured downward into the page's upward measure."""
+        return y_top - value * scale
+
+    page.saveState()
     page.setLineCap(1)
     page.setLineJoin(1)
     for shape in drawing.shapes:
@@ -897,52 +902,67 @@ def to_pdf(drawing):
         if kind in ("open", "close"):
             continue
         if kind == "line":
-            _, x1, y1, x2, y2, stroke, width, dash, _ = shape
+            _, x1, y1, x2, y2, stroke, thick, dash, _ = shape
             page.setStrokeColorRGB(*colour(stroke))
-            page.setLineWidth(width * scale)
+            page.setLineWidth(thick * scale)
             if dash:
                 page.setDash([part * scale for part in dash])
-            page.line(x1 * scale, down(y1), x2 * scale, down(y2))
+            page.line(across(x1), down(y1), across(x2), down(y2))
             if dash:
                 page.setDash()
         elif kind == "circle":
-            _, x, y, radius, stroke, width, fill, _ = shape
+            _, cx, cy, radius, stroke, thick, fill, _ = shape
             if stroke:
                 page.setStrokeColorRGB(*colour(stroke))
-                page.setLineWidth(width * scale)
+                page.setLineWidth(thick * scale)
             if fill:
                 page.setFillColorRGB(*colour(fill))
-            page.circle(x * scale, down(y), radius * scale, stroke=1 if stroke else 0,
+            page.circle(across(cx), down(cy), radius * scale, stroke=1 if stroke else 0,
                         fill=1 if fill else 0)
         elif kind == "path":
-            _, commands, stroke, width, fill, _ = shape
+            _, commands, stroke, thick, fill, _ = shape
             if stroke:
                 page.setStrokeColorRGB(*colour(stroke))
-                page.setLineWidth(width * scale)
+                page.setLineWidth(thick * scale)
             if fill:
                 page.setFillColorRGB(*colour(fill))
             outline = page.beginPath()
             for command in commands:
                 if command[0] == "M":
-                    outline.moveTo(command[1] * scale, down(command[2]))
+                    outline.moveTo(across(command[1]), down(command[2]))
                 elif command[0] == "L":
-                    outline.lineTo(command[1] * scale, down(command[2]))
+                    outline.lineTo(across(command[1]), down(command[2]))
                 elif command[0] == "C":
-                    outline.curveTo(command[1] * scale, down(command[2]), command[3] * scale,
-                                    down(command[4]), command[5] * scale, down(command[6]))
+                    outline.curveTo(across(command[1]), down(command[2]), across(command[3]),
+                                    down(command[4]), across(command[5]), down(command[6]))
                 else:
                     outline.close()
             page.drawPath(outline, stroke=1 if stroke else 0, fill=1 if fill else 0)
         else:
-            _, x, y, string, size, anchor, bold, fill, _ = shape
+            _, tx, ty, string, size, anchor, bold, fill, _ = shape
             page.setFillColorRGB(*colour(fill))
             page.setFont("Helvetica-Bold" if bold else "Helvetica", size * scale)
             if anchor == "start":
-                page.drawString(x * scale, down(y), pdf_text(string))
+                page.drawString(across(tx), down(ty), pdf_text(string))
             elif anchor == "end":
-                page.drawRightString(x * scale, down(y), pdf_text(string))
+                page.drawRightString(across(tx), down(ty), pdf_text(string))
             else:
-                page.drawCentredString(x * scale, down(y), pdf_text(string))
+                page.drawCentredString(across(tx), down(ty), pdf_text(string))
+    page.restoreState()
+
+
+def to_pdf(drawing):
+    """Write a drawing as one US Letter page through ReportLab, from the same shapes."""
+    try:
+        from reportlab.pdfgen import canvas as reportlab_canvas
+    except ImportError:
+        raise Stop("a PDF needs the ReportLab package, which is not installed here; "
+                   "give an OUT ending .svg")
+    buffer = io.BytesIO()
+    page = reportlab_canvas.Canvas(buffer, pagesize=(PAGE_WIDTH, PAGE_HEIGHT), invariant=1)
+    page.setTitle("Chart wheel")
+    page.setCreator("%s %s" % (SCRIPT_NAME, __version__))
+    place(page, drawing, 0.0, PAGE_HEIGHT, PAGE_WIDTH)
     page.showPage()
     page.save()
     return buffer.getvalue()
@@ -1322,11 +1342,23 @@ def build(arguments):
     return "\n".join(report) + "\n"
 
 
+def wheel_of(export, chart=None, show_name=True):
+    """Read an export as the command does and return its drawing and the lines of the table
+    the command prints after "Wrote ...".  ``export`` is the file's path, ``chart`` the number
+    --chart takes, and ``show_name=False`` is --no-name.  A refusal is raised as Stop."""
+    report = []
+    drawing = draw_chart(export, chart, show_name, report)
+    return drawing, report
+
+
 def draw_export(arguments, report):
+    """Draw what a command asks for of its export and add its table to a report."""
+    return draw_chart(arguments.export, arguments.chart, not arguments.no_name, report)
+
+
+def draw_chart(path, wanted, show_name, report):
     """Choose the chart or the bi-wheel of an export, draw it and add its table to a report."""
-    kind, export = read_export(arguments.export)
-    show_name = not arguments.no_name
-    wanted = arguments.chart
+    kind, export = read_export(path)
     if kind == "json":
         if wanted not in (None, 1):
             raise Stop("--chart %d is out of range: the export holds 1 chart" % wanted)
