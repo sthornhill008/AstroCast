@@ -1,11 +1,11 @@
-# AstroCast Planetary Cycle Timeline Interpretation Prompt — v1.5
+# AstroCast Planetary Cycle Timeline Interpretation Prompt — v1.6
 
-**Operator documentation:** [P09 guide](<../guides/P09_AstroCast_PlanetaryCycleTimelineInterp_Prompt_V1_5_UserGuide.md>) · [Revision history](<../history/P09_AstroCast_PlanetaryCycleTimelineInterp_Prompt_V1_5_History.md>). These are optional references.
+**Operator documentation:** [P09 guide](<../guides/P09_AstroCast_PlanetaryCycleTimelineInterp_Prompt_V1_6_UserGuide.md>) · [Revision history](<../history/P09_AstroCast_PlanetaryCycleTimelineInterp_Prompt_V1_6_History.md>). These are optional references.
 
-**Version:** 1.5
-**Date:** 2026-10-15
+**Version:** 1.6
+**Date:** 2026-12-06
 **Chart Type:** Planetary Cycle Timeline (phase points between consecutive returns)
-**Input:** AstroCast Planetary Cycle Timeline Markdown export (AstroCast 1.3.4)
+**Input:** AstroCast Planetary Cycle Timeline Markdown export (AstroCast 1.8.0; nothing this prompt relies on is new in 1.8.0's cycle timeline, so older exports read the same; earlier exports: AstroCast 1.3.4 to 1.7.2)
 **Output:** Professional PDF interpretation
 **Supported Planets:** Saturn, Jupiter, Mars, Venus, Mercury
 
@@ -38,7 +38,8 @@ Subject: the native across the identified planetary cycle. Compatible natal and 
 ## Prompt Configuration (AstroCast Front-Matter)
 
 All defaults apply unless the operator overrides them in the submission
-text. Overrides do not stack.
+text. Overrides combine; where two conflict the later wins, as the
+shared operating rules say.
 
 | Field | Default | Override Syntax |
 |-------|---------|-----------------|
@@ -362,9 +363,10 @@ Each phase spans ~6 months. Fastest outer planet cycle; most
 physically relevant. Opening square often brings first physical
 challenge. Opposition = peak physical intensity. Closing square =
 releasing physical habits or aggressive patterns.
-THE MARS CYCLE IS THE PRIMARY MEDICAL TIMING TOOL — per Timeline
+The Mars cycle is read as a cycle of energy and drive — per Timeline
 Narrative Discipline, framed as cycle energy patterns, not
-medical event predictions.
+medical event predictions. A medical frame is given only on the
+operator's request (Shared operating rules).
 
 VENUS CYCLE (~1 year)
 Each phase spans ~3 months. Relational and financial cycle.
@@ -426,7 +428,11 @@ warrants it."
 
 - **Filename:** `{Name}_{Planet}CycleTimeline_{N}_Interp{AI}.pdf`
 - **Directory:** `{AstroCast folder}\Interp\PlanetaryReturn`
-- **Example:** `{AstroCast folder}\Interp\PlanetaryReturn\D_Trump_MarsCycleTimeline_42_InterpClaude.pdf`
+- **Example:** `{AstroCast folder}\Interp\PlanetaryReturn\Daniel_Whitfield_MarsCycleTimeline_42_InterpClaude.pdf`
+
+If you cannot save a file where you run, give the whole reading in the
+chat, or as the file your platform lets you offer, and state the file
+name above; the folder is the operator's to choose.
 
 PDF DESIGN SYSTEM (compact — self-contained specification for this report):
 Navy #1B2A4A (headings, table headers, footer text), Gold #C5A55A
@@ -498,7 +504,7 @@ PDF output.
       (Section 6)
 
 **Safety-gating (no override possible):**
-- [ ] PDF Generation Enforcement
+- [ ] No silent change of format (the PDF itself yields to an output request)
 - [ ] No medical diagnoses or prescriptions
 - [ ] No legal/financial predictions
 - [ ] Timeline Narrative Discipline always on
@@ -523,9 +529,11 @@ When an override is present: follow it for the specific requirement
 named; all other requirements remain in full effect; acknowledge
 briefly.
 
-**PDF Generation Enforcement:** PDF output is mandatory. If you
-cannot generate a PDF, state this limitation explicitly and ask how
-to proceed. Do not silently substitute another format.
+**PDF Generation Enforcement:** the PDF is the default. An "Output
+as Markdown" or "Respond in chat" request replaces it. What no
+request changes is the rule against a silent substitution: when a
+PDF cannot be made, say so and ask, or deliver the format the
+request named.
 
 ---
 

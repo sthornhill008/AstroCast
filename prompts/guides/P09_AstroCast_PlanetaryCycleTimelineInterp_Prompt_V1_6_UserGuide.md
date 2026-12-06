@@ -1,8 +1,8 @@
-# P09 AstroCast_PlanetaryCycleTimelineInterp_Prompt_V1_5 — User Guide
+# P09 AstroCast_PlanetaryCycleTimelineInterp_Prompt_V1_6 — User Guide
 
-Version: 1.1. Date: 2026-10-15.
+Version: 1.2. Date: 2026-12-06.
 
-Use the [complete current prompt](<../Planetary Returns/P09_AstroCast_PlanetaryCycleTimelineInterp_Prompt_V1_5.md>), followed by the matching chart export and your request. All operational rules are embedded in that file. Historical excerpts are retained separately; they are not submission instructions.
+Use the [complete current prompt](<../Planetary Returns/P09_AstroCast_PlanetaryCycleTimelineInterp_Prompt_V1_6.md>), followed by the matching chart export and your request. All operational rules are embedded in that file. Version 1.6 reads the cycle timeline of AstroCast 1.8.0, which prints nothing new for this prompt, so an older timeline reads the same. Your options now combine, the later winning where two conflict; the Mars cycle is read as a cycle of energy and drive, with a medical frame only if you ask for one; the PDF is the default and gives way to a request for Markdown or for a reply in chat; and where the assistant cannot save a file it gives the whole reading in the chat, or as the file its platform offers, and states the file name, the folder being yours to choose. Historical excerpts are retained separately; they are not submission instructions.
 
 ## Submission
 

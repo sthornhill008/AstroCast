@@ -1,10 +1,26 @@
 # P09 Revision History and Extracted Records
 
-Current release: 1.5 (2026-10-15). Previous release: 1.4.
+Current release: 1.6 (2026-12-06). Previous release: 1.5 (2026-10-15).
 
-Source: AstroCast_PlanetaryCycleTimelineInterp_Prompt_V1_4.md (in Prompts.zip). The source remains unchanged.
+Source: P09_AstroCast_PlanetaryCycleTimelineInterp_Prompt_V1_5.md (in Prompts.zip). The source remains unchanged.
 
 ## Current changes
+
+The 1.8.0 library run, first half. Source: the exports of AstroCast 1.8.0 (branches Terms, AspectPatterns, Vertex and LabelPairs), the 1.7.2 test pack's findings, the prompt review's part 9, and Steve's rulings of 2026-12-06. The cycle timeline export is unchanged in AstroCast 1.8.0, so this version is for the review's part 9 (the overrides combine; the Mars cycle is no medical timing tool) and for rulings 8a, 9a and 15a (the PDF as a default, a reading that cannot be saved, an invented chart in the example). Line numbers are v1.6's; the replaced v1.5 passages are in the v1.5 prompt (in Prompts.zip, and in the repository's history). The changes:
+
+- **:1, :3, :5, :6, header.** The title reads v1.6, the documentation line links the V1_6 guide and history, the Version line reads 1.6 and the Date line 2026-12-06.
+- **:8, Input (CE).** AstroCast 1.8.0; the line says that nothing this prompt relies on is new in 1.8.0's cycle timeline, so older exports read the same, and names the earlier exports, AstroCast 1.3.4 to 1.7.2. It named 1.3.4 alone.
+- **:41-42, Prompt Configuration (part 9).** Overrides combine; where two conflict the later wins, as the shared operating rules say. It said "Overrides do not stack", against the prompt's own Override Protocol and the shared rules' "the latest wins".
+- **:366-369, the Mars cycle (part 9).** The Mars cycle is read as a cycle of energy and drive, and a medical frame is given only on the operator's request, as the shared operating rules ask. It was called "THE PRIMARY MEDICAL TIMING TOOL" (v1.5 :365), under a rule that a medical reading needs a request.
+- **:431, Output File, the example (ruling 15a).** The example's file name uses the invented chart of Daniel Whitfield in place of a public figure.
+- **:433-435, Output File, a file that cannot be saved (ruling 9a).** When no file can be saved, the whole reading is given in the chat, or as the file the platform lets the assistant offer, with the file name stated above it; the folder is the operator's to choose.
+- **:507, :532-536, PDF Generation Enforcement (ruling 8a).** The PDF is the default, and an "Output as Markdown" or "Respond in chat" request replaces it; what no request changes is the rule against a silent substitution. The paragraph said "PDF output is mandatory" beside the Markdown override, and the safety-gating list named the PDF itself; its item now reads "No silent change of format (the PDF itself yields to an output request)".
+
+The User Guide 1.2 says the same for its user: a cycle timeline of AstroCast 1.8.0 reads as an older one does, the options combine, the Mars cycle is read for energy and drive unless a medical reading is asked for, the PDF gives way to a request for another format, and a reading that cannot be saved is given in the chat with its file name.
+
+Unchanged, by instruction: every other rule of v1.5.
+
+## Previous changes — 1.5 (2026-10-15)
 
 Aligned with the AstroCast 1.3.4 exports; the Input line names 1.3.4 (R3). F (T2-2, T5-3): Mercury's cycle runs about a year, as Venus's does, and a cycle's duration is compared with the mean interval between returns; the Return and Next Return rows count their passes, and a Passes of 0 is an estimated date. R2: a header carrying `**Calendar:** dates before 1582-10-15 are on the Julian calendar` means every date is on the calendar in force; nothing to convert. R1 not applied: the cycle export prints no orb. H (R8): the dated windows name the major period when a node's firdaria period is undivided. Older lines made true: the header names the natal planet's longitude and sign only; the Retrograde Passes table labels its passes 1st, 2 and Final, with no direction; a snapshot holds longitudes and signs only; the export carries no time-lord section.
 
