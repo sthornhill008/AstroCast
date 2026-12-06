@@ -9,21 +9,21 @@ This release gives fifteen prompts a new version, for the exports of AstroCast 1
 
 | ID | Source | Current release | Priority |
 |---|---|---|---|
-| P01 | AstroCast_EnhancedBirthInterp_Prompt_v3_6.md (in Prompts.zip) | [P01_AstroCast_EnhancedBirthInterp_Prompt_v3_7.md](<Natal/P01_AstroCast_EnhancedBirthInterp_Prompt_v3_7.md>) | P0 |
-| P02 | AstroCast_BasicInterp_Prompt_V1_4.md (in Prompts.zip) | [P02_AstroCast_BasicInterp_Prompt_V1_5.md](<Natal/P02_AstroCast_BasicInterp_Prompt_V1_5.md>) | P1 |
-| P03 | P03_AstroCast_TransitInterp_Prompt_v3_12.md (in Prompts.zip) | [P03_AstroCast_TransitInterp_Prompt_v3_13.md](<Transit/P03_AstroCast_TransitInterp_Prompt_v3_13.md>) | P0 |
-| P04 | P04_AstroCast_TransitTimeline_Prompt_V2_12.md (in Prompts.zip) | [P04_AstroCast_TransitTimeline_Prompt_V2_13.md](<Timeline/P04_AstroCast_TransitTimeline_Prompt_V2_13.md>) | P1 |
-| P05 | P05_AstroCast_DailyHoroscopeInterp_Prompt_V2_4.md (in Prompts.zip) | [P05_AstroCast_DailyHoroscopeInterp_Prompt_V2_5.md](<Daily/P05_AstroCast_DailyHoroscopeInterp_Prompt_V2_5.md>) | P1 |
-| P06 | P06_AstroCast_SolarReturnInterp_Prompt_V1_14.md (in Prompts.zip) | [P06_AstroCast_SolarReturnInterp_Prompt_V1_15.md](<Solar Return/P06_AstroCast_SolarReturnInterp_Prompt_V1_15.md>) | P1 |
-| P07 | P07_AstroCast_LunarReturnInterp_Prompt_V1_13.md (in Prompts.zip) | [P07_AstroCast_LunarReturnInterp_Prompt_V1_14.md](<Lunar Return/P07_AstroCast_LunarReturnInterp_Prompt_V1_14.md>) | P1 |
-| P08 | AstroCast_PlanetaryReturnInterp_Prompt_V1_6.md (in Prompts.zip) | [P08_AstroCast_PlanetaryReturnInterp_Prompt_V1_7.md](<Planetary Returns/P08_AstroCast_PlanetaryReturnInterp_Prompt_V1_7.md>) | P1 |
-| P09 | AstroCast_PlanetaryCycleTimelineInterp_Prompt_V1_4.md (in Prompts.zip) | [P09_AstroCast_PlanetaryCycleTimelineInterp_Prompt_V1_5.md](<Planetary Returns/P09_AstroCast_PlanetaryCycleTimelineInterp_Prompt_V1_5.md>) | P1 |
-| P10 | P10_AstroCast_ReturnIngressTimelineInterp_Prompt_V1_5.md (in Prompts.zip) | [P10_AstroCast_ReturnIngressTimelineInterp_Prompt_V1_6.md](<Timeline/P10_AstroCast_ReturnIngressTimelineInterp_Prompt_V1_6.md>) | P1 |
-| P11 | P11_AstroCast_RelocationInterp_Prompt_V1_10.md (in Prompts.zip) | [P11_AstroCast_RelocationInterp_Prompt_V1_11.md](<Relocation/P11_AstroCast_RelocationInterp_Prompt_V1_11.md>) | P1 |
-| P12 | P12_AstroCast_SynastryInterp_Prompt_V1_13.md (in Prompts.zip) | [P12_AstroCast_SynastryInterp_Prompt_V1_14.md](<Synastry/P12_AstroCast_SynastryInterp_Prompt_V1_14.md>) | P1 |
-| P13 | AstroCast_CompositeInterp_Prompt_V1_11.md (in Prompts.zip) | [P13_AstroCast_CompositeInterp_Prompt_V1_12.md](<Composite/P13_AstroCast_CompositeInterp_Prompt_V1_12.md>) | P1 |
-| P14 | P14_AstroCast_ElectionalInterp_Prompt_V2_15.md (in Prompts.zip) | [P14_AstroCast_ElectionalInterp_Prompt_V2_16.md](<Election/P14_AstroCast_ElectionalInterp_Prompt_V2_16.md>) | P1 |
-| P15 | P15_AstroCast_HoraryInterp_Prompt_V2_10.md (in Prompts.zip) | [P15_AstroCast_HoraryInterp_Prompt_V2_11.md](<Horary/P15_AstroCast_HoraryInterp_Prompt_V2_11.md>) | P1 |
+| P01 | P01_AstroCast_EnhancedBirthInterp_Prompt_v3_7.md (in Prompts.zip) | [P01_AstroCast_EnhancedBirthInterp_Prompt_v3_8.md](<Natal/P01_AstroCast_EnhancedBirthInterp_Prompt_v3_8.md>) | P0 |
+| P02 | P02_AstroCast_BasicInterp_Prompt_V1_5.md (in Prompts.zip) | [P02_AstroCast_BasicInterp_Prompt_V1_6.md](<Natal/P02_AstroCast_BasicInterp_Prompt_V1_6.md>) | P1 |
+| P03 | P03_AstroCast_TransitInterp_Prompt_v3_13.md (in Prompts.zip) | [P03_AstroCast_TransitInterp_Prompt_v3_14.md](<Transit/P03_AstroCast_TransitInterp_Prompt_v3_14.md>) | P0 |
+| P04 | P04_AstroCast_TransitTimeline_Prompt_V2_13.md (in Prompts.zip) | [P04_AstroCast_TransitTimeline_Prompt_V2_14.md](<Timeline/P04_AstroCast_TransitTimeline_Prompt_V2_14.md>) | P1 |
+| P05 | P05_AstroCast_DailyHoroscopeInterp_Prompt_V2_5.md (in Prompts.zip) | [P05_AstroCast_DailyHoroscopeInterp_Prompt_V2_6.md](<Daily/P05_AstroCast_DailyHoroscopeInterp_Prompt_V2_6.md>) | P1 |
+| P06 | P06_AstroCast_SolarReturnInterp_Prompt_V1_15.md (in Prompts.zip) | [P06_AstroCast_SolarReturnInterp_Prompt_V1_16.md](<Solar Return/P06_AstroCast_SolarReturnInterp_Prompt_V1_16.md>) | P1 |
+| P07 | P07_AstroCast_LunarReturnInterp_Prompt_V1_14.md (in Prompts.zip) | [P07_AstroCast_LunarReturnInterp_Prompt_V1_15.md](<Lunar Return/P07_AstroCast_LunarReturnInterp_Prompt_V1_15.md>) | P1 |
+| P08 | P08_AstroCast_PlanetaryReturnInterp_Prompt_V1_7.md (in Prompts.zip) | [P08_AstroCast_PlanetaryReturnInterp_Prompt_V1_8.md](<Planetary Returns/P08_AstroCast_PlanetaryReturnInterp_Prompt_V1_8.md>) | P1 |
+| P09 | P09_AstroCast_PlanetaryCycleTimelineInterp_Prompt_V1_5.md (in Prompts.zip) | [P09_AstroCast_PlanetaryCycleTimelineInterp_Prompt_V1_6.md](<Planetary Returns/P09_AstroCast_PlanetaryCycleTimelineInterp_Prompt_V1_6.md>) | P1 |
+| P10 | P10_AstroCast_ReturnIngressTimelineInterp_Prompt_V1_6.md (in Prompts.zip) | [P10_AstroCast_ReturnIngressTimelineInterp_Prompt_V1_7.md](<Timeline/P10_AstroCast_ReturnIngressTimelineInterp_Prompt_V1_7.md>) | P1 |
+| P11 | P11_AstroCast_RelocationInterp_Prompt_V1_11.md (in Prompts.zip) | [P11_AstroCast_RelocationInterp_Prompt_V1_12.md](<Relocation/P11_AstroCast_RelocationInterp_Prompt_V1_12.md>) | P1 |
+| P12 | P12_AstroCast_SynastryInterp_Prompt_V1_14.md (in Prompts.zip) | [P12_AstroCast_SynastryInterp_Prompt_V1_15.md](<Synastry/P12_AstroCast_SynastryInterp_Prompt_V1_15.md>) | P1 |
+| P13 | P13_AstroCast_CompositeInterp_Prompt_V1_12.md (in Prompts.zip) | [P13_AstroCast_CompositeInterp_Prompt_V1_13.md](<Composite/P13_AstroCast_CompositeInterp_Prompt_V1_13.md>) | P1 |
+| P14 | P14_AstroCast_ElectionalInterp_Prompt_V2_16.md (in Prompts.zip) | [P14_AstroCast_ElectionalInterp_Prompt_V2_17.md](<Election/P14_AstroCast_ElectionalInterp_Prompt_V2_17.md>) | P1 |
+| P15 | P15_AstroCast_HoraryInterp_Prompt_V2_11.md (in Prompts.zip) | [P15_AstroCast_HoraryInterp_Prompt_V2_12.md](<Horary/P15_AstroCast_HoraryInterp_Prompt_V2_12.md>) | P1 |
 | P16 | AstroCast_EventChartInterp_Prompt_V3_7.md (in Prompts.zip) | [P16_AstroCast_EventChartInterp_Prompt_V3_8.md](<Event_Type_A/P16_AstroCast_EventChartInterp_Prompt_V3_8.md>) | P1 |
 | P17 | P17_AstroCast_EventToNatal_Interp_Prompt_V1_9.md (in Prompts.zip) | [P17_AstroCast_EventToNatal_Interp_Prompt_V1_10.md](<Event_Type_B/P17_AstroCast_EventToNatal_Interp_Prompt_V1_10.md>) | P1 |
 | P18 | AstroCast_MundaneAspectInterp_Prompt_V1_5.md (in Prompts.zip) | [P18_AstroCast_MundaneAspectInterp_Prompt_V1_6.md](<Mundane/P18_AstroCast_MundaneAspectInterp_Prompt_V1_6.md>) | P1 |

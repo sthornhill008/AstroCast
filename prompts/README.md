@@ -70,6 +70,8 @@ Each file name begins with the prompt's ID and ends with its version.
 
 ## Things to know
 
+- **An aid, not a replacement.** The library is an aid to an astrologer or a student of astrology,
+  not a replacement for one: what a prompt writes is a draft to weigh against the chart.
 - **A reading is an interpretation.** The prompts are written to keep apart what a chart suggests,
   what a person might do with it, and what is documented, and to say so. A reading that feels
   right is not thereby validated.

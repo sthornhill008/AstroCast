@@ -22,7 +22,8 @@ are in `Prompts.zip` (kept by the maintainer, outside this repository).
 
 Optional helpers for writing the request are under **Helpers**, at the end.
 
-What each prompt returns, and the options it takes, are in its User Guide in `guides/`.
+What each prompt returns is in its User Guide in `guides/`. The options it takes are in the
+prompt itself: its configuration table, or its Override Protocol.
 
 **The asteroids and Lilith (AstroCast 1.6.0).** Tick **Points** ("Include asteroids and Lilith")
 in the Chart panel's Houses section before exporting to add Ceres, Pallas, Juno, Vesta and Black
@@ -30,6 +31,11 @@ Moon Lilith to the reports that carry them. It is unticked at every launch and n
 ticking it recasts the chart on screen, and the other panels pick it up at their next Calculate.
 The last column of the second table says what each prompt does with them. The Davison chart
 (AstroCast 1.7.0) carries them as any real chart does.
+
+**The Term column, the Vertex and the aspect patterns (AstroCast 1.8.0).** From AstroCast 1.8.0
+every chart export prints the Term column in its Essential Dignities table, a `**Vertex:**` line
+under the angles and an `## Aspect Patterns` table after its Aspects table. There is no switch:
+they are always printed. P01, P02, P03, P06 and P12 read them as their User Guides say.
 
 ## By export: where it is made, which prompt reads it
 
@@ -76,22 +82,22 @@ whose header has a `**Span:**` line (birth to age 100), goes to P29.
 
 | ID | Prompt (current file) | What it does | Asteroids and Lilith |
 |---|---|---|---|
-| P01 | [P01_AstroCast_EnhancedBirthInterp_Prompt_v3_7.md](<Natal/P01_AstroCast_EnhancedBirthInterp_Prompt_v3_7.md>) | The full natal interpretation: five traditions, optional health layer, current timing | reads them, as minor points |
-| P02 | [P02_AstroCast_BasicInterp_Prompt_V1_5.md](<Natal/P02_AstroCast_BasicInterp_Prompt_V1_5.md>) | A shorter natal interpretation: blended (1A), Ebertin (1B) or traditional (1C) | reads them under 1A |
-| P03 | [P03_AstroCast_TransitInterp_Prompt_v3_13.md](<Transit/P03_AstroCast_TransitInterp_Prompt_v3_13.md>) | Interprets a transit report's period, with its solar arcs, progressions and primary directions | reads transits and directions to them, never as a convergence |
-| P04 | [P04_AstroCast_TransitTimeline_Prompt_V2_13.md](<Timeline/P04_AstroCast_TransitTimeline_Prompt_V2_13.md>) | A dated reference table of the period's events, clusters and castable dates | a short table of their events |
-| P05 | [P05_AstroCast_DailyHoroscopeInterp_Prompt_V2_5.md](<Daily/P05_AstroCast_DailyHoroscopeInterp_Prompt_V2_5.md>) | A short daily horoscope for each day of the period | never carried |
-| P06 | [P06_AstroCast_SolarReturnInterp_Prompt_V1_15.md](<Solar Return/P06_AstroCast_SolarReturnInterp_Prompt_V1_15.md>) | The year ahead from the solar return | reads the return's own |
-| P07 | [P07_AstroCast_LunarReturnInterp_Prompt_V1_14.md](<Lunar Return/P07_AstroCast_LunarReturnInterp_Prompt_V1_14.md>) | The month ahead from the lunar return | reads the return's own |
-| P08 | [P08_AstroCast_PlanetaryReturnInterp_Prompt_V1_7.md](<Planetary Returns/P08_AstroCast_PlanetaryReturnInterp_Prompt_V1_7.md>) | The cycle a planet's return opens (Jupiter, Saturn and the rest) | reads the return's own |
-| P09 | [P09_AstroCast_PlanetaryCycleTimelineInterp_Prompt_V1_5.md](<Planetary Returns/P09_AstroCast_PlanetaryCycleTimelineInterp_Prompt_V1_5.md>) | The full cycle between two returns of a planet, by its phase points | never carried |
-| P10 | [P10_AstroCast_ReturnIngressTimelineInterp_Prompt_V1_6.md](<Timeline/P10_AstroCast_ReturnIngressTimelineInterp_Prompt_V1_6.md>) | A calendar of returns and ingresses | never carried |
-| P11 | [P11_AstroCast_RelocationInterp_Prompt_V1_11.md](<Relocation/P11_AstroCast_RelocationInterp_Prompt_V1_11.md>) | What changes when the birth chart is cast at a new place | reads their relocated houses |
-| P12 | [P12_AstroCast_SynastryInterp_Prompt_V1_14.md](<Synastry/P12_AstroCast_SynastryInterp_Prompt_V1_14.md>) | The relationship between two people (the whole prompt, then one of its templates) | reads both people's and their contacts |
-| P13 | [P13_AstroCast_CompositeInterp_Prompt_V1_12.md](<Composite/P13_AstroCast_CompositeInterp_Prompt_V1_12.md>) | The relationship as its own chart (midpoints) | reads the composite's |
+| P01 | [P01_AstroCast_EnhancedBirthInterp_Prompt_v3_8.md](<Natal/P01_AstroCast_EnhancedBirthInterp_Prompt_v3_8.md>) | The full natal interpretation: five traditions, optional health layer, current timing | reads them, as minor points |
+| P02 | [P02_AstroCast_BasicInterp_Prompt_V1_6.md](<Natal/P02_AstroCast_BasicInterp_Prompt_V1_6.md>) | A shorter natal interpretation: blended (1A), Ebertin (1B) or traditional (1C) | reads them under 1A |
+| P03 | [P03_AstroCast_TransitInterp_Prompt_v3_14.md](<Transit/P03_AstroCast_TransitInterp_Prompt_v3_14.md>) | Interprets a transit report's period, with its solar arcs, progressions and primary directions | reads transits and directions to them, never as a convergence |
+| P04 | [P04_AstroCast_TransitTimeline_Prompt_V2_14.md](<Timeline/P04_AstroCast_TransitTimeline_Prompt_V2_14.md>) | A dated reference table of the period's events, clusters and castable dates | a short table of their events |
+| P05 | [P05_AstroCast_DailyHoroscopeInterp_Prompt_V2_6.md](<Daily/P05_AstroCast_DailyHoroscopeInterp_Prompt_V2_6.md>) | A short daily horoscope for each day of the period | never carried |
+| P06 | [P06_AstroCast_SolarReturnInterp_Prompt_V1_16.md](<Solar Return/P06_AstroCast_SolarReturnInterp_Prompt_V1_16.md>) | The year ahead from the solar return | reads the return's own |
+| P07 | [P07_AstroCast_LunarReturnInterp_Prompt_V1_15.md](<Lunar Return/P07_AstroCast_LunarReturnInterp_Prompt_V1_15.md>) | The month ahead from the lunar return | reads the return's own |
+| P08 | [P08_AstroCast_PlanetaryReturnInterp_Prompt_V1_8.md](<Planetary Returns/P08_AstroCast_PlanetaryReturnInterp_Prompt_V1_8.md>) | The cycle a planet's return opens (Jupiter, Saturn and the rest) | reads the return's own |
+| P09 | [P09_AstroCast_PlanetaryCycleTimelineInterp_Prompt_V1_6.md](<Planetary Returns/P09_AstroCast_PlanetaryCycleTimelineInterp_Prompt_V1_6.md>) | The full cycle between two returns of a planet, by its phase points | never carried |
+| P10 | [P10_AstroCast_ReturnIngressTimelineInterp_Prompt_V1_7.md](<Timeline/P10_AstroCast_ReturnIngressTimelineInterp_Prompt_V1_7.md>) | A calendar of returns and ingresses | never carried |
+| P11 | [P11_AstroCast_RelocationInterp_Prompt_V1_12.md](<Relocation/P11_AstroCast_RelocationInterp_Prompt_V1_12.md>) | What changes when the birth chart is cast at a new place | reads their relocated houses |
+| P12 | [P12_AstroCast_SynastryInterp_Prompt_V1_15.md](<Synastry/P12_AstroCast_SynastryInterp_Prompt_V1_15.md>) | The relationship between two people (the whole prompt, then one of its templates) | reads both people's and their contacts |
+| P13 | [P13_AstroCast_CompositeInterp_Prompt_V1_13.md](<Composite/P13_AstroCast_CompositeInterp_Prompt_V1_13.md>) | The relationship as its own chart (midpoints) | reads the composite's |
 | P30 | [P30_AstroCast_DavisonInterp_Prompt_V1_0.md](<Davison/P30_AstroCast_DavisonInterp_Prompt_V1_0.md>) | The relationship as a real chart, cast for the midpoint of the two births in time and place | reads the Davison chart's |
-| P14 | [P14_AstroCast_ElectionalInterp_Prompt_V2_16.md](<Election/P14_AstroCast_ElectionalInterp_Prompt_V2_16.md>) | Ranks the electional candidates and recommends a moment (the whole prompt, then one of its templates) | never carried |
-| P15 | [P15_AstroCast_HoraryInterp_Prompt_V2_11.md](<Horary/P15_AstroCast_HoraryInterp_Prompt_V2_11.md>) | Judges a horary question, after Lilly and Goldstein-Jacobson (the whole prompt, then one of its templates) | never carried |
+| P14 | [P14_AstroCast_ElectionalInterp_Prompt_V2_17.md](<Election/P14_AstroCast_ElectionalInterp_Prompt_V2_17.md>) | Ranks the electional candidates and recommends a moment (the whole prompt, then one of its templates) | never carried |
+| P15 | [P15_AstroCast_HoraryInterp_Prompt_V2_12.md](<Horary/P15_AstroCast_HoraryInterp_Prompt_V2_12.md>) | Judges a horary question, after Lilly and Goldstein-Jacobson (the whole prompt, then one of its templates) | never carried |
 | P16 | [P16_AstroCast_EventChartInterp_Prompt_V3_8.md](<Event_Type_A/P16_AstroCast_EventChartInterp_Prompt_V3_8.md>) | Reads an event's own chart (Type A) | sets them aside |
 | P17 | [P17_AstroCast_EventToNatal_Interp_Prompt_V1_10.md](<Event_Type_B/P17_AstroCast_EventToNatal_Interp_Prompt_V1_10.md>) | How an event touches a person's chart (Type B) | sets them aside |
 | P18 | [P18_AstroCast_MundaneAspectInterp_Prompt_V1_6.md](<Mundane/P18_AstroCast_MundaneAspectInterp_Prompt_V1_6.md>) | A series of aspects between two planets in the world | never carried |
@@ -121,5 +127,5 @@ prompts. Each is optional: every prompt works without them.
 | [SHARED_BEHAVIOR_CONTRACT.md](<SHARED_BEHAVIOR_CONTRACT.md>) | The rules the interpretive prompts share; for maintaining the library, not for a submission |
 
 Each prompt's User Guide and History are in `guides/` and `history/`, named with its ID and version (for
-example `P01_AstroCast_EnhancedBirthInterp_Prompt_v3_7_UserGuide.md`); the prompt's own header
+example `P01_AstroCast_EnhancedBirthInterp_Prompt_v3_8_UserGuide.md`); the prompt's own header
 links them.
