@@ -1,8 +1,8 @@
-# P17 AstroCast_EventToNatal_Interp_Prompt_V1_10 — User Guide
+# P17 AstroCast_EventToNatal_Interp_Prompt_V1_11 — User Guide
 
-Version: 1.3. Date: 2026-11-28.
+Version: 1.4. Date: 2026-12-06.
 
-Use the [complete current prompt](<../Event_Type_B/P17_AstroCast_EventToNatal_Interp_Prompt_V1_10.md>), followed by the Synastry export made with the event chart as one of the two charts, and your request. All operational rules are embedded in that file. Historical excerpts are retained separately; they are not submission instructions. Version 1.10 needs that one export only (it no longer asks for the event's own chart export as well, since the synastry export holds both charts whole), carries the synastry orb table itself, and defines its three event routes in its own text; the revision history lists the changes.
+Use the [complete current prompt](<../Event_Type_B/P17_AstroCast_EventToNatal_Interp_Prompt_V1_11.md>), followed by the Synastry export made with the event chart as one of the two charts, and your request. All operational rules are embedded in that file. Historical excerpts are retained separately; they are not submission instructions. Version 1.11 reads the synastry export of AstroCast 1.8.0: it counts a planet in its own term (each chart's Term column), names an aspect pattern only as a chart's own `## Aspect Patterns` table lists it, and leaves each chart's `**Vertex:**` line and the `## Inter-Chart Contacts: Vertex` section aside. It still needs that one export only, and an assistant that cannot save a file gives the reading in the chat or as a file it can offer; the revision history lists the changes.
 
 ## Producing the export (AstroCast 1.6.0)
 

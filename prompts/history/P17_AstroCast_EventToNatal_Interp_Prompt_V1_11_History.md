@@ -1,19 +1,39 @@
 # P17 Revision History and Extracted Records
 
-Current release: 1.10 (2026-11-28). Previous release: 1.9 (2026-10-20).
+Current release: 1.11 (2026-12-06). Previous release: 1.10 (2026-11-28).
 
-Source: P17_AstroCast_EventToNatal_Interp_Prompt_V1_9.md (in Prompts.zip). The source remains unchanged.
+Source: P17_AstroCast_EventToNatal_Interp_Prompt_V1_10.md (in Prompts.zip). The source remains unchanged.
 
 ## Current changes
+
+The 1.8.0 library run, second half. Source: the exports of AstroCast 1.8.0 (branches Terms, AspectPatterns, Vertex, DirectionKeys and LabelPairs), the 1.7.2 test pack's findings, the prompt review's part 9 and Q30, and Steve's rulings of 2026-12-06. This version reads the synastry export of AstroCast 1.8.0, in which each chart's dignity table gains the Term column and each chart a `**Vertex:**` line and an `## Aspect Patterns` table, and which gains an `## Inter-Chart Contacts: Vertex` section. Line numbers are v1.11's; the replaced v1.10 passages are in the v1.10 prompt (in Prompts.zip, and in the repository's history). The changes:
+
+- **:1, :3, :5, :6, header.** The title reads v1.11, the documentation line links the V1_11 guide and history, the Version line reads 1.11 and the Date line 2026-12-06.
+- **:10, Compatible Export (CE).** AstroCast 1.8.0; the line says what an older export lacks: each chart's Term column, `**Vertex:**` line and `## Aspect Patterns` table, and the `## Inter-Chart Contacts: Vertex` section, print from 1.8.0. The other clauses are kept; the list of earlier exports reads "1.6.0 to 1.7.2".
+- **:24, Context Fit (CF).** "Preserve hedges" becomes "Preserve hedges and who made each claim ("his family says")" (the 1.7.2 test pack's finding, carried into every prompt that has the paragraph).
+- **:26, shared operating rules (TN; S, ruling 1a).** A Time Note names its instant in UTC (an export older than AstroCast 1.8.0 says UT). After "do not silently add a scoring tradition.", the sentence shared by the prompts whose export carries a chart: a pattern is named only as a chart's `## Aspect Patterns` table lists it, and the Vertex is read only where the prompt gives it a place. This prompt gives it none, and says so: the `## Inter-Chart Contacts: Vertex` section is left aside as well.
+- **:55, :56, :68, :113, :116, :121, :124, :135, the parent prompts named without a version (VER).** "from v3.2 parent" (three times) becomes "from the parent, P16"; "EventChartInterp Type A v3.5" and "EventChartInterp v3.5" lose their version, with P16 named at the first two; "MundaneAspectInterp v1.4" becomes "MundaneAspectInterp (P18)". The versions named were long passed.
+- **:522, :524-527, the safety-gating list and the PDF paragraph (PDF, ruling 8a of the first half).** The list's item "PDF Generation Enforcement" becomes "No silent change of format (the PDF itself yields to an output request)", and under the list stands the library's PDF paragraph: the PDF is the default, an "Output as Markdown" or "Respond in chat" request replaces it, and when a PDF cannot be made the assistant says so and asks, or delivers the format the request named.
+- **:661-663, the glossary's Essential Dignities group (T).** `Term (+2, the Egyptian terms, from AstroCast 1.8.0; the Term column names each term lord)` stands between Triplicity and Face/Decan.
+- **:713, Output File, the example (ruling 15a of the first half).** The example file name names an invented event and Eleanor Hartwell, the library's invented chart, in place of a war and a public figure.
+- **:715-717, Output File (SAVE, ruling 9a of the first half).** After the example: an assistant that cannot save a file where it runs gives the whole reading in the chat, or as the file its platform lets it offer, and states the file name; the folder is the operator's to choose.
+
+The former entry, below, was written before the test pack corrections of 2026-11-28 added two lines at :82-83. Four of its line references are corrected to v1.10's own, each checked by reading the cited text in the released v1.10: :84-94 is :86-96, :147-149 is :149-151, :183-187 is :185-189 and :227-243 is :229-245. Its other references (:1, :3, :5, :6, :10, :55, :82) stand.
+
+The User Guide 1.4 says the same for its user: the Term column counted, a pattern named only as a chart's own table lists it, the Vertex and the Vertex contacts left aside, and what happens when a file cannot be saved.
+
+Unchanged, by instruction: every other rule of v1.10.
+
+## Previous changes — 1.10 (2026-11-28)
 
 The 1.7.2 library run. Source: the 1.7.2 library review of 2026-11-27 and Steve's rulings of 2026-11-27 and 2026-11-28. One item of the run's list B (the orb table's pointer) and one of the review's findings (Q17). Line numbers are v1.10's; the replaced v1.9 passages are in the v1.9 prompt (in Prompts.zip, and in the repository's history). The changes:
 
 - **:1, :3, :5, :6, header.** The title reads v1.10, the documentation line links the V1_10 guide and history, the Version line reads 1.10 and the Date line 2026-11-28.
 - **:10, Compatible Export.** AstroCast 1.7.2; older exports lack nothing this prompt relies on.
-- **:55, Prompt Configuration (Q17).** Protocol 5, Dual-Context Discipline, is active whenever both event and natal contexts are supplied, which is the protocol's own rule (:147-149). The table had said "when 2+3 or 3+4 co-occur", so the ban on a joint-fate forecast could be skipped.
-- **:84-94, Routing decision sequence (Q17).** The three event routes are defined here (A, a named individual's own event; B, a mundane event of public record; C, an organization's event, and the route when the kind cannot be told). v1.9 defined them only by pointing at P16's decision tree, under a rule that no companion document is needed.
-- **:183-187 (Q17).** The synastry export is all the prompt needs: it embeds both charts whole, so the event's own Ascendant, chart ruler and angular planets are read from the event chart inside it. v1.9 asked for the standalone event chart export as well.
-- **:227-243, Cross-aspect analysis (list B).** The synastry orb table is copied in from P12 (v1.13 :237-252, verbatim). v1.9 pointed at `Synastry/AstroCast_SynastryInterp_Prompt_V1_12.md`, the synastry prompt's old file name and version, and at a techniques reference that is not in the library; that reference is gone.
+- **:55, Prompt Configuration (Q17).** Protocol 5, Dual-Context Discipline, is active whenever both event and natal contexts are supplied, which is the protocol's own rule (:149-151). The table had said "when 2+3 or 3+4 co-occur", so the ban on a joint-fate forecast could be skipped.
+- **:86-96, Routing decision sequence (Q17).** The three event routes are defined here (A, a named individual's own event; B, a mundane event of public record; C, an organization's event, and the route when the kind cannot be told). v1.9 defined them only by pointing at P16's decision tree, under a rule that no companion document is needed.
+- **:185-189 (Q17).** The synastry export is all the prompt needs: it embeds both charts whole, so the event's own Ascendant, chart ruler and angular planets are read from the event chart inside it. v1.9 asked for the standalone event chart export as well.
+- **:229-245, Cross-aspect analysis (list B).** The synastry orb table is copied in from P12 (v1.13 :237-252, verbatim). v1.9 pointed at `Synastry/AstroCast_SynastryInterp_Prompt_V1_12.md`, the synastry prompt's old file name and version, and at a techniques reference that is not in the library; that reference is gone.
 
 The User Guide 1.3 names the export and says that one export is enough.
 
