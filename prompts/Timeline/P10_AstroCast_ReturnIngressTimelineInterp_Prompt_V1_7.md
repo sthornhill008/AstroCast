@@ -1,12 +1,12 @@
-# AstroCast Return & Ingress Timeline Interpretation Prompt — v1.6
+# AstroCast Return & Ingress Timeline Interpretation Prompt — v1.7
 
-**Operator documentation:** [P10 guide](<../guides/P10_AstroCast_ReturnIngressTimelineInterp_Prompt_V1_6_UserGuide.md>) · [Revision history](<../history/P10_AstroCast_ReturnIngressTimelineInterp_Prompt_V1_6_History.md>). These are optional references.
+**Operator documentation:** [P10 guide](<../guides/P10_AstroCast_ReturnIngressTimelineInterp_Prompt_V1_7_UserGuide.md>) · [Revision history](<../history/P10_AstroCast_ReturnIngressTimelineInterp_Prompt_V1_7_History.md>). These are optional references.
 
-**Version:** 1.6
-**Date:** 2026-11-28
+**Version:** 1.7
+**Date:** 2026-12-06
 **Method:** Personal timing synthesis (Hand / Sasportas / Greene / Tyl) + mundane tradition (Campion)
 **Target Audience:** Astrology practitioners and clients
-**Compatible Export:** AstroCast Return & Ingress Timeline Markdown export, AstroCast 1.7.2 (older exports still read: from 1.7.2 an ingress row's Label names the sign entered, "Enters Taurus", or "Enters Aries (retrograde)" for a planet moving back over a boundary, where an older export prints "Sign Entry" on every ingress row; earlier exports: AstroCast 1.3.4 to 1.7.1, v1.0.174+)
+**Compatible Export:** AstroCast Return & Ingress Timeline Markdown export, AstroCast 1.8.0 (older exports still read: nothing this prompt relies on is new in 1.8.0's return and ingress timeline, so a 1.7.2 export reads the same; from 1.7.2 an ingress row's Label names the sign entered, "Enters Taurus", or "Enters Aries (retrograde)" for a planet moving back over a boundary, where an older export prints "Sign Entry" on every ingress row; earlier exports: AstroCast 1.3.4 to 1.7.2, v1.0.174+)
 **Scope:** Chronological master timing calendar — personal (returns + ingresses with natal chart) or mundane (ingresses only, collective reading)
 
 ---
@@ -38,7 +38,8 @@ Resolve personal versus mundane mode before voice. Personal mode describes the n
 ## Prompt Configuration (AstroCast Front-Matter)
 
 All defaults apply unless the operator overrides them in the submission
-text. Overrides do not stack.
+text. Overrides combine; where two conflict the later wins, as the
+shared operating rules say.
 
 | Field | Default | Override Syntax |
 |-------|---------|-----------------|
@@ -449,6 +450,10 @@ example: `2026_SignIngresses_InterpClaude.pdf`
 
 **Directory:** `{AstroCast folder}\Interp\Transit`
 
+If you cannot save a file where you run, give the whole reading in the
+chat, or as the file your platform lets you offer, and state the file
+name above; the folder is the operator's to choose.
+
 PDF DESIGN SYSTEM (compact — self-contained specification for this report):
 Navy #1B2A4A (headings, table headers, footer text), Gold #C5A55A
 (rules, accents), Cream #F0EDE4 (alternating table rows), near-black
@@ -520,7 +525,7 @@ PDF output.
 - [ ] Location/polity scope honored when present (mundane)
 
 **Safety-gating (no override possible):**
-- [ ] PDF Generation Enforcement
+- [ ] No silent change of format (the PDF itself yields to an output request)
 - [ ] No medical diagnoses or prescriptions
 - [ ] No specific financial/legal predictions
 - [ ] Timeline Narrative Discipline always on
@@ -542,9 +547,10 @@ The operator may override any non-safety requirement. Examples:
 - "For the United States" / "For global markets" (mundane scope)
 - "Unvarnished mode"
 
-**PDF Generation Enforcement:** PDF output is mandatory. If you
-cannot generate a PDF, state this limitation explicitly. Do not
-silently substitute another format.
+**PDF Generation Enforcement:** the PDF is the default. An "Output as
+Markdown" or "Respond in chat" request replaces it. What no request
+changes is the rule against a silent substitution: when a PDF cannot
+be made, say so and ask, or deliver the format the request named.
 
 ---
 

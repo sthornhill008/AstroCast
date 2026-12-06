@@ -1,10 +1,24 @@
 # P10 Revision History and Extracted Records
 
-Current release: 1.6 (2026-11-28). Previous release: 1.5 (2026-10-15).
+Current release: 1.7 (2026-12-06). Previous release: 1.6 (2026-11-28).
 
-Source: P10_AstroCast_ReturnIngressTimelineInterp_Prompt_V1_5.md (in Prompts.zip). The source remains unchanged.
+Source: P10_AstroCast_ReturnIngressTimelineInterp_Prompt_V1_6.md (in Prompts.zip). The source remains unchanged.
 
 ## Current changes
+
+The 1.8.0 library run, first half. Source: the exports of AstroCast 1.8.0 (branches Terms, AspectPatterns, Vertex and LabelPairs), the 1.7.2 test pack's findings, the prompt review's part 9, and Steve's rulings of 2026-12-06. The Return & Ingress Timeline export is unchanged in AstroCast 1.8.0, so this version is for one item of the review's part 9 (the overrides) and two rulings that reach all fifteen prompts of this half: the PDF wording (8a) and a file that cannot be saved (9a). Line numbers are v1.7's; the replaced v1.6 passages are in the v1.6 prompt (in Prompts.zip, and in the repository's history). The changes:
+
+- **:1, :3, :5, :6, header (HDR).** The title reads v1.7, the documentation line links the V1_7 guide and history, the Version line reads 1.7 and the Date line 2026-12-06.
+- **:9, Compatible Export (CE).** AstroCast 1.8.0; the line says that nothing this prompt relies on is new in 1.8.0's return and ingress timeline, so a 1.7.2 export reads the same. The clause on the 1.7.2 ingress Label stays, and the 1.7.2 export joins the list of earlier exports.
+- **:41-42, Prompt Configuration (part 9).** Overrides combine; where two conflict the later wins, as the shared operating rules say. v1.6 said "Overrides do not stack", against its own shared rules (:16) and its Override Protocol.
+- **:453-455, Output File (ruling 9a).** A new sentence after the file names and the directory: an assistant that cannot save a file where it runs gives the whole reading in the chat, or as the file its platform lets it offer, and states the file name; the folder is the operator's to choose.
+- **:528, :550-553, PDF Generation Enforcement (ruling 8a).** The PDF is the default, and an "Output as Markdown" or "Respond in chat" request replaces it; what no request changes is the rule against a silent substitution. The safety-gating list's item reads "No silent change of format (the PDF itself yields to an output request)". v1.6 called PDF output mandatory beside its own Markdown and chat overrides, and listed it as beyond override.
+
+The User Guide 1.3 says the same for its user: the 1.8.0 timeline reads as the 1.7.2 one, the options combine, the PDF gives way to a request for another format, and a reading that cannot be saved is given in the chat with its file name.
+
+Unchanged, by instruction: every other rule of v1.6.
+
+## Previous changes — 1.6 (2026-11-28)
 
 The 1.7.2 library run. Source: the 1.7.2 library review of 2026-11-27 and Steve's rulings of 2026-11-27 and 2026-11-28. One change of AstroCast 1.7.2 (code finding N13: an ingress row's Label names the sign entered) and one of the review's findings (Q13). Line numbers are v1.6's; the replaced v1.5 passages are in the v1.5 prompt (in Prompts.zip, and in the repository's history). The changes:
 
