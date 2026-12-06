@@ -6,7 +6,7 @@
 **Date:** 2026-12-06
 **Method:** Six-layer (Hand / Greene / Sasportas / Ebertin / Forrest / Tyl)
 **Target Audience:** General audience with basic astrology knowledge
-**Compatible Export:** AstroCast Composite Chart Export, AstroCast 1.8.0 (older composite exports still read; the composite's Term column, `**Vertex:**` line and `## Aspect Patterns` table print from AstroCast 1.8.0, and an older export has none of the three; the asteroids and Lilith appear only in exports from AstroCast 1.6.0 made with the Points switch on; earlier exports: AstroCast 1.3.4, 1.4.0 and 1.5.0; v1.0.39+, with declination data v1.0.42+; from 1.3.4 a composite carries no declination data)
+**Compatible Export:** AstroCast Composite Chart Export, AstroCast 1.8.0 (older composite exports still read; the composite's Term column, `**Vertex:**` line and `## Aspect Patterns` table print from AstroCast 1.8.0, and an older export has none of the three; the asteroids and Lilith appear only in exports from AstroCast 1.6.0 made with the Points switch on; earlier exports: AstroCast 1.3.4, 1.4.0, 1.5.0 and 1.6.0 to 1.7.2; v1.0.39+, with declination data v1.0.42+; from 1.3.4 a composite carries no declination data)
 
 ---
 
@@ -774,6 +774,11 @@ briefly.
 - No-Prediction Discipline (always on)
 - Compliance-checklist-not-in-output
 - Techniques-not-applicable: no phantom sections (the Not shown line's included)
+
+**PDF Generation Enforcement:** the PDF is the default. An "Output as
+Markdown" or "Respond in chat" request replaces it. What no request
+changes is the rule against a silent substitution: when a PDF cannot
+be made, say so and ask, or deliver the format the request named.
 
 Do not repeat raw chart data back. Synthesis and interpretation
 are the deliverable.
