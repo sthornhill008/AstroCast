@@ -153,7 +153,11 @@ MARK_GAP = 4.0
 # minimum they are ever given, and the clearance a stack keeps from a cusp line.  The mask is
 # the white wedge behind a stack: its outer radius, its inner radius without and with an R, and
 # its half-width in degrees, less than the clearance, so that it hides a cusp line only under
-# a stack that had to be put on one.
+# a stack that had to be put on one.  The outer ring's lines are the inner chart's four angle
+# lines, which cross it as dashed lines, and its clearance is measured from the stack's width
+# and not from its centre: the body glyph's box, 20 units square at radius 325, reaches at most
+# 14.2 units toward a line through the centre, and 3.4 degrees there are 19.3 units, which
+# keeps every part of a stack 5 units clear of such a line whatever its direction.
 SINGLE_RING = {"tick": (346.0, 336.0), "leader": 331.0, "glyph": (318.0, 24.0, 1.6),
                "deg": (292.0, 13.0), "sign": (271.0, 14.0, 1.2), "min": (252.0, 12.0),
                "retro": (234.0, 12.0), "mask": (330.0, 243.0, 228.0, 2.25), "spacing": 7.0,
@@ -165,7 +169,7 @@ INNER_RING = {"tick": (244.0, 238.0), "leader": 237.0, "glyph": (226.0, 20.0, 1.
 OUTER_RING = {"tick": (346.0, 338.0), "leader": 336.0, "glyph": (325.0, 20.0, 1.4),
               "deg": (303.0, 11.0), "sign": (285.0, 12.0, 1.1), "min": (268.5, 10.5),
               "retro": (253.0, 10.0), "mask": (335.0, 260.5, 248.0, 1.8), "spacing": 5.5,
-              "minimum": 4.2, "clearance": 2.3}
+              "minimum": 4.2, "clearance": 3.4}
 
 # The centre of the single wheel and of the bi-wheel: house ring outside, aspect circle inside.
 SINGLE_CENTRE = {"house": 224.0, "aspect": 200.0, "number": 11.0}

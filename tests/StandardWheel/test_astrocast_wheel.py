@@ -153,15 +153,23 @@ PINS = {
     "Election of two candidates, chart 2":
         "3a64c7bcbbf1b498f82d642f1acd03e4d43ddaf19c0c5a1092ba7a5accabaaa6",
     "Synastry bi-wheel":
-        "e04bbc1d2f739b3a27ca83dbb966e4efeedbc7f0e9ff583678fcaa6883ab1852",
+        "1ffb5b5297eb72d693f117f556318a9b640fc8e90ddd61009e975475a8eeb049",
     "Synastry bi-wheel with the five":
-        "7bc2da03b3a18064937de530e3158852eb148243b261f3778a07725e06c1ce7e",
+        "491223397fe52f66d20cb37fc87e2bf2c50356afe44d5848f0f65d85e26c0d5b",
 }
 
 # The least separation, in degrees, the script gives two stacks of one ring.
 SINGLE_MINIMUM = 5.0
 INNER_MINIMUM = 6.2
 OUTER_MINIMUM = 4.2
+
+# The bi-wheel's outer ring: the radius and the size of the square box the script lays out for
+# a stack's body glyph and for its sign glyph; and the least distance, in the drawing's units,
+# between the box of any part of an outer-ring stack and one of the inner chart's four angle
+# lines, which cross that ring as dashed lines.
+OUTER_GLYPH = (325.0, 20.0)
+OUTER_SIGN = (285.0, 12.0)
+OUTER_LINE_MARGIN = 5.0
 
 # The least distance, in the drawing's units, between the anchors of two labels of a wheel,
 # and between the AC or MC mark and any other label.
@@ -392,6 +400,11 @@ class Picture:
         """Return a point's distance from the centre."""
         return math.hypot(x - self.cx, y - self.cy)
 
+    def point(self, radius, longitude):
+        """Return the point at a radius on a longitude's ray."""
+        angle = math.radians(180.0 + longitude - self.ascendant)
+        return (self.cx + radius * math.cos(angle), self.cy - radius * math.sin(angle))
+
     def ends(self, line):
         """Return a line's two ends."""
         return ((float(line.get("x1")), float(line.get("y1"))),
@@ -441,6 +454,61 @@ def overlap(first, second):
     """Say whether two boxes overlap."""
     return (first[0] < second[2] and second[0] < first[2]
             and first[1] < second[3] and second[1] < first[3])
+
+
+def square(centre, size):
+    """Return the square box of a size about a point: left, top, right, bottom."""
+    return (centre[0] - size / 2.0, centre[1] - size / 2.0,
+            centre[0] + size / 2.0, centre[1] + size / 2.0)
+
+
+def ink(group):
+    """Return the box that holds every point a drawn glyph's strokes and circles pass through."""
+    across, down = [], []
+    for path in group.iter(SVG + "path"):
+        numbers = [float(number) for number in re.findall("-?[0-9.]+", path.get("d"))]
+        across += numbers[0::2]
+        down += numbers[1::2]
+    for circle in group.iter(SVG + "circle"):
+        x, y, radius = (float(circle.get(name)) for name in ("cx", "cy", "r"))
+        across += [x - radius, x + radius]
+        down += [y - radius, y + radius]
+    return (min(across), min(down), max(across), max(down))
+
+
+def point_to_line(point, start, end):
+    """Return the distance from a point to the nearest point of a straight line's stretch."""
+    along = (end[0] - start[0], end[1] - start[1])
+    part = ((point[0] - start[0]) * along[0] + (point[1] - start[1]) * along[1]) \
+        / (along[0] ** 2 + along[1] ** 2)
+    part = max(0.0, min(1.0, part))
+    return math.hypot(point[0] - start[0] - part * along[0],
+                      point[1] - start[1] - part * along[1])
+
+
+def box_to_line(area, start, end):
+    """Return the least distance between a box and a straight line's stretch: 0 when they
+    meet."""
+    left, top, right, bottom = area
+    corners = ((left, top), (right, top), (right, bottom), (left, bottom))
+
+    def side(first, second, third):
+        """Say on which side of the line through two points a third lies."""
+        return (second[0] - first[0]) * (third[1] - first[1]) \
+            - (second[1] - first[1]) * (third[0] - first[0])
+
+    if any(left <= x <= right and top <= y <= bottom for x, y in (start, end)):
+        return 0.0
+    for index in range(4):
+        one, two = corners[index], corners[(index + 1) % 4]
+        if side(one, two, start) * side(one, two, end) < 0.0 \
+                and side(start, end, one) * side(start, end, two) < 0.0:
+            return 0.0
+    nearest = min(point_to_line(corner, start, end) for corner in corners)
+    for x, y in (start, end):
+        nearest = min(nearest, math.hypot(max(left - x, 0.0, x - right),
+                                          max(top - y, 0.0, y - bottom)))
+    return nearest
 
 
 # ---------------------------------------------------------------------------------------------
@@ -971,6 +1039,60 @@ class BiwheelTests(unittest.TestCase):
                 self.assertEqual([len(found) for found in colours], [1, 1])
                 self.assertNotEqual(colours[0], colours[1])
                 self.assertEqual(len(picture.ticks(None)), 0)
+
+    def test_the_outer_ring_stands_clear_of_the_inner_charts_angle_lines(self):
+        """The inner chart's four angle lines cross the outer ring as dashed lines, and no
+        part of an outer-ring stack (the body's glyph, the degrees, the sign's glyph, the
+        minutes, the R), each taken as the box the script lays out for it, comes nearer to
+        one of them than the stated margin."""
+        for label, golden in BIWHEELS:
+            with self.subTest(fixture=label):
+                inner, outer = markdown_charts(golden)
+                picture = Picture(draw(golden)[0], inner["asc"])
+                divide = max(float(ring.get("r")) for ring in picture.all("circle", "ring"))
+                dashed = picture.all("line", "cusp-extension")
+                self.assertEqual(len(dashed), 4)
+                lines = {}
+                for line, house in zip(dashed, (1, 4, 7, 10)):
+                    self.assertTrue(line.get("stroke-dasharray"))
+                    start, end = picture.ends(line)
+                    cusp = inner["cusps"][house - 1]["longitude"]
+                    for place in (start, end):
+                        self.assertLess(gap(picture.longitude(*place), cusp), TOLERANCE)
+                    self.assertLess(abs(picture.radius(*start) - divide), 0.01)
+                    self.assertGreater(picture.radius(*end), OUTER_GLYPH[0] + OUTER_GLYPH[1])
+                    lines[house] = (start, end)
+                shown = picture.shown("B")
+                retrograde = dict((body["name"], body["retrograde"])
+                                  for body in outer["bodies"] + outer["minor"])
+                stacks = picture.stacks("B")
+                self.assertEqual(sorted(stack.get("data-body") for stack in stacks),
+                                 sorted(retrograde))
+                for stack in stacks:
+                    name = stack.get("data-body")
+                    glyphs = [group for group in stack.iter(SVG + "g")
+                              if group.get("class") == "glyph"]
+                    self.assertEqual(len(glyphs), 2, name)
+                    parts = []
+                    for part, group, (radius, size) in (("glyph", glyphs[0], OUTER_GLYPH),
+                                                        ("sign", glyphs[1], OUTER_SIGN)):
+                        laid_out = square(picture.point(radius, shown[name]), size)
+                        drawn = ink(group)
+                        self.assertTrue(laid_out[0] - 0.02 <= drawn[0]
+                                        and laid_out[1] - 0.02 <= drawn[1]
+                                        and drawn[2] <= laid_out[2] + 0.02
+                                        and drawn[3] <= laid_out[3] + 0.02, (name, part))
+                        parts.append((part, laid_out))
+                    texts = [(element.get("class"), box(element))
+                             for element in stack.iter(SVG + "text")]
+                    self.assertEqual([part for part, _ in texts],
+                                     ["deg", "min"] + (["retro"] if retrograde[name] else []),
+                                     name)
+                    for part, area in parts + texts:
+                        for house, (start, end) in sorted(lines.items()):
+                            self.assertGreaterEqual(
+                                box_to_line(area, start, end), OUTER_LINE_MARGIN,
+                                "%s, its %s, and the line of cusp %d" % (name, part, house))
 
     def test_the_header_and_key_name_both_inner_and_outer(self):
         """The header labels person A inner and person B outer, and the key says which colour
