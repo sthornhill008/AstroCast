@@ -2496,7 +2496,7 @@ on what a `Button` is.
   holding the commit's stored bytes there too and checked against the commit, and the website
   release script's `-WhatIf` working under Windows PowerShell 5.1 as under PowerShell 7 (see
   *Documentation*; Steve's rulings 1a and 2a of 2026-12-06), with no change to the program, its tests or
-  its goldens; made on Maple, not yet landed.
+  its goldens; made on Maple, landed on `6209aa9` and pushed on 2026-12-06.
 - **Noted for 1.8.0, not in 1.7.2:** the true solar arc key read in sidereal days (asked for on the forum,
   2026-11-25; Steve: a feature, so 1.8.0); the Vertex, listed in the natal export's angles and points and in
   the synastry export, never a timing target (Steve, 2026-11-27); from the 1.7.2 code audit, N22 (the Mac's
