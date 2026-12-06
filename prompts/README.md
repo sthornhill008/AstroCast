@@ -67,7 +67,7 @@ Each file name begins with the prompt's ID and ends with its version.
 | `guides/` | A one-page User Guide for each prompt: making its export, what the request needs, what to check |
 | `history/` | Each prompt's revision history, for whoever maintains the library |
 | `helpers/` | Four optional aids: a fill-in request, a short wrapper that holds the AI to the prompt's method, the voice defaults, and the request for the three medical prompts |
-| `tools/` | Software, under the MIT licence: `astrocast_wheel.py` draws a standard chart wheel, or a synastry bi-wheel, from an AstroCast export's own values and calculates nothing. Run it as `python -I astrocast_wheel.py EXPORT OUT.svg` (Python 3.9 or later, no packages; `OUT.pdf` needs ReportLab). P26 and P27 will call it from the next library release |
+| `tools/` | Software, under the MIT licence: `astrocast_wheel.py` draws a standard chart wheel, or a synastry bi-wheel, from an AstroCast export's own values and calculates nothing. Run it as `python -I astrocast_wheel.py EXPORT OUT.svg` (Python 3.9 or later, no packages; `OUT.pdf` needs ReportLab). P26 and P27 call it when a request asks for a `"Standard wheel"` |
 
 ## Things to know
 
@@ -84,7 +84,7 @@ Each file name begins with the prompt's ID and ends with its version.
   files, or name your own folder in the request.
 - **The people in the examples are invented.** Eleanor Hartwell and Daniel Whitfield are the same
   invented charts the User Guide uses.
-- **Versions.** This is the library release of 2026-11-28, which matches AstroCast 1.7.2; exports
+- **Versions.** This is the library release of 2026-12-06, which matches AstroCast 1.8.0; exports
   from earlier versions are still read. The prompts are released as a set; when you update, replace the whole folder so the
   manifest, the usage map, the guides and the prompts agree. The Histories mention earlier
   versions and a `Prompts.zip`; those are kept by the maintainer and are not in this repository.

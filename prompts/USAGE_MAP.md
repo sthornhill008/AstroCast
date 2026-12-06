@@ -1,7 +1,7 @@
 # AstroCast Prompt Usage Map
 
-**Date:** 2026-11-28
-**AstroCast:** 1.7.2
+**Date:** 2026-12-06
+**AstroCast:** 1.8.0
 **Current manifest:** [MANIFEST.md](<MANIFEST.md>)
 
 Which prompt reads which AstroCast export, where in AstroCast the export is made, and how each
@@ -35,7 +35,17 @@ The last column of the second table says what each prompt does with them. The Da
 **The Term column, the Vertex and the aspect patterns (AstroCast 1.8.0).** From AstroCast 1.8.0
 every chart export prints the Term column in its Essential Dignities table, a `**Vertex:**` line
 under the angles and an `## Aspect Patterns` table after its Aspects table. There is no switch:
-they are always printed. P01, P02, P03, P06 and P12 read them as their User Guides say.
+they are always printed. P01, P02, P03, P06 and P12 read them as their User Guides say, and P26
+prints all three in its tables. Every other prompt whose export carries a chart names a pattern
+only as that table lists it, and reads the Vertex only where it gives it a place.
+
+**The Standard wheel (AstroCast 1.8.0).** The library carries a script,
+`tools/astrocast_wheel.py` (software, under the MIT licence), which draws a standard chart wheel,
+or a synastry bi-wheel, from an export's own values and calculates nothing. P26 and P27 take it
+on request: write `"Standard wheel"` in the request and supply the script with it, attached or
+pasted. It reads a chart's JSON export, or any Markdown export that prints a chart in full; for
+an export of several charts it asks which one. Without the request both prompts draw their wheel
+as before.
 
 ## By export: where it is made, which prompt reads it
 
@@ -51,7 +61,7 @@ buttons in one place (and holds Export JSON and Export PDF).
 | Synastry | Calculate Synastry, then Export Synastry MD | Synastry (two people) | P12, P27 |
 | Synastry | Calculate Synastry with an event chart as one of the two, then Export Synastry MD | Synastry, Type B (an event to a natal chart) | P17 |
 | Synastry | Calculate Composite, then Export Composite MD | Composite | P13, P27 |
-| Synastry | Davison Chart section: Calculate Davison, then Export Davison MD | Davison chart (the relationship's real chart, cast at the midpoint of the two births in time and place) | P30 |
+| Synastry | Davison Chart section: Calculate Davison, then Export Davison MD | Davison chart (the relationship's real chart, cast at the midpoint of the two births in time and place) | P30, P27 |
 | Transits | Calculate with "Include transits" ticked, then Export Report MD | Transit Report | P03, P04, P27 |
 | Transits | Calculate with "Include transits" unticked (solar arcs, progressions or primary directions ticked), then Export Report MD | Solar Arc / Progressions / Primary Directions report of a period | P28 |
 | Transits | Calculate, then Export Timeline MD | Transit Timeline | P04; with the Medical export, P24 |
@@ -62,9 +72,10 @@ buttons in one place (and holds Export JSON and Export PDF).
 | Returns | Planetary Return: Calculate Return, then Export Return MD | Planetary Return | P08, P27 |
 | Returns | Planetary Return: Calculate Timeline, then Export Timeline MD | Planetary Cycle Timeline | P09 |
 | Returns | Mundane Aspect Finder: Find Aspects, then Export MD | Mundane Aspect Series | P18 |
-| Returns | Great Conjunctions: Find Conjunctions, then Export Series MD | Great Conjunction Series | P19 |
-| Returns | Ingress Charts: Find Ingresses, then Export MD; or Calculate Cardinal Charts, then Export Cardinal MD | Ingress Series, or the four cardinal ingress charts | P20 |
-| Returns | Lunation Charts: Find Lunations or Calculate Charts, then Export MD | Lunation Series | P21 |
+| Returns | Great Conjunctions: Find Conjunctions, then Export Series MD | Great Conjunction Series (the panel writes the series; no button writes one conjunction's chart) | P19 |
+| Returns | Ingress Charts: Calculate Cardinal Charts, then Export Cardinal MD | Cardinal Ingresses (the four cardinal ingress charts of a year) | P20 |
+| Returns | Ingress Charts: Find Ingresses, then Export MD | Ingress Series (a table of dates, with no chart) | P20 lists it and reads no chart from it |
+| Returns | Lunation Charts: Find Lunations or Calculate Charts, then Export MD | Lunation Series (the panel writes the series; no button writes one lunation's chart) | P21 |
 | Returns | Eclipse Calculator: Find Eclipses, then Export MD | Eclipse Series | P22 |
 | Relocate | Calculate Relocation, then Export Relocation MD | Relocation | P11, P27 |
 | Primary | Calculate Directions, then Export Directions MD | Primary Directions Report, whole life | P29 |
@@ -95,23 +106,23 @@ whose header has a `**Span:**` line (birth to age 100), goes to P29.
 | P11 | [P11_AstroCast_RelocationInterp_Prompt_V1_12.md](<Relocation/P11_AstroCast_RelocationInterp_Prompt_V1_12.md>) | What changes when the birth chart is cast at a new place | reads their relocated houses |
 | P12 | [P12_AstroCast_SynastryInterp_Prompt_V1_15.md](<Synastry/P12_AstroCast_SynastryInterp_Prompt_V1_15.md>) | The relationship between two people (the whole prompt, then one of its templates) | reads both people's and their contacts |
 | P13 | [P13_AstroCast_CompositeInterp_Prompt_V1_13.md](<Composite/P13_AstroCast_CompositeInterp_Prompt_V1_13.md>) | The relationship as its own chart (midpoints) | reads the composite's |
-| P30 | [P30_AstroCast_DavisonInterp_Prompt_V1_0.md](<Davison/P30_AstroCast_DavisonInterp_Prompt_V1_0.md>) | The relationship as a real chart, cast for the midpoint of the two births in time and place | reads the Davison chart's |
+| P30 | [P30_AstroCast_DavisonInterp_Prompt_V1_1.md](<Davison/P30_AstroCast_DavisonInterp_Prompt_V1_1.md>) | The relationship as a real chart, cast for the midpoint of the two births in time and place | reads the Davison chart's |
 | P14 | [P14_AstroCast_ElectionalInterp_Prompt_V2_17.md](<Election/P14_AstroCast_ElectionalInterp_Prompt_V2_17.md>) | Ranks the electional candidates and recommends a moment (the whole prompt, then one of its templates) | never carried |
 | P15 | [P15_AstroCast_HoraryInterp_Prompt_V2_12.md](<Horary/P15_AstroCast_HoraryInterp_Prompt_V2_12.md>) | Judges a horary question, after Lilly and Goldstein-Jacobson (the whole prompt, then one of its templates) | never carried |
-| P16 | [P16_AstroCast_EventChartInterp_Prompt_V3_8.md](<Event_Type_A/P16_AstroCast_EventChartInterp_Prompt_V3_8.md>) | Reads an event's own chart (Type A) | sets them aside |
-| P17 | [P17_AstroCast_EventToNatal_Interp_Prompt_V1_10.md](<Event_Type_B/P17_AstroCast_EventToNatal_Interp_Prompt_V1_10.md>) | How an event touches a person's chart (Type B) | sets them aside |
-| P18 | [P18_AstroCast_MundaneAspectInterp_Prompt_V1_6.md](<Mundane/P18_AstroCast_MundaneAspectInterp_Prompt_V1_6.md>) | A series of aspects between two planets in the world | never carried |
-| P19 | [P19_AstroCast_GreatConjunctionInterp_Prompt_V1_5.md](<Mundane/P19_AstroCast_GreatConjunctionInterp_Prompt_V1_5.md>) | Jupiter-Saturn conjunctions: the series or one conjunction's chart | never carried |
-| P20 | [P20_AstroCast_IngressInterp_Prompt_V1_5.md](<Mundane/P20_AstroCast_IngressInterp_Prompt_V1_5.md>) | Ingress charts: the cardinal Sun ingresses and outer planets entering a sign | never carried |
-| P21 | [P21_AstroCast_LunationInterp_Prompt_V1_5.md](<Mundane/P21_AstroCast_LunationInterp_Prompt_V1_5.md>) | New and Full Moons: the year's series or one lunation's chart | never carried |
-| P22 | [P22_AstroCast_Eclipse_Prompt_1_7.md](<Mundane/P22_AstroCast_Eclipse_Prompt_1_7.md>) | An eclipse series, optionally against a natal chart | never carried |
-| P23 | [P23_AstroCast_MedicalInterpretation_Prompt_V1_7.md](<Medical/P23_AstroCast_MedicalInterpretation_Prompt_V1_7.md>) | Traditional medical astrology, for education and research | never carried |
-| P24 | [P24_AstroCast_MedicalTransitTimeline_Prompt_V1_7.md](<Medical/P24_AstroCast_MedicalTransitTimeline_Prompt_V1_7.md>) | The medical export read against a transit timeline (education and research) | never carried |
-| P25 | [P25_AstroCast_DecumbitureInterp_Prompt_V1_7.md](<Medical/P25_AstroCast_DecumbitureInterp_Prompt_V1_7.md>) | A decumbiture: the chart of an illness's onset (education and research) | never carried |
-| P26 | [P26_AstroCast_BasicChart_Prompt_3_5.md](<Natal/P26_AstroCast_BasicChart_Prompt_3_5.md>) | A factual chart PDF: wheel and tables, no interpretation | draws and tabulates them |
-| P27 | [P27_AstroCast_ChartGraphic_Prompt_1_7.md](<Chart Wheel/P27_AstroCast_ChartGraphic_Prompt_1_7.md>) | A chart wheel graphic for any chart-bearing export | draws them |
-| P28 | [P28_AstroCast_DirectionsInterp_Prompt_V1_5.md](<Directions/P28_AstroCast_DirectionsInterp_Prompt_V1_5.md>) | A period's solar arcs, progressions and primary directions, without transits | reads directions to them, never as a convergence |
-| P29 | [P29_AstroCast_PrimaryDirectionsInterp_Prompt_V1_1.md](<Directions/P29_AstroCast_PrimaryDirectionsInterp_Prompt_V1_1.md>) | The whole life's primary directions, with rectification notes | never carried |
+| P16 | [P16_AstroCast_EventChartInterp_Prompt_V3_9.md](<Event_Type_A/P16_AstroCast_EventChartInterp_Prompt_V3_9.md>) | Reads an event's own chart (Type A) | sets them aside |
+| P17 | [P17_AstroCast_EventToNatal_Interp_Prompt_V1_11.md](<Event_Type_B/P17_AstroCast_EventToNatal_Interp_Prompt_V1_11.md>) | How an event touches a person's chart (Type B) | sets them aside |
+| P18 | [P18_AstroCast_MundaneAspectInterp_Prompt_V1_7.md](<Mundane/P18_AstroCast_MundaneAspectInterp_Prompt_V1_7.md>) | A series of aspects between two planets in the world | never carried |
+| P19 | [P19_AstroCast_GreatConjunctionInterp_Prompt_V1_6.md](<Mundane/P19_AstroCast_GreatConjunctionInterp_Prompt_V1_6.md>) | Jupiter-Saturn conjunctions: the series or one conjunction's chart | never carried |
+| P20 | [P20_AstroCast_IngressInterp_Prompt_V1_6.md](<Mundane/P20_AstroCast_IngressInterp_Prompt_V1_6.md>) | Ingress charts: the cardinal Sun ingresses and outer planets entering a sign | never carried |
+| P21 | [P21_AstroCast_LunationInterp_Prompt_V1_6.md](<Mundane/P21_AstroCast_LunationInterp_Prompt_V1_6.md>) | New and Full Moons: the year's series or one lunation's chart | never carried |
+| P22 | [P22_AstroCast_Eclipse_Prompt_1_8.md](<Mundane/P22_AstroCast_Eclipse_Prompt_1_8.md>) | An eclipse series, optionally against a natal chart | never carried |
+| P23 | [P23_AstroCast_MedicalInterpretation_Prompt_V1_8.md](<Medical/P23_AstroCast_MedicalInterpretation_Prompt_V1_8.md>) | Traditional medical astrology, for education and research | never carried |
+| P24 | [P24_AstroCast_MedicalTransitTimeline_Prompt_V1_8.md](<Medical/P24_AstroCast_MedicalTransitTimeline_Prompt_V1_8.md>) | The medical export read against a transit timeline (education and research) | never carried |
+| P25 | [P25_AstroCast_DecumbitureInterp_Prompt_V1_8.md](<Medical/P25_AstroCast_DecumbitureInterp_Prompt_V1_8.md>) | A decumbiture: the chart of an illness's onset (education and research) | never carried |
+| P26 | [P26_AstroCast_BasicChart_Prompt_3_6.md](<Natal/P26_AstroCast_BasicChart_Prompt_3_6.md>) | A factual chart PDF: wheel and tables, no interpretation; the Standard wheel on a first page of its own on request | draws and tabulates them |
+| P27 | [P27_AstroCast_ChartGraphic_Prompt_1_8.md](<Chart Wheel/P27_AstroCast_ChartGraphic_Prompt_1_8.md>) | A chart wheel graphic for any chart-bearing export; the Standard wheel's own page on request | draws them |
+| P28 | [P28_AstroCast_DirectionsInterp_Prompt_V1_6.md](<Directions/P28_AstroCast_DirectionsInterp_Prompt_V1_6.md>) | A period's solar arcs, progressions and primary directions, without transits | reads directions to them, never as a convergence |
+| P29 | [P29_AstroCast_PrimaryDirectionsInterp_Prompt_V1_2.md](<Directions/P29_AstroCast_PrimaryDirectionsInterp_Prompt_V1_2.md>) | The whole life's primary directions, with rectification notes | never carried |
 
 ## Helpers
 
