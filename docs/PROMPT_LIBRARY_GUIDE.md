@@ -1,7 +1,7 @@
 # AstroCast Prompt Library Guide
 
-*For the prompt library release of 2026-11-28 (manifest 2026-11-28, shared contract 1.0), which
-matches AstroCast 1.7.2; exports from earlier versions are still read.*
+*For the prompt library release of 2026-12-06 (manifest 2026-12-06, shared contract 1.0), which
+matches AstroCast 1.8.0; exports from earlier versions are still read.*
 
 AstroCast calculates; it does not interpret. Every report it writes is a plain Markdown file of
 positions, aspects, dignities and timings. The prompt library is the other half: thirty prompts,
@@ -55,6 +55,9 @@ folder, with this guide as a PDF. The installers do not carry the prompts. The l
   reads it; and the Shared Behavior Contract (`prompts/SHARED_BEHAVIOR_CONTRACT.md`), the rules the
   interpretive prompts have in common, kept for maintenance. A released prompt carries every rule
   it needs inside itself; you never submit the contract.
+- **A script** in `prompts/tools/`: `astrocast_wheel.py`, which draws a standard chart wheel from
+  an export's own values. It is software, under the MIT licence, and P26 and P27 call it on
+  request (chapter 7, *Data and graphics*).
 
 The prompts are written for Claude, ChatGPT and Copilot, and for any assistant that reads a
 long instruction and a pasted document. They are long — the shortest is 12 KB and the longest
@@ -270,7 +273,9 @@ people, and periods match.
 [PASTE MATCHING EXPORT OR EXPORTS]
 ```
 
-The purpose line is not a formality. These prompts study the traditional correspondences
+The purpose line is not a formality: without a request that says the study is for education or
+research, the three prompts write no reading; each says in two sentences what it is for and asks
+for the request. These prompts study the traditional correspondences
 between planets, signs and the body as a historical method; they will not diagnose, give a
 prognosis, or schedule care, and they decline a personalised medical reading of an identifiable
 public figure, whatever the request says. P24 wants two exports: the medical one and a transit
@@ -407,10 +412,13 @@ table as P01 does, 1C reads the patterns and sets the Vertex aside, and 1B sets 
 the five under 1A; 1B and 1C set them aside.
 
 **P26 — Basic Chart PDF** [`Natal/`]. Reads the Chart export (Markdown or JSON). Not a reading:
-a factual chart document in six sections — header and wheel, planetary positions, essential
-dignities, house cusps, aspects, the supplied notes — with a seventh for the five when the export
-carries them. For a printable record of the chart, or for checking an interpretation against the
-data. Draws and tabulates the five.
+a factual chart document in seven sections — header and wheel, planetary positions, essential
+dignities with the Term column, house cusps with the Vertex line, aspects, aspect patterns and
+midpoint activations — with an eighth for the five when the export carries them; the Term column,
+the Vertex line and the patterns table are printed from an export of AstroCast 1.8.0. On the
+request `Standard wheel` the wheel, on a first page of its own, is drawn by the library's own
+script (see *Data and graphics*). For a printable record of the chart, or for checking an
+interpretation against the data. Draws and tabulates the five.
 
 ### Transit and timeline
 
@@ -534,22 +542,34 @@ aspects between two planets. The pair, the collective domains, the cycle; histor
 when you ask, with dated and cited sources and counterexamples. Never carried.
 
 **P19 — Great Conjunctions** [`Mundane/`]. Reads the Great Conjunction Series export or a single
-conjunction's chart: the Jupiter-Saturn conjunctions and their cycle. Retrospective
-correspondence is not predictive validation, and the prompt says so. Never carried.
+conjunction's chart: the Jupiter-Saturn conjunctions and their cycle. The Returns panel writes the
+series (**Export Series MD**); no button writes one conjunction's chart today, so the prompt reads
+a chart only where you supply its export. Retrospective correspondence is not predictive
+validation, and the prompt says so. Never carried.
 
-**P20 — Ingresses** [`Mundane/`]. Reads the Ingress Series export or the four cardinal ingress
-charts: the Sun's entries into the cardinal signs, and the outer planets entering a sign, for a
-nation or institution at a capital. A national chart needs its provenance stated. Never carried.
+**P20 — Ingresses** [`Mundane/`]. Reads the four cardinal ingress charts of a year, which the
+Returns panel writes as one export (**Export Cardinal MD**): the Sun's entries into the cardinal
+signs, for a nation or institution at a capital; an outer planet's ingress chart is read where you
+supply its export. The panel's Ingress Series (**Export MD**) is a table of dates with no chart:
+given that alone, the prompt lists the ingresses and reads no chart. A national chart needs its
+provenance stated. Never carried.
 
 **P21 — Lunations** [`Mundane/`]. Reads the Lunation Series export or one lunation's chart: the
-year's New and Full Moons. Collective sections describe the lunation and the place; a personal
-overlay, if you supply a chart, addresses the native. Never carried.
+year's New and Full Moons. The Returns panel writes the series (**Export MD**); no button writes
+one lunation's chart today, so the prompt reads a chart only where you supply its export. A
+lunation the series flags *Near a node* is near a node, not an eclipse: the prompt reads it as an
+eclipse only when you supply the Eclipse export or say that one occurs. Collective sections
+describe the lunation and the place; a personal overlay, if you supply a chart, addresses the
+native. Never carried.
 
 **P22 — Eclipses** [`Mundane/`]. Reads the Eclipse Calculator's export, optionally against a natal
 chart. The mundane sections stay collective; the natal overlay reads the eclipses' contacts to
 the chart with the depth scaled to each eclipse's type. Never carried.
 
 ### Medical (education and research)
+
+All three write a reading only when the request says it is for education or research (chapter 5);
+without that request the prompt says in two sentences what it is for and asks for it.
 
 **P23 — Medical Interpretation** [`Medical/`]. Reads the Medical panel's export. The traditional
 correspondences between the chart and the constitution as a historical method, educational
@@ -561,20 +581,43 @@ Timeline export of the same person. A symbolic timeline, with the medical profil
 scores kept as symbolic categories, never as risk or healing windows. Never carried.
 
 **P25 — Decumbiture** [`Medical/`]. Reads the Chart export of an event cast for an illness's
-onset. A third-person study of the decumbiture by the historical method, with its lunar contacts
-calculated rather than counted by nominal days; the doctrine is described with attribution, never
+onset. A third-person study of the decumbiture by the historical method. Nothing is computed
+outside the export: an actual lunar contact is read only from an export that prints it, and a day
+counted from the onset is named as nominal; the doctrine is described with attribution, never
 applied as prognosis. Never carried.
 
 ### Data and graphics
 
 **P27 — Chart Graphic** [`Chart Wheel/`]. Reads any chart-bearing export — chart, relocation,
-synastry, composite, return, transit, event, electional. Two pages per chart: the wheel with its
-positions, cusps and aspect grid, then an enlarged wheel. On the request `Single image` it
-delivers instead one square PNG, 1600 × 1600 pixels, of the full chart with coloured aspect
-lines, the chart's name above it unless the request adds `no name`, and a small credit line. No
-interpretation and no voice. Draws the five on each chart whose export carries them.
+synastry, composite, Davison, return, transit, event, electional. Two pages per chart: the wheel
+with its positions, cusps and aspect grid, then an enlarged wheel. On the request `Single image`
+it delivers instead one square PNG, 1600 × 1600 pixels, of the full chart with coloured aspect
+lines, the chart's name above it unless the request adds `no name`, and a small credit line. On
+the request `Standard wheel` it delivers the page the library's own script draws, as PDF or SVG
+(below). A chart cannot be carried in Markdown or in a chat reply: asked for either, the prompt
+says so and asks which of its outputs is wanted. No interpretation and no voice. Draws the five on
+each chart whose export carries them.
 
 (P26 is listed under *Natal*, above.)
+
+**The Standard wheel (P26 and P27, on request).** The library carries a script,
+`tools/astrocast_wheel.py`, in the repository's `prompts/` folder and in the library's zip. It
+draws one standard wheel from an export's own values and calculates nothing: no ephemeris, no
+houses, no aspects. To use it, write `Standard wheel` in the request and attach or paste the
+script with it; a prompt that is not given the script asks for it and writes none of its own. It
+needs only Python 3.9 or later, with no packages for an SVG, and ReportLab for a PDF; an assistant
+that cannot run Python names the script and gives the one command for you to run,
+`python -I astrocast_wheel.py EXPORT OUT.pdf`.
+
+The wheel shows the zodiac, the chart's own cusps with the Ascendant on the left, `AC` and `MC` at
+the angles, the twelve bodies, and the asteroids and Lilith when the export carries them, each
+with a tick at its true longitude and a label of its degree, sign and minutes (the seconds
+dropped, never rounded), and `R` for a retrograde body. A synastry export gives a bi-wheel, the
+first person inside and the second in a ring of their own. A line is drawn only for an opposition,
+square, trine or sextile that the export's own table lists between two of the twelve bodies: no
+conjunction, no minor aspect, nothing to the angles. It draws no tables, and the two-chart wheels
+of a return or a transit report remain the default renderer's. The script is software under the
+MIT licence; the prompts are under CC BY-SA 4.0.
 
 ---
 
@@ -671,10 +714,13 @@ months or years, and why the technique is also the classical tool for testing a 
 **How AstroCast computes them.** Placidus semi-arcs, with the aspects taken in the zodiac, both
 direct (`D`) and converse (`C`). The settings are on the Primary panel:
 
-- **Key.** *Naibod* (0°59′08″ a year, the Sun's mean daily motion; the default), *Ptolemy* (1° a
-  year), or the *true solar arc* in right ascension. The dates are read as the chosen key gives
-  them. Choose one key for a chart and stay with it; comparing a reading under one key with events
-  matched under another proves nothing.
+- **Key.** One of four: *Naibod* (0°59′08″ a year, the Sun's mean daily motion; the default),
+  *Ptolemy* (1° a year), the *true solar arc* in right ascension, or, from AstroCast 1.8.0, the
+  *true solar arc in right ascension (sidereal days)*, the same key read in sidereal days, which
+  puts a date about a day later for each year of life ("sidereal" names the day the key counts;
+  the zodiac stays tropical). The dates are read as the chosen key gives them. Choose one key for
+  a chart and stay with it; comparing a reading under one key with events matched under another
+  proves nothing.
 - **Planets.** The significators are the four angles, the Sun, the Moon and the Part of Fortune.
   Tick **Add Mercury to Pluto as significators** to direct to the planets as well. Leave it off
   for a first reading: the list is long enough without them.
@@ -699,7 +745,7 @@ use:
 | Aspect type | Zodiacal: an aspect is measured along the ecliptic | Mundane aspects, measured in the houses' proportions, which AstroCast does not compute |
 | Latitude | A conjunction uses the promissor's true latitude, so a planet directed to the Ascendant or Midheaven is its actual rising or culmination. Its sextile, square, trine and opposition points lie on the ecliptic. A significator is taken where it is | No latitude at all; or latitude carried into the aspect points |
 | Converse | The traditional converse: the significator is carried by the same daily rotation to the promissor's place | The modern converse, which turns the sky backwards to before the birth |
-| Time key | Naibod by default; Ptolemy or the true solar arc in right ascension by the setting. The report names the key on its **Key** line | Cardan, and several others |
+| Time key | Naibod by default; Ptolemy, or the true solar arc in right ascension in solar days or in sidereal days, by the setting. The report names the key on its **Key** line | Cardan, and several others |
 | Orbs | None: each direction has one exact date | |
 
 To compare AstroCast with another program, set that program to the same five choices first. If
@@ -733,15 +779,18 @@ Both files can be titled "Primary Directions Report". Check the header, not the 
 | Months/min | How many months the date moves for each minute of birth time, with a sign: `-3.0` means a birth one minute later brings the date about three months earlier. A dash (`— ‡`) where there is no figure |
 | Range | Only with an Uncertainty set: the dates at that many minutes either side of the birth time. A dash (`— ‡`) where the direction does not exist at one end of that window |
 
-**The marks under the table (AstroCast 1.7.2).** A figure may carry a mark, and a footnote under
-the table explains it. A double dagger beside a dash (`— ‡`) means the figure is missing, and the
-footnote gives the reason, for example
+**The marks under the table (AstroCast 1.7.2 and 1.8.0).** A figure may carry a mark, and a
+footnote under the table explains it. A double dagger beside a dash (`— ‡`) means the figure is
+missing, and the footnote gives the reason, for example
 `‡ No Range: at one end of the birth-time window this direction falls before birth or beyond the age limit.`
 A dagger after a value (`-0.2 †`) marks a row whose date *turns* within the birth-time window:
-for that row the Range does not bound the date and the Months/min is not a rate, so neither can
-be used to correct the birth time. The test behind the dagger marks a row only when its own date
-falls outside the dates it compares, so an unmarked row is not proved free of a turn. An export
-from before 1.7.2 prints a bare dash and marks no row.
+for that row the Range does not bound its dates within the window and the Months/min is not a
+rate, so neither can be used to correct the birth time, even when the row's own date lies inside
+its Range. AstroCast 1.7.2 marks a row only when its own date falls outside the dates it compares,
+and its footnote says "its date"; 1.8.0 also marks a row whose governing point crosses the horizon
+inside the window when the date at the crossing falls outside them. A turn of another kind is not
+marked, so an unmarked row is not proved free of a turn. An export from before 1.7.2 prints a bare
+dash and marks no row.
 
 **The natures of the stars (AstroCast 1.7.2).** When a listed direction is from a fixed star, a
 table follows the footnotes, `### Natures of the Promissor Stars`, giving each such star once with
@@ -833,11 +882,12 @@ two minutes earlier. Mind the sign: a negative Months/min means a later birth br
   correction.
 - **Stay inside the Range.** An event outside a direction's Range lies beyond the uncertainty you
   set: either the fit is wrong or the estimate was too narrow.
-- **A dash gives no figure.** Where Months/min shows `—`, the direction cannot be used for
-  arithmetic.
+- **A dash or a zero gives no figure.** Where Months/min shows `—` or `0.0`, the direction cannot
+  be used for arithmetic.
 - **A marked row is never a working match.** A row with a dagger (`†`) gives no figure and no
-  range test. And where the events disagree by more than the Range allows, P29 says so rather
-  than force a fit, since an unmarked row may still turn.
+  range test, even when its own date lies inside its Range. And where the events disagree by more
+  than the Range allows, P29 says so rather than force a fit, since an unmarked row may still
+  turn.
 - **A corrected time is a hypothesis.** The reading says so every time, and gives it as
   something to test against further events, never as the birth time.
 
@@ -907,7 +957,7 @@ words.
 
 ## 10. Versions, and keeping up to date
 
-**Every prompt carries its version in its file name** (`_v3_8`, `_V1_15`, `_1_7`) and in its
+**Every prompt carries its version in its file name** (`_v3_8`, `_V1_15`, `_1_8`) and in its
 header, with its date and the AstroCast release whose export it was written against
 (`**Compatible Export:** AstroCast Chart Markdown Export, AstroCast 1.8.0`). Older exports are
 still read: a prompt written for 1.6.0 reads a 1.3.4 export, and simply finds no asteroids
@@ -918,8 +968,9 @@ a section an older prompt does not know, and the prompt will set it aside.
 the release it matches, and what changed in the latest release of the library. The library is
 released as a set, dated, when AstroCast's exports change or when a reading rule is settled; the
 2026-10-22 release matched AstroCast 1.7.0 and added P30 for the Davison export new in that
-version, and the 2026-11-28 release matches AstroCast 1.7.2 and gives fifteen prompts a new
-version, for that release's exports and after a review of the whole library. When a prompt changes, its file name changes with it, the previous file is kept in the
+version, the 2026-11-28 release matched AstroCast 1.7.2 and gave fifteen prompts a new version,
+for that release's exports and after a review of the whole library, and the 2026-12-06 release
+matches AstroCast 1.8.0 and gives all thirty prompts a new version, for that release's exports. When a prompt changes, its file name changes with it, the previous file is kept in the
 project's archive, and its History records what moved and why.
 
 **The Histories** (`prompts/history/`) are for whoever maintains the library: each lists the
@@ -954,7 +1005,7 @@ Export PDF. (From the usage map, `prompts/USAGE_MAP.md`, which is kept with the 
 | Synastry | Calculate Synastry, then Export Synastry MD | Synastry (two people) | P12, P27 |
 | Synastry | Calculate Synastry with an event chart as one of the two, then Export Synastry MD | Synastry, Type B (an event to a natal chart) | P17 |
 | Synastry | Calculate Composite, then Export Composite MD | Composite | P13, P27 |
-| Synastry | Davison Chart section: Calculate Davison, then Export Davison MD | Davison chart | P30 |
+| Synastry | Davison Chart section: Calculate Davison, then Export Davison MD | Davison chart | P30, P27 |
 | Transits | Calculate with Transits ticked, then Export Report MD | Transit Report | P03, P04, P27 |
 | Transits | Calculate with Transits unticked (Solar Arc, Progressions or Directions ticked), then Export Report MD | Solar Arc / Progressions / Primary Directions report of a period | P28 |
 | Transits | Calculate, then Export Timeline MD | Transit Timeline | P04; with the Medical export, P24 |
@@ -965,9 +1016,10 @@ Export PDF. (From the usage map, `prompts/USAGE_MAP.md`, which is kept with the 
 | Returns | Planetary Return: Calculate Return, then Export Return MD | Planetary Return | P08, P27 |
 | Returns | Planetary Return: Calculate Timeline, then Export Timeline MD | Planetary Cycle Timeline | P09 |
 | Returns | Mundane Aspect Finder: Find Aspects, then Export MD | Mundane Aspect Series | P18 |
-| Returns | Great Conjunctions: Find Conjunctions, then Export Series MD | Great Conjunction Series | P19 |
-| Returns | Ingress Charts: Find Ingresses, then Export MD; or Calculate Cardinal Charts, then Export Cardinal MD | Ingress Series, or the four cardinal ingress charts | P20 |
-| Returns | Lunation Charts: Find Lunations or Calculate Charts, then Export MD | Lunation Series | P21 |
+| Returns | Great Conjunctions: Find Conjunctions, then Export Series MD | Great Conjunction Series (the panel writes the series; no button writes one conjunction's chart) | P19 |
+| Returns | Ingress Charts: Calculate Cardinal Charts, then Export Cardinal MD | Cardinal Ingresses (the four cardinal ingress charts of a year) | P20 |
+| Returns | Ingress Charts: Find Ingresses, then Export MD | Ingress Series (a table of dates, with no chart) | P20 lists it and reads no chart from it |
+| Returns | Lunation Charts: Find Lunations or Calculate Charts, then Export MD | Lunation Series (the panel writes the series; no button writes one lunation's chart) | P21 |
 | Returns | Eclipse Calculator: Find Eclipses, then Export MD | Eclipse Series | P22 |
 | Relocate | Calculate Relocation, then Export Relocation MD | Relocation | P11, P27 |
 | Primary | Calculate Directions, then Export Directions MD | Primary Directions Report, whole life | P29 |
