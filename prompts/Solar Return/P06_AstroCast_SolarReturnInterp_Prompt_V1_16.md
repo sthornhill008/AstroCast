@@ -6,7 +6,7 @@
 **Date:** 2026-12-06
 **Method:** Six-layer (Hand / Greene / Sasportas / Ebertin / Forrest / Tyl)
 **Target Audience:** General audience with basic astrology knowledge
-**Compatible Export:** AstroCast Solar Return Export, AstroCast 1.8.0 (older solar return exports still read; from AstroCast 1.8.0 the three time-lord sections are headed "(for the Year the Return Opens)", in an older export "(at Return Ingress)", and an older export lacks the Term column, the Vertex line and the Aspect Patterns table; from AstroCast 1.7.2 the three sections are all read for the year the return opens and print one age, where an older export may print two, the Firdaria summary's a year less than the profection's, when the return falls before the birthday; the asteroids and Lilith appear only in exports from AstroCast 1.6.0 made with the Points switch on; earlier exports: AstroCast 1.3.4, 1.4.0, 1.5.0 and 1.6.0 to 1.7.1; v1.0.40+, with declination data v1.0.42+, techniques data v1.0.101+, time-lord context for SR/LR/PR exports v1.0.232+, SR-correct profection age semantics v1.0.233+)
+**Compatible Export:** AstroCast Solar Return Export, AstroCast 1.8.0 (older solar return exports still read; from AstroCast 1.8.0 the three time-lord sections are headed "(for the Year the Return Opens)", in an older export "(at Return Ingress)", and an older export lacks the Term column, the Vertex line and the Aspect Patterns table; from AstroCast 1.7.2 the three sections are all read for the year the return opens and print one age, where an older export may print two, the Firdaria summary's a year less than the profection's, when the return falls before the birthday; the asteroids and Lilith appear only in exports from AstroCast 1.6.0 made with the Points switch on; earlier exports: AstroCast 1.3.4, 1.4.0, 1.5.0 and 1.6.0 to 1.7.2; v1.0.40+, with declination data v1.0.42+, techniques data v1.0.101+, time-lord context for SR/LR/PR exports v1.0.232+, SR-correct profection age semantics v1.0.233+)
 
 ---
 
@@ -75,8 +75,8 @@ The export contains:
 - **Return metadata:** The exact UTC moment of the Sun's return, the
   return location used for house calculation
 - **Time-lord context:** the natal chart's Annual Profection, Firdaria
-  and Zodiacal Releasing (Spirit) sections, each headed "(at Return
-  Ingress)"
+  and Zodiacal Releasing (Spirit) sections, each headed "(for the Year
+  the Return Opens)" ("(at Return Ingress)" before AstroCast 1.8.0)
 - **Return-to-Natal Declination Aspects (±1° orb):** parallels and
   contraparallels between the return's bodies and the natal chart's
 
@@ -808,6 +808,11 @@ all other requirements remain in full effect; acknowledge briefly.
 - Public-Figure Solar Return Protocol (when triggered)
 - Compliance-checklist-not-in-output
 
+**PDF Generation Enforcement:** the PDF is the default. An "Output as
+Markdown" or "Respond in chat" request replaces it. What no request
+changes is the rule against a silent substitution: when a PDF cannot
+be made, say so and ask, or deliver the format the request named.
+
 Do not repeat raw chart data. Synthesis and interpretation are
 the deliverable.
 
@@ -935,7 +940,7 @@ terms used in the body.
 - **Domicile (+5):** A planet in its own ruling sign — maximum strength.
 - **Exaltation (+4):** Elevated, honored placement.
 - **Triplicity (+3):** Moderate strength.
-- **Term (+2):** The fourth tier of essential dignity. The planet stands in its own Egyptian term (bound), one of five unequal parts of each sign, each ruled by Mercury, Venus, Mars, Jupiter or Saturn. The export's Term column names the lord of the term each planet stands in; a planet in its own term prints Term and +2, even in its detriment or fall.
+- **Term (+2):** The fourth tier of essential dignity. The planet stands in its own Egyptian term (bound), one of five unequal parts of each sign, each ruled by Mercury, Venus, Mars, Jupiter or Saturn. The export's Term column names the lord of the term each planet stands in; a planet in its own term prints Term and +2 when it holds no higher dignity, even in its detriment or fall; with a higher dignity it prints that dignity alone.
 - **Peregrine (0):** No essential dignity — without inherent resources.
 - **Detriment (−5):** Sign opposite domicile. Functions but works harder.
 - **Fall (−4):** Sign opposite exaltation. Inherent obstacles.
