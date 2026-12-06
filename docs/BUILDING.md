@@ -66,8 +66,8 @@ own in Python, which read the same golden files where they are:
 python -I -m unittest discover -s tests/StandardWheel
 ```
 
-They need Python 3.9 or later and no packages; the two PDF tests need ReportLab and are skipped
-without it. Their count is a third figure, kept apart from the two above. They pin the SHA-256
+They need Python 3.9 or later and no packages; the four tests that draw through ReportLab need it
+and are skipped without it. Their count is a third figure, kept apart from the two above. They pin the SHA-256
 of each wheel's SVG, which must be the same on Windows and macOS.
 
 ## The Windows installer

@@ -4,8 +4,8 @@ Run them from anywhere with
 
     python -I -m unittest discover -s tests/StandardWheel -v
 
-Python 3.9 or later and the standard library are all they need; the PDF test also needs
-ReportLab and is skipped without it.
+Python 3.9 or later and the standard library are all they need; the tests that draw through
+ReportLab also need it and are skipped without it.
 
 The fixtures are the goldens of the .NET tests, read where they are and never copied.  Every
 expected value comes from a golden through this file's own reader (a few regular expressions on
@@ -22,6 +22,7 @@ import datetime
 import getpass
 import hashlib
 import importlib.util
+import io
 import json
 import math
 import os
@@ -1551,6 +1552,270 @@ class PdfTests(unittest.TestCase):
             out = os.path.join(folder, "wheel.pdf")
             refused(self, [golden_path(NO_CHART), out], ("holds no chart",))
             self.assertEqual(os.listdir(folder), [])
+
+
+class Recorder:
+    """A stand-in for a ReportLab canvas: it keeps the order of the calls place() makes and
+    every measure it is handed, so the tests of place() need no ReportLab."""
+
+    def __init__(self):
+        """Start with nothing recorded."""
+        self.calls = []
+        self.extents = []
+        self.sizes = []
+        self.font = None
+
+    def saveState(self):
+        """Record the call."""
+        self.calls.append("saveState")
+
+    def restoreState(self):
+        """Record the call."""
+        self.calls.append("restoreState")
+
+    def setLineCap(self, value):
+        """Record the call."""
+        self.calls.append("setLineCap")
+
+    def setLineJoin(self, value):
+        """Record the call."""
+        self.calls.append("setLineJoin")
+
+    def setStrokeColorRGB(self, red, green, blue):
+        """Record the call."""
+        self.calls.append("setStrokeColorRGB")
+
+    def setFillColorRGB(self, red, green, blue):
+        """Record the call."""
+        self.calls.append("setFillColorRGB")
+
+    def setLineWidth(self, width):
+        """Keep a line's width."""
+        self.calls.append("setLineWidth")
+        self.sizes.append(width)
+
+    def setDash(self, array=(), phase=0):
+        """Keep a dash's parts."""
+        self.calls.append("setDash")
+        self.sizes.extend(array)
+
+    def setFont(self, name, size):
+        """Keep the font for the text that follows."""
+        self.calls.append("setFont")
+        self.font = (name, size)
+        self.sizes.append(size)
+
+    def line(self, x1, y1, x2, y2):
+        """Keep a line's two ends."""
+        self.calls.append("line")
+        self.extents.append((min(x1, x2), min(y1, y2), max(x1, x2), max(y1, y2)))
+
+    def circle(self, x, y, radius, stroke=1, fill=0):
+        """Keep a circle's box."""
+        self.calls.append("circle")
+        self.sizes.append(radius)
+        self.extents.append((x - radius, y - radius, x + radius, y + radius))
+
+    def beginPath(self):
+        """Hand out a path that keeps its points here."""
+        return RecorderPath()
+
+    def drawPath(self, outline, stroke=1, fill=0):
+        """Keep the box of a path's points, control points included."""
+        self.calls.append("drawPath")
+        xs = outline.points[0::2]
+        ys = outline.points[1::2]
+        self.extents.append((min(xs), min(ys), max(xs), max(ys)))
+
+    def text(self, x, y, string, anchor):
+        """Keep a text's box: its width by Helvetica's own measures, as the script reckons it."""
+        name, size = self.font
+        width = WHEEL.text_width(string, size, name.endswith("Bold"))
+        left = {"start": x, "end": x - width}.get(anchor, x - width / 2.0)
+        self.extents.append((left, y, left + width, y + 0.72 * size))
+
+    def drawString(self, x, y, string):
+        """Keep a text that starts at a point."""
+        self.calls.append("drawString")
+        self.text(x, y, string, "start")
+
+    def drawRightString(self, x, y, string):
+        """Keep a text that ends at a point."""
+        self.calls.append("drawRightString")
+        self.text(x, y, string, "end")
+
+    def drawCentredString(self, x, y, string):
+        """Keep a text centred on a point."""
+        self.calls.append("drawCentredString")
+        self.text(x, y, string, "middle")
+
+
+class RecorderPath:
+    """The path a Recorder hands out: the numbers of its commands, in order."""
+
+    def __init__(self):
+        """Start with no point."""
+        self.points = []
+
+    def moveTo(self, x, y):
+        """Keep a point."""
+        self.points.extend((x, y))
+
+    def lineTo(self, x, y):
+        """Keep a point."""
+        self.points.extend((x, y))
+
+    def curveTo(self, x1, y1, x2, y2, x3, y3):
+        """Keep a curve's three points."""
+        self.points.extend((x1, y1, x2, y2, x3, y3))
+
+    def close(self):
+        """A closed path adds no point."""
+
+
+class PlacingTests(unittest.TestCase):
+    """Test 14: the two functions another program calls, wheel_of and place."""
+
+    def test_wheel_of_gives_the_drawing_and_the_table_the_command_gives(self):
+        """wheel_of returns the drawing the command writes and the lines it prints after
+        "Wrote ...", for a chart, a named chart of several, a bi-wheel and --no-name."""
+        cases = ((J2000_JSON_FIVE, None, True), (HARTWELL, None, False), (SYNASTRY, None, True),
+                 (SYNASTRY, 2, True), (ELECTION_TWO, 1, True), (COMPOSITE, None, False))
+        for golden, number, named in cases:
+            with self.subTest(golden=golden, chart=number, named=named):
+                options = options_for(number) + (() if named else ("--no-name",))
+                data, text = draw(golden, *options)
+                drawing, lines = WHEEL.wheel_of(golden_path(golden), chart=number,
+                                                show_name=named)
+                self.assertEqual(WHEEL.to_svg(drawing), data)
+                self.assertEqual(lines, text.splitlines()[1:])
+                self.assertEqual((drawing.width, drawing.height), (1000.0, 1294.0))
+
+    def test_wheel_of_raises_stop_where_the_command_stops(self):
+        """Where the command prints its STOP line wheel_of raises Stop with the same words:
+        several charts and none named, a chart out of range, an export with no chart."""
+        cases = ((ELECTION_THREE, None, "holds 3 charts; choose one with --chart N"),
+                 (SYNASTRY, 3, "--chart 3 is out of range"),
+                 (NO_CHART, None, "holds no chart"))
+        with tempfile.TemporaryDirectory() as folder:
+            for golden, number, words in cases:
+                with self.subTest(golden=golden, chart=number):
+                    with self.assertRaises(WHEEL.Stop) as caught:
+                        WHEEL.wheel_of(golden_path(golden), chart=number)
+                    self.assertIn(words, str(caught.exception))
+                    out = os.path.join(folder, "wheel.svg")
+                    code, text = WHEEL.run([golden_path(golden), out]
+                                           + list(options_for(number)))
+                    self.assertEqual(code, 1)
+                    self.assertEqual(text, "STOP: %s\n" % caught.exception)
+            self.assertEqual(os.listdir(folder), [])
+
+    def test_place_keeps_every_shape_inside_its_rectangle(self):
+        """Placed at any corner and width, every line, circle, path and text of a wheel lies
+        inside the rectangle that width gives, and the white background is the rectangle."""
+        for golden in (J2000_JSON_FIVE, SYNASTRY_FIVE):
+            drawing = WHEEL.wheel_of(golden_path(golden))[0]
+            for x, y_top, width in ((0.0, 792.0, 612.0), (54.0, 738.0, 504.0),
+                                    (300.5, 480.25, 120.0)):
+                with self.subTest(golden=golden, x=x, y_top=y_top, width=width):
+                    page = Recorder()
+                    WHEEL.place(page, drawing, x, y_top, width)
+                    height = width * drawing.height / drawing.width
+                    self.assertGreater(len(page.extents), 300)
+                    for left, bottom, right, top in page.extents:
+                        self.assertGreaterEqual(left, x - TOLERANCE)
+                        self.assertLessEqual(right, x + width + TOLERANCE)
+                        self.assertGreaterEqual(bottom, y_top - height - TOLERANCE)
+                        self.assertLessEqual(top, y_top + TOLERANCE)
+                    for found, wanted in zip(page.extents[0],
+                                             (x, y_top - height, x + width, y_top)):
+                        self.assertAlmostEqual(found, wanted, places=6)
+
+    def test_place_moves_and_scales_the_whole_drawing(self):
+        """Twice the width doubles every distance from the corner, every line width, radius
+        and font size; another corner moves every point by the same step and no size."""
+        drawing = WHEEL.wheel_of(golden_path(SYNASTRY))[0]
+        base, wide, moved = Recorder(), Recorder(), Recorder()
+        WHEEL.place(base, drawing, 0.0, 0.0, 250.0)
+        WHEEL.place(wide, drawing, 0.0, 0.0, 500.0)
+        WHEEL.place(moved, drawing, 36.0, 700.0, 250.0)
+        self.assertEqual(base.calls, wide.calls)
+        self.assertEqual(base.calls, moved.calls)
+        for one, two in zip(base.sizes, wide.sizes):
+            self.assertAlmostEqual(two, 2.0 * one, places=6)
+        self.assertEqual(base.sizes, moved.sizes)
+        for one, two, three in zip(base.extents, wide.extents, moved.extents):
+            for index in range(4):
+                self.assertAlmostEqual(two[index], 2.0 * one[index], places=6)
+                self.assertAlmostEqual(three[index], one[index] + (36.0, 700.0)[index % 2],
+                                       places=6)
+
+    def test_place_draws_inside_one_saved_state(self):
+        """place saves the canvas's state before its first mark and restores it after its
+        last, once each."""
+        page = Recorder()
+        WHEEL.place(page, WHEEL.wheel_of(golden_path(J2000_JSON))[0], 54.0, 738.0, 504.0)
+        self.assertEqual(page.calls[0], "saveState")
+        self.assertEqual(page.calls[-1], "restoreState")
+        self.assertEqual(page.calls.count("saveState"), 1)
+        self.assertEqual(page.calls.count("restoreState"), 1)
+
+
+@unittest.skipIf(importlib.util.find_spec("reportlab") is None,
+                 "ReportLab is not installed: placing on a real page cannot be tested")
+class PlacingOnAPageTests(unittest.TestCase):
+    """Test 14 on a ReportLab canvas."""
+
+    def test_place_at_the_pages_own_corner_and_width_gives_the_page_to_pdf_gives(self):
+        """A canvas made as to_pdf makes its own, with the wheel placed at the page's top-left
+        corner and the page's width, saves the bytes to_pdf returns and the command writes."""
+        from reportlab.pdfgen import canvas
+        for golden in (J2000_JSON_FIVE, SYNASTRY):
+            with self.subTest(golden=golden):
+                drawing = WHEEL.wheel_of(golden_path(golden))[0]
+                buffer = io.BytesIO()
+                page = canvas.Canvas(buffer, pagesize=(WHEEL.PAGE_WIDTH, WHEEL.PAGE_HEIGHT),
+                                     invariant=1)
+                page.setTitle("Chart wheel")
+                page.setCreator("%s %s" % (WHEEL.SCRIPT_NAME, WHEEL.__version__))
+                WHEEL.place(page, drawing, 0.0, WHEEL.PAGE_HEIGHT, WHEEL.PAGE_WIDTH)
+                page.showPage()
+                page.save()
+                self.assertEqual(buffer.getvalue(), WHEEL.to_pdf(drawing))
+                self.assertEqual(buffer.getvalue(), draw(golden, extension=".pdf")[0])
+
+    def test_place_leaves_the_canvas_as_it_found_it(self):
+        """After place the canvas holds the font, line width, cap, join and colours it held
+        before, its stack of saved states is as deep, and the page's own text that follows is
+        written outside the wheel's saved state."""
+        from reportlab.pdfgen import canvas
+        drawing = WHEEL.wheel_of(golden_path(SYNASTRY_FIVE))[0]
+        buffer = io.BytesIO()
+        page = canvas.Canvas(buffer, pagesize=(612.0, 792.0), invariant=1, pageCompression=0)
+        page.setFont("Times-Roman", 7.0)
+        page.setLineWidth(3.0)
+        page.setLineCap(2)
+        page.setLineJoin(2)
+        page.setFillColorRGB(0.1, 0.2, 0.3)
+        page.setStrokeColorRGB(0.4, 0.5, 0.6)
+        before = dict((name, repr(getattr(page, name, None)))
+                      for name in page.STATE_ATTRIBUTES)
+        depth = len(page.state_stack)
+        WHEEL.place(page, drawing, 54.0, 738.0, 504.0)
+        after = dict((name, repr(getattr(page, name, None))) for name in page.STATE_ATTRIBUTES)
+        self.assertEqual(after, before)
+        self.assertEqual(len(page.state_stack), depth)
+        self.assertEqual((page._fontname, page._fontsize, page._lineWidth),
+                         ("Times-Roman", 7.0, 3.0))
+        page.drawString(54.0, 30.0, "the page's own footer")
+        page.showPage()
+        page.save()
+        lines = buffer.getvalue().split(b"\n")
+        self.assertEqual(lines.count(b"q"), 1)
+        self.assertEqual(lines.count(b"Q"), 1)
+        footer = [index for index, line in enumerate(lines) if b"the page's own footer" in line]
+        self.assertEqual(len(footer), 1)
+        self.assertGreater(footer[0], lines.index(b"Q"))
 
 
 if __name__ == "__main__":
