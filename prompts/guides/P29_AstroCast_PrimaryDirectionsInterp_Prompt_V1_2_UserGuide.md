@@ -1,8 +1,8 @@
-# P29 AstroCast_PrimaryDirectionsInterp_Prompt_V1_1 — User Guide
+# P29 AstroCast_PrimaryDirectionsInterp_Prompt_V1_2 — User Guide
 
-Version: 1.1. Date: 2026-11-28.
+Version: 1.2. Date: 2026-12-06.
 
-Use the [complete current prompt](<../Directions/P29_AstroCast_PrimaryDirectionsInterp_Prompt_V1_1.md>), followed by the whole-life Primary Directions Report and your request. All operational rules are embedded in that file. P29 reads the report in the tradition of Ptolemy, Placidus and Martin Gansten, as life chapters, and closes with rectification notes. Version 1.1 gives those notes a figure, "How much the result moves", and a table of competing matches when you supply three or more dated events; adds three requests (below); and reads the marks, the footnotes and the star natures table of the AstroCast 1.7.2 report. The revision history lists the changes.
+Use the [complete current prompt](<../Directions/P29_AstroCast_PrimaryDirectionsInterp_Prompt_V1_2.md>), followed by the whole-life Primary Directions Report and your request. All operational rules are embedded in that file. P29 reads the report in the tradition of Ptolemy, Placidus and Martin Gansten, as life chapters, and closes with rectification notes. Version 1.2 reads the report of AstroCast 1.8.0: the fourth key, "True solar arc in right ascension (sidereal days)", which reads the same arc in sidereal days and puts a date about a day later for each year of life ("sidereal" names the day the key counts; the zodiac stays tropical); and the dagger's footnote in 1.8.0's words, a daggered row being one whose own date may lie inside its Range and which still gives no figure. A Months/min of `0.0` gives no figure for a correction and is never divided by. A star's nature is named as the report gives it, with no label added. It names an aspect pattern only as the natal chart's own `## Aspect Patterns` table lists it and leaves the `**Vertex:**` line aside. An assistant that cannot save a file gives the reading in the chat or as a file it can offer. The revision history lists the changes.
 
 ## Producing the export (AstroCast 1.5.0)
 

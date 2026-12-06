@@ -1,10 +1,40 @@
 # P29 Revision History and Extracted Records
 
-Current release: 1.1 (2026-11-28). Previous release: 1.0 (2026-10-18).
+Current release: 1.2 (2026-12-06). Previous release: 1.1 (2026-11-28).
 
-Source: P29_AstroCast_PrimaryDirectionsInterp_Prompt_V1_0.md (in Prompts.zip). The source remains unchanged.
+Source: P29_AstroCast_PrimaryDirectionsInterp_Prompt_V1_1.md (in Prompts.zip). The source remains unchanged.
 
 ## Current changes
+
+The 1.8.0 library run, second half. Source: the exports of AstroCast 1.8.0 (branches Terms, AspectPatterns, Vertex, DirectionKeys and LabelPairs), the 1.7.2 test pack's findings, the prompt review's part 9 and Q30, and Steve's rulings of 2026-12-06. This version reads the whole-life report of AstroCast 1.8.0: a fourth key, the dagger footnote's new clause and what the export now marks, and a natal chart with the Term column, a `**Vertex:**` line and an `## Aspect Patterns` table. It also takes the findings the 1.7.2 test pack left for a new version (its R6 and R7) and two of the prompt review's part 9. Line numbers are v1.2's; the replaced v1.1 passages are in the v1.1 prompt (in Prompts.zip, and in the repository's history). The changes:
+
+- **:1, :3, :5, :6, header.** The title reads v1.2, the documentation line links the V1_2 guide and history, the Version line reads 1.2 and the Date line 2026-12-06.
+- **:9, Compatible Export (CE).** AstroCast 1.8.0; the line says what 1.8.0 adds: the natal chart's Term column, `**Vertex:**` line and `## Aspect Patterns` table, a fourth key, `True solar arc in right ascension (sidereal days)`, and the dagger footnote's "its dates within the window", where a report of 1.7.2 has three keys and says "its date". The reports that still read are those of 1.5.0 to 1.7.2.
+- **:23, Context Fit (CF).** "Preserve hedges" becomes "Preserve hedges and who made each claim ("his family says")" (the 1.7.2 test pack's finding, carried into every prompt that has the paragraph).
+- **:25, shared operating rules (TN; S, ruling 1a).** A Time Note names its instant in UTC (an export older than AstroCast 1.8.0 says UT). After "do not silently add a scoring tradition.", the sentence shared by the prompts whose export carries a chart: a pattern is named only as the chart's `## Aspect Patterns` table lists it, and the Vertex is read only where the prompt gives it a place. This prompt gives it none.
+- **:161-167, the settings, the key (KEY).** The fourth key joins the three: `True solar arc in right ascension (sidereal days)` (from AstroCast 1.8.0), the same key read in sidereal days, so that a date falls about a day later for each year of life than under the solar-day key. "Sidereal" names the day the key counts; the zodiac stays tropical.
+- **:192, the table's second example row (part 9, item 23).** The row was dated 1947-01-19 at age 0.29, before Eleanor Hartwell's birth (1947-10-05). It is now the Hartwell golden's own row, `| 1954-10-07 | 7.01 | D | Descendant | cnj | Rigel | 6°54′ | -3.1 |` (the golden's line 556).
+- **:215-217, :380, a Months/min of `0.0` (part 9, item 23).** A figure of `0.0` is a date that moves less than a twentieth of a month for a minute of birth time: it gives no figure for a correction, and nothing is divided by it. The Rectification Notes say the same beside the `—`. (The Hartwell golden prints one: the Sun's converse conjunction with Neptune, 1948-08-23.)
+- **:228-231, the marks, the dagger's footnote (DAG).** The footnote is quoted word for word as 1.8.0 prints it, "Its Range does not bound its dates within the window"; an export of 1.7.2 says "its date".
+- **:247-249, The Method (KEY).** The true solar arc in right ascension is read in solar days or, from AstroCast 1.8.0, in sidereal days, where a date falls about a day later for each year of life.
+- **:297-299, Fixed stars (the 1.7.2 pack's R7, item 9).** A star's nature is named as the export gives it (`Venus-Mars`), with no label of the reading's own, such as benefic or malefic.
+- **:376-377, Rectification Notes (the 1.7.2 pack's R6, item 6).** When one pair of angle directions agrees and other events point the other way, the reading says so and suggests no correction.
+- **:381-390, a row marked with a dagger (DAG).** A marked row gives no figure and no range test even when its own date lies inside its Range. What the export marks is now said as 1.8.0 does it: a row whose own date falls outside the dates it compares, and, from 1.8.0, a row whose governing point crosses the horizon inside the window when the date at the crossing falls outside them; a turn of another kind is not marked, so an unmarked row is still not proved free of a turn. v1.1 said that the export marks a row only when its own date falls outside the dates it compares.
+- **:399-401, One working match for each event (R7, item 10).** When meaning and nearness disagree, the order is: the kind of point first, then the fit of meaning, and the nearer date only between two that fit alike.
+- **:434, the figure left out (R7, item 10).** The one sentence is given: "The figure was left out: this output cannot carry it."
+- **:683, Rectification only (R7, item 10).** "600 to 1,500 words" becomes "600 to 1,500 words of prose, the tables not counted".
+- **:812-821, the safety-gating paragraph and PDF Generation Enforcement (PDF, ruling 8a of the first half).** In the list of what no override changes, "PDF Generation Enforcement" becomes "no silent change of format (the PDF itself yields to an output request)", and under it stands the library's PDF paragraph: the PDF is the default, an "Output as Markdown" or "Respond in chat" request replaces it, and when a PDF cannot be made the assistant says so and asks, or delivers the format the request named.
+- **:830, Output Delivery, the name (R7, item 10).** `{Name}` is the chart name as the export's own file name has it: each character a file name cannot hold, and each space, an underscore.
+- **:837-839, Output Delivery (SAVE, ruling 9a of the first half).** After the Directory line: an assistant that cannot save a file where it runs gives the whole reading in the chat, or as the file its platform lets it offer, and states the file name; the folder is the operator's to choose.
+- **:927-929, the glossary's Primary Directions group (KEY).** The key list names the true solar arc in right ascension in solar days or in sidereal days.
+
+The former entry, below, was written before the test pack corrections of 2026-11-28 added a line at :665 and another at :684. Seven of its line references are corrected to v1.1's own, each checked by reading the cited text in the released v1.1: :704-714 is :706-716, :747-751 is :749-753, :758-759 is :760-761, :782-784 is :784-786, :831-839 is :833-841, :859-861 is :861-863 and :867-870 is :869-872. Its other references stand, among them :658-664 and the three of the test pack corrections. Its closing note left the example row at :187 for a later release: this is that release (:192 above).
+
+The User Guide 1.2 says the same for its user: the fourth key and what "sidereal" means in it, the dagger's footnote in 1.8.0's words, a figure of `0.0`, and what happens when a file cannot be saved.
+
+Unchanged, by instruction: every other rule of v1.1.
+
+## Previous changes — 1.1 (2026-11-28)
 
 The 1.7.2 library run. Source: the 1.7.2 library review of 2026-11-27 and Steve's rulings of 2026-11-27 and 2026-11-28, with the draft of v1.1 of 2026-11-17 and Steve's decisions of that day (the figure and the competing-matches table go into the prompt; the trial-shift check on request only; researched events and the "Rectification only" report accepted). The draft's changes A to F as drafted; three of the review's findings (Q25, Q26, Q27); one change of AstroCast 1.7.2 (code finding A5: the marks, footnotes and natures table); and the four gaps the review found in the draft. Line numbers are v1.1's; the replaced v1.0 passages are in the v1.0 prompt (in Prompts.zip, and in the repository's history). The changes:
 
@@ -22,11 +52,11 @@ The 1.7.2 library run. Source: the 1.7.2 library review of 2026-11-27 and Steve'
 - **:646, the structure table's row 6 (A, B, D).** Up to 900 words with three or more events, tables and figure not counted; the row lists what Section 6 holds.
 - **:650, row 10 (Q26).** The nature in the Fixed Stars Referenced table is the export's, or "not given in the export".
 - **:658-664, Rectification only (F), new.** The title page, Section 2, Section 6 as the body, and Section 12; 600 to 1,500 words; its own file name.
-- **:704-714, :747-751, :758-759, Compliance Gate (A, B, C, E, Q27).** Section 6's line names the working matches; two new lines check the figure and the trial-shift check; the Zero Fabrication line names supplied events and cited researched events, which v1.0's gate left out though its rule allowed them; one line for researched events.
-- **:782-784, Override Protocol (A, C, F).** The three requests.
-- **:831-839, PDF design system (A).** The FIGURES paragraph.
-- **:859-861, Output Format Rules (A, B).** Section 6 may hold the events table, the competing-matches table and one figure.
-- **:867-870, What to Keep Out (Q27).** Section 6 is excepted from the notation rule: its tables and worked arithmetic name each direction and its Months/min. v1.0 required the arithmetic and forbade its notation.
+- **:706-716, :749-753, :760-761, Compliance Gate (A, B, C, E, Q27).** Section 6's line names the working matches; two new lines check the figure and the trial-shift check; the Zero Fabrication line names supplied events and cited researched events, which v1.0's gate left out though its rule allowed them; one line for researched events.
+- **:784-786, Override Protocol (A, C, F).** The three requests.
+- **:833-841, PDF design system (A).** The FIGURES paragraph.
+- **:861-863, Output Format Rules (A, B).** Section 6 may hold the events table, the competing-matches table and one figure.
+- **:869-872, What to Keep Out (Q27).** Section 6 is excepted from the notation rule: its tables and worked arithmetic name each direction and its Months/min. v1.0 required the arithmetic and forbade its notation.
 
 The User Guide 1.1 gives the three requests and the researched-events request under Submission, describes the marks and the natures table, and adds the figure and the marked row to the review checks.
 
