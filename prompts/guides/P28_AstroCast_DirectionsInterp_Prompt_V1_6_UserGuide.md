@@ -1,8 +1,8 @@
-# P28 AstroCast_DirectionsInterp_Prompt_V1_5 — User Guide
+# P28 AstroCast_DirectionsInterp_Prompt_V1_6 — User Guide
 
-Version: 1.5. Date: 2026-11-28.
+Version: 1.6. Date: 2026-12-06.
 
-Use the [complete current prompt](<../Directions/P28_AstroCast_DirectionsInterp_Prompt_V1_5.md>), followed by the report (a Transits-panel report made without Transits; see below) and your request. All operational rules are embedded in that file. Version 1.5 reads the reports of AstroCast 1.7.2: the marks and footnotes of the Primary Directions table, and the export's own table of star natures. When a period holds no exact hit the reading now says so and reads the aspects in orb at the report's start. The revision history lists the changes.
+Use the [complete current prompt](<../Directions/P28_AstroCast_DirectionsInterp_Prompt_V1_6.md>), followed by the report (a Transits-panel report made without Transits; see below) and your request. All operational rules are embedded in that file. Version 1.6 reads the reports of AstroCast 1.8.0: the fourth primary-direction key, "True solar arc in right ascension (sidereal days)", which reads the same arc in sidereal days and puts a date about a day later for each year of life ("sidereal" names the day the key counts; the zodiac stays tropical); the dagger's footnote in 1.8.0's words, a daggered row's date being one that may lie inside its Range and still give no timing; and the Progressed Date named in UTC. It names an aspect pattern only as the natal chart's own `## Aspect Patterns` table lists it and leaves the `**Vertex:**` line aside. An assistant that cannot save a file gives the reading in the chat or as a file it can offer. The revision history lists the changes.
 
 ## Producing the export (AstroCast 1.6.0)
 
