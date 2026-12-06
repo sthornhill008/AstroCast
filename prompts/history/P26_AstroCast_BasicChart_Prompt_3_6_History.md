@@ -1,10 +1,30 @@
 # P26 Revision History and Extracted Records
 
-Current release: 3.5 (2026-10-20). Previous release: 3.4 (2026-10-15).
+Current release: 3.6 (2026-12-06). Previous release: 3.5 (2026-10-20).
 
-Source: AstroCast_BasicChart_Prompt_3_4.md (in Prompts.zip). The source remains unchanged.
+Source: P26_AstroCast_BasicChart_Prompt_3_5.md (in Prompts.zip). The source remains unchanged.
 
 ## Current changes
+
+The 1.8.0 library run, second half. Source: the exports of AstroCast 1.8.0 (branches Terms, AspectPatterns, Vertex, DirectionKeys and LabelPairs), the 1.7.2 test pack's findings, the prompt review's part 9 and Q30, and Steve's rulings of 2026-12-06. This version tabulates what the chart export of AstroCast 1.8.0 adds (the Term column, the Vertex line, the Aspect Patterns table) and, on request, draws its wheel with the library's own script, `astrocast_wheel.py` 1.1, placed on the document's first page; Kerykeion stays the default. Line numbers are v3.6's; the replaced v3.5 passages are in the v3.5 prompt (in Prompts.zip, and in the repository's history). The changes:
+
+- **:1, :3, :5, :6, header.** The title reads v3.6, the documentation line links the 3_6 guide and history, the Version line reads 3.6 and the Date line 2026-12-06.
+- **:7, Compatible Export (CE).** AstroCast 1.8.0; the line says what an older export lacks: from 1.8.0 the dignity table has a Term column, the House Cusps end with a `**Vertex:**` line and an `## Aspect Patterns` table follows the Aspects table (in JSON, `termRuler` on each dignity, the root `vertex` and `aspectPatterns`). The clause on the asteroids and Lilith is kept.
+- **:11, :61, the sections counted (LAY, ruling 2a).** Seven sections, with Aspect Patterns, and eight with the asteroids and Lilith, where there were six and seven; the Data layout heading follows.
+- **:59, Rendering implementation, the Standard wheel (WHEEL, rulings 3a and 4a).** A new paragraph, "Standard wheel (on request)": on that request the wheel on the first page is drawn by the library's own script, `astrocast_wheel.py` 1.1 or later, which takes every value from the export and calculates nothing; Kerykeion is not used. The script must come with the request, and none is written in its place. Its two functions are used: `wheel_of(EXPORT)` gives the drawing and the lines of the script's table, and `place(page, drawing, x, y_top, width)` draws it on the document's ReportLab page, fitted between the margins. The paragraph says what the drawing carries and lacks (its own header and key; no aspect grid), that the script's table is held against the export before delivery, what a refusal is (the script's `Stop`), what is done when Python cannot be run (the Script-only variant, naming the script), and what may truthfully be said of the picture.
+- **:64, Planetary Positions (part 9, item 8).** A chart JSON carries no out-of-bounds flag for the twelve bodies and no obliquity: from JSON the OOB column reads "not in the export", and is not worked out.
+- **:66, Essential Dignities (LAY, ruling 2a).** The columns gain Term, from an export that prints it (AstroCast 1.8.0 on; in JSON, each dignity's `termRuler`).
+- **:67, House Cusps (LAY, ruling 2a).** Under the table the export's `**Vertex:**` line is printed as it stands (from JSON, the root `vertex` member); an export older than 1.8.0 has none.
+- **:69, :70, Aspect Patterns (LAY, ruling 2a).** A new seventh section after Natal Aspects: the export's `## Aspect Patterns` table as printed, or its `None.`; from JSON, the `aspectPatterns` array. No pattern is added; an older export has no such table, and the section is then left out with a word saying so. Midpoint Activations is the eighth item.
+- **:72, the variants (WHEEL, ruling 3a).** "Standard wheel" joins Wheel-only, Minimal/no wheel and Script-only; for a Standard wheel the Script-only variant hands over the library's `astrocast_wheel.py` as supplied, with its one command, in place of a script written in the chat.
+- **:84, PDF style and delivery, what may be delivered (part 9, item 8).** One of four things, and nothing else: the PDF; a variant the operator asked for; when the drawing tools cannot be run in the session, the Script-only variant, marked as not run; or a plain statement that the document cannot be made, with the reason. Never a wheel drawn freehand or made by an image generator. P27 has said so of its own outputs since v1.7.
+- **:90, Internal checks (WHEEL).** For a Standard wheel the script's table is held against the export, and the delivery note says in one line that they agree.
+
+The User Guide 1.3 says the same for its user: the three additions to the tables, how the Standard wheel is asked for, and that the script must be supplied with the request.
+
+Unchanged, by instruction: every other rule of v3.5, among them Kerykeion as the default wheel.
+
+## Previous changes — 3.5 (2026-10-20)
 
 Aligned with AstroCast 1.6.0 as landed (master `fe6e238`), whose chart export carries Ceres, Pallas, Juno, Vesta and Black Moon Lilith, the mean lunar apogee, when its Points switch is on (branches Asteroids, AsteroidsExport, AsteroidsTiming and AsteroidsPanel). This is run 1 of 4 of the 1.6.0 library work (Steve's decision L1, 2026-10-20: P01, P02, P26 and P27 here). The decisions it rests on: L3 (Steve, 2026-10-20), P27, and P26, which draws the same wheel, add the five to Kerykeion's active points when the export carries them, their drawn positions compared with the export like every body's; and Claude's default for this run, which Steve may overrule: P26 draws and tabulates and never interprets, so it carries no shared block. The truth, at fe6e238, under `tests\AstroCast.Tests\Formatting\Golden\Goldens\`: the golden `ChartMarkdownFormatter_ToMarkdown_J2000NYC_MinorPoints.golden.md` (G) and the golden `ChartJsonFormatter_ToJson_J2000NYC_MinorPoints.golden.json` (J); and CLAUDE.md's *Minor points (asteroids and Lilith)* entry with its Points row part (CL); every quoted export value below is on the line cited, and a script checked each against its line. Line numbers are 3.5's; the replaced 3.4 passages follow as extracted records with their 3.4 line numbers. The changes:
 
