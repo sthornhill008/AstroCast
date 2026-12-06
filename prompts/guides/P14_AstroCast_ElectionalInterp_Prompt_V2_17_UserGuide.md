@@ -1,8 +1,8 @@
-# P14 AstroCast_ElectionalInterp_Prompt_V2_16 — User Guide
+# P14 AstroCast_ElectionalInterp_Prompt_V2_17 — User Guide
 
-Version: 1.2. Date: 2026-11-28.
+Version: 1.3. Date: 2026-12-06.
 
-Use the [complete current prompt](<../Election/P14_AstroCast_ElectionalInterp_Prompt_V2_16.md>): paste the whole of it, then one template from its Chart Submission Templates section (Section 4), with the Electional Report export pasted where the template says. All operational rules are embedded in that file. Version 2.16 corrects the prompt's own Instructions, which told you to copy only its Preamble and pointed to the wrong section for the templates. It reads the export of AstroCast 1.7.2, which prints the election type and the Moon's phase as words ("Real Estate Listing", "Waning Crescent"); an older export's code words still read. Historical excerpts are retained separately; they are not submission instructions.
+Use the [complete current prompt](<../Election/P14_AstroCast_ElectionalInterp_Prompt_V2_17.md>): paste the whole of it, then one template from its Chart Submission Templates section (Section 4), with the Electional Report export pasted where the template says. All operational rules are embedded in that file. Version 2.17 reads the export of AstroCast 1.8.0: the Term column of its dignity tables, with the term (+2) in the dignity scale, and each candidate chart's Vertex line and Aspect Patterns table (a pattern is named only as that table lists it, and this prompt leaves the Vertex aside); an older export, which lacks them, still reads. The PDF remains the default and gives way to an output request, and an assistant that cannot save a file gives the whole reading in the chat and states the file name. Historical excerpts are retained separately; they are not submission instructions.
 
 ## Submission
 

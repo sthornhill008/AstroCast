@@ -1,24 +1,40 @@
 # P14 Revision History and Extracted Records
 
-Current release: 2.16 (2026-11-28). Previous release: 2.15 (2026-10-15).
+Current release: 2.17 (2026-12-06). Previous release: 2.16 (2026-11-28).
 
-Source: P14_AstroCast_ElectionalInterp_Prompt_V2_15.md (in Prompts.zip). The source remains unchanged.
+Source: P14_AstroCast_ElectionalInterp_Prompt_V2_16.md (in Prompts.zip). The source remains unchanged.
 
 ## Current changes
+
+The 1.8.0 library run, first half. Source: the exports of AstroCast 1.8.0 (branches Terms, AspectPatterns, Vertex and LabelPairs), the 1.7.2 test pack's findings, the prompt review's part 9, and Steve's rulings of 2026-12-06. This version reads the electional export of AstroCast 1.8.0: the Term column of its dignity tables, each candidate's Vertex line and Aspect Patterns table, and a Time Note in UTC. It also takes the library's one wording for the PDF (ruling 8a) and its sentence for an assistant that cannot save a file (ruling 9a). Line numbers are v2.17's; the replaced v2.16 passages are in the v2.16 prompt (in Prompts.zip, and in the repository's history). The changes:
+
+- **:1, :3, :5, :6, header (HDR).** The title reads v2.17, the documentation line links the V2_17 guide and history, the Version line reads 2.17 and the Date line 2026-12-06.
+- **:7, Compatible Export (CE).** AstroCast 1.8.0; the line says what an older export lacks: the Term column of the natal chart's and each candidate's Essential Dignities table, and each candidate's `**Vertex:**` line and `## Aspect Patterns` table. The 1.7.2 clause on the words and the code words stays, and 1.7.2 joins the earlier exports (1.3.4 to 1.7.2).
+- **:21, the Time Note (TN).** A Time Note names its instant in UTC; an export older than AstroCast 1.8.0 says UT.
+- **:21, the Vertex line and the patterns table (S, ruling 1a).** One sentence pair after "do not silently add a scoring tradition": from AstroCast 1.8.0 a chart's House Cusps end with a `**Vertex:**` line and its Aspects table is followed by an `## Aspect Patterns` table; a pattern is named only as that table lists it, never from the aspect list, and none for an older export; the Vertex is read only where the prompt gives it a place, and this prompt gives it none.
+- **:307-314, the Ascendant ruler's dignity (T).** The scale is the export's, with term (+2) between triplicity and face/decan (it was "the five-level essential dignity system", without the term); triplicity (+3) stays the minimum acceptable level for a significator. One sentence added: the algorithm's Malefic Avoidance score reads this same dignity for its debility penalty, so an angular Mars or Saturn in detriment or fall but in its own term carries none.
+- **:1312-1315, PDF Generation Enforcement (PDF, ruling 8a).** The library's one wording: the PDF is the default, an "Output as Markdown" or "Respond in chat" request replaces it, and what no request changes is the rule against a silent substitution. v2.16 called the PDF mandatory and safety-gating beside its own Markdown and chat overrides.
+- **:1326-1328, Output File (SAVE, ruling 9a).** One sentence after the file name and the directory: an assistant that cannot save a file gives the whole reading in the chat, or as the file its platform lets it offer, and states the file name; the folder is the operator's to choose.
+
+The User Guide 1.3 says the same for its user: the 1.8.0 export's Term column, Vertex line and Aspect Patterns table, the PDF as the default, and the reading given in the chat when a file cannot be saved.
+
+Unchanged, by instruction: every other rule of v2.16.
+
+## Previous changes — 2.16 (2026-11-28)
 
 The 1.7.2 library run. Source: the 1.7.2 library review of 2026-11-27 and Steve's rulings of 2026-11-27 and 2026-11-28. Four of the review's findings (Q2, Q3, Q14, Q15) and one change of AstroCast 1.7.2 (code finding N11: the electional export prints display names). Line numbers are v2.16's; the replaced v2.15 passages are in the v2.15 prompt (in Prompts.zip, and in the repository's history). The changes:
 
 - **:1, :3, :5, :6, header.** The title reads v2.16, the documentation line links the V2_16 guide and history, the Version line reads 2.16 and the Date line 2026-11-28.
 - **:7, Compatible Export (N11).** AstroCast 1.7.2; the line says that an older export prints the code words ("RealEstateListing", "WaningCrescent") where 1.7.2 prints words.
-- **:63, :1168 (Q15).** The Quick Judgment template is 4C; both lines called it 2C.
+- **:63, :1171 (Q15).** The Quick Judgment template is 4C; both lines called it 2C.
 - **:76-79, Instructions (Q3, ruling 6).** Paste the whole prompt, then one template from the Chart Submission Templates section (Section 4). v2.15 said "Copy the preamble (Section 1)" and "Add the submission template (Section 2)"; Section 2 is the Interpretation Structure, and the shared operating rules the Preamble applies stand above Section 1.
 - **:172, Health-election caveat (Q2).** One sentence: for a medical election the comparison of the candidates is given as the historical method reads them, and the Recommendation (Layer 6b), the Timing Notes and the gate's lines on them do not apply. v2.15 forbade a date for such an election and, in Layer 6b, the gate and template 4C, required one.
-- **:240-243, the Moon's phase (N11).** The balsamic Moon is the export's Waning Crescent, printed so from 1.7.2 and as "WaningCrescent" before.
-- **:449-456, Working-type derivation (N11).** The nine Election Type values as 1.7.2 prints them, the four code words of older exports, and one sentence mapping a type printed as words to the table's one-word row.
-- **:526-528, Election Type Table (Q14).** Three rows, RealEstateListing, RealEstateClosing and CreativeLaunch, with the significators the prompt's own audit list gives them (Venus, Saturn, the Sun), which are the engine's. v2.15 had no row for three of the nine types the export prints, so they fell to keyword guessing. The key houses are this run's choice from the tradition (the 4th for property, the 7th for the other party, the 10th for price and standing, the 5th for creative work).
-- **:1148-1150, :1222 (Q15).** Five fixed sections, as the table lists them (it said six), and 6 sections in all for one candidate.
-- **:1251-1253, Compliance Gate (Q15).** The planetary hour is named for the candidate instant only, never as a buffer or a supportive window, as the Planetary Hour rule already said; the gate had asked for "the planetary-hour buffer".
-- **:1335-1337, :1360-1362, templates 4A and 4B (Q15).** Notes and added context are the querent's own account, claims to weigh and not verified fact, and a practical constraint is applied before the candidates are ranked, as the family rule says. The templates had read "verified information" and "letting the chart evidence lead".
+- **:241-244, the Moon's phase (N11).** The balsamic Moon is the export's Waning Crescent, printed so from 1.7.2 and as "WaningCrescent" before.
+- **:450-457, Working-type derivation (N11).** The nine Election Type values as 1.7.2 prints them, the four code words of older exports, and one sentence mapping a type printed as words to the table's one-word row.
+- **:527-529, Election Type Table (Q14).** Three rows, RealEstateListing, RealEstateClosing and CreativeLaunch, with the significators the prompt's own audit list gives them (Venus, Saturn, the Sun), which are the engine's. v2.15 had no row for three of the nine types the export prints, so they fell to keyword guessing. The key houses are this run's choice from the tradition (the 4th for property, the 7th for the other party, the 10th for price and standing, the 5th for creative work).
+- **:1151-1153, :1225 (Q15).** Five fixed sections, as the table lists them (it said six), and 6 sections in all for one candidate.
+- **:1254-1256, Compliance Gate (Q15).** The planetary hour is named for the candidate instant only, never as a buffer or a supportive window, as the Planetary Hour rule already said; the gate had asked for "the planetary-hour buffer".
+- **:1339-1341, :1365-1367, templates 4A and 4B (Q15).** Notes and added context are the querent's own account, claims to weigh and not verified fact, and a practical constraint is applied before the candidates are ranked, as the family rule says. The templates had read "verified information" and "letting the chart evidence lead".
 
 The User Guide 1.2 states the one method and says the same for its user.
 
