@@ -150,6 +150,19 @@ public sealed class MapPanelTests
     }
 
     /// <summary>
+    /// The crossing report names Menlo, then Consolas, so its columns line up on macOS, which has
+    /// no Consolas, as on Windows (branch MacEdges, 1.8.0; finding N22).
+    /// </summary>
+    [AvaloniaFact]
+    public void CrossingReport_NamesMenloThenConsolas()
+    {
+        (MainWindow window, _) = Show();
+        TextBox report = Root(window).GetLogicalDescendants().OfType<TextBox>().Single();
+
+        Assert.Equal(new[] { "Menlo", "Consolas" }, report.FontFamily.FamilyNames.ToArray());
+    }
+
+    /// <summary>
     /// The twelve planet toggles and four line toggles each bind to their own
     /// view-model property.
     /// </summary>

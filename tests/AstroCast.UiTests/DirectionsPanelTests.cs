@@ -311,7 +311,7 @@ public sealed class DirectionsPanelTests
         Assert.True(list.IsReadOnly);
         Assert.Equal(vm.Directions.ListText, list.Text);
         Assert.Equal(global::Avalonia.Media.TextWrapping.NoWrap, list.TextWrapping);
-        Assert.Equal("Consolas", list.FontFamily.Name);
+        Assert.Equal(new[] { "Menlo", "Consolas" }, list.FontFamily.FamilyNames.ToArray());
     }
 
     /// <summary>

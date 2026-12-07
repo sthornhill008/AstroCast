@@ -2521,7 +2521,7 @@
                         <!-- The list: the whole-life report's table, as the export writes it -->
                         <TextBox Text="{Binding Directions.ListText, Mode=OneWay}"
                                  IsReadOnly="True"
-                                 FontFamily="Consolas"
+                                 FontFamily="Menlo, Consolas"
                                  FontSize="11"
                                  Height="320"
                                  TextWrapping="NoWrap"
@@ -3133,7 +3133,7 @@
                         <!-- Crossing Report -->
                         <TextBox Text="{Binding Astrocartography.CrossingReportText, Mode=OneWay}"
                                  IsReadOnly="True"
-                                 FontFamily="Consolas"
+                                 FontFamily="Menlo, Consolas"
                                  FontSize="9"
                                  Height="80"
                                  ScrollViewer.VerticalScrollBarVisibility="Auto"

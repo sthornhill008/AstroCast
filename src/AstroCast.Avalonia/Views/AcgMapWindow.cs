@@ -211,7 +211,7 @@ public sealed class AcgMapWindow : Window
         _crossingReportText = new TextBlock
         {
             Foreground = global::Avalonia.Media.Brushes.White,
-            FontFamily = new global::Avalonia.Media.FontFamily("Consolas"),
+            FontFamily = new global::Avalonia.Media.FontFamily("Menlo, Consolas"),
             FontSize = 10,
             TextWrapping = global::Avalonia.Media.TextWrapping.NoWrap,
             Text = NoCrossingsPrompt,
