@@ -2476,7 +2476,7 @@
 
                             <!-- Row 3: the birth-time uncertainty -->
                             <TextBlock Grid.Row="3" Grid.Column="0" Classes="formLabel" Text="Uncertainty" />
-                            <StackPanel Grid.Row="3" Grid.Column="1" Orientation="Horizontal">
+                            <DockPanel Grid.Row="3" Grid.Column="1">
                                 <TextBox Classes="formTextBox"
                                          Width="60"
                                          Text="{Binding Directions.BirthTimeUncertaintyMinutes}"
@@ -2485,7 +2485,7 @@
                                            VerticalAlignment="Center" Margin="6,0,0,0"
                                            FontSize="11" Foreground="#FF888888"
                                            TextWrapping="Wrap" />
-                            </StackPanel>
+                            </DockPanel>
                         </Grid>
 
                         <WrapPanel Orientation="Horizontal" Margin="0,4,0,4">

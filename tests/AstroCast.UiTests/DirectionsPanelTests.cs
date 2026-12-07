@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Reflection;
 
 using Avalonia;
@@ -312,6 +313,76 @@ public sealed class DirectionsPanelTests
         Assert.Equal(vm.Directions.ListText, list.Text);
         Assert.Equal(global::Avalonia.Media.TextWrapping.NoWrap, list.TextWrapping);
         Assert.Equal(new[] { "Menlo", "Consolas" }, list.FontFamily.FamilyNames.ToArray());
+    }
+
+    /// <summary>
+    /// The hints beside the Age limit and Uncertainty boxes end inside their rows, so neither is cut off, with
+    /// the panel as narrow as it gets and with it wide (branch MacEdges, 1.8.0; finding N22). Until this branch
+    /// the Uncertainty hint sat in a horizontal <see cref="StackPanel"/>, which offers its children endless
+    /// width: the hint never wrapped, ran past the row's right edge and was cut off there.
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// The panel's width is its column's, not the window's: the column is 360 wide as shipped whatever the
+    /// window's width, and the splitter moves it, down to 300. So each row sets both: the window's minimum
+    /// width, 900, with the column as shipped and at its narrowest, and a wide window with the column as
+    /// shipped and drawn wide. The column's width is set as the splitter sets it, and read back.
+    /// </para>
+    /// <para>
+    /// The assertion is relative, as in <see cref="PanelContentWidthTests"/>: the hint's right edge against
+    /// the settings grid's, both as arranged, never a figure in pixels, which the font would decide. The
+    /// measured figures go to the test output for the report.
+    /// </para>
+    /// </remarks>
+    /// <param name="windowWidth">The window's width.</param>
+    /// <param name="panelColumnWidth">The panel column's width, as the splitter would leave it.</param>
+    [AvaloniaTheory]
+    [InlineData(900, 360)]
+    [InlineData(900, 300)]
+    [InlineData(1400, 360)]
+    [InlineData(1400, 700)]
+    public void SettingsHints_EndInsideTheirRows(double windowWidth, double panelColumnWidth)
+    {
+        const double WindowHeight = 600;
+        MainViewModel vm = MainViewModelFactory.Create();
+        vm.NavigateToPanelCommand.Execute(NavigationPanel.Directions);
+
+        MainWindow window = new() { DataContext = vm, Width = windowWidth, Height = WindowHeight };
+        window.Show();
+        Dispatcher.UIThread.RunJobs();
+
+        StackPanel panel = Assert.IsType<StackPanel>(window.FindControl<StackPanel>("DirectionsPanelRoot"));
+        ScrollViewer host = panel.GetVisualAncestors().OfType<ScrollViewer>().First();
+        Grid columns = Assert.IsType<Grid>(host.Parent);
+        ColumnDefinition panelColumn = columns.ColumnDefinitions[Grid.GetColumn(host)];
+        panelColumn.Width = new GridLength(panelColumnWidth);
+
+        Dispatcher.UIThread.RunJobs();
+        window.Measure(new global::Avalonia.Size(windowWidth, WindowHeight));
+        window.Arrange(new global::Avalonia.Rect(0, 0, windowWidth, WindowHeight));
+        Dispatcher.UIThread.RunJobs();
+
+        Assert.Equal(panelColumnWidth, panelColumn.ActualWidth, 3);
+
+        foreach (string text in new[] { "years, 1 to 120", "minutes either way, 0 to 120; 0 for none" })
+        {
+            TextBlock hint = Assert.Single(panel.GetLogicalDescendants().OfType<TextBlock>(), t => t.Text == text);
+            Grid settings = hint.GetLogicalAncestors().OfType<Grid>().First();
+            global::Avalonia.Point? end = hint.TranslatePoint(new global::Avalonia.Point(hint.Bounds.Width, 0), settings);
+            Assert.True(end.HasValue && hint.Bounds.Width > 0, $"The hint '{text}' was not laid out.");
+
+            TestContext.Current.TestOutputHelper?.WriteLine(string.Create(
+                CultureInfo.InvariantCulture,
+                $"Window {windowWidth:F0}, panel column {panelColumnWidth:F0}: '{text}' ends at {end.Value.X:F1} px " +
+                $"of a row {settings.Bounds.Width:F1} px wide, {hint.Bounds.Height:F1} px high."));
+
+            Assert.True(
+                end.Value.X <= settings.Bounds.Width + 0.01,
+                string.Create(
+                    CultureInfo.InvariantCulture,
+                    $"With the window {windowWidth:F0} wide and the panel column {panelColumnWidth:F0}, the hint '{text}' " +
+                    $"ends at {end.Value.X:F1} px, past its row's right edge at {settings.Bounds.Width:F1} px, so it is cut off."));
+        }
     }
 
     /// <summary>
