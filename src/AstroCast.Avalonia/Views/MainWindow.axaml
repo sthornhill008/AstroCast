@@ -403,7 +403,7 @@
                             Command="{Binding NavigateToPanelCommand}"
                             CommandParameter="{x:Static vm:NavigationPanel.Chart}"
                             AutomationProperties.Name="Chart"
-                            ToolTip.Tip="Natal Chart Input (Alt+1)">
+                            ToolTip.Tip="{OnPlatform Default='Natal Chart Input (Alt+1)', macOS='Natal Chart Input (Option+1)'}">
                         <StackPanel>
                             <TextBlock Classes="glyph" Text="&#x2609;" />
                             <TextBlock Classes="caption" Text="Chart" />
@@ -415,7 +415,7 @@
                             Command="{Binding NavigateToPanelCommand}"
                             CommandParameter="{x:Static vm:NavigationPanel.Synastry}"
                             AutomationProperties.Name="Synastry"
-                            ToolTip.Tip="Synastry &amp; Composite (Alt+2)">
+                            ToolTip.Tip="{OnPlatform Default='Synastry &amp; Composite (Alt+2)', macOS='Synastry &amp; Composite (Option+2)'}">
                         <StackPanel>
                             <TextBlock Classes="glyph" Text="&#x260C;" />
                             <TextBlock Classes="caption" Text="Synastry" />
@@ -427,7 +427,7 @@
                             Command="{Binding NavigateToPanelCommand}"
                             CommandParameter="{x:Static vm:NavigationPanel.Transits}"
                             AutomationProperties.Name="Transits"
-                            ToolTip.Tip="Transits &amp; Progressions (Alt+3)">
+                            ToolTip.Tip="{OnPlatform Default='Transits &amp; Progressions (Alt+3)', macOS='Transits &amp; Progressions (Option+3)'}">
                         <StackPanel>
                             <TextBlock Classes="glyph" Text="&#x21BB;" />
                             <TextBlock Classes="caption" Text="Transits" />
@@ -439,7 +439,7 @@
                             Command="{Binding NavigateToPanelCommand}"
                             CommandParameter="{x:Static vm:NavigationPanel.Returns}"
                             AutomationProperties.Name="Returns"
-                            ToolTip.Tip="Solar &amp; Lunar Returns (Alt+4)">
+                            ToolTip.Tip="{OnPlatform Default='Solar &amp; Lunar Returns (Alt+4)', macOS='Solar &amp; Lunar Returns (Option+4)'}">
                         <StackPanel>
                             <TextBlock Classes="glyph" Text="&#x2600;" />
                             <TextBlock Classes="caption" Text="Returns" />
@@ -451,7 +451,7 @@
                             Command="{Binding NavigateToPanelCommand}"
                             CommandParameter="{x:Static vm:NavigationPanel.Relocation}"
                             AutomationProperties.Name="Relocation"
-                            ToolTip.Tip="Relocation Chart (Alt+9)">
+                            ToolTip.Tip="{OnPlatform Default='Relocation Chart (Alt+9)', macOS='Relocation Chart (Option+9)'}">
                         <StackPanel>
                             <TextBlock Classes="glyph" Text="&#x1F9ED;" />
                             <TextBlock Classes="caption" Text="Relocate" />
@@ -463,7 +463,7 @@
                             Command="{Binding NavigateToPanelCommand}"
                             CommandParameter="{x:Static vm:NavigationPanel.Directions}"
                             AutomationProperties.Name="Directions"
-                            ToolTip.Tip="Primary Directions (Alt+0)">
+                            ToolTip.Tip="{OnPlatform Default='Primary Directions (Alt+0)', macOS='Primary Directions (Option+0)'}">
                         <StackPanel>
                             <TextBlock Classes="glyph" Text="&#x2192;" />
                             <TextBlock Classes="caption" Text="Primary" />
@@ -475,7 +475,7 @@
                             Command="{Binding NavigateToPanelCommand}"
                             CommandParameter="{x:Static vm:NavigationPanel.Electional}"
                             AutomationProperties.Name="Electional"
-                            ToolTip.Tip="Electional Astrology (Alt+5)">
+                            ToolTip.Tip="{OnPlatform Default='Electional Astrology (Alt+5)', macOS='Electional Astrology (Option+5)'}">
                         <StackPanel>
                             <TextBlock Classes="glyph" Text="&#x2605;" />
                             <TextBlock Classes="caption" Text="Election" />
@@ -487,7 +487,7 @@
                             Command="{Binding NavigateToPanelCommand}"
                             CommandParameter="{x:Static vm:NavigationPanel.Medical}"
                             AutomationProperties.Name="Medical"
-                            ToolTip.Tip="Medical Astrology (Alt+6)">
+                            ToolTip.Tip="{OnPlatform Default='Medical Astrology (Alt+6)', macOS='Medical Astrology (Option+6)'}">
                         <StackPanel>
                             <TextBlock Classes="glyph" Text="&#x2695;" />
                             <TextBlock Classes="caption" Text="Medical" />
@@ -499,7 +499,7 @@
                             Command="{Binding NavigateToPanelCommand}"
                             CommandParameter="{x:Static vm:NavigationPanel.Map}"
                             AutomationProperties.Name="Map"
-                            ToolTip.Tip="Astrocartography Map (Alt+8)">
+                            ToolTip.Tip="{OnPlatform Default='Astrocartography Map (Alt+8)', macOS='Astrocartography Map (Option+8)'}">
                         <StackPanel>
                             <TextBlock Classes="glyph" Text="&#x1F30D;" />
                             <TextBlock Classes="caption" Text="Map" />
@@ -511,7 +511,7 @@
                             Command="{Binding NavigateToPanelCommand}"
                             CommandParameter="{x:Static vm:NavigationPanel.Export}"
                             AutomationProperties.Name="Export"
-                            ToolTip.Tip="Export &amp; Backup (Alt+7)">
+                            ToolTip.Tip="{OnPlatform Default='Export &amp; Backup (Alt+7)', macOS='Export &amp; Backup (Option+7)'}">
                         <StackPanel>
                             <TextBlock Classes="glyph" Text="&#x2913;" />
                             <TextBlock Classes="caption" Text="Export" />

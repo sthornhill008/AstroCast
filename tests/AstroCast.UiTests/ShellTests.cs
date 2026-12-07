@@ -155,6 +155,70 @@ public sealed class ShellTests
     }
 
     /// <summary>
+    /// Each rail button's tooltip names its panel and its shortcut, the modifier by the name the system gives
+    /// the key: "(Option+N)" on macOS, "(Alt+N)" elsewhere (branch MacEdges, 1.8.0; finding N22). N is the
+    /// digit the window's key bindings give that button's panel.
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// The key is one key under two names: Avalonia's <c>Alt</c> modifier is the Option key of a Mac keyboard,
+    /// so the bindings are the same on every system and only the tooltip's word differs. Until this branch the
+    /// tooltips said "Alt" on macOS too.
+    /// </para>
+    /// <para>
+    /// The digit is read from <see cref="Window.KeyBindings"/>, which
+    /// <see cref="KeyBindings_MapAltNumberToTheExpectedPanel"/> pins, rather than written here a second time,
+    /// so a tooltip cannot name a digit its panel is not bound to. A run tests the branch of the system it runs
+    /// on, and the other branch on the other system.
+    /// </para>
+    /// </remarks>
+    [AvaloniaFact]
+    public void NavigationRail_ToolTips_NameTheShortcutByTheSystemsKey()
+    {
+        Dictionary<NavigationPanel, string> names = new()
+        {
+            [NavigationPanel.Chart] = "Natal Chart Input",
+            [NavigationPanel.Synastry] = "Synastry & Composite",
+            [NavigationPanel.Transits] = "Transits & Progressions",
+            [NavigationPanel.Returns] = "Solar & Lunar Returns",
+            [NavigationPanel.Relocation] = "Relocation Chart",
+            [NavigationPanel.Directions] = "Primary Directions",
+            [NavigationPanel.Electional] = "Electional Astrology",
+            [NavigationPanel.Medical] = "Medical Astrology",
+            [NavigationPanel.Map] = "Astrocartography Map",
+            [NavigationPanel.Export] = "Export & Backup",
+        };
+        string modifier = OperatingSystem.IsMacOS() ? "Option" : "Alt";
+
+        MainWindow window = new();
+        window.Show();
+
+        Dictionary<NavigationPanel, int> digits = window.KeyBindings
+            .Where(kb => kb.Gesture is not null && kb.CommandParameter is NavigationPanel)
+            .ToDictionary(
+                kb => (NavigationPanel)kb.CommandParameter!,
+                kb => kb.Gesture!.Key - Key.D0);
+        Assert.Equal(10, digits.Count);
+        Assert.All(digits.Values, digit => Assert.InRange(digit, 0, 9));
+
+        List<Button> navButtons = window.GetLogicalDescendants()
+            .OfType<Button>()
+            .Where(b => b.Classes.Contains("nav"))
+            .ToList();
+        Assert.Equal(10, navButtons.Count);
+
+        foreach (Button button in navButtons)
+        {
+            NavigationPanel panel = Assert.IsType<NavigationPanel>(button.CommandParameter);
+            string expected = string.Create(
+                CultureInfo.InvariantCulture,
+                $"{names[panel]} ({modifier}+{digits[panel]})");
+
+            Assert.Equal(expected, ToolTip.GetTip(button) as string);
+        }
+    }
+
+    /// <summary>
     /// At the shipped default size, 950 × 600, the rail's ten buttons fit: the lowest button's bottom,
     /// translated to the rail's border, lies inside the border's height less its bottom padding (branch
     /// PrimaryPanel, 1.5.0, scoping decision 2a: the buttons' padding 4,5 and the caption's top margin 1).
