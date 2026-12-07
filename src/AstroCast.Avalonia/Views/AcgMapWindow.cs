@@ -43,7 +43,7 @@ namespace AstroCast.Avalonia.Views;
 /// and crossing-report summary all speak Mapsui's own API, including Mapsui's
 /// <c>Color</c>, <c>Brush</c> and <c>Pen</c> rather than either UI framework's,
 /// so they are a near-verbatim copy of the WPF original and should be kept that
-/// way. Only five things differ:
+/// way. Only seven things differ:
 /// </para>
 /// <list type="number">
 ///   <item><description>
@@ -75,6 +75,15 @@ namespace AstroCast.Avalonia.Views;
 ///     no equivalent line, though Mapsui 5.0.2 has the widget too (its XML
 ///     documentation lists <c>ShowLoggingInMap</c>); whether the WPF map draws
 ///     the overlay in a Debug build is a run-time check on Windows.
+///   </description></item>
+///   <item><description>
+///     The status line names "Menlo, Consolas" where the WPF window names
+///     Consolas alone, a font macOS does not have (branch MacEdges, 1.8.0).
+///   </description></item>
+///   <item><description>
+///     <see cref="OnKeyDown"/> closes the window on Escape and on the system's
+///     close shortcut (branch MacEdges, 1.8.0). The WPF window has no closing
+///     key.
 ///   </description></item>
 /// </list>
 /// <para>
