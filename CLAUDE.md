@@ -264,8 +264,10 @@ Reports and scratch work are saved **outside the project tree** to keep the repo
 
 - **Mac:** a folder per branch under `/Users/stevenlthornhill/astrocast-mac-setup/`, the
   report in it and its logs under `logs/`.
-- **Maple:** `D:\Code\<branch>-maple-report.md`, with scratch in `D:\Code\<branch>-scratch\`;
-  never inside `D:\Code\AstroCast`, where an untracked file stops a landing.
+- **Maple:** the job's own folder in the maintainer's archive, outside the repository: a job's
+  prompt, its reports, its scripts and its logs all go there (the rule since 2026-12-02). Never
+  in `D:\Code`, the folder that holds the clones, and never inside `D:\Code\AstroCast`, where an
+  untracked file stops a landing.
 
 Every branch prompt names its report's path.
 
@@ -2053,8 +2055,13 @@ members are left out (`calendar`, `timeNote`, the explicit-offset fields), and a
     "angles": { "ascendant": 274.242, "midheaven": 208.469, "descendant": 94.242, "ic": 28.469,
       "vertex": 134.2081, "armc": 206.4511 }
   },
+  "vertex": { "longitude": 134.2081, "formatted": "14°12′29″ Leo", "house": 8,
+    "contacts": [ { "body": "Uranus", "aspect": "Opposition", "orb": 0.6011 } ] },
   "aspects": [ { "body1": "Sun", "body2": "Saturn", "aspect": "Trine", "angle": 120, "orb": 0.0267,
       "isApplying": true, "category": "Major" } ],
+  "aspectPatterns": [ { "type": "TSquare", "planets": [ "Moon", "Saturn", "Uranus" ],
+      "focalPlanet": "Uranus", "widestOrb": 4.4135,
+      "aspects": [ { "body1": "Moon", "body2": "Saturn", "aspect": "Opposition" } ] } ],
   "dignities": [...],
   "moonCondition": {...},
   "chartContext": {...},
@@ -2596,8 +2603,16 @@ on what a `Button` is.
   tooltips end "(Option+N)" on macOS and "(Alt+N)" elsewhere; the map window closes on Escape and on Cmd+W,
   Ctrl+W on Windows; and the Directions panel's Uncertainty hint wraps where it was cut off (see *Base Map*,
   *Head Parity* and *Directions panel* below; Steve's rulings 1 to 4 of 2026-12-07), with no change to Core,
-  the WPF head or the goldens; made on the Mac, not yet landed.
-  Next are branches Docs180 and Shots180, then the release.
+  the WPF head or the goldens; made on the Mac, landed on `0cc7f9f` and pushed on 2026-12-07.
+  Branch Docs180 (2026-12-07), the thirteenth of 1.8.0, brings the documents up to 1.8.0: the User Guide,
+  the README's Chart row, a sentence of `docs/BUILDING.md`, one sentence on the website's first-reading page,
+  the Techniques Reference (a new section 25 on the aspect patterns, the Vertex, the transiting True Node,
+  its header), ten comments that called the transiting node "North Node", and this file (Steve's rulings 1a
+  to 8a of 2026-12-07: the guide is for 1.8.0 and later; one shortcut sentence reworded; the map window's
+  closing keys stated for the Mac only; display scaling left to the release notes; the one website sentence;
+  three small corrections here; the Techniques Reference; the comments in a commit of their own), with no
+  change to the program's code, its tests or its goldens; made on Maple, not yet landed.
+  Next are branch Shots180 and the release.
 - **Noted for 1.8.0, not in 1.7.2:** the true solar arc key read in sidereal days (asked for on the forum,
   2026-11-25; Steve: a feature, so 1.8.0); the Vertex, listed in the natal export's angles and points and in
   the synastry export, never a timing target (Steve, 2026-11-27); from the 1.7.2 code audit, N22 (the Mac's
@@ -2671,7 +2686,9 @@ on what a `Button` is.
     before/beyond flag uses the detector's slowest-day date; the timeline's Events table sorts
     an ingress at 12:00 of its date; and the span-edge noon fallback.
 - **Total tests:** 4947 in `tests/AstroCast.Tests` and 160 in
-  `tests/AstroCast.UiTests` at MacEdges, all passing on macOS, not yet run on Windows (4947 and 150 at
+  `tests/AstroCast.UiTests` at Docs180, all passing on Windows with no test skipped (4947 and 160 at
+  MacEdges, all passing on macOS, and on Windows too: Maple, 2026-12-07, the first Windows run of MacEdges's
+  ten tests; 4947 and 150 at
   Library180b, all passing on Windows, and on macOS with no test skipped; 4947 and 150 at StandardWheel, at
   Tools180 and at WindowsScale;
   4944 and 150 at SavedCharts;
@@ -2705,7 +2722,8 @@ on what a `Button` is.
   as separate `dotnet test` runs, and a combined number hides which suite moved. The chart
   wheel script's Python tests are a third figure, 58 in `tests/StandardWheel` at Library180b (51 at
   StandardWheel), stated apart and never summed with the two; on the Mac, at Library180b and at MacEdges, the
-  58 run with 4 skipped, the PDF tests, for want of ReportLab there.
+  58 run with 4 skipped, the PDF tests, for want of ReportLab there; on Maple, at MacEdges, the 58 run with
+  none skipped.
   (This line read "422+" until `v1.0.243` — stale by roughly 1,800 tests,
   because it was never updated after the suite grew.)
 
@@ -2971,7 +2989,7 @@ calculated at.
   which seven prompts read as biography and the horary prompt as the question — and
   the chart JSON carries the same text as `timeNote`, omitted when there is none.
   `TimeNoteFormatter` builds it once, culture-independently, and the engine records
-  it on `ChartResult.TimeNote`. A repeated reading names both instants in UT with
+  it on `ChartResult.TimeNote`. A repeated reading names both instants in UTC with
   their zone names, says the chart is cast for the later, and gives the explicit
   offset that selects the earlier; a skipped one gives the gap and the first instant
   after it; local mean time (the zone record named "LMT") names the zone's reference
@@ -3579,7 +3597,7 @@ engine's argument): a tenth panel with the settings, the whole-life list and its
   in 8 groups.
 - `DirectionsViewModelTests` (19), `MainViewModelTests` (`CalculateDirections_*`, `ClearForm_ClearsTheDirections`),
   `PanelExportTests.ExportDirections_WritesTheReportUnderItsDefaultName`, the `FormatTable_*` tests and the UI
-  `DirectionsPanelTests` (9), `ShellTests` (ten buttons, ten bindings, the fit) pin it.
+  `DirectionsPanelTests` (11 methods, 14 cases), `ShellTests` (ten buttons, ten bindings, the fit) pin it.
 - **Since branch MacEdges (1.8.0; finding N22), in the Avalonia head:** the list names "Menlo, Consolas", the
   About window's pair, since macOS has no Consolas and the list's columns did not line up there (the WPF head
   keeps Consolas); the Uncertainty row is a `DockPanel`, its box docked left and its hint filling the rest and
