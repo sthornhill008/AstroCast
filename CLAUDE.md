@@ -2589,12 +2589,20 @@ on what a `Button` is.
   four findings carried into P01 to P15 in place, the manifest, the usage map, the library's README and the
   Prompt Library Guide for the library release of 2026-12-06, and the test pack with its blind runs (see
   *Documentation*; Steve's rulings 1a to 14a of 2026-12-06), with no change to the program, its .NET tests
-  or its goldens; made on Maple, not yet landed.
-  Next are branches MacEdges, Docs180 and Shots180, then the release.
+  or its goldens; made on Maple, landed on `58daedd` and pushed on 2026-12-07.
+  Branch MacEdges (2026-12-07) is finding N22 of the 1.7.2 code audit, the Mac's rough edges, four fixes in
+  the Avalonia head: the three lists meant to be monospaced (the Directions list, the Map panel's crossing
+  report and the map window's status line) name "Menlo, Consolas", macOS having no Consolas; the rail's ten
+  tooltips end "(Option+N)" on macOS and "(Alt+N)" elsewhere; the map window closes on Escape and on Cmd+W,
+  Ctrl+W on Windows; and the Directions panel's Uncertainty hint wraps where it was cut off (see *Base Map*,
+  *Head Parity* and *Directions panel* below; Steve's rulings 1 to 4 of 2026-12-07), with no change to Core,
+  the WPF head or the goldens; made on the Mac, not yet landed.
+  Next are branches Docs180 and Shots180, then the release.
 - **Noted for 1.8.0, not in 1.7.2:** the true solar arc key read in sidereal days (asked for on the forum,
   2026-11-25; Steve: a feature, so 1.8.0); the Vertex, listed in the natal export's angles and points and in
   the synastry export, never a timing target (Steve, 2026-11-27); from the 1.7.2 code audit, N22 (the Mac's
-  rough edges), N23 (no chart shown when a save fails), N24 (one name for the node and the other label
+  rough edges; done in branch MacEdges), N23 (no chart shown when a save fails), N24 (one name for the node
+  and the other label
   pairs, with the prompts that read those words) and N25 (display-scaling awareness on Windows); from the
   prompt library review, Q29 (P02's notes and health defaults) and Q30 (the mundane prompts), with its list
   of rare cases; the fuller test for a primary direction that turns (the governing point on the same side of
@@ -2662,8 +2670,9 @@ on what a `Button` is.
     between samples and an ingress and return within one day are not seen; a station's
     before/beyond flag uses the detector's slowest-day date; the timeline's Events table sorts
     an ingress at 12:00 of its date; and the span-edge noon fallback.
-- **Total tests:** 4947 in `tests/AstroCast.Tests` and 150 in
-  `tests/AstroCast.UiTests` at Library180b, all passing on Windows (4947 and 150 at StandardWheel, at
+- **Total tests:** 4947 in `tests/AstroCast.Tests` and 160 in
+  `tests/AstroCast.UiTests` at MacEdges, all passing on macOS, not yet run on Windows (4947 and 150 at
+  Library180b, all passing on Windows, and on macOS with no test skipped; 4947 and 150 at StandardWheel, at
   Tools180 and at WindowsScale;
   4944 and 150 at SavedCharts;
   4910 and 150 at LabelPairs;
@@ -2695,7 +2704,8 @@ on what a `Button` is.
   two figures separately and never sum them: they are separate projects invoked
   as separate `dotnet test` runs, and a combined number hides which suite moved. The chart
   wheel script's Python tests are a third figure, 58 in `tests/StandardWheel` at Library180b (51 at
-  StandardWheel), stated apart and never summed with the two.
+  StandardWheel), stated apart and never summed with the two; on the Mac, at Library180b and at MacEdges, the
+  58 run with 4 skipped, the PDF tests, for want of ReportLab there.
   (This line read "422+" until `v1.0.243` — stale by roughly 1,800 tests,
   because it was never updated after the suite grew.)
 
@@ -3201,6 +3211,14 @@ every tile is an "API KEY REQUIRED" placeholder sent as an ordinary HTTP 200.
   key through `carto-key.txt` as above. The packagers do this always (the bullet above).
 - No test reaches a tile server: `AcgMapWindowTests` fetch through
   `RecordingTileHandler` and give the window its key sources.
+- **The Avalonia map window closes on a key** (branch MacEdges, 1.8.0; finding N22): Escape with no
+  modifier, and the system's close shortcut, Cmd+W on macOS and Ctrl+W elsewhere (`AcgMapWindow.OnKeyDown`,
+  after the base class; a key already handled is left alone, and a closing key is marked handled). Its
+  status line and the Map panel's crossing report name "Menlo, Consolas", macOS having no Consolas. The WPF
+  map window has no closing key and keeps Consolas. `AcgMapWindowTests` (`MapWindow_Escape_ClosesIt`,
+  `MapWindow_TheSystemsCloseShortcut_ClosesIt`, `MapWindow_PlainWAndShiftEscape_LeaveItOpen`,
+  `MapWindow_StatusLine_NamesMenloThenConsolas`) and `MapPanelTests.CrossingReport_NamesMenloThenConsolas`
+  hold them.
 
 ## Head Parity (branch O-8, 1.3.4)
 
@@ -3250,7 +3268,8 @@ holds the Avalonia row at 950 by 600 and 900 by 500.
 **Still different between the heads**, by ruling and not in this branch: the map package (WPF
 `Mapsui.Wpf` 5.0.2, Avalonia `Mapsui.Avalonia12` 5.1.0; a bump moves six Windows packages and the notices);
 H-06, each head's own database folder; and H-07, an Avalonia save to a place with no local path reading as a
-cancel.
+cancel. Since branch MacEdges (1.8.0) the Avalonia head alone has the map window's closing keys, and names
+"Menlo, Consolas" where the WPF head names Consolas (see *Base Map* and *Directions panel*).
 
 ## Panels (branch Panels, 1.4.0)
 
@@ -3561,6 +3580,17 @@ engine's argument): a tenth panel with the settings, the whole-life list and its
 - `DirectionsViewModelTests` (19), `MainViewModelTests` (`CalculateDirections_*`, `ClearForm_ClearsTheDirections`),
   `PanelExportTests.ExportDirections_WritesTheReportUnderItsDefaultName`, the `FormatTable_*` tests and the UI
   `DirectionsPanelTests` (9), `ShellTests` (ten buttons, ten bindings, the fit) pin it.
+- **Since branch MacEdges (1.8.0; finding N22), in the Avalonia head:** the list names "Menlo, Consolas", the
+  About window's pair, since macOS has no Consolas and the list's columns did not line up there (the WPF head
+  keeps Consolas); the Uncertainty row is a `DockPanel`, its box docked left and its hint filling the rest and
+  wrapping, where a horizontal `StackPanel` offered the hint endless width, so it never wrapped and was cut
+  off with the panel at its shipped width (the Age limit row, the same shape with a short hint, is as it
+  was); and each of the rail's ten tooltips ends "(Option+N)" on macOS and "(Alt+N)" elsewhere, through
+  `{OnPlatform Default=…, macOS=…}`, the key bindings as they were (Avalonia's Alt is the Mac's Option key).
+  The panel's width is its column's, 360 as shipped and 300 at the splitter's least, not the window's.
+  `DirectionsPanelTests.List_WithAResult_IsReadOnlyAndShowsTheListText` and
+  `.SettingsHints_EndInsideTheirRows` (four rows) and
+  `ShellTests.NavigationRail_ToolTips_NameTheShortcutByTheSystemsKey` hold them.
 
 ## Stale Results (branch StaleResults, 1.7.2)
 
