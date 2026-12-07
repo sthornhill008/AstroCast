@@ -3,6 +3,7 @@ using System.Diagnostics;
 using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
+using Avalonia.Input;
 using Avalonia.LogicalTree;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
@@ -306,7 +307,91 @@ public sealed class AcgMapWindowTests
         window.Close();
     }
 
+    /// <summary>
+    /// Escape, with no modifier, closes the map window (branch MacEdges, 1.8.0; finding N22). Until this
+    /// branch no key closed it.
+    /// </summary>
+    [AvaloniaFact]
+    public void MapWindow_Escape_ClosesIt()
+    {
+        using RecordingTileHandler handler = new();
+        using HttpClient client = new(handler);
+        (AcgMapWindow window, _) = Show(client, () => TestKey);
+        bool closed = false;
+        window.Closed += (_, _) => closed = true;
+
+        Press(window, PhysicalKey.Escape, RawInputModifiers.None);
+
+        Assert.True(closed, "Escape did not close the map window.");
+        Assert.False(window.IsVisible);
+    }
+
+    /// <summary>
+    /// The system's close shortcut closes the map window: Cmd+W on macOS, Ctrl+W elsewhere (branch
+    /// MacEdges, 1.8.0; finding N22). A run tests the shortcut of the system it runs on.
+    /// </summary>
+    [AvaloniaFact]
+    public void MapWindow_TheSystemsCloseShortcut_ClosesIt()
+    {
+        using RecordingTileHandler handler = new();
+        using HttpClient client = new(handler);
+        (AcgMapWindow window, _) = Show(client, () => TestKey);
+        bool closed = false;
+        window.Closed += (_, _) => closed = true;
+
+        RawInputModifiers command = OperatingSystem.IsMacOS() ? RawInputModifiers.Meta : RawInputModifiers.Control;
+        Press(window, PhysicalKey.W, command);
+
+        Assert.True(closed, "The system's close shortcut did not close the map window.");
+        Assert.False(window.IsVisible);
+    }
+
+    /// <summary>
+    /// A plain W and Escape with Shift leave the map window open: the two closing keys are those keys with
+    /// exactly their modifiers, and no others. Escape alone then closes it, which shows that keys sent this
+    /// way reach the window, so the first two were refused and not lost.
+    /// </summary>
+    [AvaloniaFact]
+    public void MapWindow_PlainWAndShiftEscape_LeaveItOpen()
+    {
+        using RecordingTileHandler handler = new();
+        using HttpClient client = new(handler);
+        (AcgMapWindow window, _) = Show(client, () => TestKey);
+        bool closed = false;
+        window.Closed += (_, _) => closed = true;
+
+        Press(window, PhysicalKey.W, RawInputModifiers.None);
+        Assert.False(closed, "A plain W closed the map window.");
+        Assert.True(window.IsVisible);
+
+        Press(window, PhysicalKey.Escape, RawInputModifiers.Shift);
+        Assert.False(closed, "Escape with Shift closed the map window.");
+        Assert.True(window.IsVisible);
+
+        Press(window, PhysicalKey.Escape, RawInputModifiers.None);
+        Assert.True(closed, "Escape did not close the map window, so nothing shows the first two keys reached it.");
+    }
+
     #region Helpers
+
+    /// <summary>
+    /// Presses a key on the window and, if the window is still open, releases it, running the UI thread
+    /// after each.
+    /// </summary>
+    /// <param name="window">The map window.</param>
+    /// <param name="key">The key, by its place on a QWERTY keyboard.</param>
+    /// <param name="modifiers">The modifiers held with it.</param>
+    private static void Press(AcgMapWindow window, PhysicalKey key, RawInputModifiers modifiers)
+    {
+        window.KeyPressQwerty(key, modifiers);
+        Dispatcher.UIThread.RunJobs();
+
+        if (window.IsVisible)
+        {
+            window.KeyReleaseQwerty(key, modifiers);
+            Dispatcher.UIThread.RunJobs();
+        }
+    }
 
     /// <summary>
     /// Opens the map window on a view model holding the synthetic result, with the given key

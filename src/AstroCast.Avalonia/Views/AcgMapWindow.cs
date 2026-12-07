@@ -657,6 +657,40 @@ public sealed class AcgMapWindow : Window
     };
 
     /// <summary>
+    /// Closes the map window on Escape with no modifier, and on the system's close shortcut:
+    /// Cmd+W on macOS, Ctrl+W elsewhere (branch MacEdges, 1.8.0; finding N22).
+    /// </summary>
+    /// <param name="e">The key event; marked handled when the key closes the window.</param>
+    /// <remarks>
+    /// The base class and the controls inside the window see the key first, and a key one of them
+    /// handled is left alone. Each closing key is that key with exactly its modifiers, so a plain
+    /// W and Escape with Shift do nothing here. The WPF head's map window has no closing key.
+    /// </remarks>
+    protected override void OnKeyDown(global::Avalonia.Input.KeyEventArgs e)
+    {
+        base.OnKeyDown(e);
+
+        if (e.Handled)
+        {
+            return;
+        }
+
+        global::Avalonia.Input.KeyModifiers command = OperatingSystem.IsMacOS()
+            ? global::Avalonia.Input.KeyModifiers.Meta
+            : global::Avalonia.Input.KeyModifiers.Control;
+
+        bool isEscape = e.Key == global::Avalonia.Input.Key.Escape
+            && e.KeyModifiers == global::Avalonia.Input.KeyModifiers.None;
+        bool isCloseShortcut = e.Key == global::Avalonia.Input.Key.W && e.KeyModifiers == command;
+
+        if (isEscape || isCloseShortcut)
+        {
+            e.Handled = true;
+            Close();
+        }
+    }
+
+    /// <summary>
     /// Unhook event handlers when the window closes to avoid retaining the
     /// ViewModel through the PropertyChanged subscription after the window
     /// is gone.
