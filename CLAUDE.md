@@ -2611,8 +2611,13 @@ on what a `Button` is.
   to 8a of 2026-12-07: the guide is for 1.8.0 and later; one shortcut sentence reworded; the map window's
   closing keys stated for the Mac only; display scaling left to the release notes; the one website sentence;
   three small corrections here; the Techniques Reference; the comments in a commit of their own), with no
-  change to the program's code, its tests or its goldens; made on Maple, not yet landed.
-  Next are branch Shots180 and the release.
+  change to the program's code, its tests or its goldens; made on Maple, landed on `940e6a2` and pushed on
+  2026-12-07.
+  Branch Shots180 (2026-12-07), the fourteenth of 1.8.0, is the Windows half of the pictures: the guide's
+  Chart panel and About window on Windows retaken from a build of `940e6a2` and showing 1.8.0, and the
+  website's Windows picture as `shot-chart-win-v2` (Steve's rulings 1a to 4a of 2026-12-07), with no change
+  to the program, its tests or its goldens; made on Maple, not yet landed.
+  Next are branch Shots180b (the Mac's pictures and the two guides' PDFs as `-v3`) and the release.
 - **Noted for 1.8.0, not in 1.7.2:** the true solar arc key read in sidereal days (asked for on the forum,
   2026-11-25; Steve: a feature, so 1.8.0); the Vertex, listed in the natal export's angles and points and in
   the synastry export, never a timing target (Steve, 2026-11-27); from the 1.7.2 code audit, N22 (the Mac's
@@ -2686,8 +2691,9 @@ on what a `Button` is.
     before/beyond flag uses the detector's slowest-day date; the timeline's Events table sorts
     an ingress at 12:00 of its date; and the span-edge noon fallback.
 - **Total tests:** 4947 in `tests/AstroCast.Tests` and 160 in
-  `tests/AstroCast.UiTests` at Docs180, all passing on Windows with no test skipped (4947 and 160 at
-  MacEdges, all passing on macOS, and on Windows too: Maple, 2026-12-07, the first Windows run of MacEdges's
+  `tests/AstroCast.UiTests` at Shots180, all passing on Windows with no test skipped (4947 and 160 at
+  Docs180, all passing on Windows; 4947 and 160 at MacEdges, all passing on macOS, and on Windows too:
+  Maple, 2026-12-07, the first Windows run of MacEdges's
   ten tests; 4947 and 150 at
   Library180b, all passing on Windows, and on macOS with no test skipped; 4947 and 150 at StandardWheel, at
   Tools180 and at WindowsScale;
