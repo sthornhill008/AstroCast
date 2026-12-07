@@ -1,8 +1,8 @@
 # AstroCast — Techniques Data Reference for Interpretation Prompts
 
-**Version:** 1.3.4
-**Date:** 2026-10-14
-**Scope:** The data AstroCast's chart exports carry, in the chart JSON (`ChartResult` as `ChartJsonFormatter` writes it) and the Markdown, with each field's astrological meaning and how an interpretation prompt should use it: §1–§10 the chart data added by Stages 1–6 of the Techniques Implementation Plan, §11 the electional score, §12 declination, §13–§23 the midpoints, parans, time lords, transit, progression, timeline, return, cycle, composite and relocation exports, and §24 the synastry orbs.
+**Version:** 1.8.0
+**Date:** 2026-12-07
+**Scope:** The data AstroCast's chart exports carry, in the chart JSON (`ChartResult` as `ChartJsonFormatter` writes it) and the Markdown, with each field's astrological meaning and how an interpretation prompt should use it: §1–§10 the chart data added by Stages 1–6 of the Techniques Implementation Plan, §11 the electional score, §12 declination, §13–§23 the midpoints, parans, time lords, transit, progression, timeline, return, cycle, composite and relocation exports, §24 the synastry orbs and the Vertex, and §25 the aspect patterns.
 
 ---
 
@@ -13,10 +13,10 @@ Every field described below is computed for **every cast chart** (Birth, Event, 
 - **Horary:** Prioritize radicality check (§6), Moon mansion (§5), combustion/besiegement of significators (§4), Arabic Parts matching the question topic (§7), antiscia for hidden perfection (§8), extended mutual reception (§9), and planetary sect (out-of-sect malefic identification, §2).
 - **Event:** Prioritize planet conditions (combustion of key planets, §4), stations near angles (§10), Moon mansion nature (§5), Arabic Parts (Fortune/Spirit describe what the event sets in motion, §7), and antiscia for hidden connections (§8).
 - **Electional:** Prioritize Moon mansion favorability for the activity (§5), planetary hour alignment with the election purpose (§6), absence of combustion/besiegement on significators (§4), and Arabic Parts (Fortune/Spirit angular = strong election, §7). These are reading priorities: the electional score (§11) reads neither the mansion nor the Lots.
-- **Birth/Natal:** All data is available for natal interpretation. Sect analysis (§2), triplicity rulers (§3), and the full dignity table (including triplicity and decan tiers, §1) are particularly valuable for natal delineation; declination (§12), midpoints (§13), parans (§14) and the time lords (§15) complete the natal export.
+- **Birth/Natal:** All data is available for natal interpretation. Sect analysis (§2), triplicity rulers (§3), and the full dignity table (including triplicity and decan tiers, §1) are particularly valuable for natal delineation; declination (§12), midpoints (§13), parans (§14), the time lords (§15), the Vertex (§24) and the aspect patterns (§25) complete the natal export.
 - **Transits and progressions:** the transit report (§16), its midpoint activations (§13), progressions and solar arcs (§17), and the transit timeline (§18).
-- **Returns and cycles:** the planetary return (§19), the planetary cycle timeline (§20) and the return and ingress timeline (§21); each return prints the time lords at its ingress (§15).
-- **Composite, relocation and synastry:** the composite (§22), the relocation (§23) and the synastry orbs (§24).
+- **Returns and cycles:** the planetary return (§19), the planetary cycle timeline (§20) and the return and ingress timeline (§21); each return prints the time lords under headings that end "(at the Return)", the solar return's "(for the Year the Return Opens)" (§15).
+- **Composite, relocation and synastry:** the composite (§22), the relocation (§23), the synastry orbs and the two Vertices' contacts (§24); each chart they embed lists its aspect patterns (§25).
 
 **Dates and clocks** (T-D11, kept: UT throughout): the transit, timeline, return and series exports print every event's date and time in UT, most labelled UTC, after the time or in a "Date (UTC)" column; the great-conjunction series and the cycle timeline print UT dates with no label. A chart's own Date/Time line, the stationing table, the horary times, the daily horoscope and the electional candidates print local readings, each export naming its clock.
 
@@ -769,7 +769,7 @@ COSI's, `A/B = C`.
 
 ### Transit Activations (branch D, 1.3.4; rulings T-D3, T-D4, T-D5)
 
-- The transiting bodies are the transit report's (§16): Jupiter to Pluto, Chiron, the North Node, and Mars when it
+- The transiting bodies are the transit report's (§16): Jupiter to Pluto, Chiron, the True Node, and Mars when it
   passes the report's Mars gate.
 - A natal midpoint's position m on the 45° dial stands for the eight longitudes m + 45k. An activation is one passage
   of the body over one of them, within 10′ (`TransitOrbs.MidpointOrb`); in-orb periods less than 365 days apart are
@@ -863,7 +863,7 @@ T-D15).
 
 ### Transits
 
-- **Bodies:** Jupiter, Saturn, Uranus, Neptune, Pluto, Chiron and the North Node, and Mars when it stations in the
+- **Bodies:** Jupiter, Saturn, Uranus, Neptune, Pluto, Chiron and the True Node, and Mars when it stations in the
   report or is in orb of a natal aspect moving slower than 0.3°/day (the Mars gate). **Targets:** the twelve natal
   bodies, the ASC and the MC. **Aspects:** the five majors, and with minors on the semi-sextile, semi-square,
   sesquiquintile (108°), sesquiquadrate and quincunx.
@@ -873,13 +873,13 @@ T-D15).
 - **Lifecycle:** the entry and exit are the start of its first in-orb period and the end of its last, bisected to the
   second (a walk that reaches 3653 days or the span's edge still in orb keeps noon UT); each exact pass is a sign
   change of the separation to the transit's own point, numbered 1..n within the transit, with its residual orb; every
-  station of the body between entry and exit at which it is in orb is listed (T-D4). The North Node has no stations.
+  station of the body between entry and exit at which it is in orb is listed (T-D4). The True Node has no stations.
 - **Orb at report start** and applying or separating are measured to the nearer of an aspect's two points.
 - **Mars** (T-D5): a Mars transit is listed only if, on a report date between its entry and exit, Mars is in orb at
   12:00 UT and moving slower than 0.3°/day.
 - **Ingresses** are dated by their instant, bisected to the second; the table prints the date. **Declination aspects**
   (D13, §12): one row per pair, by side of the equator, at each exact pass of the listed transits, before and beyond
-  the report too. **Transit-to-transit aspects:** the majors between transiting bodies, the North Node aside, exact in
+  the report too. **Transit-to-transit aspects:** the majors between transiting bodies, the True Node aside, exact in
   the report period.
 
 ### Transit Orbs (T-D15)
@@ -887,7 +887,7 @@ T-D15).
 | Transiting body | Conjunction, opposition | Other majors | Minors |
 |-----------------|-------------------------|--------------|--------|
 | Jupiter, Saturn | 2° | 1.5° | 1° |
-| Mars, Uranus, Neptune, Pluto, Chiron, North Node | 1.5° | 1° | 0°45′ |
+| Mars, Uranus, Neptune, Pluto, Chiron, True Node | 1.5° | 1° | 0°45′ |
 
 A midpoint activation's orb is 10′ (§13). Every date and time in the report is UT, labelled UTC (T-D11).
 
@@ -1076,6 +1076,73 @@ The orb is the wider of the two bodies' categories: luminaries (Sun, Moon), pers
 
 The Notes column reads "exact" below 10′ and "wide" above 5° (`SynastryService`). There is no applying or separating
 between two charts: the comparison is static.
+
+### The Vertex
+
+**Location in JSON:** the chart's root `vertex`, directly after `houses` (keys: `longitude`, `formatted`, `house`, and
+`contacts[]` with `body`, `aspect`, `orb`); `houses.angles.vertex` keeps the bare longitude.
+**Location in Markdown:** the `**Vertex:**` line, the last line under the four angles of every chart's House Cusps
+section; in the synastry export, Inter-Chart Contacts: Vertex (columns: Vertex, Aspect, Point, Orb, Notes).
+**Source:** `VertexContactFinder`, `SynastryService`, `ChartMarkdownFormatter`, `SynastryMarkdownFormatter` (1.8.0).
+
+The line gives the Vertex's position, the house it falls in between the chart's own cusps, and its contacts: each of
+the Sun to Pluto, the True Node and Chiron conjunct or opposite it within 2°00′, tightest first, as "14°12′29″ Leo,
+8th house; opposite Uranus (0°36′)", or "no conjunction or opposition within 2°00′". No other aspect is a contact, and
+the orb is the same for every body. The synastry section reads each person's Vertex with the other's Sun to Pluto,
+True Node, Chiron, Ascendant and Midheaven by the same rule and the same 2°00′, never by the orbs of the table above;
+it is always printed, with one line when neither Vertex has a contact. The Vertex is listed and is never a timing
+target: no transit, progression, direction or return is measured to it.
+
+---
+
+## 25. Aspect Patterns
+
+**Location in JSON:** `aspectPatterns[]`, directly after `aspects`, an empty array when the chart holds none (keys:
+`type`, `planets`, `focalPlanet`, `widestOrb`, `oppositeApexLongitude`, `opposedPlanet`, and `aspects[]` with `body1`,
+`body2`, `aspect`; a key that does not apply to the kind is left out).
+**Location in Markdown:** Aspect Patterns, directly after the Aspects table of every chart an export embeds (columns:
+Pattern, Planets, Focal, Widest Orb, Detail), or the line "None."
+**Source:** `AspectPatternFinder`, `AspectPattern`, `ChartMarkdownFormatter` (branch AspectPatterns, 1.8.0).
+
+### What Forms a Pattern
+
+A pattern is made only of aspects the chart's own Aspects table lists, each of the type the pattern needs, so at the
+chart's own orbs and never with an aspect the table does not print. Only the ten planets, the Sun to Pluto, are read:
+an aspect to the True Node, Chiron, the Ascendant or the Midheaven forms no pattern.
+
+| Pattern | What forms it | Focal planet |
+|---------|---------------|--------------|
+| Yod | Two planets sextile, both quincunx a third | The third, the apex |
+| T-Square | Two planets opposite, both square a third | The third |
+| Grand Trine | Three planets, each trine the other two | None |
+| Grand Cross | Two oppositions, with the four squares between their ends | None |
+| Kite | A grand trine, with a fourth planet opposite one of the three and sextile the other two | The fourth |
+
+- **Widest orb:** the largest orb among the pattern's aspects, the measure of how tight the whole figure is.
+- **Overlaps:** each distinct pattern is listed once. A kite is listed in place of its grand trine, and a grand cross
+  in place of its four T-squares; T-squares that share a focal planet, or an opposition, are each listed.
+- **Order:** by kind (yod, T-square, grand trine, grand cross, kite), then by widest orb, tightest first. The Planets
+  cell runs in body order with the focal planet last.
+- **Detail:** a yod's two quincunx orbs and the point opposite its apex; a T-square's opposition; a grand cross's two
+  oppositions; the planet a kite's focal planet opposes; nothing for a grand trine. The Focal cell reads "-" where the
+  kind has none.
+- **"None."** means the listed aspects form none of the five among the ten planets, not that the chart lacks squares
+  or trines.
+- J2000 NYC: `| T-Square | Moon, Saturn, Uranus | Uranus | 4°24′ | Moon opp Saturn |`; in the JSON its `type` is
+  "TSquare" and its `widestOrb` 4.4135.
+
+### Interpretation Guidance
+
+- **Yod:** read the apex, the focal planet, as the point under strain, where the two sextile planets' ease must be
+  adjusted to; the point opposite the apex, which the Detail cell gives, shows where the figure finds its balance.
+- **T-square:** the opposition's tension is released through the focal planet; its sign and house say how and where.
+- **Grand trine:** ease and flow between three planets, usually of one element; it has no focal planet, so nothing in
+  it presses for action.
+- **Grand cross:** a tension shared by four planets with no single outlet; read the two oppositions together.
+- **Kite:** the focal planet gives the grand trine an outlet, through its opposition to the planet the Detail cell
+  names.
+- Name a pattern only as the table lists it. Do not build one from aspects the table does not print, from wider orbs,
+  or with the node, Chiron or an angle; and weigh a pattern by its widest orb.
 
 ---
 
