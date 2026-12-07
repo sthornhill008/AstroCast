@@ -19,6 +19,8 @@ The 1.8.0 library run, second half. Source: the exports of AstroCast 1.8.0 (bran
 - **:647-655, PDF Generation Enforcement and a file that cannot be saved (PDF, ruling 8a of the first half; SAVE, ruling 9a).** The library's PDF wording: the PDF is the default, an "Output as Markdown" or "Respond in chat" request replaces it, and what no request changes is the rule against a silent substitution. The next item of the list: an assistant that cannot save a file where it runs gives the whole reading in the chat, or as the file its platform lets it offer, and states the file name; the folder is the operator's to choose.
 - **:682-684, the glossary's Dignity & Condition group (T).** "the export scores no terms" goes: the list names the five positive tiers, with `Term (+2, the Egyptian terms, from AstroCast 1.8.0; the Term column names each term lord)` between Triplicity and Face.
 
+Added on 2026-12-06, after the second half's report; the version number did not change: at :56, the configuration table's Inheritance parents row, "MundaneAspectInterp v1.4" becomes "the Mundane Aspect prompt (P18)": another prompt is named by its name and number, without a version; nothing else in the cell changes (Steve's decision 2a of 2026-12-06).
+
 The User Guide 1.2 says the same for its user: what the Returns panel writes, that a single ingress chart must be supplied as an export, what happens with a series table alone, the Term column counted, and how a past event is named.
 
 Unchanged, by instruction: every other rule of v1.5.

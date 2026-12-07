@@ -26,6 +26,8 @@ The bullets marked "the 1.8.0 test pack's finding" or "ruling on the run's repor
 
 Added on 2026-12-06, in the library run's second half; the version number did not change: at :23, Context Fit, "Preserve hedges" becomes "Preserve hedges and who made each claim ("his family says")" (the 1.7.2 test pack's finding, carried into every prompt that has the paragraph); and at :318, Description Guidelines, the house, a sentence after "the window's `Transit house` line is that house": it is the planet's house on the report's first day, and where the planet changes sign inside the period the reading says that the house is the one at the period's start, and names no other (the 1.7.2 test pack's finding; the program takes the house from the planet's longitude at the report's start).
 
+Added on 2026-12-06, after the second half's report; the version number did not change: at :112, the example of a Timeline Context line, and at :129, the second example of the entity and name-only convention, are of an invented event, the opening of the Hartwell bookshop, where each named a real country's war; the sentence round each example is as it was (Steve's decision 1a of 2026-12-06).
+
 The User Guide 1.7 says the same for its user in three sentences: the True Node, the two fixed layouts, and a file that cannot be saved.
 
 Unchanged, by instruction: every other rule of V2.13.

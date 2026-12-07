@@ -53,7 +53,7 @@ Single-glance defaults for this spec. Operator overrides are handled per the Ove
 | **Glossary mode** | Topic-grouped, used-terms only | Yes -- Full / Alphabetical / Skip / N/A with justification |
 | **Thematic orientation** | Optional -- operator may request national context or personal overlay (requires natal chart) | -- |
 | **Safety protocols** | Historical Correlation Discipline (always on); Forward Assessment Discipline (always on); Political Neutrality Discipline (always on) | Not overridable |
-| **Inheritance parents** | None (standalone mundane root; protocols named-inherited from MundaneAspectInterp v1.4) | -- |
+| **Inheritance parents** | None (standalone mundane root; protocols named-inherited from the Mundane Aspect prompt (P18)) | -- |
 | **Design system** | Navy `#1B2A4A` / Gold `#C5A55A` on white page; Letter | No |
 | **Footer** | `Created by {AI} with data from AstroCast` | No (safety-gated) |
 

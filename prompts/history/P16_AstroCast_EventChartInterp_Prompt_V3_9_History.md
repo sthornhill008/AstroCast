@@ -20,6 +20,8 @@ The 1.8.0 library run, second half. Source: the exports of AstroCast 1.8.0 (bran
 - **:779-782, the glossary's Essential Dignities group (T).** `Term (+2, the Egyptian terms; the Term column names each term lord)` stands between Triplicity and Face/Decan, in place of "the export scores no terms/bounds".
 - **:838-840, Output File (SAVE, ruling 9a of the first half).** After the example: an assistant that cannot save a file where it runs gives the whole reading in the chat, or as the file its platform lets it offer, and states the file name; the folder is the operator's to choose.
 
+Added on 2026-12-06, after the second half's report; the version number did not change: at :836, Output File, the example of the file name is an invented event's, `Hartwell_Bookshop_Opening_EventChart_BusinessLaunch_20260611_EventInterpA_Claude.pdf`, where it named a real country's war; the pattern at :834 is as it was (Steve's decision 1a of 2026-12-06).
+
 The User Guide 1.3 says the same for its user: the kind of event is given in the request or the Notes, the Term column is counted, a pattern is named only as the export's table lists it, the Vertex is left aside, and what happens when a file cannot be saved.
 
 Unchanged, by instruction: every other rule of v3.8.

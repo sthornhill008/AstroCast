@@ -833,7 +833,7 @@ Culminating, Setting, Anti-Culminating (printed "Anti-Culm.").
 
 - **Filename:** `{Name}_EventChart_{EventType}_{EventDate}_EventInterpA_{AI}.pdf`
 - **Directory:** `{AstroCast folder}\Interp\Event\TypeA` (local) / `/mnt/user-data/outputs/` (AI)
-- **Example:** `Iran_War_Start_EventChart_MilitaryAction_20260227_EventInterpA_Claude.pdf`
+- **Example:** `Hartwell_Bookshop_Opening_EventChart_BusinessLaunch_20260611_EventInterpA_Claude.pdf`
 
 If you cannot save a file where you run, give the whole reading in
 the chat, or as the file your platform lets you offer, and state the

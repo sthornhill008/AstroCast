@@ -33,6 +33,8 @@ The bullets marked "the 1.8.0 test pack's finding" or "ruling on the run's repor
 
 Added on 2026-12-06, in the library run's second half; the version number did not change: at :23, Context Fit, "Preserve hedges" becomes "Preserve hedges and who made each claim ("his family says")" (the 1.7.2 test pack's finding, carried into every prompt that has the paragraph); and at :352-354, after the orb rule: "Never give an orb to say why a contact is passed over or weighs less; leave it out, or name it without its orb." (the 1.7.2 test pack's finding). The sentence adds two lines, and the line references above from :392 on are moved by two to match.
 
+Added on 2026-12-06, after the second half's report; the version number did not change: at :172, Historical-Context Integration, the example of a situation an Interpretation Context names is an invented one, "as chairman he initiated the Price War" (:172-173), where it named an office and a real country; the sentence round the example is as it was (Steve's decision 1a of 2026-12-06).
+
 The User Guide 1.4 says the same for its user: the 1.8.0 export's heading, term and patterns table, the full name in the third-person opening, the title page, the word on a return with no angular planet, and the reading in the chat when a file cannot be saved.
 
 Unchanged, by instruction: every other rule of v1.15.

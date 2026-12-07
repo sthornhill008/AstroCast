@@ -169,7 +169,7 @@ When the public-figure branch is active, seven concrete rules apply:
    stakes of their role.
 
 5. HISTORICAL-CONTEXT INTEGRATION: When the Interpretation Context
-   names a specific situation ("as President he initiated Iran
+   names a specific situation ("as chairman he initiated the Price
    War"), the astrology is interpreted in dialogue with that known
    context — the chart's themes are shown engaging the context
    rather than as free-standing predictions.

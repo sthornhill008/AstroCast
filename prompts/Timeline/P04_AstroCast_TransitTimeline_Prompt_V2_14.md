@@ -109,7 +109,7 @@ From AstroCast 1.3.3 the timeline export carries its own `**Context:**` and `**B
 **Timeline Context:** [One sentence describing what this chart is and why you're tracking it]
 ```
 
-Example: `**Timeline Context:** Event chart for the start of U.S. military operations against Iran — tracking the war's astrological evolution.`
+Example: `**Timeline Context:** Event chart for the opening of the Hartwell bookshop — tracking the shop's astrological evolution.`
 
 If no context is provided, the AI uses the chart name and type from the export.
 
@@ -126,7 +126,7 @@ The timeline descriptions are factual and terse. The naming convention for how t
 1. **Chart-name-based description** (default) — "Eleanor Hartwell's chart ruler" or "the chart ruler of Eleanor Hartwell's chart." When the chart's Name field is populated and the Type is "Natal," descriptions may use the name directly.
 2. **Personal pronouns** — When the Gender field is present in the base chart and the chart is a personal natal chart, pronouns may be used consistently throughout ("his chart ruler," "her 10th-house Saturn"). The operator may override the inferred pronouns via the Front-Matter override syntax.
 3. **"The native"** — Fallback when no name and no gender are present in the export. "The native's chart ruler," "the native's 7th-house Moon."
-4. **Entity / name-only convention** — For public-figure charts (politicians, celebrities, historical figures) and entity charts (nation, company, event), descriptions use the name or entity designation without personal pronouns. "The Apple Inc. chart ruler," "the Iran war start chart's Mars."
+4. **Entity / name-only convention** — For public-figure charts (politicians, celebrities, historical figures) and entity charts (nation, company, event), descriptions use the name or entity designation without personal pronouns. "The Apple Inc. chart ruler," "the Hartwell bookshop opening chart's Mars."
 
 The naming convention is settled before extraction begins and held consistent throughout the timeline. Descriptions never mix conventions within a single document.
 
