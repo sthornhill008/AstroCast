@@ -131,6 +131,8 @@ where `<date>` is the library's release date in `prompts/MANIFEST.md`. `tools/ma
 python3 -I tools/make_prompt_zip.py . GUIDE_PDF tools/READ_ME_FIRST.txt OUT_ZIP
 ```
 
+On Windows the command is `python`, as in the tests' command above.
+
 - It reads `prompts/` and `docs/PROMPT_LIBRARY_GUIDE.md` from the commit at `HEAD`, not from
   the working folder, so commit first. `prompts/tools/` is part of `prompts/`, so the zip
   carries the chart wheel script.

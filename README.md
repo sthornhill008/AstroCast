@@ -21,7 +21,7 @@ screen and exports what it shows.
 
 | Panel | What it calculates | Exports |
 |---|---|---|
-| Chart | A birth, event or horary chart: positions, houses, aspects, midpoints, dignities, sect, the Moon's condition, Arabic parts, fixed stars, time lords, temperament; optionally the four main asteroids and Black Moon Lilith | Markdown, JSON, PDF; the saved-chart database |
+| Chart | A birth, event or horary chart: positions, houses, aspects, aspect patterns, midpoints, dignities, sect, the Moon's condition, Arabic parts, fixed stars, time lords, temperament; optionally the four main asteroids and Black Moon Lilith | Markdown, JSON, PDF; the saved-chart database |
 | Synastry | Two charts compared: inter-chart aspects and overlays; the composite chart; the Davison chart | Synastry, Composite and Davison Markdown |
 | Transits | A period's transits, secondary progressions, solar arcs and primary directions, in any combination; a transit timeline; a daily horoscope; a return-and-ingress timeline | Report, Timeline and Daily Markdown |
 | Returns | Solar, lunar and planetary returns; a planet's cycle timeline; mundane series: aspects between two planets, Great Conjunctions, ingresses, lunations, eclipses, synodic cycles | One Markdown export per series |
