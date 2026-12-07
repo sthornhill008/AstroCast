@@ -123,13 +123,13 @@ charts.
 | Site file (PNG and WebP) | Source | Width |
 |---|---|---|
 | `shot-chart-win-v2` | `chart-panel-win.png` | 1086 (its own size) |
-| `shot-chart-mac-v1` | `chart-panel.png` | 1400 |
-| `shot-transits-v1` | `transits-panel.png` | 1200 |
-| `shot-synastry-v1` | `synastry-panel.png` | 1200 |
-| `shot-relocate-v1` | `relocate-panel.png` | 1200 |
-| `shot-election-v1` | `election-panel.png` | 1200 |
-| `shot-primary-v1` | `primary-panel.png` | 1200 |
-| `shot-map-v1` | `map-window.png` | 1200 |
+| `shot-chart-mac-v2` | `chart-panel.png` | 1400 |
+| `shot-transits-v2` | `transits-panel.png` | 1200 |
+| `shot-synastry-v2` | `synastry-panel.png` | 1200 |
+| `shot-relocate-v2` | `relocate-panel.png` | 1200 |
+| `shot-election-v2` | `election-panel.png` | 1200 |
+| `shot-primary-v2` | `primary-panel.png` | 1200 |
+| `shot-map-v2` | `map-window.png` | 1200 |
 
 - **Resizing and the PNGs:** PhotoCraft's command line, Image Size with the Lanczos filter,
   keeping the aspect ratio:
@@ -139,10 +139,15 @@ charts.
   ```
 
   `shot-chart-win-v2.png` is a byte copy of its source, which is already smaller than 1400 px.
+  The seven Mac pictures' `-v2` files were made on the Mac with the same command, from
+  `/Applications/PhotoCraft.app/Contents/MacOS/photocraft-cli`.
 - **The WebPs:** the same command with a `.webp` output writes a lossless WebP. Two came out
   over 200,000 bytes (`shot-map-v1`, `shot-primary-v1`) and were rewritten from their PNGs as
   lossy WebP, quality 82, with Python's PIL. `shot-chart-win-v2.webp` is PIL's lossless WebP
   (method 6) of the PNG's own pixels, because PhotoCraft's came out larger than the PNG.
+  Of the Mac pictures' `-v2` WebPs the same two came out over 200,000 bytes (`shot-map-v2`,
+  `shot-primary-v2`) and were rewritten from their PNGs as lossy WebP, quality 82, with
+  ImageMagick (`magick <png> -quality 82 <webp>`), PIL not being on the Mac.
 - **`favicon.ico`:** the 16, 32 and 48 px images inside the repository's `AstroCast.ico`, stored
   as PNG in a new ICO (Python's PIL).
 - **`images/icon-v1.png`:** the ICO's own 128 px image. **`images/apple-touch-icon-v1.png`:**
