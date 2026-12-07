@@ -2547,7 +2547,7 @@ on what a `Button` is.
   ReturnAges `655bff5`, ExportText `a328c28`, DirectionNotes `469f6ef`, WindowsFit `ff85374`, EphePath
   `fa67061`, Library172 `64ce2ba`, Docs172 `c7840df`, SiteWords `609e957`, PromptFix172 `21db04c`,
   PromptFix172b `419a864`, Guides172 `38ad0e6`, GuideLinks172 `ccaa975`.
-  1.8.0 is open: `<Version>` 1.8.0 in all eight projects since branch Terms's bump commit (`d3eb8b5`); a
+  1.8.0 is complete: `<Version>` 1.8.0 in all eight projects since branch Terms's bump commit (`d3eb8b5`); a
   minor, the release that adds new astrology (the Egyptian terms, aspect patterns, the Vertex, the
   sidereal-day key). Branch Terms (2026-12-05) is its first: the Egyptian terms as an essential dignity, Term
   +2, with a Term column in the dignity tables (see *Essential dignities and terms* above); made on Maple,
@@ -2621,9 +2621,10 @@ on what a `Button` is.
   thirteen Mac pictures retaken at 1.8.0 by window capture of the clone's own build run under a scratch home
   folder; the website's seven pictures made from them as `-v2`; both guides' PDFs rendered as `-v3`, the
   website's links following (Steve's rulings 1a to 5a of 2026-12-07), with no change to the program, its
-  tests or its goldens; made on the Mac, not yet landed.
-  Next is the release.
-- **Noted for 1.8.0, not in 1.7.2:** the true solar arc key read in sidereal days (asked for on the forum,
+  tests or its goldens; made on the Mac, landed on `7e06375` and pushed on 2026-12-07.
+  1.8.0 is complete, tagged `v1.8.0` (2026-12-07) on the commit that records Shots180b's landing; the
+  MSI, the prompt library's zip, the DMG, the GitHub release and the website's update follow the tag.
+- **Noted for 1.8.0, not in 1.7.2, all done in 1.8.0:** the true solar arc key read in sidereal days (asked for on the forum,
   2026-11-25; Steve: a feature, so 1.8.0); the Vertex, listed in the natal export's angles and points and in
   the synastry export, never a timing target (Steve, 2026-11-27); from the 1.7.2 code audit, N22 (the Mac's
   rough edges; done in branch MacEdges), N23 (no chart shown when a save fails), N24 (one name for the node
@@ -2696,8 +2697,10 @@ on what a `Button` is.
     before/beyond flag uses the detector's slowest-day date; the timeline's Events table sorts
     an ingress at 12:00 of its date; and the span-edge noon fallback.
 - **Total tests:** 4947 in `tests/AstroCast.Tests` and 160 in
-  `tests/AstroCast.UiTests` at Shots180b, all passing on macOS with no test skipped, and the 58 Python
-  tests `OK` with 4 skipped for want of ReportLab (4947 and 160 at Shots180, all passing on Windows, and on
+  `tests/AstroCast.UiTests` at the release, `v1.8.0`, all passing on Windows, and the 58 Python tests `OK`
+  with none skipped (4947 and 160 at Shots180b, all passing on macOS with no test skipped, and the 58
+  Python tests `OK` with 4 skipped for want of ReportLab; 4947 and 160 at Shots180, all passing on
+  Windows, and on
   macOS with no test skipped and the same 58 Python tests; 4947 and 160 at
   Docs180, all passing on Windows; 4947 and 160 at MacEdges, all passing on macOS, and on Windows too:
   Maple, 2026-12-07, the first Windows run of MacEdges's
