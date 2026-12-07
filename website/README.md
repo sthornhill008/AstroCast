@@ -122,7 +122,7 @@ charts.
 
 | Site file (PNG and WebP) | Source | Width |
 |---|---|---|
-| `shot-chart-win-v1` | `chart-panel-win.png` | 1086 (its own size) |
+| `shot-chart-win-v2` | `chart-panel-win.png` | 1086 (its own size) |
 | `shot-chart-mac-v1` | `chart-panel.png` | 1400 |
 | `shot-transits-v1` | `transits-panel.png` | 1200 |
 | `shot-synastry-v1` | `synastry-panel.png` | 1200 |
@@ -138,10 +138,10 @@ charts.
   & 'C:\Program Files\PhotoCraft\photocraft-cli.exe' run docs\images\transits-panel.png --cmd image.imageSize --params '{"width":1200,"resample":"lanczos"}' --out website\AstroCast\images\shot-transits-v1.png
   ```
 
-  `shot-chart-win-v1.png` is a byte copy of its source, which is already smaller than 1400 px.
+  `shot-chart-win-v2.png` is a byte copy of its source, which is already smaller than 1400 px.
 - **The WebPs:** the same command with a `.webp` output writes a lossless WebP. Two came out
   over 200,000 bytes (`shot-map-v1`, `shot-primary-v1`) and were rewritten from their PNGs as
-  lossy WebP, quality 82, with Python's PIL. `shot-chart-win-v1.webp` is PIL's lossless WebP
+  lossy WebP, quality 82, with Python's PIL. `shot-chart-win-v2.webp` is PIL's lossless WebP
   (method 6) of the PNG's own pixels, because PhotoCraft's came out larger than the PNG.
 - **`favicon.ico`:** the 16, 32 and 48 px images inside the repository's `AstroCast.ico`, stored
   as PNG in a new ICO (Python's PIL).
