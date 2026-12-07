@@ -26,7 +26,7 @@ public enum TransitBody
     /// <summary>Chiron — wound/healing cycles, ~2–8 years per sign.</summary>
     Chiron = 5,
 
-    /// <summary>North Node — karmic direction, ~1.5 years per sign.</summary>
+    /// <summary>True Node — karmic direction, ~1.5 years per sign.</summary>
     NorthNode = 6,
 
     /// <summary>

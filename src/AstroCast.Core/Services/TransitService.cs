@@ -46,7 +46,7 @@ public sealed class TransitService : ITransitService
 
     /// <summary>
     /// Standard transit bodies always included in a transit report.
-    /// These are the outer planets, Chiron, and North Node.
+    /// These are the outer planets, Chiron, and the True Node.
     /// </summary>
     private static readonly TransitBody[] StandardTransitBodies =
     [
@@ -391,7 +391,7 @@ public sealed class TransitService : ITransitService
             return sortA.CompareTo(sortB);
         });
 
-        // 9. Transit-to-transit aspects (exclude North Node due to oscillation)
+        // 9. Transit-to-transit aspects (exclude True Node due to oscillation)
         List<TransitBody> transitToTransitBodies = activeBodies
             .Where(b => b != TransitBody.NorthNode)
             .ToList();

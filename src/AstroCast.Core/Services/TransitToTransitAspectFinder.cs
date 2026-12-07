@@ -13,7 +13,7 @@ namespace AstroCast.Core.Services;
 /// <remarks>
 /// <para>
 /// Only major Ptolemaic aspects (conjunction 0°, sextile 60°, square 90°,
-/// trine 120°, opposition 180°) are detected. North Node is excluded from
+/// trine 120°, opposition 180°) are detected. True Node is excluded from
 /// transit-to-transit scanning because its oscillating motion produces
 /// frequent spurious contacts.
 /// </para>
@@ -58,7 +58,7 @@ internal sealed class TransitToTransitAspectFinder
     /// the specified date range.
     /// </summary>
     /// <param name="bodies">
-    /// Transit bodies to scan. North Node should be excluded by the caller.
+    /// Transit bodies to scan. True Node should be excluded by the caller.
     /// </param>
     /// <param name="startDate">Report start date.</param>
     /// <param name="endDate">Report end date.</param>

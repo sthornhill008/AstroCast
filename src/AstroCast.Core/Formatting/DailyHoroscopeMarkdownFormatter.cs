@@ -26,7 +26,7 @@ public static class DailyHoroscopeMarkdownFormatter
 
     /// <summary>
     /// Transit bodies considered "slow-moving" for the backdrop section.
-    /// Jupiter through Pluto, plus Chiron and North Node.
+    /// Jupiter through Pluto, plus Chiron and the True Node.
     /// </summary>
     private static readonly HashSet<TransitBody> SlowPlanets =
     [

@@ -10,7 +10,7 @@ namespace AstroCast.Core.Models.Transit;
 /// <remarks>
 /// Transit-to-transit aspects are major Ptolemaic aspects only (conjunction,
 /// sextile, square, trine, opposition) between the standard transit bodies
-/// (Jupiter through Pluto, Chiron). North Node is excluded due to its
+/// (Jupiter through Pluto, Chiron). True Node is excluded due to its
 /// oscillating motion producing frequent false positives.
 /// </remarks>
 public sealed class TransitToTransitAspect

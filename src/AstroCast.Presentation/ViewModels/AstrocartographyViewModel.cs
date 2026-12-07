@@ -78,7 +78,7 @@ namespace AstroCast.ViewModels;
 /// verbatim.</b> The pre-extraction defaults are <b>not</b> uniform: the
 /// five traditional planets (Sun, Moon, Mercury, Venus, Mars, Jupiter,
 /// Saturn) plus all four line types default to <see langword="true"/>,
-/// while the five moderns + Chiron + North Node (Uranus, Neptune, Pluto,
+/// while the five moderns + Chiron + True Node (Uranus, Neptune, Pluto,
 /// Chiron, TrueNode) default to <see langword="false"/>. H-1.12 preserves
 /// every one of these defaults exactly; changing any of them would alter
 /// the user-visible initial map state.
@@ -350,7 +350,7 @@ public sealed class AstrocartographyViewModel : ChildViewModelBase
         set { if (SetProperty(ref _showChiron, value)) OnFilterChanged(); }
     }
 
-    /// <summary>Whether to include the North Node's ACG lines on the map.</summary>
+    /// <summary>Whether to include the True Node's ACG lines on the map.</summary>
     public bool ShowNorthNode
     {
         get => _showNorthNode;
@@ -404,7 +404,7 @@ public sealed class AstrocartographyViewModel : ChildViewModelBase
     /// Returns <see langword="true"/> when the given celestial body's lines
     /// should be visible based on the current planet toggles. The
     /// <see cref="CelestialBodyId.TrueNode"/> branch maps to
-    /// <see cref="ShowNorthNode"/> (the UI label uses "North Node" while
+    /// <see cref="ShowNorthNode"/> (the box's label is "Node", while
     /// the engine emits <c>TrueNode</c> per CLAUDE.md's convention).
     /// </summary>
     private bool IsBodyVisible(CelestialBodyId body) => body switch
