@@ -809,7 +809,8 @@ within 4 minutes of time (about 1° of right ascension) is a paran, listed once,
 **Location in Markdown:** Annual Profection (with Lord's Natal Aspects, Profection Table, Summary), Firdaria (Major
 Period Timeline, Sub-Periods (… Period), Summary) and Zodiacal Releasing (Spirit) (Level 1 Timeline, Level 2
 Sub-Periods (…), Summary), in the natal export and every export that embeds a natal chart (transit, timeline,
-synastry, medical, relocation); the three returns print them "(at Return Ingress)". Not in the JSON.
+synastry, medical, relocation); the three returns print them under headings that end "(at the Return)", the solar
+return's "(for the Year the Return Opens)". Not in the JSON.
 **Source:** `ProfectionAnalyzer`, `FirdariaAnalyzer`, `ZodiacalReleasingAnalyzer` (branch H, 1.3.4; rulings T-D8, T-D9,
 T-D10, T6-4, T6-5, T6-6, R-D6).
 
@@ -945,7 +946,7 @@ events", with its events and recommended dates). Not in the JSON.
 ## 19. The Planetary Return
 
 **Location in Markdown:** the planetary return export: Return Details (Planet, Return Number with the age, Natal and
-Return longitude, Precision, Return Date/Time, Other passes, Return Location), the time lords "(at Return Ingress)"
+Return longitude, Precision, Return Date/Time, Other passes, Return Location), the time lords "(at the Return)"
 (§15), the Return Chart in full, and Return-to-Natal Declination Aspects (±1° orb) (§12). Not in the JSON.
 **Source:** `ReturnPassageFinder`, `PlanetaryReturnService`, `PlanetaryReturnMarkdownFormatter` (branch F, 1.3.4;
 ruling T-D6).

@@ -2055,7 +2055,7 @@ members are left out (`calendar`, `timeNote`, the explicit-offset fields), and a
     "angles": { "ascendant": 274.242, "midheaven": 208.469, "descendant": 94.242, "ic": 28.469,
       "vertex": 134.2081, "armc": 206.4511 }
   },
-  "vertex": { "longitude": 134.2081, "formatted": "14°12′29″ Leo", "house": 8,
+  "vertex": { "longitude": 134.2081, "formatted": "14\u00B012\u203229\u2033 Leo", "house": 8,
     "contacts": [ { "body": "Uranus", "aspect": "Opposition", "orb": 0.6011 } ] },
   "aspects": [ { "body1": "Sun", "body2": "Saturn", "aspect": "Trine", "angle": 120, "orb": 0.0267,
       "isApplying": true, "category": "Major" } ],
