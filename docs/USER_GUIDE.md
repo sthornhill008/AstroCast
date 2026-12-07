@@ -1,6 +1,6 @@
 # AstroCast User Guide
 
-*For AstroCast 1.7.2 and later, on Windows and macOS.*
+*For AstroCast 1.8.0 and later, on Windows and macOS.*
 
 This guide takes you from installing AstroCast to a finished report. The first three chapters
 are enough to cast your first chart; the rest go panel by panel. Every button, box and setting
@@ -58,7 +58,7 @@ The program has ten panels, listed down the left-hand bar in this order:
 
 A keyboard shortcut opens each panel: Alt+1 Chart, Alt+2 Synastry, Alt+3 Transits, Alt+4
 Returns, Alt+9 Relocate, Alt+0 Primary, Alt+5 Election, Alt+6 Medical, Alt+8 Map, Alt+7
-Export. (On the Mac, hold Option for Alt.)
+Export. (On the Mac the key is Option: Option+1 and so on, as the bar's tooltips say.)
 
 Charts you save go into AstroCast's own database on your computer, and the **Saved Charts**
 list on the right of the window shows them whatever panel is open. Two things use the
@@ -196,8 +196,9 @@ offset is five hours.) The chart itself is in the report you export next.
 Press **Save Markdown**. A file dialog opens, proposing the name `Eleanor_Hartwell.md`; choose a
 folder and save. That file is the chart report. Open it in any text editor or Markdown viewer:
 it begins with the chart's header (name, date, time, time zone, place, house system), then
-the planetary positions, the houses, the aspects, the midpoints, the dignities, the sect, the
-Moon's condition, the Arabic parts, the fixed stars, the time lords and the temperament.
+the planetary positions, the houses, the aspects, the aspect patterns, the midpoints, the
+dignities, the sect, the Moon's condition, the Arabic parts, the fixed stars, the time lords
+and the temperament.
 
 That is the whole cycle: enter, calculate, save, export. Every other panel starts from a chart
 cast or loaded on the Chart panel, and every panel ends with an export button of its own.
@@ -299,17 +300,31 @@ the judgment.
 
 **Calculate & Save** casts the chart and saves it to the database; a chart of the same name
 already saved is replaced after you confirm, and a chart saved under a changed name is a new
-chart, the old one staying in the list until you delete it. **Save Markdown** exports the
-chart on screen. **Clear** empties the form.
+chart, the old one staying in the list until you delete it. Two names are the same name when
+they differ at most in capitals: `eleanor hartwell` is Eleanor Hartwell's chart, while a name
+that differs in an accent is another name. The chart is calculated and becomes the chart on
+the Chart panel whatever becomes of the save: if you answer No to the question, or the save
+fails, the status bar reads *Chart calculated but not saved:* and the reason, and the
+Relocation and Election panels work on that chart, the line under their picker ending *(the
+Chart panel's chart, not saved)*. **Save Markdown** exports the chart on screen. **Clear**
+empties the form.
 
 ### Where the chart is
 
 The Chart panel is a form: it casts and saves, and the status bar confirms it. The chart
 itself is read in its export. The Markdown report (**Save Markdown** here, or **Export
 Markdown** on the Export panel) carries the positions with sign, degree, house and speed; the
-house cusps; the aspects with their orbs and whether each applies or separates; the midpoints;
-the essential dignities; the sect; the Moon's condition; the Arabic parts; the fixed stars on
-the angles and planets; the planetary hour; the time lords; the temperament. The Export panel's
+house cusps and, under the angles, the Vertex with its position, its house and any planet, the
+node or Chiron conjunct or opposite it within 2°; the aspects with their orbs and whether each
+applies or separates; the aspect patterns (the yods, T-squares, grand trines, grand crosses and
+kites among the ten planets, at the chart's own orbs, each with its widest orb and, where the
+kind has one, its focal planet, or `None.` when there is none); the midpoints; the essential
+dignities; the sect; the Moon's condition; the Arabic parts; the fixed stars on the angles and
+planets; the planetary hour; the time lords; the temperament. The Essential Dignities table
+gives each planet's dignity and its score, the first that applies of Domicile +5, Exalted +4,
+Triplicity +3, Term +2, Face +1, Detriment -5 and Fall -4, else Peregrine 0, with its
+dispositor and, in the Term column, the ruler of the Egyptian term (bound) its degree falls
+in. The Export panel's
 **Export PDF** lays the chart's main tables out as a printable document (chapter 9 says which),
 and **Export JSON** writes the chart as data.
 
@@ -435,8 +450,7 @@ results; the panel opens with Washington, DC.
 Jupiter and Saturn meet every twenty years. Type the **Years** (1800 to 2100 by default), press
 **Find Conjunctions**, then **Export Series MD** (`GreatConjunctions_1800-2100.md`): each
 conjunction with its date, position, sign, element and modality, whether it marks a mutation
-to a new element, the interval since the last, and the chart cast for it at the mundane
-location.
+to a new element, and the interval since the last.
 
 ### Synodic Cycles
 
@@ -455,9 +469,12 @@ at the mundane location (**Export Cardinal MD**, `CardinalIngresses_2026.md`).
 ### Lunation Charts
 
 Every New and Full Moon of a **Year**. **Find Lunations** dates them, with each one's sign,
-degree, element and modality and a *Near a node* column that marks the lunations close enough
-to a lunar node to be eclipses; **Calculate Charts** casts each at the mundane location.
-**Export MD** writes `Lunations_2026.md`.
+degree, element and modality and a *Near a node* column that marks a New Moon within 18° of a
+lunar node and a Full Moon within 12°. The mark is a distance, not an eclipse: the Eclipse
+Calculator below lists the eclipses. **Calculate Charts** calculates the year's lunations for
+the mundane location, the status bar reading *Calculated … lunation chart(s) for 2026.*
+**Export MD** writes the same table after either button (`Lunations_2026.md`); no chart is
+exported.
 
 ### Eclipse Calculator
 
@@ -492,9 +509,11 @@ The panel compares the chart on the Chart panel, **Person A**, with a saved char
 (`PersonA_PersonB_Synastry.md`).
 
 The report prints both charts, then the inter-chart aspects (each planet of A to each planet
-of B, with orbs), the house overlays both ways (A's planets in B's houses and B's in A's), the
-inter-chart declination aspects, and, with the Points switch on, each person's asteroids and
-Lilith against the other's planets.
+of B, with orbs), each person's Vertex against the other's planets, node, Chiron, Ascendant
+and Midheaven (conjunctions and oppositions within 2°, a section that is always printed), the
+house overlays both ways (A's planets in B's houses and B's in A's), the inter-chart
+declination aspects, and, with the Points switch on, each person's asteroids and Lilith
+against the other's planets.
 
 If Person B is an event chart rather than a person, the same export serves the event-to-natal
 reading (prompt P17).
@@ -514,7 +533,7 @@ stations, the Moon's void of course and the like.
 
 The relationship as a real chart: the one cast for the moment halfway between the two births
 and the place halfway between the two birthplaces. **Calculate Davison**, then **Export Davison
-MD** (`PersonA_PersonB_Davison.md`). The report's header gives the midpoint moment in UT and
+MD** (`PersonA_PersonB_Davison.md`). The report's header gives the midpoint moment in UTC and
 the midpoint place; the chart that follows is complete, every section a birth chart has,
 because it is cast like one. Either of the two charts may be an event.
 
@@ -550,11 +569,13 @@ right ascension read as a span of years. AstroCast uses the Placidus semi-arc me
 zodiaco, with both direct and converse directions.
 
 **Settings.** The **Key** turns an arc into years: *Naibod* (0°59′08″ a year, the default),
-*Ptolemy* (1° a year) or the *True solar arc in right ascension*. **Planets: Add Mercury to
-Pluto as significators** directs to the planets as well as to the angles, the lights and the
-Lot. **Age limit** bounds the list (100 years by default; 1 to 120). **Uncertainty** is your
-birth-time uncertainty in minutes (0 to 120): with a value, every direction gets a date
-range for the birth time plus and minus that many minutes.
+*Ptolemy* (1° a year), the *True solar arc in right ascension*, or the *True solar arc in
+right ascension (sidereal days)*, which is the same arc counted in sidereal days, so that each
+date falls about a day later for each year of life. **Planets: Add Mercury to Pluto as
+significators** directs to the planets as well as to the angles, the lights and the Lot. **Age
+limit** bounds the list (100 years by default; 1 to 120). **Uncertainty** is your birth-time
+uncertainty in minutes (0 to 120): with a value, every direction gets a date range for the
+birth time plus and minus that many minutes.
 
 **Calculate Directions** lists every direction from birth to the age limit, in date order, on
 the panel: the date, the age, D or C for direct or converse, the significator, the aspect,
@@ -566,11 +587,11 @@ life's chapters with rectification notes.
 
 A figure in the list may carry a mark, explained in a footnote under the list and in the
 report. A dagger (†) marks a direction whose date turns within the birth-time window: its range
-does not bound its date and its months per minute is not a rate, so that row cannot be used to
-correct the birth time. A double dagger (‡) beside a dash marks a missing figure and its
-footnote gives the reason, most often that at one end of the window the direction falls before
-birth or beyond the age limit. Under the footnotes the list gives the traditional nature of
-each fixed star that appears as a promissor.
+does not bound its dates within the window and its months per minute is not a rate, so that
+row cannot be used to correct the birth time. A double dagger (‡) beside a dash marks a
+missing figure and its footnote gives the reason, most often that at one end of the window the
+direction falls before birth or beyond the age limit. Under the footnotes the list gives the
+traditional nature of each fixed star that appears as a promissor.
 
 The Transits panel's **Directions** box uses these same settings to add the period's primary
 directions to the transit report.
@@ -621,7 +642,9 @@ are left unscored; the report says how many.
 Traditional medical astrology, for education and research. The panel has one box, **Health
 Context (optional)**: known conditions, symptoms or history, printed as given in the report's
 header for the prompt to read. **Export Medical Report (Markdown)** writes the report for the
-chart on the Chart panel (`Name_Medical.md`). Its header ends with the line *Traditional
+chart on the Chart panel (`Name_Medical.md`). The three prompts that read it, P23, P24 and P25,
+write a reading only when your request says it is for education and research. The report's
+header ends with the line *Traditional
 correspondences for educational and historical study. Not medical advice.* Then come the natal
 chart; the temperament assessment with
 its elemental scores; the emphasised signs and the parts of the body they rule; the planetary
@@ -645,7 +668,8 @@ many) and opens the map window; **Cancel** stops it. Under **Planets** and **Lin
 bodies and the four angles you want drawn: the Sun to Saturn and all four angles are on when
 the program starts, the outer planets, Chiron and the Node off. **Export ACG MD** writes every
 line and crossing as a table (`Name_Astrocartography.md`). **Open Map Window** brings the map
-window back if you closed it: the world with the lines drawn over it, one colour per body,
+window back if you closed it (on the Mac, Escape or Cmd+W closes it). The window shows the
+world with the lines drawn over it, one colour per body,
 solid for MC and ASC, dashed for IC and DSC, each labelled where it leaves the top of the view.
 Drag to pan, scroll to zoom. Click anywhere on the map and the bar at the bottom gives a
 *Crossing Report* for that spot: every body's angular lines within 334 km, each with its
@@ -697,8 +721,9 @@ the same list every panel shows. The panel is tall: on a small window, scroll it
 For the chart on the Chart panel: **Export PDF** lays the chart out as a printable document
 with a title, the chart's name and kind. It holds the positions, the essential dignities, the
 Moon's condition, the chart context (the sect, the angular planets, the receptions), the
-planetary hour, a horary chart's perfection analysis, the house cusps, the aspects, the
-midpoint activations, the fixed stars and the parans. It does not hold the Arabic parts, the
+planetary hour, a horary chart's perfection analysis, the house cusps with the Vertex line
+under the angles, the aspects, the aspect patterns table, the midpoint activations, the fixed
+stars and the parans. It does not hold the Arabic parts, the
 time lords, the temperament, the antiscia, the declination aspects, the planet conditions or
 the stations, which are in the Markdown. **Export Markdown** is the same as the Chart panel's
 Save Markdown;
@@ -728,14 +753,16 @@ panel before you export.
 **Export Backup** writes every saved chart to one JSON file (`AstroCast_Charts_date.json`) for
 safekeeping or to carry to another machine. **Import Backup** reads such a file back: a chart
 whose name matches one already saved is updated, a new name is added; it asks before it
-starts. This is how to move your charts between the Windows and macOS versions, whose
+starts. A name matches by the rule of Calculate & Save: capitals make no difference, an accent
+makes another name. This is how to move your charts between the Windows and macOS versions, whose
 databases are separate.
 
 ### Saved Charts
 
 The right half of the window, on every panel, lists every chart in the database: its name,
 its type, its place and its date. **Search** looks in the name, the place, the notes, the
-description, the source and the keywords; filter by **Type**; **Sort** by name, date, type or
+description, the source and the keywords (capitals and accents make no difference, and a `%`
+or `_` is searched for as itself); filter by **Type**; **Sort** by name, date, type or
 when it was saved, with the **A-Z** button reversing the order (by name, capitals and accents
 make no difference to the order); **From** and **To** limit the list to a span of birth dates.
 Each row has its own **Load**, which brings the chart back to the Chart panel and makes it the
@@ -794,7 +821,8 @@ search runs.
   location the Finder shows but the file system does not) is treated as a cancel; save to a
   folder and copy from there.
 - *The map window* draws the same lines and tiles on both, through two different map libraries;
-  the controls are the same.
+  the controls are the same, but for closing it: on the Mac, Escape or Cmd+W closes the map
+  window; on Windows it is closed with its own close button.
 
 **Everything is calculated afresh.** No position is stored; a saved chart holds its input and is
 recalculated every time it is loaded. That is why a chart saved by an older version recasts
@@ -843,3 +871,12 @@ database backup.
 A report from the Transits panel is routed by its header: a *Techniques* line that names
 Transits goes to P03; one without goes to P28. The Primary panel's whole-life report, whose
 header has a *Span* line, goes to P29.
+
+The three medical prompts (P23, P24 and P25) write a reading only when the request says it is
+for education and research.
+
+**The Standard wheel.** The prompt library carries a script, `astrocast_wheel.py`, in its
+`tools` folder, which draws a standard chart wheel, or a synastry bi-wheel, from an export's own
+values and calculates nothing. P26 and P27 use it on request: write "Standard wheel" in the
+request and supply the script with it, attached or pasted. Without the request both prompts
+draw their wheel as before.
