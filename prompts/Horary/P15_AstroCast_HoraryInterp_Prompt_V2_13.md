@@ -29,8 +29,8 @@ judgment's own method:
   planet alone, whose sign names the class and whose house picks the
   unit within it (Step 7).
 - Template 4C has one length, 300 to 500 words, and its own short list
-  of checks; a line on the delivery goes last and is not counted
-  (Sections 2, 3 and 4).
+  of checks; a line on the delivery and the colophon follow the
+  judgment and are not counted (Sections 2, 3 and 4).
 
 ## What changed in v2.12
 
@@ -1426,8 +1426,10 @@ fixed star or the 4th house is named only where it changes one of those
 statements. It carries no Fixed Stars Referenced table and no Glossary
 unless the request asks for one.
 Where the reply needs a line on its delivery (the format chosen, the
-file name), that line goes last, after the judgment, and is not
-counted in the 300 to 500 words.
+file name), that line follows the judgment. The generation colophon
+(Section 4) is carried as in every reading and closes the reply,
+after any line on the delivery. Neither line is counted in the 300 to
+500 words.
 
 ---
 
@@ -1526,8 +1528,8 @@ table 4C does not have:
 - [ ] The strongest testimony against is named, when there is one
 - [ ] The practical consequence is stated when the question admits one
 - [ ] Timing in one line, or one line on why none can be taken
-- [ ] 300 to 500 words of prose, a line on the delivery placed last
-      and not counted
+- [ ] 300 to 500 words of prose; a line on the delivery, if any, then
+      the generation colophon as the last line, neither counted
 
 This checklist is an internal compliance gate. Keep it internal; do not include it in the report.
 
