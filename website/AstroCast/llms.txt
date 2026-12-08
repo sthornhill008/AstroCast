@@ -8,15 +8,15 @@
 > turns those reports into written readings, which the user can shape by
 > adding context and a focus in the chart's Notes or in the request.
 
-Current version: 1.7.2.
+Current version: 1.8.0.
 Requirements: Windows 10 or 11 (64-bit), or a Mac with Apple silicon running
 macOS 15 or later.
 
 ## Downloads
 
-- Windows installer: AstroCast_1.7.2.msi (74.3 MB)
-- macOS disk image: AstroCast-v1.7.2-macOS-arm64.dmg (68.4 MB)
-- Prompt library: AstroCast_Prompt_Library_2026-11-28.zip (1.1 MB)
+- Windows installer: AstroCast_1.8.0.msi (74.3 MB)
+- macOS disk image: AstroCast-v1.8.0-macOS-arm64.dmg (68.4 MB)
+- Prompt library: AstroCast_Prompt_Library_2026-12-06.zip (1.2 MB)
 
 All three are on the releases page:
 https://github.com/sthornhill008/AstroCast/releases
