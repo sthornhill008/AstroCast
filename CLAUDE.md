@@ -2624,6 +2624,10 @@ on what a `Button` is.
   tests or its goldens; made on the Mac, landed on `7e06375` and pushed on 2026-12-07.
   1.8.0 is complete, tagged `v1.8.0` (2026-12-07) on the commit that records Shots180b's landing; the
   MSI, the prompt library's zip, the DMG, the GitHub release and the website's update follow the tag.
+  Branch Horary213 (2026-12-08) re-versions P15 to v2.13 after a review of its method (the question's kind,
+  "wait" without a date, cautions, reception's wording, turned houses, the Quick template; Steve's rulings
+  1a to 4a of 2026-12-08), with no change to the program, its tests or its goldens; made on Maple, not yet
+  landed; the library's release date and its zip wait for a release step of their own.
 - **Noted for 1.8.0, not in 1.7.2, all done in 1.8.0:** the true solar arc key read in sidereal days (asked for on the forum,
   2026-11-25; Steve: a feature, so 1.8.0); the Vertex, listed in the natal export's angles and points and in
   the synastry export, never a timing target (Steve, 2026-11-27); from the 1.7.2 code audit, N22 (the Mac's
