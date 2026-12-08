@@ -1,10 +1,43 @@
 # P15 Revision History and Extracted Records
 
-Current release: 2.12 (2026-12-06). Previous release: 2.11 (2026-11-28).
+Current release: 2.13 (2026-12-08). Previous release: 2.12 (2026-12-06).
 
-Source: P15_AstroCast_HoraryInterp_Prompt_V2_11.md (in Prompts.zip). The source remains unchanged.
+Source: P15_AstroCast_HoraryInterp_Prompt_V2_12.md (in Prompts.zip). The source remains unchanged.
 
 ## Current changes
+
+Branch Horary213, a review of P15's method. Source: a review of v2.12 against its own text (2026-12-08) and Steve's rulings of 2026-12-08. v2.13 reads the same horary chart export as v2.12 (AstroCast 1.8.0); what changes is the judgment's own method, and the prompt's own "What changed in v2.13" lists it. Line numbers are v2.13's; the replaced v2.12 passages are in the v2.12 prompt (in Prompts.zip, and in the repository's history). The changes:
+
+- **:1, :3, :5, :6, header (HDR).** The title reads v2.13, the documentation line links the V2_13 guide and history, the Version line reads 2.13 and the Date line 2026-12-08.
+- **:8-29, What changed in v2.13, new (CE).** No export change. The block lists the question's kind, "wait" without a date, a caution that is not a denial, reception worded from both sides, turned houses and a lost thing's house, and Template 4C's one length and its own checks. It stands before "What changed in v2.12", which stays as a record with the blocks under it.
+- **:126, Prompt Configuration, Length target (K1, ruling 3a).** The Quick figure reads 300 to 500 words. v2.12 read "~300–600 words".
+- **:184-192, Preamble, Tone (Q1).** A clear answer in the form the question calls for: yes, no or qualified to a question about an event to come; for the other kinds, the plain answer that kind names. v2.12 asked for yes, no or qualified of every question.
+- **:253-258, the perfection section's inputs (C1).** The reading may add testimony the engine did not weigh, a denial factor it did not detect, or detail on the reception; a caution of Step 1 is not a denial factor. v2.12 gave "Saturn in the 7th as a consideration" as an example of a denial factor the engine did not detect.
+- **:374-382, the close of Step 1, new (C2).** A caution is not a denial: it is reported once, in the Considerations Before Judgment, and weighs on the verdict of Step 4 only through a role it holds in the question, or where the same fact is a denial in its own right.
+- **:384-436, WHAT THE QUESTION ASKS, new (Q2, ruling 1a).** Before Step 2 the reading names the question's kind: an event to come, a present state, a thing's place or recovery, or an event already past; the kind decides what counts as an answer. A lost thing's recovery and condition are judged, and no room, direction or distance is named, since the prompt holds no rule that turns a sign or a house into a place. A question about another person's conduct or feeling is answered as what the symbolism suggests, never as a fact about that person. The engine's Judgment answers an event to come; for the other kinds it is reported as a finding about a later event.
+- **:489-497, Step 2b, a lost or missing thing, new (L1).** The house of what the thing is, with its reason in a clause; the 4th and the 12th as second framings, checked beside the first as the engine-category paragraph describes.
+- **:531-535, Step 2d, turned houses (T1).** Counted inclusively, the person's own house as 1, and written out in words on first mention, then the house.
+- **:683-695, Step 3d, reception's first paragraph (R1, ruling 2a).** The planet standing in a sign is received by the planet with dignity there, which receives it. The engine's Quality "Querent favoured" and its Detail "querent is in quesited's power" are both said, each from its own side, and one placement is one direction only. v2.12 said that when the querent's significator is in a sign ruled by the quesited's, the querent "receives" or is disposed toward the quesited: the term the wrong way round.
+- **:729-732, Step 3d, after the perfecting types (R2).** A Mutual Reception that is itself the perfection is counted once, and the reading says plainly that the yes rests on reception with no aspect between the significators.
+- **:779-782, Step 4, its opening (Q3).** "Will the matter come to pass?" is the question of an event to come; on a question of another kind the step is still worked and reported, as a finding, not as that question's answer.
+- **:864-866, Step 4, item 5 (C3).** Among the conditions the engine did not weigh, "a caution of Step 1 that holds a role in the question (the rule that closes Step 1)". v2.12 named "Saturn in the 7th as a consideration".
+- **:985-995, timing-choice questions, item (c) (W1).** "Wait" stands by itself and needs no date: the reading names the condition the chart shows as worth waiting for, where it shows one; a time the export prints for that condition is given as the condition's time, not as a window for the action; no window unless Step 7 allows one. v2.12 asked the reading to use the timing testimony, the Moon's phase and the significators' maturity "to say WHEN the moment improves".
+- **:1115-1119, Step 7, its close, new (W2).** Step 7 governs every date the reading gives, a timing-choice question's included; a window dates the event the perfection brings.
+- **:1270-1274, Content Discipline, Do include (Q4).** A clear answer in the form the question's kind calls for. v2.12: "A clear yes / no / qualified answer to the question asked".
+- **:1308-1312, Content Discipline, timing-choice questions (W3).** "Wait / not yet" with the condition to watch named where the chart shows one, and a window only where Step 7 allows it. v2.12: "(with the improving window named)".
+- **:1372, :1376, :1382, Interpretation Structure (Q5, Q6, Q7).** Section 1 names the question's kind; Section 5 adds that, on a question of another kind, it is a finding about a later event, not the answer; Section 11 answers in the form the kind calls for. v2.12's cells for Sections 1 and 11 read "Restate the question clearly; note the querent (chart holder or named person)." and "Clear, direct answer (yes / no / qualified)."
+- **:1387-1395, Interpretation Structure, Template 4C (K2, ruling 3a).** 300 to 500 words with no separate sections: the answer leads, then the deciding placement or mechanism, the strongest testimony against, what follows in practice, and timing in one line; no Fixed Stars Referenced table and no Glossary unless the request asks. v2.12: "300–600 words and collapses sections 4–10 into a condensed paragraph rather than separate sections."
+- **:1424-1425, Compliance Gate, Structure (K3).** For Template 4C the Quick Judgment checks stand in place of the thirteen sections.
+- **:1442-1447, Compliance Gate, Content quality (Q8, Q9).** The perfection finding, on a question of another kind, is reported as a finding about a later event; a new check that the question's kind is named and the Judgment answers in its form. v2.12: "Perfection verdict explicit (yes / no / qualified)".
+- **:1461-1464, Compliance Gate, timing-choice questions (W4).** The condition to watch is named where the chart shows one, and a window appears only where Step 7 allows it. v2.12: "the improving window is named when the answer is "wait"".
+- **:1477-1486, Compliance Gate, Quick Judgment checks, new (K4).** Six checks for Template 4C, standing in place of the Structure checks and of each Content quality check that names a section or a table 4C does not have.
+- **:1600-1603, Template 4C (K5, ruling 3a).** The request asks for a direct judgment of the question as it is asked, in the form its kind calls for, in 300 to 500 words. v2.12: "Give me a direct judgment: yes, no, or qualified. Support it with the key chart evidence. Keep it concise — under 500 words."
+
+The User Guide 1.6 says what v2.13 changes for its user.
+
+Unchanged, by instruction: every other rule of v2.12.
+
+## Previous changes (2.12, 2026-12-06)
 
 The 1.8.0 library run, first half. Source: the exports of AstroCast 1.8.0 (branches Terms, AspectPatterns, Vertex and LabelPairs), the 1.7.2 test pack's findings, the prompt review's part 9, and Steve's rulings of 2026-12-06. v2.12 reads the horary chart export of AstroCast 1.8.0, which adds a Term column to the Essential Dignities table, a `**Vertex:**` line under the House Cusps and an `## Aspect Patterns` table after the Aspects; and it takes the library's one wording for the PDF and for a file that cannot be saved (rulings 8a and 9a). The prompt's own "What changed in v2.12" lists what the export adds. Line numbers are v2.12's; the replaced v2.11 passages are in the v2.11 prompt (in Prompts.zip, and in the repository's history). The changes:
 

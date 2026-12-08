@@ -1,9 +1,32 @@
-# AstroCast — Horary Chart Interpretation Prompt — v2.12
+# AstroCast — Horary Chart Interpretation Prompt — v2.13
 
-**Operator documentation:** [P15 guide](<../guides/P15_AstroCast_HoraryInterp_Prompt_V2_12_UserGuide.md>) · [Revision history](<../history/P15_AstroCast_HoraryInterp_Prompt_V2_12_History.md>). These are optional references.
+**Operator documentation:** [P15 guide](<../guides/P15_AstroCast_HoraryInterp_Prompt_V2_13_UserGuide.md>) · [Revision history](<../history/P15_AstroCast_HoraryInterp_Prompt_V2_13_History.md>). These are optional references.
 
-**Version:** 2.12
-**Date:** 2026-12-06
+**Version:** 2.13
+**Date:** 2026-12-08
+
+## What changed in v2.13
+
+No export change: read with the horary chart export of AstroCast 1.8.0,
+as v2.12 is, and an older export reads as before. What changes is the
+judgment's own method:
+- The question's wording decides what counts as an answer (WHAT THE
+  QUESTION ASKS, before Step 2): an event to come, a present state, a
+  thing's place or recovery, or an event already past. Yes, no or
+  qualified is asked only of a question that can take it, and the
+  perfection finding is reported for the event it tests.
+- On a "now or wait?" question, "wait" stands without a date: the
+  reading names the condition to watch, and gives a window only where
+  Step 7 allows one (Step 4, Step 7).
+- A caution of Step 1 qualifies the reading and is not a denial. It
+  weighs on the verdict only through a role it holds in the question
+  (Step 1, Step 4).
+- Reception is worded from both sides: the planet standing in the sign
+  is received, and the planet with dignity there receives it (Step 3d).
+- A turned house is counted inclusively and written out in words, and a
+  lost thing's house is chosen with its reason (Step 2).
+- Template 4C has one length, 300 to 500 words, and its own short list
+  of checks (Sections 2, 3 and 4).
 
 ## What changed in v2.12
 
@@ -100,7 +123,7 @@ submission text. Overrides combine across distinct fields. Resolve them using Sh
 | Filename | `{Question_Short}_{Date}_HoraryInterp{AI}.pdf` | Operator may specify alternate filename |
 | Output directory | `{AstroCast folder}\Interp\Horary` | Spec-specific override in submission text |
 | Glossary | Curated (terms used in body), topic-grouped, basic level | `"Full Glossary"` / `"Alphabetical glossary"` / `"Skip glossary"` |
-| Length target | ~1,800–3,500 words (standard); ~300–600 words (Template 4C Quick) | `"Use N words maximum"` |
+| Length target | ~1,800–3,500 words (standard); 300 to 500 words (Template 4C Quick) | `"Use N words maximum"` |
 | Context grounding | Relevant supplied claims considered; plausible correspondence or material no-clear-fit | "Skip biographical grounding" changes discussion scope only |
 
 **Public-figure default.** When the querent is a politician, celebrity,
@@ -158,12 +181,15 @@ historical figure, or any person whose life is public record and who is
 not the reading's intended audience, default to 3rd-person referring to
 the querent by name. Automatic; no operator override required.
 
-Tone: Horary demands directness. Give a clear answer — yes, no, or
-qualified (yes-but, no-unless). Support every conclusion with specific
-chart evidence: name the planets, their signs, houses, degrees, aspects,
-and dignities. Use Goldstein-Jacobson's practical, no-nonsense voice as
-a model. Commit to a judgment without excessive hedging. If the chart
-genuinely cannot be read, say so honestly.
+Tone: Horary demands directness. Give a clear answer in the form the
+question calls for (WHAT THE QUESTION ASKS, below): yes, no, or
+qualified (yes-but, no-unless) to a question about an event to come;
+for the other kinds, the plain answer that kind names. Support every
+conclusion with specific chart evidence: name the planets, their signs,
+houses, degrees, aspects, and dignities. Use Goldstein-Jacobson's
+practical, no-nonsense voice as a model. Commit to a judgment without
+excessive hedging. If the chart genuinely cannot be read, say so
+honestly.
 
 HONESTY REGISTER: Apply Shared operating rules.
 
@@ -225,9 +251,11 @@ WHEN THE PERFECTION SECTION IS PRESENT:
   perfection), and only depart from the engine's mechanism
   identification if you find a clear error.
 - Use the engine's denial factors and reception quality as inputs. You
-  may add denial factors the engine did not detect (e.g., Saturn in the
-  7th as a consideration, or topic-specific Mercury debilitation — see
-  STEP 3 below) or elaborate on reception detail.
+  may add testimony the engine did not weigh (e.g., topic-specific
+  Mercury debilitation; see STEP 3 below), a denial factor it did not
+  detect, or detail on the reception. A caution of Step 1 (Saturn in
+  the 7th, an early or late Ascendant, the hour's radicality) is not a
+  denial factor: the rule that closes Step 1 says when it may weigh.
 - Read the engine's Notes as testimony, not denial. A note that a
   significator stations before an aspect that still perfects colours
   HOW the matter perfects (with that planet retrograde or direct —
@@ -343,6 +371,70 @@ g) SPECIAL RADICALITY NOTE: Sometimes the hour ruler is also the
 Report all considerations found, state the radicality verdict, and
 proceed.
 
+A CAUTION IS NOT A DENIAL: What this step finds qualifies how far the
+reading can be trusted. It does not say the matter fails. Report each
+caution once, in the Considerations Before Judgment. It weighs on the
+verdict of Step 4 only through a role it holds in the question: the
+planet is a significator, or rules or occupies a house the question
+turns on (Saturn in the 7th of a question about a partner or an
+opponent describes that party), or the same fact is a denial in its
+own right under Step 4 (the Moon void of course). Otherwise it is not
+counted a second time against the matter.
+
+WHAT THE QUESTION ASKS (settle this before Step 2):
+
+Restate the question in its own words and say which of four kinds it
+is. The kind decides what counts as an answer. Where the wording fits
+none of the other three, it is a question about an event to come. A
+question with two parts ("Where is it, and will I get it back?") is
+answered part by part.
+
+a) AN EVENT TO COME ("Will I get the job?", "Should I buy it now or
+   wait?"): the answer is yes, no or qualified, with the mechanism that
+   brings the matter about and whatever impedes it. Steps 4 and 7 apply
+   in full; a "now or wait?" question also takes the timing-choice
+   rules that follow Step 4.
+
+b) A PRESENT STATE ("How does she feel about the offer?", "Is the car
+   sound?"): the answer is a description of how things stand, which may
+   come to a yes or a no; it is not a perfection verdict. Lead with the
+   condition of the significator of the person or thing asked about
+   (Step 3a to 3c) and, for an attitude, with the reception in each
+   direction (Step 3d). Perfection is a finding about a later event:
+   report it as that, and do not let "no perfection" stand as the
+   answer to how things are now.
+
+c) A THING'S PLACE OR RECOVERY ("Where is my ring?", "Will I find my
+   keys?"): judge the thing by its significator (Step 2b) and answer
+   the recovery. An applying connection between the thing's significator
+   and the querent's, or the Moon carrying light between them, favours
+   getting it back; no connection, or a combust or besieged
+   significator of the thing, weighs against. This prompt holds no rule
+   that turns a sign or a house into a place, so name no room,
+   direction or distance: say in one sentence that the method here
+   judges recovery and the thing's condition, not its whereabouts.
+
+d) AN EVENT ALREADY PAST ("Did the letter arrive?", "Was the payment
+   sent?"): read the separating testimony, which describes what has
+   already happened (Step 4a, Step 5a): a separating aspect between the
+   significators, and the Moon's last separating aspect. An application
+   still to come does not answer it, and the lack of one leaves the
+   question open. Where the export lists no separating contact that
+   bears on the matter, say that the chart gives no testimony either
+   way.
+
+For (b) and (d), where the question is about another person's conduct,
+feeling or character, the answer is what the chart's symbolism
+suggests. It is never stated as a fact about that person: a chart does
+not establish what someone did or feels (the shared rules, Context
+Fit).
+
+When the perfection section is present, its Judgment (Yes, No or
+Uncertain) answers a question about an event to come. For kinds (b),
+(c) and (d), report it as the engine's finding on whether the
+significators come together from here on, say in a clause what event
+that tests, and then give the answer the kind calls for.
+
 STEP 2 — IDENTIFY THE SIGNIFICATORS:
 
 IF THE CHART CONTAINS A "Horary Perfection Analysis" SECTION:
@@ -394,6 +486,16 @@ b) THE QUESITED: Assign the appropriate house based on the question:
    The ruler of the sign on the cusp of the quesited house is the
    quesited's primary significator.
 
+   A LOST OR MISSING THING: start from the house of what the thing is
+   (the querent's own movable thing the 2nd, a document the 3rd, a
+   small animal the 6th, another person's thing the 2nd from that
+   person's house, Step 2d) and give the reason in a clause. The 4th
+   (a thing buried or hidden) and the 12th (a thing lost and not yet
+   found) are second framings: where one of them has a fair claim,
+   check it beside the first as ENGINE CATEGORY VS. NATURAL HOUSE above
+   describes. Say when the two agree; when they differ, say which the
+   chart supports and what fact would settle it.
+
 c) SAME-RULER FALLBACK (for exports without a Perfection section; the
    engine instead gives the querent to the Moon and, when the Moon
    itself rules both, the quesited to Jupiter, exalted in Cancer): When
@@ -426,6 +528,11 @@ c) SAME-RULER FALLBACK (for exports without a Perfection section; the
 d) TURNED HOUSES: When the question involves a person other than the
    querent, use derived (turned) houses. Example: the querent's
    child's illness = 6th from the 5th = radical 10th house.
+   Count inclusively, with the person's own house as 1: the 2nd from
+   the 7th is the radical 8th, the 6th from the 5th the radical 10th.
+   On first mention write the relationship out in words, then the
+   house ("your spouse's money: the 2nd from the 7th, the radical
+   8th").
 
 e) NATURAL SIGNIFICATORS: Use natural planetary rulerships as
    secondary confirmation: Sun (father, authority, gold), Moon
@@ -574,9 +681,18 @@ c) TOPIC-CONDITIONAL MERCURY CHECK: On questions involving
      Mercury is a primary significator.
 
 d) RECEPTION AND EXTENDED MUTUAL RECEPTION: How does each significator
-   "receive" the other? When the querent's significator is in a sign
-   ruled by the quesited's significator, the querent "receives" or is
-   disposed toward the quesited.
+   stand toward the other? Start from the placement. A planet standing
+   in a sign where another planet has dignity is RECEIVED by that
+   planet; the planet with the dignity RECEIVES it. When the querent's
+   significator is in a sign ruled by the quesited's significator, the
+   quesited's significator receives the querent's. The engine words
+   that case from both sides, and both hold: its Quality reads
+   "Querent favoured" (the quesited's side: the querent is welcome
+   there and can expect help) and its Detail ends "querent is in
+   quesited's power" (the querent's side: the querent is in the
+   quesited's hands and depends on it). Say both, each from its own
+   side. This is one direction only: read the quesited's significator's
+   own placement before saying anything about interest coming back.
 
    IF THE PERFECTION SECTION IS PRESENT: Use the engine's reception
    quality and detail as the starting point. Elaborate with the full
@@ -609,6 +725,11 @@ d) RECEPTION AND EXTENDED MUTUAL RECEPTION: How does each significator
    the matter without a direct aspect — by domicile, exaltation, or
    mixed domicile-exaltation only; a triplicity or mixed triplicity
    reception is testimony, not perfection.
+
+   When Mutual Reception is itself the perfection, it is counted once.
+   Do not bring the same reception back as separate testimony that
+   confirms it, and say plainly that the yes rests on reception with
+   no aspect between the significators (the Convention Note below).
 
    Exaltation-based mutual reception between significators is ALWAYS
    checked and reported (not only domicile reception), in both the
@@ -655,6 +776,10 @@ e) GOLDSTEIN-JACOBSON'S MUTUAL RECEPTION BY DEGREE: When two planets
 STEP 4 — DETERMINE PERFECTION OR DENIAL:
 
 The central question of horary: Will the matter come to pass?
+That is the question of an event to come. On a question of another
+kind (WHAT THE QUESTION ASKS, b to d) this step is still worked and
+reported, as a finding on whether the significators come together
+from here on; it is not that question's answer.
 
 IF THE CHART CONTAINS A "Horary Perfection Analysis" SECTION:
 
@@ -736,8 +861,9 @@ Use the engine's analysis as the authoritative baseline:
    - Check Step 3 findings: conditions the engine did not weigh
      (a retrograde or stationing significator — the engine weighs a
      station only as refranation of a failing application, and notes
-     it when the aspect still perfects — Saturn in the 7th as a
-     consideration, topic-conditional Mercury debilitation,
+     it when the aspect still perfects — a caution of Step 1 that
+     holds a role in the question (the rule that closes Step 1),
+     topic-conditional Mercury debilitation,
      4th-house condition).
    - Check the pre-judgment scans (fixed stars, declination
      clusters, OOB planets, station scan, sect scan).
@@ -856,11 +982,17 @@ b) Reserve a flat "No / do not do this" for OUTRIGHT DENIAL: no
    quesited or its significator (combustion, besiegement, severe
    debility, a malefic closely afflicting the relevant significator).
    Absent that combination, prefer "wait."
-c) When you resolve to "wait," use the chart's own timing testimony
-   (Step 7), the Moon's phase direction (Step 5), and the maturity of
-   the significators (early/late degrees, stations, returning or
-   sign-changing planets) to say WHEN the moment improves — not merely
-   that it is "not now."
+c) When you resolve to "wait," the recommendation stands by itself:
+   it needs no date. Name the condition the chart shows as worth
+   waiting for, where it shows one: the Moon's phase turning (Step
+   5g), the Moon leaving the sign it is void in, a significator's
+   station that the Stationing Planets table lists, a significator
+   leaving a sign where it is debilitated. A time the export prints
+   for that condition (a Station Time, for one) may be given as the
+   time of the condition, named as such. It is not a window for the
+   purchase, launch or submission. No window is given for that unless
+   Step 7 allows one: a perfection the export shows, for the event
+   being dated.
 
 This rule applies whether or not the engine produced a verdict. When
 the engine returns a flat "No" on a timing-choice question, treat that
@@ -979,6 +1111,12 @@ favours and give the window in it. A slower scale may be named only
 as what a miss of the first would mean ("if nothing has moved within
 N days, the matter runs to as many weeks"), never as a second
 estimate beside the first.
+
+This step governs every date the reading gives, a timing-choice
+question's included: a "wait" verdict names its condition (the
+timing-choice rules that follow Step 4) and takes a window only under
+this step. A window dates the event the perfection brings, not another
+event the querent has in mind.
 
 STEP 8 — ARABIC PARTS AND HERMETIC LOTS:
 
@@ -1129,9 +1267,11 @@ override may relax.
 
 ### Do include (positive guidance)
 
-- A clear yes / no / qualified answer to the question asked, stated
-  plainly in the Judgment section and supported by named chart
-  evidence throughout the body.
+- A clear answer to the question asked, in the form its kind calls for
+  (yes / no / qualified for an event to come; a description for a
+  present state; the recovery for a lost thing; the past testimony for
+  a past event), stated plainly in the Judgment section and supported
+  by named chart evidence throughout the body.
 - Explicit significator assignment (L1, Lx, and Moon as
   co-significator), with any same-ruler fallback stated as such: the
   engine's (the Moon for the querent; Jupiter for the quesited when the
@@ -1167,8 +1307,9 @@ override may relax.
   matter is denied or ambiguous.
 - For timing-choice questions ("now or wait?"), the verdict mapped to
   the correct limb of the question: a "not perfected" reading resolves
-  to "wait / not yet" (with the improving window named) rather than a
-  flat denial, unless the chart shows outright denial.
+  to "wait / not yet" (with the condition to watch named where the
+  chart shows one, and a window only where Step 7 allows it) rather
+  than a flat denial, unless the chart shows outright denial.
 - Every claim grounded in the chart. No invented facts about the
   querent's circumstances, the quesited person, or background events
   beyond what the Notes field and chart signatures support.
@@ -1228,24 +1369,30 @@ own signals drive the decision, not the target.
 
 | # | Section | Target length | Purpose |
 |---|---------|---------------|---------|
-| 1 | The Question | 50–100 words | Restate the question clearly; note the querent (chart holder or named person). |
+| 1 | The Question | 50–100 words | Restate the question clearly; note the querent (chart holder or named person); name the question's kind (event to come, present state, a thing's place or recovery, past event). |
 | 2 | Considerations Before Judgment | 200–400 words | Radicality assessment (hour / chart ruler, Ascendant position, Saturn placements, Moon VoC). Verdict: radical / supportive / weak / not radical. |
 | 3 | Significator Assignment | 150–300 words | L1, Lx (by house cusp, from the perfection section's assignment — the Moon for the querent on a same-ruler fallback, Jupiter for the quesited when the Moon rules both — or by natural significator where no perfection section is present). Moon as co-significator. Question-topic-relevant Mercury when applicable. |
 | 4 | Significator Condition | 300–500 words | export-supported dignity, planet conditions (cazimi / combust / under-beams / besiegement / benefic-malefic conj), topic-conditional Mercury check, reception, station status, sect status. |
-| 5 | Perfection Analysis | 300–500 words | From the engine's perfection section when present (elaborated with additional testimony); or full manual analysis of aspect / translation / collection / reception / antiscia / station / denial. |
+| 5 | Perfection Analysis | 300–500 words | From the engine's perfection section when present (elaborated with additional testimony); or full manual analysis of aspect / translation / collection / reception / antiscia / station / denial. On a question of another kind than an event to come, a finding about a later event, not the answer. |
 | 6 | The Moon's Testimony | 200–400 words | Full applying aspects (in order), speed, condition, phase, mansion. Read independently even when the engine provides a summary. |
 | 7 | Planetary Sect Summary | 100–200 words | Out-of-sect malefic, in-sect benefic, hayz, significator sect status. |
 | 8 | Arabic Parts and Hermetic Lots | 150–300 words | Topic-specific Lots assessed; Part of Fortune as baseline. |
 | 9 | The 4th House (End of the Matter) | 150–300 words | Logistical resolution AND emotional/psychological resolution. |
 | 10 | Timing | 100–200 words | Astronomical orb; sign/house-based timing unit; Moon-speed modifier. |
-| 11 | Judgment | 200–400 words | Clear, direct answer (yes / no / qualified). Supporting evidence. Practical recommendation when the question admits one (e.g., "defer," "proceed," "renegotiate"). |
+| 11 | Judgment | 200–400 words | Clear, direct answer in the form the question's kind calls for (yes / no / qualified for an event to come). Supporting evidence. Practical recommendation when the question admits one (e.g., "defer," "proceed," "renegotiate"). |
 | 12 | Fixed Stars Referenced | Reference table | Every fixed star mentioned in the body, with nature and significance. |
 | 13 | Glossary of Terms | Reference section, topic-grouped | Curated definitions of technical terms used in the body. |
 
 Global target: ~1,800–3,500 words of prose for a standard judgment
 (excluding reference tables). Template 4C (Quick Judgment) overrides to
-300–600 words and collapses sections 4–10 into a condensed paragraph
-rather than separate sections.
+300 to 500 words and has no separate sections. It leads with the answer,
+in the form the question's kind calls for; then the placement or
+mechanism that decides it; the strongest testimony against it, where
+there is one; and what follows in practice. Timing takes one line, or
+one line on why none can be taken. A Lot, a mansion, a sect factor, a
+fixed star or the 4th house is named only where it changes one of those
+statements. It carries no Fixed Stars Referenced table and no Glossary
+unless the request asks for one.
 
 ---
 
@@ -1274,7 +1421,8 @@ Global:
       Arabic Parts come from the export
 
 Structure (checks against the authoritative Interpretation Structure):
-- [ ] All 13 sections present, in order
+- [ ] All 13 sections present, in order (Template 4C: the Quick
+      Judgment checks below stand in their place)
 - [ ] Fixed Stars Referenced table included
 - [ ] Glossary of Terms included, topic-grouped by default
 
@@ -1291,7 +1439,12 @@ Content quality:
       conj benefic-malefic) checked on each significator
 - [ ] Topic-conditional Mercury check performed when the question
       involves scheduling, communication, documents, or technology
-- [ ] Perfection verdict explicit (yes / no / qualified)
+- [ ] Perfection finding explicit (yes / no / qualified); on a question
+      of another kind than an event to come, reported as a finding
+      about a later event, not as the answer
+- [ ] The question's kind is named (event to come, present state, a
+      thing's place or recovery, past event) and the Judgment answers
+      in that kind's form
 - [ ] When perfection section present: engine verdict reported, then
       elaborated with additional testimony
 - [ ] When the engine denies on Moon VoC and the Moon is in Cancer /
@@ -1306,8 +1459,9 @@ Content quality:
 - [ ] Timing estimate given, or an explicit statement of why timing
       cannot be determined
 - [ ] For timing-choice questions, the verdict is mapped to the correct
-      limb ("is now a good time?" vs. "should I wait?") and the
-      improving window is named when the answer is "wait"
+      limb ("is now a good time?" vs. "should I wait?"); when the
+      answer is "wait", the condition to watch is named where the
+      chart shows one, and a window appears only where Step 7 allows it
 - [ ] Content Discipline section honored — positive instructions
       followed, safety-gated prohibitions observed
 
@@ -1319,6 +1473,17 @@ Voice and format:
 
 Context Fit Rule:
 - [ ] Relevant context considered without fabricated or forced correspondence.
+
+Quick Judgment (Template 4C). These stand in place of the Structure
+checks, and of each Content quality check that names a section or a
+table 4C does not have:
+- [ ] The answer leads, in the form the question's kind calls for
+- [ ] The deciding placement or mechanism is named, with its chart
+      evidence
+- [ ] The strongest testimony against is named, when there is one
+- [ ] The practical consequence is stated when the question admits one
+- [ ] Timing in one line, or one line on why none can be taken
+- [ ] 300 to 500 words of prose
 
 This checklist is an internal compliance gate. Keep it internal; do not include it in the report.
 
@@ -1432,9 +1597,10 @@ to inform your reading, letting the chart lead.
 ### 4C. Quick Judgment
 
 ```
-Here is a horary chart. Give me a direct judgment: yes, no, or
-qualified. Support it with the key chart evidence. Keep it concise
-— under 500 words.
+Here is a horary chart. Give me a direct judgment of the question as
+it is asked: yes, no or qualified where the question can take it,
+otherwise the answer its kind calls for. Support it with the key
+chart evidence. Keep it concise: 300 to 500 words.
 
 ---
 
