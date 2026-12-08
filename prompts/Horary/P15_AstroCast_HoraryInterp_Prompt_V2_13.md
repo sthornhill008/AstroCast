@@ -25,8 +25,12 @@ judgment's own method:
   is received, and the planet with dignity there receives it (Step 3d).
 - A turned house is counted inclusively and written out in words, and a
   lost thing's house is chosen with its reason (Step 2).
+- The timing unit follows one rule: it is read from the applying
+  planet alone, whose sign names the class and whose house picks the
+  unit within it (Step 7).
 - Template 4C has one length, 300 to 500 words, and its own short list
-  of checks (Sections 2, 3 and 4).
+  of checks; a line on the delivery goes last and is not counted
+  (Sections 2, 3 and 4).
 
 ## What changed in v2.12
 
@@ -1111,22 +1115,31 @@ exact in the sky. It is not the timing window, and it is not offered
 as a second estimate of the event.
 
 a) Count the degrees between the applying significators.
-b) The unit of time depends on signs and houses involved:
-   - Cardinal signs / Angular houses: days or weeks
-   - Fixed signs / Succedent houses: weeks or months
-   - Mutable signs / Cadent houses: months or longer
-c) The Moon's speed modifies: fast Moon accelerates, slow Moon
-   delays.
+b) The unit of time is read from the APPLYING planet of the perfecting
+   contact: the faster body, the one that moves to the aspect (in a
+   translation or a collection, the body that completes it). The
+   planet it applies to is not read for the unit. Its SIGN names the
+   class:
+   - Cardinal sign: days or weeks
+   - Fixed sign: weeks or months
+   - Mutable sign: months or years
+   Its HOUSE picks the unit within that class: an angular house takes
+   the faster of the two, a cadent house the slower, and a succedent
+   house the faster unless the Moon is slow.
+c) The Moon's speed (Step 5d) decides the succedent case above: a
+   slow Moon, below 12 degrees a day, turns it to the slower unit.
+   Otherwise the Moon's speed only colours the reading within the
+   unit given (a fast Moon toward the early end of the window, a slow
+   Moon toward the late end); it never changes the unit an angular or
+   a cadent house gives.
 d) Goldstein-Jacobson also used the degree of the applying aspect as
    a timing indicator.
 
-State ONE timing window in ONE unit. Each class above names two
-units, and sign and house may point to different classes (e.g.,
-mutable sign in angular house): choose the unit the testimony
-favours and give the window in it. A slower scale may be named only
-as what a miss of the first would mean ("if nothing has moved within
-N days, the matter runs to as many weeks"), never as a second
-estimate beside the first.
+State ONE timing window in ONE unit: the unit item (b) gives, with the
+degrees of item (a). Say in a clause which planet, sign and house gave
+it. A slower scale may be named only as what a miss of the first would
+mean ("if nothing has moved within N days, the matter runs to as many
+weeks"), never as a second estimate beside the first.
 
 This step governs every date the reading gives, a timing-choice
 question's included: a "wait" verdict names its condition (the
@@ -1412,6 +1425,9 @@ one line on why none can be taken. A Lot, a mansion, a sect factor, a
 fixed star or the 4th house is named only where it changes one of those
 statements. It carries no Fixed Stars Referenced table and no Glossary
 unless the request asks for one.
+Where the reply needs a line on its delivery (the format chosen, the
+file name), that line goes last, after the judgment, and is not
+counted in the 300 to 500 words.
 
 ---
 
@@ -1483,6 +1499,8 @@ Content quality:
       the question admits one
 - [ ] Timing estimate given, or an explicit statement of why timing
       cannot be determined
+- [ ] The timing unit is the one Step 7 (b) gives for the applying
+      planet's sign and house, and the reading names all three
 - [ ] For timing-choice questions, the verdict is mapped to the correct
       limb ("is now a good time?" vs. "should I wait?"); when the
       answer is "wait", the condition to watch is named where the
@@ -1508,7 +1526,8 @@ table 4C does not have:
 - [ ] The strongest testimony against is named, when there is one
 - [ ] The practical consequence is stated when the question admits one
 - [ ] Timing in one line, or one line on why none can be taken
-- [ ] 300 to 500 words of prose
+- [ ] 300 to 500 words of prose, a line on the delivery placed last
+      and not counted
 
 This checklist is an internal compliance gate. Keep it internal; do not include it in the report.
 
