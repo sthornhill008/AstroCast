@@ -20,7 +20,7 @@ judgment's own method:
   Step 7 allows one (Step 4, Step 7).
 - A caution of Step 1 qualifies the reading and is not a denial. It
   weighs on the verdict only through a role it holds in the question
-  (Step 1, Step 4).
+  (Step 1, Step 4, Step 9).
 - Reception is worded from both sides: the planet standing in the sign
   is received, and the planet with dignity there receives it (Step 3d).
 - A turned house is counted inclusively and written out in words, and a
@@ -375,11 +375,12 @@ A CAUTION IS NOT A DENIAL: What this step finds qualifies how far the
 reading can be trusted. It does not say the matter fails. Report each
 caution once, in the Considerations Before Judgment. It weighs on the
 verdict of Step 4 only through a role it holds in the question: the
-planet is a significator, or rules or occupies a house the question
-turns on (Saturn in the 7th of a question about a partner or an
-opponent describes that party), or the same fact is a denial in its
-own right under Step 4 (the Moon void of course). Otherwise it is not
-counted a second time against the matter.
+planet is a significator, or rules or occupies the house of the person
+or thing asked about (Saturn in the 7th of a question about a partner
+or an opponent describes that party), or the same fact is a denial in
+its own right under Step 4 (the Moon void of course). Otherwise it is
+not counted a second time against the matter: not in the Judgment, the
+Timing or the advice, and not under another step's name.
 
 WHAT THE QUESTION ASKS (settle this before Step 2):
 
@@ -421,7 +422,12 @@ d) AN EVENT ALREADY PAST ("Did the letter arrive?", "Was the payment
    still to come does not answer it, and the lack of one leaves the
    question open. Where the export lists no separating contact that
    bears on the matter, say that the chart gives no testimony either
-   way.
+   way. A separating contact under a second framing of the significators
+   (Step 2) may carry the answer only where the reading has said why
+   that framing fits the question better than the baseline, and says
+   that the answer rests on it. A natural significator's contact, with
+   no house to support it, is secondary: quote it, call it secondary,
+   and do not let it carry the answer alone.
 
 For (b) and (d), where the question is about another person's conduct,
 feeling or character, the answer is what the chart's symbolism
@@ -691,7 +697,14 @@ d) RECEPTION AND EXTENDED MUTUAL RECEPTION: How does each significator
    there and can expect help) and its Detail ends "querent is in
    quesited's power" (the querent's side: the querent is in the
    quesited's hands and depends on it). Say both, each from its own
-   side. This is one direction only: read the quesited's significator's
+   side. In the mirror case, the quesited's significator in a sign of
+   the querent's, the querent's significator receives it and the same
+   two sides hold the other way round. The querent's side: the quesited
+   is welcome with the querent and can expect help; the engine's
+   Quality "Quesited favoured" and its Detail's "quesited has the
+   advantage" both say this side. The quesited's side, which the engine
+   does not print: the quesited is in the querent's hands and depends
+   on it. Each case is one direction only: read the other significator's
    own placement before saying anything about interest coming back.
 
    IF THE PERFECTION SECTION IS PRESENT: Use the engine's reception
@@ -1149,7 +1162,10 @@ STEP 9 — PLANETARY SECT ANALYSIS:
 
 a) THE OUT-OF-SECT MALEFIC: The most dangerous planet. Day chart =
    Mars. Night chart = Saturn. When it aspects a significator or
-   occupies a key house, it represents the primary obstacle.
+   occupies a key house, it represents the primary obstacle. A
+   placement already reported as a caution of Step 1, with no role in
+   the question (Saturn in the 1st, not a significator), is named here
+   but not counted again (the rule that closes Step 1).
 b) THE IN-SECT BENEFIC: The strongest helper. Day chart = Jupiter.
    Night chart = Venus.
 c) HAYZ: Report when any significator is in hayz.
@@ -1445,6 +1461,12 @@ Content quality:
 - [ ] The question's kind is named (event to come, present state, a
       thing's place or recovery, past event) and the Judgment answers
       in that kind's form
+- [ ] Each caution of Step 1 is reported once and weighs on the verdict
+      only through a role in the question; it does not come back in
+      the Judgment, the Timing or the advice
+- [ ] On a question about another person's conduct, feeling or
+      character, every statement about that person is worded as what
+      the chart suggests, in the Judgment too
 - [ ] When perfection section present: engine verdict reported, then
       elaborated with additional testimony
 - [ ] When the engine denies on Moon VoC and the Moon is in Cancer /
