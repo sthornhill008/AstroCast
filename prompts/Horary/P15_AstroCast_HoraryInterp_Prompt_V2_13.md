@@ -698,14 +698,15 @@ d) RECEPTION AND EXTENDED MUTUAL RECEPTION: How does each significator
    quesited's power" (the querent's side: the querent is in the
    quesited's hands and depends on it). Say both, each from its own
    side. In the mirror case, the quesited's significator in a sign of
-   the querent's, the querent's significator receives it and the same
-   two sides hold the other way round. The querent's side: the quesited
-   is welcome with the querent and can expect help; the engine's
-   Quality "Quesited favoured" and its Detail's "quesited has the
-   advantage" both say this side. The quesited's side, which the engine
-   does not print: the quesited is in the querent's hands and depends
-   on it. Each case is one direction only: read the other significator's
+   the querent's, the querent's significator receives it: the quesited
+   is welcome with the querent and can expect help. The engine's
+   Quality reads "Quesited favoured" and its Detail ends "quesited has
+   the advantage"; say what the engine prints and add no other side to
+   it. Each case is one direction only: read the other significator's
    own placement before saying anything about interest coming back.
+   Reception shows regard and reliance between the parties. It does not
+   by itself say who holds the stronger hand in a bargain, and no
+   advice on price or terms rests on it alone.
 
    IF THE PERFECTION SECTION IS PRESENT: Use the engine's reception
    quality and detail as the starting point. Elaborate with the full
@@ -743,6 +744,8 @@ d) RECEPTION AND EXTENDED MUTUAL RECEPTION: How does each significator
    Do not bring the same reception back as separate testimony that
    confirms it, and say plainly that the yes rests on reception with
    no aspect between the significators (the Convention Note below).
+   Weighing it against a softened void Moon, as the rule on the
+   Goldstein-Jacobson void-sign exceptions asks, is not a second count.
 
    Exaltation-based mutual reception between significators is ALWAYS
    checked and reported (not only domicile reception), in both the
@@ -1465,8 +1468,8 @@ Content quality:
       only through a role in the question; it does not come back in
       the Judgment, the Timing or the advice
 - [ ] On a question about another person's conduct, feeling or
-      character, every statement about that person is worded as what
-      the chart suggests, in the Judgment too
+      character, the answer about that person is worded as what the
+      chart suggests, in the Judgment too
 - [ ] When perfection section present: engine verdict reported, then
       elaborated with additional testimony
 - [ ] When the engine denies on Moon VoC and the Moon is in Cancer /
