@@ -94,11 +94,14 @@ version: AGPL-3.0-or-later (Steve, 2026-10-15; branch Licence, 1.3.5).
   and Library180b, the run's two halves; Steve's rulings of 2026-12-06): thirty prompts, all of
   which took a new version for 1.8.0's exports (P01 v3.8, P02 v1.6, P03 v3.14, P04 v2.14,
   P05 v2.6, P06 v1.16, P07 v1.15, P08 v1.8, P09 v1.6, P10 v1.7, P11 v1.12, P12 v1.15, P13 v1.13,
-  P14 v2.17, P15 v2.12, P16 v3.9, P17 v1.11, P18 v1.7, P19 v1.6, P20 v1.6, P21 v1.6, P22 v1.8,
+  P14 v2.17, P15 v2.13, P16 v3.9, P17 v1.11, P18 v1.7, P19 v1.6, P20 v1.6, P21 v1.6, P22 v1.8,
   P23 v1.8, P24 v1.8, P25 v1.8, P26 v3.6, P27 v1.8, P28 v1.6, P29 v1.2, P30 v1.1). Four findings
   of the 1.7.2 test pack were carried into P01 to P15 in the second half, in place and with no new
-  version, a line in each history saying so (ruling 13a). The release before it was that of
-  2026-11-28, for AstroCast 1.7.2 (branch Library172), in which fifteen prompts took a new version.
+  version, a line in each history saying so (ruling 13a). P15 was v2.12 at the release and took
+  v2.13 on 2026-12-08 within it (branch Horary213): the date stays, and the zip is built again under
+  the same name and replaced on release `v1.8.0` (ruling 1a of 2026-12-08). The release before it
+  was that of 2026-11-28, for AstroCast 1.7.2 (branch Library172), in which fifteen prompts took a
+  new version.
   `prompts/MANIFEST.md` is the list of record. What a library release keeps:
   - A prompt that changes is renamed, with its guide and its history, to the new version (`git mv`);
     its history takes a new entry at its head; the manifest's row, the usage map's row and every
@@ -2625,10 +2628,14 @@ on what a `Button` is.
   1.8.0 is complete, tagged `v1.8.0` (2026-12-07) on the commit that records Shots180b's landing; the
   MSI, the prompt library's zip, the DMG, the GitHub release and the website's update follow the tag.
   Branch Horary213 (2026-12-08) re-versions P15 to v2.13 after a review of its method (the question's kind,
-  "wait" without a date, cautions, reception's wording, turned houses, the Quick template; Steve's rulings
-  1a to 4a of 2026-12-08), with no change to the program, its tests or its goldens; made on Maple, not yet
-  landed; the library's release date and its zip wait for a release step of their own.
-- **Noted for 1.8.0, not in 1.7.2, all done in 1.8.0:** the true solar arc key read in sidereal days (asked for on the forum,
+  "wait" without a date, cautions, reception's wording, turned houses, the timing unit read from the applying
+  planet by one rule, the Quick template with its delivery line and colophon; Steve's rulings 1a to 4a of
+  2026-12-08 and those after its blind runs), with no change to the program, its tests or its goldens; six
+  blind runs of its test pack, the last with nine of ten tests passed and one partial; made on Maple, landed
+  on `44ba4ca` on 2026-12-09. The library keeps its release date, 2026-12-06; its zip is built again under the
+  same name and replaced on release `v1.8.0` (ruling 1a).
+- **Noted for 1.8.0, not in 1.7.2, all done in 1.8.0:** the true solar arc key read in sidereal days
+  (asked for on the forum,
   2026-11-25; Steve: a feature, so 1.8.0); the Vertex, listed in the natal export's angles and points and in
   the synastry export, never a timing target (Steve, 2026-11-27); from the 1.7.2 code audit, N22 (the Mac's
   rough edges; done in branch MacEdges), N23 (no chart shown when a save fails), N24 (one name for the node
