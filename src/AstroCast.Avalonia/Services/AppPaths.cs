@@ -26,16 +26,17 @@ namespace AstroCast.Avalonia.Services;
 /// Avalonia head only; the WPF head is untouched and keeps its
 /// <c>BaseDirectory</c> paths, because moving them would strand the existing
 /// database of anyone already running it. The consequence is that on Windows the
-/// two heads read <i>different</i> databases. Note what the WPF head's location
+/// two heads can read <i>different</i> databases. Note what the WPF head's location
 /// actually is in a shipped build: the installer is a per-user package
-/// (<c>Package.wxs</c>, <c>Scope="perUser"</c>) rooted at
-/// <c>LocalAppDataFolder\Thornhill Computer Software\AstroCast</c>, so an
-/// installed WPF build already keeps its database under <c>%LOCALAPPDATA%</c> —
-/// "beside the executable" means <c>bin\Debug</c> only in a development tree.
-/// The two Windows locations therefore differ by the company folder, not by
-/// roaming-versus-local. A one-time migration remains a requirement before the
-/// Avalonia head can replace the WPF one; it is out of scope here and tracked as
-/// a later-phase decision.
+/// (<c>Package.wxs</c>, <c>Scope="perUser"</c>) whose default folder was
+/// <c>LocalAppDataFolder\Thornhill Computer Software\AstroCast</c> through 1.8.0
+/// and is <c>LocalAppDataFolder\Programs\AstroCast</c> from 1.8.1, and an install
+/// keeps the folder it was first given. So an installed WPF build keeps its
+/// database under <c>%LOCALAPPDATA%</c>; "beside the executable" means
+/// <c>bin\Debug</c> only in a development tree. The two heads share a database
+/// only for a WPF build installed through 1.8.0 in the folder it offered. A
+/// one-time migration remains a requirement before the Avalonia head can replace
+/// the WPF one; it is out of scope here and tracked as a later-phase decision.
 /// </para>
 /// <para>
 /// <b>Why this branches per platform instead of calling one API.</b> An earlier
@@ -66,10 +67,14 @@ public static class AppPaths
     /// </summary>
     /// <remarks>
     /// Windows only, and deliberately so. This is the layout the WiX installer
-    /// already creates — <c>Directories.wxs</c> nests
-    /// <c>INSTALLFOLDER</c> inside a <c>CompanyFolder</c> of this name under
-    /// <c>LocalAppDataFolder</c> — so an installed Avalonia build lands on the
-    /// same database an installed WPF build was using, with no migration step.
+    /// created through 1.8.0 (<c>Directories.wxs</c> nested <c>INSTALLFOLDER</c>
+    /// inside a <c>CompanyFolder</c> of this name under <c>LocalAppDataFolder</c>),
+    /// so an installed Avalonia build lands on the database of a WPF build
+    /// installed through 1.8.0 in the folder it offered, with no migration step.
+    /// From 1.8.1 the installer offers <c>LocalAppDataFolder\Programs\AstroCast</c>,
+    /// which this does not follow: that folder is the program's, and where the
+    /// data goes when the Avalonia head replaces the WPF one is the migration's
+    /// decision (see the remarks on the class).
     /// macOS and Linux have no publisher-folder convention to mirror, and
     /// inventing one there to match Windows would be the wrong kind of
     /// consistency.

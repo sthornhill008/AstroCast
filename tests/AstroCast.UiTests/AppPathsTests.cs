@@ -42,12 +42,14 @@ public sealed class AppPathsTests
             string localAppData =
                 Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
 
-            // Publisher-scoped, matching what the WiX installer creates:
-            // Directories.wxs nests INSTALLFOLDER inside a CompanyFolder of this
-            // name under LocalAppDataFolder. An installed Avalonia build
-            // therefore finds the database an installed WPF build was already
-            // using. This asymmetry with the Unix branches is deliberate --
-            // neither macOS nor Linux has a publisher-folder convention.
+            // Publisher-scoped, matching the folder the WiX installer offered
+            // through 1.8.0: Directories.wxs then nested INSTALLFOLDER inside a
+            // CompanyFolder of this name under LocalAppDataFolder, so an installed
+            // Avalonia build finds the database of a WPF build installed then in
+            // that folder. From 1.8.1 the installer offers
+            // LocalAppDataFolder\Programs\AstroCast, which AppPaths does not
+            // follow (see its remarks). This asymmetry with the Unix branches is
+            // deliberate -- neither macOS nor Linux has a publisher-folder convention.
             Assert.Equal(
                 Path.Combine(localAppData, "Thornhill Computer Software", "AstroCast"),
                 actual);
