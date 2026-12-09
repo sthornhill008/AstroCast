@@ -14,8 +14,15 @@
             here would put the harvest back under manual maintenance, which is
             what previously lost 175 files.
         -->
+        <!--
+            The default folder is %LOCALAPPDATA%\Programs\AstroCast, the per-user
+            convention (Steve's ruling of 2026-12-08, branch InstallFolder, 1.8.1).
+            Through 1.8.0 it was %LOCALAPPDATA%\Thornhill Computer Software\AstroCast.
+            WiX generates every file component's GUID from this path, so moving it
+            gave them all new GUIDs: see Package.wxs on finding 1.7.1, and CLAUDE.md.
+        -->
         <StandardDirectory Id="LocalAppDataFolder">
-            <Directory Id="CompanyFolder" Name="Thornhill Computer Software">
+            <Directory Id="LocalProgramsFolder" Name="Programs">
                 <Directory Id="INSTALLFOLDER" Name="AstroCast" />
             </Directory>
         </StandardDirectory>

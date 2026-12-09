@@ -61,18 +61,30 @@
                AppSearch at the next install.
             3. The one upgrade from 1.7.1, which recorded nothing.
                FOUNDINSTALLFOLDER is the folder of the installed component
-               that holds AstroCast.exe. Its component GUID is generated from
-               its install path, so it is the same in 1.7.1 (read from the
-               released MSI's Component table) and in every build since; a
-               component search with no Signature row yields the directory of
-               the component's key file.
+               that holds AstroCast.exe. WiX generates its component GUID
+               from the default install path when the MSI is built:
+               2DB7EFBE-419D-5180-B965-3571232245F2 in 1.7.1, 1.7.2 and
+               1.8.0 (read from the released MSIs' Component tables), whose
+               default was LocalAppDataFolder\Thornhill Computer
+               Software\AstroCast. From 1.8.1 the default is
+               LocalAppDataFolder\Programs\AstroCast, so this MSI's own GUID
+               differs, and the value below is kept as a literal: it still
+               finds 1.7.1, and an install made since is found by its record.
+               A component search with no Signature row yields the directory
+               of the component's key file.
+            3a. The folder versions before 1.8.1 offered. An uninstall removes
+                the record and the component, so neither step finds a database
+                left in LocalAppDataFolder\Thornhill Computer Software\AstroCast.
+                OLDDEFAULTFOLDER is that folder, if it exists; it is used only
+                when the record and the search found nothing.
             4. Order. INSTALLFOLDER takes the recorded value, else the folder
-               found, else stays unset and resolves to the default in
+               found, else the folder versions before 1.8.1 offered if it
+               exists, else stays unset and resolves to the default in
                Directories.wxs. Each step runs only while INSTALLFOLDER is
-               unset, so a folder passed on the command line wins over both,
-               and both run before the folder page, where a folder the user
-               types wins in its turn. Scheduled in both sequences and run in
-               the first, so a silent install lands in the same folder.
+               unset, so a folder passed on the command line wins over all
+               three, and all three run before the folder page, where a folder
+               the user types wins in its turn. Scheduled in both sequences and
+               run in the first, so a silent install lands in the same folder.
 
             ARPINSTALLLOCATION gives Windows the folder for its Apps list
             (A6). The UpgradeCode, the per-user scope, the folder page, the
@@ -93,12 +105,20 @@
             <ComponentSearch Id="InstalledAstroCastExe" Guid="2DB7EFBE-419D-5180-B965-3571232245F2" Type="file" />
         </Property>
 
+        <Property Id="OLDDEFAULTFOLDER">
+            <DirectorySearch Id="OldDefaultFolder"
+                             Path="[LocalAppDataFolder]Thornhill Computer Software\AstroCast" Depth="0" />
+        </Property>
+
         <SetProperty Id="INSTALLFOLDER" Action="SetInstallFolderFromRecord" Value="[RECORDEDINSTALLFOLDER]"
                      After="AppSearch" Sequence="first"
                      Condition="NOT INSTALLFOLDER AND RECORDEDINSTALLFOLDER" />
         <SetProperty Id="INSTALLFOLDER" Action="SetInstallFolderFromSearch" Value="[FOUNDINSTALLFOLDER]"
                      After="SetInstallFolderFromRecord" Sequence="first"
                      Condition="NOT INSTALLFOLDER AND FOUNDINSTALLFOLDER" />
+        <SetProperty Id="INSTALLFOLDER" Action="SetInstallFolderFromOldDefault" Value="[OLDDEFAULTFOLDER]"
+                     After="SetInstallFolderFromSearch" Sequence="first"
+                     Condition="NOT INSTALLFOLDER AND OLDDEFAULTFOLDER" />
 
         <SetProperty Id="ARPINSTALLLOCATION" Value="[INSTALLFOLDER]" After="CostFinalize" Sequence="execute" />
 
