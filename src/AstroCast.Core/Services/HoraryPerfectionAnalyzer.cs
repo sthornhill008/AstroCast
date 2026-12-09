@@ -1234,7 +1234,10 @@ public static class HoraryPerfectionAnalyzer
     /// Otherwise each direction is judged on its own: L1 in Lx's domicile or
     /// exaltation favours the querent, Lx in L1's favours the quesited, and
     /// either one in the other's detriment or fall is hostile, worded from its
-    /// own side. One direction favoured and the other hostile is "Mixed", and
+    /// own side. The quality names the side that is welcome, and a favoured
+    /// direction's detail the side that depends: "querent is in quesited's
+    /// power", or "quesited is in querent's power" (until 1.8.0 "quesited has
+    /// the advantage"). One direction favoured and the other hostile is "Mixed", and
     /// the detail gives both; neither outranks the other. Hostility in both
     /// directions names both. Each in the other's domicile, which this path meets only
     /// without a chart context, is "Mutual by domicile".
@@ -1309,7 +1312,7 @@ public static class HoraryPerfectionAnalyzer
         string l1Favoured =
             $"{l1Name} is in {lxName}'s {(l1InLxDomicile ? "domicile" : "exaltation")} ({l1Sign}) \u2014 querent is in quesited's power";
         string lxFavoured =
-            $"{lxName} is in {l1Name}'s {(lxInL1Domicile ? "domicile" : "exaltation")} ({lxSign}) \u2014 quesited has the advantage";
+            $"{lxName} is in {l1Name}'s {(lxInL1Domicile ? "domicile" : "exaltation")} ({lxSign}) \u2014 quesited is in querent's power";
         string l1Hostile =
             $"{l1Name} is in a sign of {lxName}'s detriment or fall ({l1Sign}) \u2014 resistance to the quesited";
         string lxHostile =
