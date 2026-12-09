@@ -49,8 +49,8 @@ hold any letters.
 **Windows.** Run the MSI from the
 [Releases page](https://github.com/sthornhill008/AstroCast/releases). It installs for the
 current user, needs no separate .NET install, and shows a welcome page, then the licence, then
-a page for the folder, which offers
-`%LOCALAPPDATA%\Thornhill Computer Software\AstroCast` and lets you choose another. The MSI is
+a page for the folder, which offers `%LOCALAPPDATA%\Programs\AstroCast` (before 1.8.1,
+`%LOCALAPPDATA%\Thornhill Computer Software\AstroCast`) and lets you choose another. The MSI is
 not Authenticode-signed, so Windows SmartScreen asks once before it runs: choose *More info*,
 then *Run anyway*. Microsoft Edge may first hold the download back as not commonly
 downloaded: in its Downloads list choose *...* beside the file, *Keep*, then *Keep anyway*

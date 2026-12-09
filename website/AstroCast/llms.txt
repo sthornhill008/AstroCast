@@ -53,8 +53,10 @@ https://github.com/sthornhill008/AstroCast/releases
 - Dates: 1200 to 2399; dates before 15 October 1582 are read and printed on
   the Julian calendar.
 - Saved charts: a database on the user's own computer. Beside the program on
-  Windows (%LOCALAPPDATA%\Thornhill Computer Software\AstroCast); in
-  ~/Library/Application Support/AstroCast on macOS.
+  Windows (%LOCALAPPDATA%\Programs\AstroCast by default, or
+  %LOCALAPPDATA%\Thornhill Computer Software\AstroCast if first installed when
+  the installer offered that folder); in ~/Library/Application Support/AstroCast
+  on macOS.
 - Internet use: the place lookup and the map's base-layer tiles only.
 - Map background: CARTO tiles, which need a key the user supplies; public
   builds ship without one.

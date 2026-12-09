@@ -92,7 +92,8 @@ the right of the status bar shows the version, the licence and the third-party n
    folder on the page after it, or leave the one it offers, and finish.
 
 AstroCast installs for the current user only. The folder the installer offers is
-`%LOCALAPPDATA%\Thornhill Computer Software\AstroCast`, and its folder page lets you choose
+`%LOCALAPPDATA%\Programs\AstroCast` (before 1.8.1 it was
+`%LOCALAPPDATA%\Thornhill Computer Software\AstroCast`), and its folder page lets you choose
 another. It needs nothing else: the .NET runtime and the Swiss Ephemeris are inside. A newer
 version installs over an older one and keeps your saved charts (see *Upgrading* below).
 
@@ -104,13 +105,14 @@ from, it says so as soon as it starts, in a message that names the folder, and t
 
 | What | Where |
 |---|---|
-| The program | `%LOCALAPPDATA%\Thornhill Computer Software\AstroCast\AstroCast.exe` |
+| The program | `%LOCALAPPDATA%\Programs\AstroCast\AstroCast.exe` |
 | Your saved charts | `astrocast.db` in that same folder |
 | Logs | the `logs` folder in that same folder |
 | The map key (optional) | `carto-key.txt` in that same folder |
 
 These are the paths of the folder the installer offers. If you chose another folder, all four
-are in the folder you chose.
+are in the folder you chose. An AstroCast first installed before 1.8.1 in the folder offered
+then keeps `%LOCALAPPDATA%\Thornhill Computer Software\AstroCast`, and all four are there.
 
 ### macOS
 
@@ -156,6 +158,8 @@ Uninstalling removes the program and leaves your database, your logs and your ma
 the folder. It also forgets the folder. If you had chosen a folder of your own, uninstall, and
 later install again, the installer offers its usual folder: choose your own folder again on the
 folder page and your charts are there as before.
+A folder left in `%LOCALAPPDATA%\Thornhill Computer Software\AstroCast` by a version before
+1.8.1 is found, and the installer offers it.
 
 ---
 
@@ -695,8 +699,8 @@ key goes in. To add the map:
    the map already shows.
 2. Save the key, by itself, in a plain text file named `carto-key.txt`.
 3. Put the file at the path the message shows: beside `AstroCast.exe` on Windows (the folder
-   you installed into, `%LOCALAPPDATA%\Thornhill Computer Software\AstroCast` unless you chose
-   another), or in `~/Library/Application Support/AstroCast` on macOS.
+   you installed into, `%LOCALAPPDATA%\Programs\AstroCast` unless you chose another or first
+   installed before 1.8.1), or in `~/Library/Application Support/AstroCast` on macOS.
 4. Close the map window and open it again with **Open Map Window**: the key file is read each
    time the map window opens, so AstroCast itself need not be restarted. The map window now
    draws the tiles; the only internet traffic is the tile requests, sent as you pan and zoom.
