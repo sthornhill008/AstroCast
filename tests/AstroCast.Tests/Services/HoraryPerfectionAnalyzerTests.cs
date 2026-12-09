@@ -893,6 +893,43 @@ public sealed class HoraryPerfectionAnalyzerTests
         result.ReceptionQuality.Should().Be("Neutral");
     }
 
+    [Fact]
+    public void Analyze_QuesitedReceivedOtherDirectionNeutral_ReceptionIsQuesitedFavoured()
+    {
+        // Taurus → L1 Venus; Relationship → 7th cusp Scorpio → Lx Mars. Mars in Taurus is in Venus's
+        // domicile, so Venus receives Mars; Venus in Leo is in neither Mars's dignity nor his debility, and the
+        // chart context lists no mutual reception: one direction only, the quesited's side welcome.
+        ChartResult chart = CreateBaseChart(
+            ascendant: 45.0,
+            category: "Relationship",
+            positions: DefaultPositionsWith((CelestialBodyId.Mars, 50.0, 1, 0.5), (CelestialBodyId.Venus, 130.0, 3, 0.8)));
+
+        HoraryPerfectionResult result = Analyze(chart, "Relationship");
+
+        result.ReceptionQuality.Should().Be("Quesited favoured");
+        result.ReceptionDetail.Should().Be("Mars is in Venus's domicile (Taurus) \u2014 quesited is in querent's power.");
+    }
+
+    [Fact]
+    public void Analyze_HostileOneWayQuesitedReceivedTheOther_ReceptionIsMixed()
+    {
+        // Taurus → L1 Venus; Relationship → 7th cusp Scorpio → Lx Mars. Mars in Taurus is in Venus's
+        // domicile, so Venus receives Mars; Venus in Cancer is in Mars's fall, hostile from the querent's side, and
+        // the chart context lists no mutual reception. Neither direction outranks the other: "Mixed", in the form
+        // that gives the hostile direction first.
+        ChartResult chart = CreateBaseChart(
+            ascendant: 45.0,
+            category: "Relationship",
+            positions: DefaultPositionsWith((CelestialBodyId.Mars, 50.0, 1, 0.5), (CelestialBodyId.Venus, 110.0, 3, 0.8)));
+
+        HoraryPerfectionResult result = Analyze(chart, "Relationship");
+
+        result.ReceptionQuality.Should().Be("Mixed");
+        result.ReceptionDetail.Should().Be(
+            "Venus is in a sign of Mars's detriment or fall (Cancer) \u2014 resistance to the quesited; " +
+            "Mars is in Venus's domicile (Taurus) \u2014 quesited is in querent's power.");
+    }
+
     /// <summary>
     /// A mutual reception between L1 and Lx is named by its type whatever the perfection (QI-2: E1-1, E1-5). In each
     /// case a direct aspect perfects, within sign, and the pair's mutual reception is the chart context's. The expected
