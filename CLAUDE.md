@@ -1842,7 +1842,10 @@ The root holds two solution files, so a bare `dotnet build` stops with MSB1011: 
     before the linear perfection estimate (the chart's separation closed at the
     chart's relative speed).
   - **Reception** is judged both ways: favoured one way and hostile the other is
-    "Mixed", and hostility is worded from the side it comes from.
+    "Mixed", and hostility is worded from the side it comes from. The quality names
+    the side that is welcome, and a favoured direction's detail the side that depends:
+    "querent is in quesited's power", and from 1.8.1 its mirror, "quesited is in
+    querent's power" (until 1.8.0 "quesited has the advantage").
   - An **unrecognised category** takes the 7th house, and the notes say so.
   - **One planet rules both houses** (QI-1, Q15): the Moon is the querent's significator.
     When that planet is the Moon, Jupiter, exalted in Cancer, signifies the quesited and the
