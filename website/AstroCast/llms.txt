@@ -40,8 +40,8 @@ https://github.com/sthornhill008/AstroCast/releases
   rectification-report, rectification-reading, synastry-report,
   synastry-reading. The natal report's page also shows the chart as
   a wheel, which an assistant drew with prompt P27.
-- [User Guide (PDF)](https://www.sthornhill.com/AstroCast/docs/AstroCast_User_Guide-v3.pdf)
-- [Prompt Library Guide (PDF)](https://www.sthornhill.com/AstroCast/docs/AstroCast_Prompt_Library_Guide-v3.pdf)
+- [User Guide (PDF)](https://www.sthornhill.com/AstroCast/docs/AstroCast_User_Guide-v4.pdf)
+- [Prompt Library Guide (PDF)](https://www.sthornhill.com/AstroCast/docs/AstroCast_Prompt_Library_Guide-v4.pdf)
 
 ## Facts
 
