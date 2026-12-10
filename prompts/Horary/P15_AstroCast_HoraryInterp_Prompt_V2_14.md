@@ -14,7 +14,8 @@ in Step 3d:
   (the mirror case), the engine's Reception Detail ends "quesited is
   in querent's power" from AstroCast 1.8.1 and "quesited has the
   advantage" up to 1.8.0. The reading quotes the ending its export
-  prints.
+  prints and explains either one as the quesited's dependence on the
+  querent's regard.
 - In either case of reception the Detail's clause on power is quoted
   and explained as dependence. It is not counted toward the answer.
 
@@ -722,13 +723,17 @@ d) RECEPTION AND EXTENDED MUTUAL RECEPTION: How does each significator
    "quesited has the advantage" in an earlier one: quote the ending
    the export prints. The later ending gives the quesited's side of
    the same reception: the quesited depends on the querent's regard.
-   Say that and draw nothing more from it. The earlier ending is
-   quoted as printed, with no other side added to it. In the first
-   case and in the mirror case alike, the Detail's clause on power is
-   quoted and explained as dependence, and it is not counted toward
-   the answer, as testimony for the matter or against it. Each case is
-   one direction only: read the other significator's own placement
-   before saying anything about interest coming back.
+   Say that and draw nothing more from it. The earlier ending is the
+   engine's older wording of that same side: quote it as printed,
+   explain it the same way, and do not count it toward the answer.
+   Whichever ending the export prints, do not say in words of your own
+   that the quesited is under the querent's rule or in the querent's
+   power, or that either side has the advantage. In the first case and
+   in the mirror case alike, the Detail's clause on power is quoted
+   and explained as dependence, and it is not counted toward the
+   answer, as testimony for the matter or against it. Each case is one
+   direction only: read the other significator's own placement before
+   saying anything about interest coming back.
    Reception shows regard and reliance between the parties. It does not
    by itself say who holds the stronger hand in a bargain, and no
    advice on price or terms rests on it alone.
