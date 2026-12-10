@@ -1,10 +1,23 @@
 # P15 Revision History and Extracted Records
 
-Current release: 2.13 (2026-12-08). Previous release: 2.12 (2026-12-06).
+Current release: 2.14 (2026-12-10). Previous release: 2.13 (2026-12-08).
 
-Source: P15_AstroCast_HoraryInterp_Prompt_V2_12.md (in Prompts.zip). The source remains unchanged.
+Source: P15_AstroCast_HoraryInterp_Prompt_V2_13.md (in Prompts.zip). The source remains unchanged.
 
 ## Current changes
+
+Branch Horary214, the reception's Detail as AstroCast 1.8.1 prints it. Source: the engine's wording from 1.8.1 (Steve's ruling of 2026-12-08), three blind readings of v2.13 on exports of 1.8.1 (2026-12-09), one of which counted the new clause as testimony for its answer, and Steve's rulings of 2026-12-09. v2.14 reads the horary chart export of AstroCast 1.8.1, and an export of 1.8.0 or earlier as before; one passage of the method changes, and the prompt's own "What changed in v2.14" gives it. Line numbers are v2.14's; the replaced v2.13 passage is in the v2.13 prompt (in Prompts.zip, and in the repository's history). The changes:
+
+- **:1, :3, :5, :6, header (HDR).** The title reads v2.14, the documentation line links the V2_14 guide and history, the Version line reads 2.14 and the Date line 2026-12-10.
+- **:8-19, What changed in v2.14, new (CE).** Read with the export of AstroCast 1.8.1, and an export of 1.8.0 or earlier as before. The block gives the two endings of the mirror case's Reception Detail and says that the clause on power is quoted, explained as dependence and not counted.
+- **:706-734, Step 3d, reception's first paragraph, the mirror case's two endings (MR; Steve's rulings of 2026-12-09).** The Detail of the mirror case ends "quesited is in querent's power" in an export of AstroCast 1.8.1 or later and "quesited has the advantage" in an earlier one, and the reading quotes the ending its export prints. The later ending is given as the quesited's side of the same reception, the quesited's dependence on the querent's regard, and nothing more is drawn from it; the earlier ending is quoted as printed, with no other side added. v2.13 named the earlier ending alone ("its Detail ends "quesited has the advantage"; say what the engine prints and add no other side to it"), and a reading of an export of 1.8.1 listed the new clause among the testimonies for its answer.
+- **:706-734, Step 3d, reception's first paragraph, the clause on power (MR; Steve's rulings of 2026-12-09).** In the first case and in the mirror case alike, the Detail's clause on power is quoted and explained as dependence and is not counted toward the answer, as testimony for the matter or against it. v2.13 did not say whether the clause counts. The first case's own sentences (:711-717) are word for word v2.13's.
+
+The User Guide 1.7 says what v2.14 changes for its user.
+
+Unchanged, by instruction: every other rule of v2.13.
+
+## Previous changes (2.13, 2026-12-08)
 
 Branch Horary213, a review of P15's method. Source: a review of v2.12 against its own text (2026-12-08) and Steve's rulings of 2026-12-08. v2.13 reads the same horary chart export as v2.12 (AstroCast 1.8.0); what changes is the judgment's own method, and the prompt's own "What changed in v2.13" lists it. Line numbers are v2.13's; the replaced v2.12 passages are in the v2.12 prompt (in Prompts.zip, and in the repository's history). The changes:
 

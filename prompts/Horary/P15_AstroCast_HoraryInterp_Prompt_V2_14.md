@@ -1,9 +1,22 @@
-# AstroCast — Horary Chart Interpretation Prompt — v2.13
+# AstroCast — Horary Chart Interpretation Prompt — v2.14
 
-**Operator documentation:** [P15 guide](<../guides/P15_AstroCast_HoraryInterp_Prompt_V2_13_UserGuide.md>) · [Revision history](<../history/P15_AstroCast_HoraryInterp_Prompt_V2_13_History.md>). These are optional references.
+**Operator documentation:** [P15 guide](<../guides/P15_AstroCast_HoraryInterp_Prompt_V2_14_UserGuide.md>) · [Revision history](<../history/P15_AstroCast_HoraryInterp_Prompt_V2_14_History.md>). These are optional references.
 
-**Version:** 2.13
-**Date:** 2026-12-08
+**Version:** 2.14
+**Date:** 2026-12-10
+
+## What changed in v2.14
+
+Read with the horary chart export of AstroCast 1.8.1. An export of
+1.8.0 or earlier reads as before. One passage of the method changes,
+in Step 3d:
+- When the quesited's significator stands in a sign of the querent's
+  (the mirror case), the engine's Reception Detail ends "quesited is
+  in querent's power" from AstroCast 1.8.1 and "quesited has the
+  advantage" up to 1.8.0. The reading quotes the ending its export
+  prints.
+- In either case of reception the Detail's clause on power is quoted
+  and explained as dependence. It is not counted toward the answer.
 
 ## What changed in v2.13
 
@@ -704,10 +717,18 @@ d) RECEPTION AND EXTENDED MUTUAL RECEPTION: How does each significator
    side. In the mirror case, the quesited's significator in a sign of
    the querent's, the querent's significator receives it: the quesited
    is welcome with the querent and can expect help. The engine's
-   Quality reads "Quesited favoured" and its Detail ends "quesited has
-   the advantage"; say what the engine prints and add no other side to
-   it. Each case is one direction only: read the other significator's
-   own placement before saying anything about interest coming back.
+   Quality reads "Quesited favoured". Its Detail ends "quesited is in
+   querent's power" in an export of AstroCast 1.8.1 or later, and
+   "quesited has the advantage" in an earlier one: quote the ending
+   the export prints. The later ending gives the quesited's side of
+   the same reception: the quesited depends on the querent's regard.
+   Say that and draw nothing more from it. The earlier ending is
+   quoted as printed, with no other side added to it. In the first
+   case and in the mirror case alike, the Detail's clause on power is
+   quoted and explained as dependence, and it is not counted toward
+   the answer, as testimony for the matter or against it. Each case is
+   one direction only: read the other significator's own placement
+   before saying anything about interest coming back.
    Reception shows regard and reliance between the parties. It does not
    by itself say who holds the stronger hand in a bargain, and no
    advice on price or terms rests on it alone.
