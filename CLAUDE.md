@@ -2689,7 +2689,9 @@ on what a `Button` is.
   1.8.1, in the manifest, the usage map, the library's README and the Prompt Library Guide; both
   guides' PDFs rendered as `-v4`, the website's links following; and this file's paragraph on
   the library's present release (Steve's rulings of 2026-12-09 and 2026-12-10), with no change
-  to the program, its tests or its goldens; made on the Mac, not yet landed.
+  to the program, its tests or its goldens; made on the Mac, landed on `a895c88` and pushed on 2026-12-10.
+  1.8.1 is complete, tagged `v1.8.1` (2026-12-10) on the commit that records Docs181's landing; the
+  MSI, the prompt library's zip, the DMG, the GitHub release and the website's update follow the tag.
 - **Noted for 1.8.0, not in 1.7.2, all done in 1.8.0:** the true solar arc key read in sidereal days
   (asked for on the forum,
   2026-11-25; Steve: a feature, so 1.8.0); the Vertex, listed in the natal export's angles and points and in
@@ -2763,9 +2765,12 @@ on what a `Button` is.
     between samples and an ingress and return within one day are not seen; a station's
     before/beyond flag uses the detector's slowest-day date; the timeline's Events table sorts
     an ingress at 12:00 of its date; and the span-edge noon fallback.
-- **Total tests:** 4947 in `tests/AstroCast.Tests` and 160 in
-  `tests/AstroCast.UiTests` at the release, `v1.8.0`, all passing on Windows, and the 58 Python tests `OK`
-  with none skipped (4947 and 160 at Shots180b, all passing on macOS with no test skipped, and the 58
+- **Total tests:** 4952 in `tests/AstroCast.Tests` and 160 in
+  `tests/AstroCast.UiTests` at the release, `v1.8.1`, all passing on Windows, and the 58 Python tests `OK`
+  with none skipped (4952 and 160 at Docs181, all passing on macOS with no test skipped, and the 58
+  Python tests `OK` with 4 skipped for want of ReportLab; 4947 and 160 at the release before it,
+  `v1.8.0`, all passing on Windows, and the 58 Python tests `OK` with none skipped; 4947 and 160 at
+  Shots180b, all passing on macOS with no test skipped, and the 58
   Python tests `OK` with 4 skipped for want of ReportLab; 4947 and 160 at Shots180, all passing on
   Windows, and on
   macOS with no test skipped and the same 58 Python tests; 4947 and 160 at
