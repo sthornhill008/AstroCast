@@ -90,7 +90,12 @@ version: AGPL-3.0-or-later (Steve, 2026-10-15; branch Licence, 1.3.5).
 - A release carries the prompt library on its own as `AstroCast_Prompt_Library_<date>.zip` (the
   `prompts/` folder, the guide and its PDF; `<date>` is the manifest's library release). The zip
   is built again and replaced on the current release whenever a prompt or the guide changes.
-- The library's present release is that of 2026-12-06, for AstroCast 1.8.0 (branches Library180
+- The library's present release is that of 2026-12-10, for AstroCast 1.8.1 (branch Docs181; Steve's
+  rulings of 2026-12-09 and 2026-12-10): thirty prompts, of which one took a new version, P15
+  v2.14 (branch Horary214), for the reception's detail as 1.8.1 prints it; the other twenty-nine
+  are as the release of 2026-12-06 left them. Its zip is made at release 1.8.1 and carries the
+  Prompt Library Guide's `-v4` PDF.
+  The release before it was that of 2026-12-06, for AstroCast 1.8.0 (branches Library180
   and Library180b, the run's two halves; Steve's rulings of 2026-12-06): thirty prompts, all of
   which took a new version for 1.8.0's exports (P01 v3.8, P02 v1.6, P03 v3.14, P04 v2.14,
   P05 v2.6, P06 v1.16, P07 v1.15, P08 v1.8, P09 v1.6, P10 v1.7, P11 v1.12, P12 v1.15, P13 v1.13,
@@ -98,8 +103,8 @@ version: AGPL-3.0-or-later (Steve, 2026-10-15; branch Licence, 1.3.5).
   P23 v1.8, P24 v1.8, P25 v1.8, P26 v3.6, P27 v1.8, P28 v1.6, P29 v1.2, P30 v1.1). Four findings
   of the 1.7.2 test pack were carried into P01 to P15 in the second half, in place and with no new
   version, a line in each history saying so (ruling 13a). P15 was v2.12 at the release and took
-  v2.13 on 2026-12-08 within it (branch Horary213): the date stays, and the zip is built again under
-  the same name and replaced on release `v1.8.0` (ruling 1a of 2026-12-08). The release before it
+  v2.13 on 2026-12-08 within it (branch Horary213): the date stayed, and the zip was built again under
+  the same name and replaced on release `v1.8.0` (ruling 1a of 2026-12-08). The release before that
   was that of 2026-11-28, for AstroCast 1.7.2 (branch Library172), in which fifteen prompts took a
   new version.
   `prompts/MANIFEST.md` is the list of record. What a library release keeps:
@@ -2217,8 +2222,8 @@ Use Conventional Commits:
   given on the command line over 1.7.1 (it wins). The eleventh, observed: a fresh
   sandbox has no `%LOCALAPPDATA%\Programs`; the new MSI creates it with the
   default folder, an upgrade in the old default folder does not, and an uninstall
-  that leaves a folder empty removes it with its parent (`Programs` or
-  `Thornhill Computer Software`).
+  that leaves a folder empty removes it, and its parent (`Programs` or
+  `Thornhill Computer Software`) when that is empty too.
 - **UI display:** Both heads' window titles and status bars show the version,
   through `MainViewModel.WindowTitle` and `MainViewModel.AppVersion`, and so does
   the About window (`AboutViewModel.VersionLine`, from `AppVersion`), which the
@@ -2678,6 +2683,13 @@ on what a `Button` is.
   release 1.8.1, under a new library date (Steve's ruling of
   2026-12-09), and until then the rule that the zip is built again
   whenever a prompt changes waits.
+  Branch Docs181 (2026-12-10) makes the documents ready for release 1.8.1, which holds three changes
+  (the installer's default folder, branch InstallFolder; the reception's detail, branch
+  ReceptionWording; P15 v2.14, branch Horary214): the library's release of 2026-12-10, for AstroCast
+  1.8.1, in the manifest, the usage map, the library's README and the Prompt Library Guide; both
+  guides' PDFs rendered as `-v4`, the website's links following; and this file's paragraph on
+  the library's present release (Steve's rulings of 2026-12-09 and 2026-12-10), with no change
+  to the program, its tests or its goldens; made on the Mac, not yet landed.
 - **Noted for 1.8.0, not in 1.7.2, all done in 1.8.0:** the true solar arc key read in sidereal days
   (asked for on the forum,
   2026-11-25; Steve: a feature, so 1.8.0); the Vertex, listed in the natal export's angles and points and in
