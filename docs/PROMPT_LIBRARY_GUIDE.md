@@ -1,7 +1,7 @@
 # AstroCast Prompt Library Guide
 
-*For the prompt library release of 2026-12-06 (manifest 2026-12-06, shared contract 1.0), which
-matches AstroCast 1.8.0; exports from earlier versions are still read.*
+*For the prompt library release of 2026-12-10 (manifest 2026-12-10, shared contract 1.0), which
+matches AstroCast 1.8.1; exports from earlier versions are still read.*
 
 AstroCast calculates; it does not interpret. Every report it writes is a plain Markdown file of
 positions, aspects, dignities and timings. The prompt library is the other half: thirty prompts,
@@ -969,8 +969,8 @@ the release it matches, and what changed in the latest release of the library. T
 released as a set, dated, when AstroCast's exports change or when a reading rule is settled; the
 2026-10-22 release matched AstroCast 1.7.0 and added P30 for the Davison export new in that
 version, the 2026-11-28 release matched AstroCast 1.7.2 and gave fifteen prompts a new version,
-for that release's exports and after a review of the whole library, and the 2026-12-06 release
-matches AstroCast 1.8.0 and gives all thirty prompts a new version, for that release's exports. When a prompt changes, its file name changes with it, the previous file is kept in the
+for that release's exports and after a review of the whole library, the 2026-12-06 release
+matched AstroCast 1.8.0 and gave all thirty prompts a new version, for that release's exports, and the 2026-12-10 release matches AstroCast 1.8.1 and gives the horary prompt, P15, a new version, for the reception detail as that version's horary export words it. When a prompt changes, its file name changes with it, the previous file is kept in the
 project's archive, and its History records what moved and why.
 
 **The Histories** (`prompts/history/`) are for whoever maintains the library: each lists the

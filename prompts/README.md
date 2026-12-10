@@ -84,7 +84,7 @@ Each file name begins with the prompt's ID and ends with its version.
   files, or name your own folder in the request.
 - **The people in the examples are invented.** Eleanor Hartwell and Daniel Whitfield are the same
   invented charts the User Guide uses.
-- **Versions.** This is the library release of 2026-12-06, which matches AstroCast 1.8.0; exports
+- **Versions.** This is the library release of 2026-12-10, which matches AstroCast 1.8.1; exports
   from earlier versions are still read. The prompts are released as a set; when you update, replace the whole folder so the
   manifest, the usage map, the guides and the prompts agree. The Histories mention earlier
   versions and a `Prompts.zip`; those are kept by the maintainer and are not in this repository.
