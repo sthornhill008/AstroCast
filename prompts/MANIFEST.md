@@ -25,7 +25,7 @@ The library also carries a script, `tools/astrocast_wheel.py`, version 1.1, soft
 | P12 | P12_AstroCast_SynastryInterp_Prompt_V1_14.md (in Prompts.zip) | [P12_AstroCast_SynastryInterp_Prompt_V1_15.md](<Synastry/P12_AstroCast_SynastryInterp_Prompt_V1_15.md>) | P1 |
 | P13 | P13_AstroCast_CompositeInterp_Prompt_V1_12.md (in Prompts.zip) | [P13_AstroCast_CompositeInterp_Prompt_V1_13.md](<Composite/P13_AstroCast_CompositeInterp_Prompt_V1_13.md>) | P1 |
 | P14 | P14_AstroCast_ElectionalInterp_Prompt_V2_16.md (in Prompts.zip) | [P14_AstroCast_ElectionalInterp_Prompt_V2_17.md](<Election/P14_AstroCast_ElectionalInterp_Prompt_V2_17.md>) | P1 |
-| P15 | P15_AstroCast_HoraryInterp_Prompt_V2_12.md (in Prompts.zip) | [P15_AstroCast_HoraryInterp_Prompt_V2_13.md](<Horary/P15_AstroCast_HoraryInterp_Prompt_V2_13.md>) | P1 |
+| P15 | P15_AstroCast_HoraryInterp_Prompt_V2_13.md (in Prompts.zip) | [P15_AstroCast_HoraryInterp_Prompt_V2_14.md](<Horary/P15_AstroCast_HoraryInterp_Prompt_V2_14.md>) | P1 |
 | P16 | P16_AstroCast_EventChartInterp_Prompt_V3_8.md (in Prompts.zip) | [P16_AstroCast_EventChartInterp_Prompt_V3_9.md](<Event_Type_A/P16_AstroCast_EventChartInterp_Prompt_V3_9.md>) | P1 |
 | P17 | P17_AstroCast_EventToNatal_Interp_Prompt_V1_10.md (in Prompts.zip) | [P17_AstroCast_EventToNatal_Interp_Prompt_V1_11.md](<Event_Type_B/P17_AstroCast_EventToNatal_Interp_Prompt_V1_11.md>) | P1 |
 | P18 | P18_AstroCast_MundaneAspectInterp_Prompt_V1_6.md (in Prompts.zip) | [P18_AstroCast_MundaneAspectInterp_Prompt_V1_7.md](<Mundane/P18_AstroCast_MundaneAspectInterp_Prompt_V1_7.md>) | P1 |

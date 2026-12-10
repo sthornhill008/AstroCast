@@ -108,7 +108,7 @@ whose header has a `**Span:**` line (birth to age 100), goes to P29.
 | P13 | [P13_AstroCast_CompositeInterp_Prompt_V1_13.md](<Composite/P13_AstroCast_CompositeInterp_Prompt_V1_13.md>) | The relationship as its own chart (midpoints) | reads the composite's |
 | P30 | [P30_AstroCast_DavisonInterp_Prompt_V1_1.md](<Davison/P30_AstroCast_DavisonInterp_Prompt_V1_1.md>) | The relationship as a real chart, cast for the midpoint of the two births in time and place | reads the Davison chart's |
 | P14 | [P14_AstroCast_ElectionalInterp_Prompt_V2_17.md](<Election/P14_AstroCast_ElectionalInterp_Prompt_V2_17.md>) | Ranks the electional candidates and recommends a moment (the whole prompt, then one of its templates) | never carried |
-| P15 | [P15_AstroCast_HoraryInterp_Prompt_V2_13.md](<Horary/P15_AstroCast_HoraryInterp_Prompt_V2_13.md>) | Judges a horary question, after Lilly and Goldstein-Jacobson (the whole prompt, then one of its templates) | never carried |
+| P15 | [P15_AstroCast_HoraryInterp_Prompt_V2_14.md](<Horary/P15_AstroCast_HoraryInterp_Prompt_V2_14.md>) | Judges a horary question, after Lilly and Goldstein-Jacobson (the whole prompt, then one of its templates) | never carried |
 | P16 | [P16_AstroCast_EventChartInterp_Prompt_V3_9.md](<Event_Type_A/P16_AstroCast_EventChartInterp_Prompt_V3_9.md>) | Reads an event's own chart (Type A) | sets them aside |
 | P17 | [P17_AstroCast_EventToNatal_Interp_Prompt_V1_11.md](<Event_Type_B/P17_AstroCast_EventToNatal_Interp_Prompt_V1_11.md>) | How an event touches a person's chart (Type B) | sets them aside |
 | P18 | [P18_AstroCast_MundaneAspectInterp_Prompt_V1_7.md](<Mundane/P18_AstroCast_MundaneAspectInterp_Prompt_V1_7.md>) | A series of aspects between two planets in the world | never carried |
