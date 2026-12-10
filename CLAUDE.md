@@ -2666,16 +2666,18 @@ on what a `Button` is.
   Branch Horary214 (2026-12-10) re-versions P15 to v2.14 for the reception's
   detail as 1.8.1 prints it: Step 3d's mirror case names both endings,
   "quesited is in querent's power" from 1.8.1 and "quesited has the
-  advantage" until 1.8.0, and in either case of reception the detail's
-  clause on power is quoted, explained as dependence and not counted
-  toward the answer (Steve's rulings of 2026-12-09), with no change to
-  the program, its tests or its goldens; nine blind readings of its
-  test pack, on exports of 1.8.1 and of 1.8.0; made on Maple, not yet
-  landed. The library's release of 2026-12-06 and its zip on release
-  `v1.8.0` keep P15 v2.13: v2.14 goes into the zip at release 1.8.1,
-  under a new library date (Steve's ruling of 2026-12-09), and until
-  then the rule that the zip is built again whenever a prompt changes
-  waits.
+  advantage" until 1.8.0, the engine's older wording of the same side;
+  either is quoted, explained as the quesited's dependence on the
+  querent's regard and not counted toward the answer, as is the
+  detail's clause on power in either case of reception (Steve's rulings
+  of 2026-12-09 and 2026-12-10), with no change to the program, its
+  tests or its goldens; seventeen blind readings of its test pack in
+  three runs, on exports of 1.8.1 and of 1.8.0; made on Maple, landed
+  on `b44e6ab` on 2026-12-10. The library's release of 2026-12-06 and its zip
+  on release `v1.8.0` keep P15 v2.13: v2.14 goes into the zip at
+  release 1.8.1, under a new library date (Steve's ruling of
+  2026-12-09), and until then the rule that the zip is built again
+  whenever a prompt changes waits.
 - **Noted for 1.8.0, not in 1.7.2, all done in 1.8.0:** the true solar arc key read in sidereal days
   (asked for on the forum,
   2026-11-25; Steve: a feature, so 1.8.0); the Vertex, listed in the natal export's angles and points and in
