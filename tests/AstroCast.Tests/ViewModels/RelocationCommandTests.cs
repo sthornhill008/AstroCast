@@ -98,6 +98,22 @@ public sealed class RelocationCommandTests
         vm.CalculateRelocationCommand.IsExecuting.Should().BeFalse("the command finishes within 5 s");
     }
 
+    /// <summary>Waits until the engine has been given a number of casts, for at most 5 s.</summary>
+    /// <param name="engine">The engine double.</param>
+    /// <param name="casts">How many casts to wait for.</param>
+    /// <returns>A task that completes when the engine has recorded that many casts.</returns>
+    private static async Task WaitForCastsAsync(RecordingChartEngine engine, int casts)
+    {
+        int waited = 0;
+        while (engine.Inputs.Count < casts && waited < 5000)
+        {
+            await Task.Delay(10);
+            waited += 10;
+        }
+
+        engine.Inputs.Count.Should().Be(casts, "the cast starts within 5 s");
+    }
+
     /// <summary>
     /// A chart picked from the dropdown is cast while the relocation operation is active, so it runs where
     /// Cancel can reach it; until 1.4.0 no operation was active during the cast.
@@ -122,13 +138,14 @@ public sealed class RelocationCommandTests
     /// <summary>
     /// Cancel reaches a cast of the picked chart: the run ends with "Relocation calculation cancelled." and no
     /// result. Until 1.4.0 the cast ran before the operation started, on the caller's thread, and Cancel could
-    /// not reach it.
+    /// not reach it. The cast is held until the Cancel command has returned (branch CancelOrder), so the
+    /// command's "Cancelling Relocation..." is written before the run's line, as the interface thread orders them.
     /// </summary>
     /// <returns>A task that completes when the assertions have run.</returns>
     [Fact]
     public async Task CalculateRelocation_CancelledDuringTheNatalCast_ReportsCancelled()
     {
-        RecordingChartEngine engine = new() { HoldUntilCancelled = true };
+        RecordingChartEngine engine = new() { HoldUntilCancelled = true, HoldUntilReleased = true };
         MainViewModel vm = Create(engine);
         FillRelocation(vm);
 
@@ -138,6 +155,9 @@ public sealed class RelocationCommandTests
         vm.CancelCommand.CanExecute(MainViewModel.OperationKeys.Relocation)
             .Should().BeTrue("the natal cast runs under the relocation operation");
         vm.CancelCommand.Execute(MainViewModel.OperationKeys.Relocation);
+        vm.StatusText.Should().Be(
+            "Cancelling Relocation...", "the cast is held, so the run has not written its line yet");
+        engine.Release();
         await WaitForRelocationAsync(vm);
 
         vm.StatusText.Should().Be("Relocation calculation cancelled.");
@@ -146,7 +166,9 @@ public sealed class RelocationCommandTests
 
     /// <summary>
     /// A cancelled Calculate leaves the result it finds. Since 1.6.1 (branch StaleResult) a result survives only
-    /// while the inputs are unchanged, so the one it leaves is for the inputs as they stand.
+    /// while the inputs are unchanged, so the one it leaves is for the inputs as they stand. The second run's cast
+    /// is held until the Cancel command has returned (branch CancelOrder): until then the test cancelled at once,
+    /// and the run's "Relocation calculation cancelled." could be written before the command's own line.
     /// </summary>
     /// <returns>A task that completes when the assertions have run.</returns>
     [Fact]
@@ -160,10 +182,15 @@ public sealed class RelocationCommandTests
         vm.Relocation.HasResult.Should().BeTrue("the first run lands a result");
 
         engine.HoldUntilCancelled = true;
+        engine.HoldUntilReleased = true;
         vm.CalculateRelocationCommand.Execute(null);
         vm.CancelCommand.CanExecute(MainViewModel.OperationKeys.Relocation)
             .Should().BeTrue("the second run registers its operation before its cast");
+        await WaitForCastsAsync(engine, 2);
         vm.CancelCommand.Execute(MainViewModel.OperationKeys.Relocation);
+        vm.StatusText.Should().Be(
+            "Cancelling Relocation...", "the cast is held, so the run has not written its line yet");
+        engine.Release();
         await WaitForRelocationAsync(vm);
 
         vm.StatusText.Should().Be("Relocation calculation cancelled.");

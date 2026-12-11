@@ -199,14 +199,15 @@ public sealed class MainViewModelCancellationTests
     /// <summary>
     /// Cancel with the Davison key cancels a running Davison calculation through its own registry key: the
     /// service's token is cancelled and the status line reads "Davison calculation cancelled." (branch
-    /// DavisonPanel, 1.7.0).
+    /// DavisonPanel, 1.7.0). The call is held until the Cancel command has returned (branch CancelOrder), so the
+    /// command's "Cancelling Davison..." is written before the run's line, as the interface thread orders them.
     /// </summary>
     /// <returns>A task that completes when the assertions have run.</returns>
     [Fact]
     public async Task CancelDavison_CancelsThroughItsOwnKey()
     {
         using OperationCancellationRegistry registry = new();
-        StubDavisonService davison = new() { HoldUntilCancelled = true };
+        StubDavisonService davison = new() { HoldUntilCancelled = true, HoldUntilReleased = true };
         MainViewModel vm = CreateViewModel(registry, davison);
         typeof(MainViewModel).GetProperty(nameof(MainViewModel.LastResult))
             ?.SetValue(vm, new StubChartEngine().Calculate(new AstroCast.Core.Models.ChartInput
@@ -242,6 +243,9 @@ public sealed class MainViewModelCancellationTests
         vm.CancelCommand.CanExecute(MainViewModel.OperationKeys.Davison)
             .Should().BeTrue("the Davison calculation runs under its own key");
         vm.CancelCommand.Execute(MainViewModel.OperationKeys.Davison);
+        vm.StatusText.Should().Be(
+            "Cancelling Davison...", "the call is held, so the run has not written its line yet");
+        davison.Release();
 
         int waited = 0;
         while (vm.CalculateDavisonCommand.IsExecuting && waited < 5000)
