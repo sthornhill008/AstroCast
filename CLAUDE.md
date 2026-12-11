@@ -750,6 +750,10 @@ The root holds two solution files, so a bare `dotnet build` stops with MSB1011: 
   `RecordingChartEngine` (`tests/AstroCast.TestDoubles`) records every input given to `Calculate`, throws on
   demand, and since 1.6.1 probes the view model inside a cast (`Probe`, `ProbedDuringCalculate`), signals
   `Entered` and holds until cancelled (`HoldUntilCancelled`), the one engine double for every view-model test.
+  A test of the Cancel command also holds the cast until the command has returned (`HoldUntilReleased`, then
+  `Release`, on this double and on `StubDavisonService`; branch CancelOrder), so that the command's
+  "Cancelling ..." line is written before the run's "... cancelled." line, as the interface thread orders them
+  in the program. No test of 1.8.1 ordered the two, and one failed once on that, in the DMG's test gate.
   19 names: `ChartInputTests` (2), `ChartEntryViewModelTests` (3),
   `MainViewModelTests` (12) and the UI `ChartPanelLayoutTests` (2; `FormLabels_ReadTopToBottomInTheEntryOrder`
   rewritten and `ExpectedChartLabelCount` 21, the scoping's table having counted that test green).
