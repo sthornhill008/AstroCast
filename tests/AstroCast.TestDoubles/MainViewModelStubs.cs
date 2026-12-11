@@ -118,6 +118,7 @@ public sealed class RecordingChartEngine : IChartEngine
     private readonly StubChartEngine _inner = new();
     private readonly List<ChartInput> _inputs = [];
     private readonly object _gate = new();
+    private readonly TaskCompletionSource _released = new(TaskCreationOptions.RunContinuationsAsynchronously);
 
     /// <summary>The message <see cref="Calculate"/> throws with while <see cref="ThrowOnCalculate"/> is set.</summary>
     public const string ThrowMessage = "The recording engine was told to throw.";
@@ -139,6 +140,19 @@ public sealed class RecordingChartEngine : IChartEngine
     /// then throws <see cref="OperationCanceledException"/> if it was.
     /// </summary>
     public bool HoldUntilCancelled { get; set; }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether a held cast (<see cref="HoldUntilCancelled"/>) also waits, after
+    /// the wait for its token, for <see cref="Release"/>, for at most 5 s, before it throws.
+    /// </summary>
+    /// <remarks>
+    /// The Cancel command cancels the token and then writes its "Cancelling ..." status line; the cancelled run
+    /// writes its own line when it ends. In the program both are written on the interface thread, the command's
+    /// first. A test has no such thread: without this hold the run could write its line before the command wrote
+    /// its own, and the command's line stood last (branch CancelOrder). A test sets this, runs the Cancel command
+    /// and then calls <see cref="Release"/>.
+    /// </remarks>
+    public bool HoldUntilReleased { get; set; }
 
     /// <summary>Gets a task that completes when a cast has started, after its probe and before any hold.</summary>
     public TaskCompletionSource Entered { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
@@ -167,6 +181,9 @@ public sealed class RecordingChartEngine : IChartEngine
         }
     }
 
+    /// <summary>Lets a cast held by <see cref="HoldUntilReleased"/> go on. It may be called more than once.</summary>
+    public void Release() => _released.TrySetResult();
+
     /// <inheritdoc />
     /// <exception cref="InvalidOperationException">
     /// Thrown, with <see cref="ThrowMessage"/>, while <see cref="ThrowOnCalculate"/> is set.
@@ -186,6 +203,11 @@ public sealed class RecordingChartEngine : IChartEngine
         if (HoldUntilCancelled)
         {
             cancellationToken.WaitHandle.WaitOne(TimeSpan.FromSeconds(2));
+            if (HoldUntilReleased)
+            {
+                _released.Task.Wait(TimeSpan.FromSeconds(5));
+            }
+
             cancellationToken.ThrowIfCancellationRequested();
         }
 
@@ -432,6 +454,7 @@ public sealed class StubDavisonService : IDavisonService
 {
     private readonly List<(ChartResult ChartA, ChartResult ChartB, bool IncludeMinorPoints)> _calls = [];
     private readonly object _gate = new();
+    private readonly TaskCompletionSource _released = new(TaskCreationOptions.RunContinuationsAsynchronously);
 
     /// <summary>The message <see cref="Calculate"/> throws with while <see cref="ThrowOnCalculate"/> is set.</summary>
     public const string ThrowMessage = "The Davison double was told to throw.";
@@ -444,6 +467,13 @@ public sealed class StubDavisonService : IDavisonService
     /// throws <see cref="OperationCanceledException"/> if it was.
     /// </summary>
     public bool HoldUntilCancelled { get; set; }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether a held call (<see cref="HoldUntilCancelled"/>) also waits, after the
+    /// wait for its token, for <see cref="Release"/>, for at most 5 s, before it throws: as
+    /// <see cref="RecordingChartEngine.HoldUntilReleased"/>, whose remarks give the reason.
+    /// </summary>
+    public bool HoldUntilReleased { get; set; }
 
     /// <summary>Gets a task that completes when a call has started, after its record and before any hold.</summary>
     public TaskCompletionSource Entered { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
@@ -459,6 +489,9 @@ public sealed class StubDavisonService : IDavisonService
             }
         }
     }
+
+    /// <summary>Lets a call held by <see cref="HoldUntilReleased"/> go on. It may be called more than once.</summary>
+    public void Release() => _released.TrySetResult();
 
     /// <inheritdoc />
     /// <exception cref="InvalidOperationException">Thrown, with <see cref="ThrowMessage"/>, while <see cref="ThrowOnCalculate"/> is set.</exception>
@@ -478,6 +511,11 @@ public sealed class StubDavisonService : IDavisonService
         if (HoldUntilCancelled)
         {
             cancellationToken.WaitHandle.WaitOne(TimeSpan.FromSeconds(2));
+            if (HoldUntilReleased)
+            {
+                _released.Task.Wait(TimeSpan.FromSeconds(5));
+            }
+
             cancellationToken.ThrowIfCancellationRequested();
         }
 
