@@ -15,7 +15,7 @@ macOS 15 or later.
 ## Downloads
 
 - Windows installer: AstroCast_1.8.1.msi (74.3 MB)
-- macOS disk image: AstroCast-v1.8.1-macOS-arm64.dmg (68.4 MB)
+- macOS disk image: AstroCast-v1.8.1-macOS-arm64.dmg (68.5 MB)
 - Prompt library: AstroCast_Prompt_Library_2026-12-10.zip (1.2 MB)
 
 All three are on the releases page:
