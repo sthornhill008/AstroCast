@@ -1,10 +1,26 @@
 # P15 Revision History and Extracted Records
 
-Current release: 2.14 (2026-12-10). Previous release: 2.13 (2026-12-08).
+Current release: 2.15 (2026-12-13). Previous release: 2.14 (2026-12-10).
 
-Source: P15_AstroCast_HoraryInterp_Prompt_V2_13.md (in Prompts.zip). The source remains unchanged.
+Source: P15_AstroCast_HoraryInterp_Prompt_V2_14.md (in Prompts.zip). The source remains unchanged.
 
 ## Current changes
+
+Branch Horary215, the mirror case's words and four small mends. Source: the list for P15's next version, kept through the blind runs of v2.13 and v2.14, and Steve's rulings of 2026-12-13. Seventeen blind readings of v2.14 left three faults of wording in the mirror case of reception: the help left out in three of fifteen readings, the welcome glossed as belonging, and the rule on counting stretched to the whole reception. v2.15 reads the same exports as v2.14 and changes no rule of judgment; the prompt's own "What changed in v2.15" gives the five passages. Line numbers are v2.15's; the replaced v2.14 passage is in the v2.14 prompt (in Prompts.zip, and in the repository's history). The changes:
+
+- **:1, :3, :5, :6, header (HDR).** The title reads v2.15, the documentation line links the V2_15 guide and history, the Version line reads 2.15 and the Date line 2026-12-13.
+- **:8-24, What changed in v2.15, new (CE).** The same exports as v2.14 and no new rule of judgment; the block names the five passages that are worded more closely.
+- **:725-762, Step 3d, reception's first paragraph, the mirror case (MR; Steve's rulings of 2026-12-13).** The mirror case is worded from both sides, as the first case is. The Quality, "Quesited favoured", now carries its gloss in a parenthesis (the querent's side: the quesited is welcome with the querent and can expect help), and the reading is told to say that side whole, the welcome and the help; v2.14 gave the gloss as a sentence before the Quality. Welcome is said to be regard, not possession. The rule that the Detail's clause on power is not counted is said to be on the clause alone, the reception itself being still said and weighed. The sentences on the Detail's two endings, and the first case's own (:730-736), are word for word v2.14's.
+- **:1420-1426, Content Discipline, contributor names (CN; Steve's rulings of 2026-12-13).** Where the prompt itself names a technique by its author (mutual reception by degree, the void-of-course sign exceptions), the body of a reading may name it so where the technique is used. v2.14 barred the name in the body and named the techniques by it.
+- **:1445, Section 2, the version token (V21).** "in a v2.1 judgment" reads "in a judgment".
+- **:1473-1474, Section 2, the Quick Judgment (KQ).** The question's kind is named in the leading answer or straight after it, never before it. v2.14 said that the answer leads and did not say where the kind goes.
+- **:1649, Section 4, the generation colophon (SN; Steve's rulings of 2026-12-13).** For {Spec Name} the reading writes "Horary Chart Interpretation Prompt". v2.14 did not define it.
+
+The User Guide 1.8 says what v2.15 changes for its user.
+
+Unchanged, by instruction: every other rule of v2.14.
+
+## Previous changes (2.14, 2026-12-10)
 
 Branch Horary214, the reception's Detail as AstroCast 1.8.1 prints it. Source: the engine's wording from 1.8.1 (Steve's ruling of 2026-12-08), three blind readings of v2.13 on exports of 1.8.1 (2026-12-09), one of which counted the new clause as testimony for its answer, and Steve's rulings of 2026-12-09. v2.14 reads the horary chart export of AstroCast 1.8.1, and an export of 1.8.0 or earlier as before; one passage of the method changes, and the prompt's own "What changed in v2.14" gives it. Line numbers are v2.14's; the replaced v2.13 passage is in the v2.13 prompt (in Prompts.zip, and in the repository's history). The changes:
 

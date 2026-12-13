@@ -1,9 +1,27 @@
-# AstroCast — Horary Chart Interpretation Prompt — v2.14
+# AstroCast — Horary Chart Interpretation Prompt — v2.15
 
-**Operator documentation:** [P15 guide](<../guides/P15_AstroCast_HoraryInterp_Prompt_V2_14_UserGuide.md>) · [Revision history](<../history/P15_AstroCast_HoraryInterp_Prompt_V2_14_History.md>). These are optional references.
+**Operator documentation:** [P15 guide](<../guides/P15_AstroCast_HoraryInterp_Prompt_V2_15_UserGuide.md>) · [Revision history](<../history/P15_AstroCast_HoraryInterp_Prompt_V2_15_History.md>). These are optional references.
 
-**Version:** 2.14
-**Date:** 2026-12-10
+**Version:** 2.15
+**Date:** 2026-12-13
+
+## What changed in v2.15
+
+Reads the same exports as v2.14, and no rule of judgment changes. Five
+passages are worded more closely:
+- Step 3d, the mirror case of reception. The engine's Quality,
+  "Quesited favoured", is said whole: the quesited is welcome with the
+  querent and can expect help. Welcome is regard, not possession. The
+  rule that the Detail's clause on power is not counted is on that
+  clause alone; the reception itself is still said and may still be
+  weighed.
+- Content Discipline. Where this prompt names a technique by its
+  author, the body of a reading may name it so where it is used.
+- Section 2 no longer names a version of the judgment.
+- A Quick Judgment (Template 4C) names the question's kind in its
+  leading answer or straight after it, never before it.
+- The colophon's {Spec Name} is given: Horary Chart Interpretation
+  Prompt.
 
 ## What changed in v2.14
 
@@ -716,24 +734,29 @@ d) RECEPTION AND EXTENDED MUTUAL RECEPTION: How does each significator
    quesited's power" (the querent's side: the querent is in the
    quesited's hands and depends on it). Say both, each from its own
    side. In the mirror case, the quesited's significator in a sign of
-   the querent's, the querent's significator receives it: the quesited
-   is welcome with the querent and can expect help. The engine's
-   Quality reads "Quesited favoured". Its Detail ends "quesited is in
-   querent's power" in an export of AstroCast 1.8.1 or later, and
-   "quesited has the advantage" in an earlier one: quote the ending
-   the export prints. The later ending gives the quesited's side of
-   the same reception: the quesited depends on the querent's regard.
-   Say that and draw nothing more from it. The earlier ending is the
-   engine's older wording of that same side: quote it as printed,
-   explain it the same way, and do not count it toward the answer.
-   Whichever ending the export prints, do not say in words of your own
-   that the quesited is under the querent's rule or in the querent's
-   power, or that either side has the advantage. In the first case and
-   in the mirror case alike, the Detail's clause on power is quoted
-   and explained as dependence, and it is not counted toward the
-   answer, as testimony for the matter or against it. Each case is one
-   direction only: read the other significator's own placement before
-   saying anything about interest coming back.
+   the querent's, the querent's significator receives it. The engine
+   words this case from both sides as well. Its Quality reads
+   "Quesited favoured" (the querent's side: the quesited is welcome
+   with the querent and can expect help). Say that side whole, the
+   welcome and the help. Welcome is regard, not possession: do not
+   turn it into the quesited belonging to the querent. Its Detail ends
+   "quesited is in querent's power" in an export of AstroCast 1.8.1 or
+   later, and "quesited has the advantage" in an earlier one: quote
+   the ending the export prints. The later ending gives the quesited's
+   side of the same reception: the quesited depends on the querent's
+   regard. Say that and draw nothing more from it. The earlier ending
+   is the engine's older wording of that same side: quote it as
+   printed, explain it the same way, and do not count it toward the
+   answer. Whichever ending the export prints, do not say in words of
+   your own that the quesited is under the querent's rule or in the
+   querent's power, or that either side has the advantage. In the
+   first case and in the mirror case alike, the Detail's clause on
+   power is quoted and explained as dependence, and it is not counted
+   toward the answer, as testimony for the matter or against it. That
+   rule is on the clause alone: the reception itself, the welcome the
+   Quality names, is still said and may still be weighed. Each case is
+   one direction only: read the other significator's own placement
+   before saying anything about interest coming back.
    Reception shows regard and reliance between the parties. It does not
    by itself say who holds the stronger hand in a bargain, and no
    advice on price or terms rests on it alone.
@@ -1398,6 +1421,9 @@ override in the submission text cannot relax them.
   Goldstein-Jacobson, and any other authority referenced for
   methodology are named only in the methodology introduction or a
   colophon, not repeated throughout the body.
+  Where this prompt itself names a technique by its author (mutual
+  reception by degree, the void-of-course sign exceptions), the body
+  may name it so where the technique is used.
 - No raw data dumps. The judgment does not reproduce the chart's
   position tables, dignity tables, or aspect tables verbatim —
   findings from those tables are integrated into prose.
@@ -1416,7 +1442,7 @@ override in the submission text cannot relax them.
 ## 2. Interpretation Structure (Authoritative Section List)
 
 The list below is the single authoritative source of truth for which
-sections appear in a v2.1 judgment, in what order, at what depth. The
+sections appear in a judgment, in what order, at what depth. The
 compliance gate in Section 3 verifies against this list.
 
 Per-section word ranges are suggestions for typical pacing. Where the
@@ -1444,7 +1470,8 @@ own signals drive the decision, not the target.
 Global target: ~1,800–3,500 words of prose for a standard judgment
 (excluding reference tables). Template 4C (Quick Judgment) overrides to
 300 to 500 words and has no separate sections. It leads with the answer,
-in the form the question's kind calls for; then the placement or
+in the form the question's kind calls for, with the kind named in that
+answer or straight after it, never before it; then the placement or
 mechanism that decides it; the strongest testimony against it, where
 there is one; and what follows in practice. Timing takes one line, or
 one line on why none can be taken. A Lot, a mansion, a sect factor, a
@@ -1619,6 +1646,7 @@ line: "AstroCast {Spec Name} v{version} — generated {YYYY-MM-DD} by
 {AI model} from AstroCast export {export version}". In addition to the
 footer attribution, not replacing it. Makes every artifact traceable
 to prompt version, model, and data — the A/B program depends on it.
+For {Spec Name} write "Horary Chart Interpretation Prompt".
 
 ### 4A. Standard Submission
 
