@@ -2707,11 +2707,11 @@ on what a `Button` is.
   straight after it; and the colophon's name is given (Steve's rulings
   of 2026-12-13), with no change to the program but its version, and
   none to its tests or its goldens; sixteen blind readings of its test
-  pack, on exports of 1.8.1 and of 1.8.0; made on Maple, not yet
-  landed. The library's release of 2026-12-10 and its zip on release
-  `v1.8.1` keep P15 v2.14: v2.15 goes into the zip at release 1.8.2
-  (Steve's ruling of 2026-12-13), and until then the rule that the zip
-  is built again whenever a prompt changes waits.
+  pack, on exports of 1.8.1 and of 1.8.0; made on Maple, landed on
+  `8ca024c` on 2026-12-13. The library's release of 2026-12-10 and its zip
+  on release `v1.8.1` keep P15 v2.14: v2.15 goes into the zip at
+  release 1.8.2 (Steve's ruling of 2026-12-13), and until then the rule
+  that the zip is built again whenever a prompt changes waits.
 - **Noted for 1.8.0, not in 1.7.2, all done in 1.8.0:** the true solar arc key read in sidereal days
   (asked for on the forum,
   2026-11-25; Steve: a feature, so 1.8.0); the Vertex, listed in the natal export's angles and points and in
