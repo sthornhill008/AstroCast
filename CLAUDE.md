@@ -2696,6 +2696,22 @@ on what a `Button` is.
   to the program, its tests or its goldens; made on the Mac, landed on `a895c88` and pushed on 2026-12-10.
   1.8.1 is complete, tagged `v1.8.1` (2026-12-10) on the commit that records Docs181's landing; the
   MSI, the prompt library's zip, the DMG, the GitHub release and the website's update follow the tag.
+  Branch Horary215 (2026-12-13) opens release 1.8.2 with its bump commit and
+  re-versions P15 to v2.15, with no change to any rule of judgment:
+  Step 3d's mirror case says the Quality's side whole (the quesited
+  welcome with the querent and able to expect help, welcome being
+  regard and not possession) and keeps the rule on counting to the
+  detail's clause on power alone; a technique the prompt names by its
+  author may be named so in a reading; Section 2 names no version; a
+  Quick Judgment names the question's kind in its leading answer or
+  straight after it; and the colophon's name is given (Steve's rulings
+  of 2026-12-13), with no change to the program but its version, and
+  none to its tests or its goldens; sixteen blind readings of its test
+  pack, on exports of 1.8.1 and of 1.8.0; made on Maple, not yet
+  landed. The library's release of 2026-12-10 and its zip on release
+  `v1.8.1` keep P15 v2.14: v2.15 goes into the zip at release 1.8.2
+  (Steve's ruling of 2026-12-13), and until then the rule that the zip
+  is built again whenever a prompt changes waits.
 - **Noted for 1.8.0, not in 1.7.2, all done in 1.8.0:** the true solar arc key read in sidereal days
   (asked for on the forum,
   2026-11-25; Steve: a feature, so 1.8.0); the Vertex, listed in the natal export's angles and points and in
