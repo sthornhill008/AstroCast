@@ -124,9 +124,12 @@ Conventional Commits. `CLAUDE.md` is the full contract.
 
 ## Questions and bug reports
 
-Use the repository's [Issues page](https://github.com/sthornhill008/AstroCast/issues); the
-"Report a problem" form asks for what is needed. Issues are public, so please do not post
-anyone's real birth data: the User Guide's invented chart, Eleanor Hartwell, shows most problems.
+For a question or an idea, start a discussion on the repository's
+[Discussions page](https://github.com/sthornhill008/AstroCast/discussions). For something that
+is wrong or does not work, use the "Report a problem" form on the
+[Issues page](https://github.com/sthornhill008/AstroCast/issues); it asks for what is needed.
+Both are public, so please do not post anyone's real birth data: the User Guide's invented
+chart, Eleanor Hartwell, will do for most questions and problems.
 
 ## Licence
 

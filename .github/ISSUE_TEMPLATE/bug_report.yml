@@ -27,7 +27,7 @@ body:
     attributes:
       label: AstroCast version
       description: The About button at the right of the status bar shows it. For a prompt, give the prompt's file name as well.
-      placeholder: "1.7.1"
+      placeholder: "1.8.1"
     validations:
       required: true
   - type: dropdown
