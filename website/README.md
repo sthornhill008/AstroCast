@@ -335,10 +335,11 @@ Steve uploads by hand, with WinSCP: the whole of `website\AstroCast` to the serv
 `/public/AstroCast`. Nothing else in `website\` is uploaded. After a release, upload the files
 the release step changed (`index.html`, `llms.txt`, and any help page it names).
 
-An upload takes the files on its list and no others: a file that has not changed is not sent
-again, because a transfer can damage it. After every upload, compare each file of
-`website\AstroCast` with the copy the site serves, byte for byte, with the host's block taken
-out of the pages first. `.htaccess` is not served and cannot be compared that way.
+Once the site is on the server, an upload takes the files that changed and no others: a file
+that has not changed is not sent again, because a transfer can damage it. After every upload,
+compare each file of `website\AstroCast` with the copy the site serves, byte for byte, with
+the host's block taken out of the pages first. `.htaccess` cannot be fetched, so it cannot be
+compared that way.
 
 **Uploaded ahead of the release (2026-11-20).** The site was uploaded on 2026-11-20, three
 days before the release, to test the server's settings and to have a link to show, while the
