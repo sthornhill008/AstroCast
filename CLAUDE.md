@@ -2753,8 +2753,7 @@ on what a `Button` is.
   instants; the seven goldens of the report and the timeline gain
   the header's line and nothing else; a fix round (2026-12-14)
   words the report's line to the positions that are the 12:00 UTC
-  ones; made on Maple, not yet
-  landed.
+  ones; made on Maple, landed on `dc41b57` on 2026-12-14.
 - **Noted for 1.8.0, not in 1.7.2, all done in 1.8.0:** the true solar arc key read in sidereal days
   (asked for on the forum,
   2026-11-25; Steve: a feature, so 1.8.0); the Vertex, listed in the natal export's angles and points and in
