@@ -157,7 +157,15 @@ that make the PDFs are not in this repository.
 - Versions: every versioned project carries the same version in four fields. The script and
   the steps for a bump and for the release's tag are in `.claude/skills/release-bump/`
   (`SKILL.md`); the tag goes on the release's last commit.
+- The runtime: both packages are self-contained, and each carries the .NET runtime of the SDK
+  that built it. Nothing in the repository names a runtime, and `global.json` accepts any
+  .NET 10 SDK from 10.0.300 on, an old patch as readily as the newest. Before a release, bring
+  the SDK on both machines to the newest .NET 10 patch, so that the MSI and the disk image
+  carry the same runtime. A published program's `runtimeconfig.json` names its runtime, under
+  `includedFrameworks`.
 - The three files of a release are the MSI, the disk image and the prompt library's zip.
+- The problem form: `.github/ISSUE_TEMPLATE/bug_report.yml` gives a version as the example in
+  its version field. Move it to the release's version with the release's documents.
 - The website: `website/Update-WebsiteRelease.ps1 -Version <version> -ReleaseFolder <folder>`
   writes the release's version, file names, sizes, addresses and checksums into the pages from
   those three files (`-WhatIf` shows the changes without writing). It runs under Windows
