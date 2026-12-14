@@ -2754,6 +2754,18 @@ on what a `Button` is.
   the header's line and nothing else; a fix round (2026-12-14)
   words the report's line to the positions that are the 12:00 UTC
   ones; made on Maple, landed on `dc41b57` on 2026-12-14.
+  Branch SmallDocs (2026-12-14), for 1.8.2, changes documents alone:
+  `docs/BUILDING.md` says that each package carries the runtime of
+  the SDK that built it, and that the problem form's example version
+  moves with a release; `website/README.md`, that an upload takes
+  the listed files only and is followed by the compare; the
+  release-bump skill's Windows build names `AstroCast.slnx`; and
+  `README.md` and the issue form's contact links send questions and
+  ideas to the repository's Discussions and problems to the form,
+  whose example version is now 1.8.1 (Steve's rulings of
+  2026-12-14), with no change to the program, its tests or its
+  goldens; made on Maple, not yet
+  landed.
 - **Noted for 1.8.0, not in 1.7.2, all done in 1.8.0:** the true solar arc key read in sidereal days
   (asked for on the forum,
   2026-11-25; Steve: a feature, so 1.8.0); the Vertex, listed in the natal export's angles and points and in
