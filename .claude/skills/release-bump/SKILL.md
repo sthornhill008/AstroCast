@@ -83,7 +83,8 @@ so read every copy.
 
 **Build** with `--no-incremental`:
 
-- **Windows:** `dotnet build --no-incremental` at the root builds all eight projects.
+- **Windows:** `dotnet build AstroCast.slnx --no-incremental` at the root builds all eight
+  projects. The root holds two solution files, so a bare `dotnet build` stops with `MSB1011`.
 - **macOS:** the solution build stops at once on the WPF head with `NETSDK1100`
   (Windows targeting). Build the three projects that cover the other seven instead:
 
