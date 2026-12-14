@@ -2766,8 +2766,8 @@ on what a `Button` is.
   `config.yml` send questions and ideas to the repository's
   Discussions and problems to the form, whose example version is now
   1.8.1 (Steve's rulings of 2026-12-14), with no change to the
-  program, its tests or its goldens; made on Maple, not yet
-  landed.
+  program, its tests or its goldens; made on Maple, landed on
+  `b077273` on 2026-12-14.
 - **Noted for 1.8.0, not in 1.7.2, all done in 1.8.0:** the true solar arc key read in sidereal days
   (asked for on the forum,
   2026-11-25; Steve: a feature, so 1.8.0); the Vertex, listed in the natal export's angles and points and in
