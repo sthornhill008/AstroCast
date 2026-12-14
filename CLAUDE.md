@@ -1193,9 +1193,14 @@ The root holds two solution files, so a bare `dotnet build` stops with MSB1011: 
   it, 2026-12-13 to 2026-12-18, read "None during this period." under Stations beside Jupiter's
   station of 2026-12-13 00:56 UTC in its transit blocks. The header now says what a day is: after
   the Report Period line, and the calendar line where there is one, "**Days:** the period's days
-  are UTC days, and a position given at a date is the one at 12:00 UTC" in the transit report and
-  "**Days:** the period's days are UTC days" in the timeline
-  (`CalendarDateFormatter.UtcDaysAndNoonLine`, `UtcDaysLine`); the seven goldens of those two
+  are UTC days, and positions at report start or at a heading's date are those at 12:00 UTC" in
+  the transit report and "**Days:** the period's days are UTC days" in the timeline
+  (`CalendarDateFormatter.UtcDaysAndNoonLine`, `UtcDaysLine`). The noon positions are those at
+  report start and under a heading that names a date (the house overlays, the progressed and the
+  directed positions); an event's row, a station's degree or a declination row's transiting
+  declination, is read at the event's own instant, and the branch's first words for the report's
+  line, "a position given at a date is the one at 12:00 UTC", were mended for it in a fix round
+  before landing (Steve's ruling of 2026-12-14). The seven goldens of those two
   exports (three transit reports, two solar arc and progression reports, two timelines) gained
   that line and nothing else. Tier B (`tierb_edges.py`, pyswisseph 2.10.03 over the shipped files,
   each event bracketed on an hourly grid from 00:00 UT): the nine instants of
@@ -2746,7 +2751,9 @@ on what a `Button` is.
   Stations table read "None during this period." beside Jupiter's
   station in its transit blocks). Sixteen new tests on Tier B
   instants; the seven goldens of the report and the timeline gain
-  the header's line and nothing else; made on Maple, not yet
+  the header's line and nothing else; a fix round (2026-12-14)
+  words the report's line to the positions that are the 12:00 UTC
+  ones; made on Maple, not yet
   landed.
 - **Noted for 1.8.0, not in 1.7.2, all done in 1.8.0:** the true solar arc key read in sidereal days
   (asked for on the forum,

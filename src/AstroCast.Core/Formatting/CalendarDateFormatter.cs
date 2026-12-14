@@ -49,11 +49,18 @@ public static class CalendarDateFormatter
     internal const string UtcDaysLine = "**Days:** the period's days are UTC days";
 
     /// <summary>
-    /// The same line in a transit report, which also gives positions at a date with no time (at report start,
-    /// at the house overlays' date): each is the position at 12:00 UTC on that date. So a planet that stations
-    /// in the first day's morning is in the Stations table and already turned in the table at report start.
+    /// The same line in a transit report, which also gives positions at report start and under headings that
+    /// name a date (the house overlays', the progressed and the directed positions'): each is the position at
+    /// 12:00 UTC on that date. So a planet that stations in the first day's morning is in the Stations table
+    /// and already turned in the table at report start.
     /// </summary>
-    internal const string UtcDaysAndNoonLine = UtcDaysLine + ", and a position given at a date is the one at 12:00 UTC";
+    /// <remarks>
+    /// An event's row is another thing: a station's degree and a declination row's transiting declination are
+    /// read at the event's own instant, beside its date. Until the branch's fix round (Steve's ruling of
+    /// 2026-12-14) the line read "a position given at a date is the one at 12:00 UTC", which those two tables
+    /// do not keep.
+    /// </remarks>
+    internal const string UtcDaysAndNoonLine = UtcDaysLine + ", and positions at report start or at a heading's date are those at 12:00 UTC";
 
     /// <summary>The first day of the Gregorian calendar as a <see cref="DateOnly"/>, for a picked bound.</summary>
     internal static readonly DateOnly GregorianCalendarStartDate = new(1582, 10, 15);

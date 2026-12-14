@@ -16,8 +16,9 @@ namespace AstroCast.Tests.Formatting;
 /// <summary>
 /// The transit report and the transit timeline say what a day of their period is (branch PeriodEdges,
 /// 1.8.2; Steve's ruling of 2026-12-13): a "**Days:**" line after the Report Period line, and after the
-/// calendar line where there is one. The report's line adds that a position given at a date is the one at
-/// 12:00 UTC.
+/// calendar line where there is one. The report's line adds that positions at report start or at a heading's
+/// date are those at 12:00 UTC (the fix round, Steve's ruling of 2026-12-14): an event's row, a station's or
+/// a declination aspect's, gives the position at the event's own instant.
 /// </summary>
 /// <remarks>
 /// Until 1.8.2 neither export said that its days are UTC days, and a reader in another zone took a station
@@ -28,7 +29,7 @@ namespace AstroCast.Tests.Formatting;
 [Trait("Category", "Integration")]
 public sealed class TransitDaysLineTests
 {
-    private const string ReportLine = "**Days:** the period's days are UTC days, and a position given at a date is the one at 12:00 UTC";
+    private const string ReportLine = "**Days:** the period's days are UTC days, and positions at report start or at a heading's date are those at 12:00 UTC";
     private const string TimelineLine = "**Days:** the period's days are UTC days";
     private const string CalendarLine = "**Calendar:** dates before 1582-10-15 are on the Julian calendar";
 
