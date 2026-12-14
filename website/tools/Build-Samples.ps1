@@ -689,7 +689,7 @@ function Get-PageFoot {
                 <li><a href="$SamplesIndex">Samples</a></li>
                 <li><a href="${Root}help/index.html">Help</a></li>
                 <li><a href="${Root}docs/AstroCast_User_Guide-v4.pdf">User Guide (PDF)</a></li>
-                <li><a href="${Root}docs/AstroCast_Prompt_Library_Guide-v4.pdf">Prompt Library Guide (PDF)</a></li>
+                <li><a href="${Root}docs/AstroCast_Prompt_Library_Guide-v5.pdf">Prompt Library Guide (PDF)</a></li>
             </ul>
             <p>Copyright &copy; 2026 Thornhill Computer Software</p>
         </div>
