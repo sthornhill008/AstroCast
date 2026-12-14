@@ -852,7 +852,7 @@ Fortune's sign: the 1st, 4th, 7th and 10th signs from it are angular, the 2nd, 5
 
 ## 16. The Transit Report
 
-**Location in Markdown:** the transit export: its header (Report Period, Days, Aspects, Progressions), the natal chart in
+**Location in Markdown:** the transit export: its header (Report Period, Days, Aspects, Techniques), the natal chart in
 full, then Transiting Planets (At Report Start, Transit Dignities, Stations During Report Period, Ingresses During
 Report Period), Active Transits (one subsection per transit, headed like `TR PL opp NA NN`), Transit House Overlays (at
 the report's midpoint date), Transit Midpoint Activations (45° Dial) (§13), Transit-to-Natal Declination Aspects (±1°
