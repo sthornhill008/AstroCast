@@ -1,7 +1,7 @@
 # AstroCast Prompt Usage Map
 
-**Date:** 2026-12-10
-**AstroCast:** 1.8.1
+**Date:** 2026-12-14
+**AstroCast:** 1.8.2
 **Current manifest:** [MANIFEST.md](<MANIFEST.md>)
 
 Which prompt reads which AstroCast export, where in AstroCast the export is made, and how each
