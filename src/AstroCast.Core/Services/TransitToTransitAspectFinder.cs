@@ -88,6 +88,13 @@ internal sealed class TransitToTransitAspectFinder
             }
         }
 
+        // Each scan takes one 12:00 UT sample before the first day and one after the last (branch
+        // PeriodEdges, 1.8.2), and an aspect is kept when the UT date of its instant is a day of the
+        // range. Until 1.8.2 the samples ran from the first day's noon to the last day's, so an aspect
+        // exact in the first day's first twelve hours or in the last day's last twelve was not found,
+        // and none in a range of one day.
+        results.RemoveAll(aspect => !TransitEphemerisHelper.IsOnADayOf(aspect.ExactDateTimeUtc, startDate, endDate));
+
         // Sort chronologically
         results.Sort((a, b) => a.ExactDateTimeUtc.CompareTo(b.ExactDateTimeUtc));
 
@@ -134,7 +141,8 @@ internal sealed class TransitToTransitAspectFinder
         DateOnly startDate, DateOnly endDate,
         List<TransitToTransitAspect> results)
     {
-        DateOnly currentDate = startDate;
+        DateOnly lastSampleDay = _ephemeris.SampleDayAfter(endDate);
+        DateOnly currentDate = _ephemeris.SampleDayBefore(startDate);
         double jdPrev = _ephemeris.DateToJulianDay(currentDate);
         double lon1Prev = _ephemeris.GetLongitude(body1, jdPrev);
         double lon2Prev = _ephemeris.GetLongitude(body2, jdPrev);
@@ -142,7 +150,7 @@ internal sealed class TransitToTransitAspectFinder
 
         currentDate = currentDate.AddDays(1);
 
-        while (currentDate <= endDate)
+        while (currentDate <= lastSampleDay)
         {
             double jdCurr = _ephemeris.DateToJulianDay(currentDate);
             double lon1Curr = _ephemeris.GetLongitude(body1, jdCurr);

@@ -769,9 +769,11 @@ public sealed class TransitAspectFinder
     /// <summary>
     /// Finds every station of the body between the entry and exit instants at whose instant the body
     /// is in orb of the point (T1-9), with <see cref="TransitStationDetector.FindStations"/> over the
-    /// transit's own dates, not the report's: the detector samples 12:00 UT from the entry instant's
-    /// date to the exit instant's, so the half-days before the first in-orb noon and after the last are
-    /// covered. The true node's reversals of motion are oscillation, not stations: it has none (T-D4).
+    /// transit's own dates, not the report's: the detector gives every station whose instant's UT date
+    /// lies from the entry instant's date to the exit instant's (the two days whole since branch
+    /// PeriodEdges, 1.8.2; until then from the first date's noon to the last's), and a station outside
+    /// the two instants is dropped below. The true node's reversals of motion are oscillation, not
+    /// stations: it has none (T-D4).
     /// </summary>
     private IReadOnlyList<TransitStation> FindStationsWithinOrb(
         TransitBody body, double point, double orb, DateTime entryTime, DateTime exitTime)

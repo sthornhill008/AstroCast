@@ -32,6 +32,16 @@ public sealed class TransitStationDetector
     /// A station occurs when the daily motion changes sign (positive to negative
     /// = retrograde station, negative to positive = direct station).
     /// </summary>
+    /// <remarks>
+    /// A station belongs to the range when the UT date of its instant is one of the range's days, and
+    /// it is dated by that instant, as an ingress is (branch PeriodEdges, 1.8.2). The samples run from
+    /// the 12:00 UT before the first day to the one after the last
+    /// (<see cref="TransitEphemerisHelper.SampleDayBefore"/>), never outside the ephemeris span. Until
+    /// 1.8.2 they ran from the first day's noon to the last day's, so a station in the first day's first
+    /// twelve hours or in the last day's last twelve was not found, and none in a range of one day; and
+    /// the date was the slower sample's, a day from the instant's for a station within minutes of 00:00
+    /// UT (6 of the 4,054 stations of 1900 to 2100).
+    /// </remarks>
     /// <param name="body">The transiting body to scan.</param>
     /// <param name="startDate">Start of scan range.</param>
     /// <param name="endDate">End of scan range.</param>
@@ -41,13 +51,16 @@ public sealed class TransitStationDetector
     {
         List<TransitStation> stations = [];
 
-        DateOnly currentDate = startDate;
+        // One 12:00 UT sample before the first day and one after the last (branch PeriodEdges, 1.8.2),
+        // so that the first day's morning and the last day's afternoon lie between two samples
+        DateOnly lastSampleDay = _ephemeris.SampleDayAfter(endDate);
+        DateOnly currentDate = _ephemeris.SampleDayBefore(startDate);
         double previousMotion = _ephemeris.GetDailyMotion(
             body, _ephemeris.DateToJulianDay(currentDate));
 
         currentDate = currentDate.AddDays(1);
 
-        while (currentDate <= endDate)
+        while (currentDate <= lastSampleDay)
         {
             double jd = _ephemeris.DateToJulianDay(currentDate);
             double currentMotion = _ephemeris.GetDailyMotion(body, jd);
@@ -55,11 +68,6 @@ public sealed class TransitStationDetector
             // Detect sign change in daily motion
             if (HasMotionSignChange(previousMotion, currentMotion))
             {
-                // Station date is the day where motion is slowest (smallest absolute value)
-                DateOnly stationDate = Math.Abs(currentMotion) < Math.Abs(previousMotion)
-                    ? currentDate
-                    : currentDate.AddDays(-1);
-
                 // Determine station type
                 string stationType = previousMotion > 0 && currentMotion < 0
                     ? "Retrograde"
@@ -70,21 +78,27 @@ public sealed class TransitStationDetector
                 double jdCurr = _ephemeris.DateToJulianDay(currentDate);
                 (DateTime refinedTime, double refinedJd) = RefineStationTime(body, jdPrev, previousMotion, jdCurr);
 
-                // Get position at refined station time, at the Julian Day the refinement holds (RT6):
-                // the printed instant read back through the date's calendar switch was a Julian date
-                // before 1582-10-15, and the longitude the body's 7 to 10 days after its station.
-                double longitude = _ephemeris.GetLongitude(body, refinedJd);
-
-                stations.Add(new TransitStation
+                // The station is dated by its instant and kept when that date is a day of the range
+                // (branch PeriodEdges, 1.8.2). Until then its date was that of the slower of the two
+                // samples, and a station bracketed by the samples was kept whatever its date.
+                if (TransitEphemerisHelper.IsOnADayOf(refinedTime, startDate, endDate))
                 {
-                    Planet = body,
-                    StationType = stationType,
-                    Date = stationDate,
-                    Sign = TransitEphemerisHelper.LongitudeToSign(longitude),
-                    Degrees = TransitEphemerisHelper.LongitudeToDegrees(longitude),
-                    Minutes = TransitEphemerisHelper.LongitudeToMinutes(longitude),
-                    DateTimeUtc = refinedTime,
-                });
+                    // Get position at refined station time, at the Julian Day the refinement holds (RT6):
+                    // the printed instant read back through the date's calendar switch was a Julian date
+                    // before 1582-10-15, and the longitude the body's 7 to 10 days after its station.
+                    double longitude = _ephemeris.GetLongitude(body, refinedJd);
+
+                    stations.Add(new TransitStation
+                    {
+                        Planet = body,
+                        StationType = stationType,
+                        Date = DateOnly.FromDateTime(refinedTime),
+                        Sign = TransitEphemerisHelper.LongitudeToSign(longitude),
+                        Degrees = TransitEphemerisHelper.LongitudeToDegrees(longitude),
+                        Minutes = TransitEphemerisHelper.LongitudeToMinutes(longitude),
+                        DateTimeUtc = refinedTime,
+                    });
+                }
             }
 
             previousMotion = currentMotion;

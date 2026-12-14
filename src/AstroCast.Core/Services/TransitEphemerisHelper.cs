@@ -104,6 +104,65 @@ public sealed class TransitEphemerisHelper
     }
 
     /// <summary>
+    /// The day of the 12:00 UT sample a day-stepping scan takes before the first day of its range
+    /// (branch PeriodEdges, 1.8.2): the day before, or the first day itself where the day before is
+    /// no <see cref="DateOnly"/> or its noon lies before <see cref="EphemerisSpan.FirstJulianDay"/>.
+    /// </summary>
+    /// <remarks>
+    /// A scan that compares consecutive 12:00 UT samples from the first day's noon to the last day's
+    /// sees nothing of the first day's first twelve hours or of the last day's last twelve, and nothing
+    /// at all of a range of one day. The station, ingress and transit-to-transit scans therefore take one
+    /// sample more at each end (<see cref="SampleDayAfter"/>) and keep an event when the UT date of its
+    /// instant is a day of the range (<see cref="IsOnADayOf"/>), as
+    /// <c>TransitAspectFinder.FindExactPasses</c> has kept a pass by its instant since 1.3.4 (T1-10).
+    /// Until 1.8.2 a report's Stations, Ingresses and transit-to-transit tables lost every event of those
+    /// two half-days: of the 222 stations of 2020 to 2030, 111 when on a report's first day and the other
+    /// 111 when on its last.
+    /// </remarks>
+    /// <param name="firstDay">The first day of the scan's range, a proleptic day.</param>
+    /// <returns>The day of the scan's first sample.</returns>
+    public DateOnly SampleDayBefore(DateOnly firstDay)
+    {
+        if (firstDay == DateOnly.MinValue)
+            return firstDay;
+
+        DateOnly before = firstDay.AddDays(-1);
+        return DateToJulianDay(before) < EphemerisSpan.FirstJulianDay ? firstDay : before;
+    }
+
+    /// <summary>
+    /// The day of the 12:00 UT sample a day-stepping scan takes after the last day of its range
+    /// (branch PeriodEdges, 1.8.2): the day after, or the last day itself where the day after is no
+    /// <see cref="DateOnly"/> or its noon lies after <see cref="EphemerisSpan.LastJulianDay"/>. See
+    /// <see cref="SampleDayBefore"/>.
+    /// </summary>
+    /// <param name="lastDay">The last day of the scan's range, a proleptic day.</param>
+    /// <returns>The day of the scan's last sample.</returns>
+    public DateOnly SampleDayAfter(DateOnly lastDay)
+    {
+        if (lastDay == DateOnly.MaxValue)
+            return lastDay;
+
+        DateOnly after = lastDay.AddDays(1);
+        return DateToJulianDay(after) > EphemerisSpan.LastJulianDay ? lastDay : after;
+    }
+
+    /// <summary>
+    /// Whether the UT date of an instant is a day of a range, both ends included (branch PeriodEdges,
+    /// 1.8.2): the rule by which a scan widened by <see cref="SampleDayBefore"/> and
+    /// <see cref="SampleDayAfter"/> keeps an event.
+    /// </summary>
+    /// <param name="instantUtc">The event's instant in UT, to the second.</param>
+    /// <param name="firstDay">The range's first day, a proleptic day.</param>
+    /// <param name="lastDay">The range's last day, a proleptic day.</param>
+    /// <returns>True when the instant's date lies from <paramref name="firstDay"/> to <paramref name="lastDay"/>.</returns>
+    public static bool IsOnADayOf(DateTime instantUtc, DateOnly firstDay, DateOnly lastDay)
+    {
+        DateOnly day = DateOnly.FromDateTime(instantUtc);
+        return day >= firstDay && day <= lastDay;
+    }
+
+    /// <summary>
     /// Converts a UTC <see cref="DateTime"/> to a Julian Day number with sub-day precision.
     /// Used by binary search refinement for exact pass time calculation.
     /// </summary>

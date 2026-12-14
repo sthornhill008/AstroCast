@@ -48,35 +48,47 @@ public sealed class TransitIngressDetector
     /// <param name="endDate">End of scan range.</param>
     /// <returns>
     /// List of ingresses found, chronologically ordered, each dated by its instant: a sign change
-    /// between two 12:00 UT samples of the range, bisected to the second.
+    /// between two consecutive 12:00 UT samples, bisected to the second and kept when its UT date is a
+    /// day of the range. The samples run from the one before the range's first day to the one after its
+    /// last (branch PeriodEdges, 1.8.2; <see cref="TransitEphemerisHelper.SampleDayBefore"/>), never
+    /// outside the ephemeris span. Until 1.8.2 they ran from the first day's noon to the last day's, so
+    /// an ingress in the first day's first twelve hours or in the last day's last twelve was not found,
+    /// and none in a range of one day.
     /// </returns>
     public IReadOnlyList<TransitIngress> FindIngresses(
         TransitBody body, DateOnly startDate, DateOnly endDate)
     {
         List<TransitIngress> ingresses = [];
 
-        DateOnly currentDate = startDate;
+        // One 12:00 UT sample before the first day and one after the last (branch PeriodEdges, 1.8.2),
+        // so that the first day's morning and the last day's afternoon lie between two samples
+        DateOnly lastSampleDay = _ephemeris.SampleDayAfter(endDate);
+        DateOnly currentDate = _ephemeris.SampleDayBefore(startDate);
         double previousJd = _ephemeris.DateToJulianDay(currentDate);
         string previousSign = TransitEphemerisHelper.LongitudeToSign(_ephemeris.GetLongitude(body, previousJd));
 
         currentDate = currentDate.AddDays(1);
 
-        while (currentDate <= endDate)
+        while (currentDate <= lastSampleDay)
         {
             double jd = _ephemeris.DateToJulianDay(currentDate);
             string currentSign = TransitEphemerisHelper.LongitudeToSign(_ephemeris.GetLongitude(body, jd));
 
             if (currentSign != previousSign)
             {
+                // Kept when the UT date of its instant is a day of the range (branch PeriodEdges, 1.8.2)
                 DateTime instant = RefineIngressTime(body, previousJd, previousSign, jd);
-                ingresses.Add(new TransitIngress
+                if (TransitEphemerisHelper.IsOnADayOf(instant, startDate, endDate))
                 {
-                    Planet = body,
-                    FromSign = previousSign,
-                    ToSign = currentSign,
-                    Date = DateOnly.FromDateTime(instant),
-                    DateTimeUtc = instant,
-                });
+                    ingresses.Add(new TransitIngress
+                    {
+                        Planet = body,
+                        FromSign = previousSign,
+                        ToSign = currentSign,
+                        Date = DateOnly.FromDateTime(instant),
+                        DateTimeUtc = instant,
+                    });
+                }
             }
 
             previousSign = currentSign;
