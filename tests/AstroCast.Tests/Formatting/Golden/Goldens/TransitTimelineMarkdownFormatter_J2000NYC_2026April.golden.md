@@ -2,6 +2,7 @@
 
 **Name:** J2000 NYC Fixture  
 **Report Period:** 2026-04-01 to 2026-04-30  
+**Days:** the period's days are UTC days  
 **Generated:** YYYY-MM-DD HH:MM:SS UTC
 
 ---

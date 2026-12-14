@@ -40,6 +40,21 @@ public static class CalendarDateFormatter
     /// </summary>
     internal const string JulianCalendarLine = "**Calendar:** dates before 1582-10-15 are on the Julian calendar";
 
+    /// <summary>
+    /// The header line of a transit timeline, after its Report Period line and the calendar line where there
+    /// is one (branch PeriodEdges, 1.8.2; Steve's ruling of 2026-12-13): a report's period is a run of UTC
+    /// days, each from 00:00 to 24:00 UTC, whatever the natal chart's zone or the reader's. An event belongs
+    /// to the period when the UTC date of its instant is one of those days.
+    /// </summary>
+    internal const string UtcDaysLine = "**Days:** the period's days are UTC days";
+
+    /// <summary>
+    /// The same line in a transit report, which also gives positions at a date with no time (at report start,
+    /// at the house overlays' date): each is the position at 12:00 UTC on that date. So a planet that stations
+    /// in the first day's morning is in the Stations table and already turned in the table at report start.
+    /// </summary>
+    internal const string UtcDaysAndNoonLine = UtcDaysLine + ", and a position given at a date is the one at 12:00 UTC";
+
     /// <summary>The first day of the Gregorian calendar as a <see cref="DateOnly"/>, for a picked bound.</summary>
     internal static readonly DateOnly GregorianCalendarStartDate = new(1582, 10, 15);
 

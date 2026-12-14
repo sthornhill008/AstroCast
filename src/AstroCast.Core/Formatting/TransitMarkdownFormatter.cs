@@ -135,6 +135,8 @@ public static class TransitMarkdownFormatter
         sb.AppendLine($"**Report Period:** {FormatDate(result.ReportStartDate)} to {FormatDate(result.ReportEndDate)}  ");
         if (CalendarDateFormatter.IsJulian(result.NatalChart.UtcDateTime) || result.ReportStartDate < CalendarDateFormatter.GregorianCalendarStartDate)
             sb.AppendLine(CalendarDateFormatter.JulianCalendarLine + "  ");
+        // The period's days are UTC days and a dated position is the 12:00 UTC one (branch PeriodEdges, 1.8.2)
+        sb.AppendLine(CalendarDateFormatter.UtcDaysAndNoonLine + "  ");
         sb.AppendLine($"**Aspects:** {FormatAspectSets(result)}  ");
 
         if (!string.IsNullOrWhiteSpace(interpretationContext))

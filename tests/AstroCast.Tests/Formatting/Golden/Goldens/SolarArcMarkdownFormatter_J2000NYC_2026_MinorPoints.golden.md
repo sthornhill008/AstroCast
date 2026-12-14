@@ -4,6 +4,7 @@
 **Natal Date:** 2000-01-01, 07:00:00 America/New_York, New York City  
 **Birth Time Source:** Not specified  
 **Report Period:** 2026-01-01 to 2026-12-31  
+**Days:** the period's days are UTC days, and a position given at a date is the one at 12:00 UTC  
 **Aspects:** Solar arcs: majors, semisquare, sesquiquadrate; progressions: majors  
 **Techniques:** Solar Arcs, Secondary Progressions  
 **Generated:** YYYY-MM-DD HH:MM:SS UTC  

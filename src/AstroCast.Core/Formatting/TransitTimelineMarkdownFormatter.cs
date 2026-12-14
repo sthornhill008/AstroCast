@@ -105,6 +105,8 @@ public static class TransitTimelineMarkdownFormatter
         sb.AppendLine(Inv, $"**Report Period:** {result.ReportStartDate:yyyy-MM-dd} to {result.ReportEndDate:yyyy-MM-dd}  ");
         if (CalendarDateFormatter.IsJulian(result.NatalChart.UtcDateTime) || result.ReportStartDate < CalendarDateFormatter.GregorianCalendarStartDate)
             sb.AppendLine(CalendarDateFormatter.JulianCalendarLine + "  ");
+        // The period's days are UTC days (branch PeriodEdges, 1.8.2)
+        sb.AppendLine(CalendarDateFormatter.UtcDaysLine + "  ");
 
         if (!string.IsNullOrWhiteSpace(birthTimeSource))
             sb.AppendLine($"**Birth Time Source:** {birthTimeSource}  ");
