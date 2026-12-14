@@ -90,12 +90,17 @@ version: AGPL-3.0-or-later (Steve, 2026-10-15; branch Licence, 1.3.5).
 - A release carries the prompt library on its own as `AstroCast_Prompt_Library_<date>.zip` (the
   `prompts/` folder, the guide and its PDF; `<date>` is the manifest's library release). The zip
   is built again and replaced on the current release whenever a prompt or the guide changes.
-- The library's present release is that of 2026-12-10, for AstroCast 1.8.1 (branch Docs181; Steve's
+- The library's present release is that of 2026-12-14, for AstroCast 1.8.2 (branch Docs182; Steve's
+  rulings of 2026-12-13 and 2026-12-14): thirty prompts, of which one took a new version, P15
+  v2.15 (branch Horary215), with closer wording and no change to any rule of judgment; the other
+  twenty-nine are as the release of 2026-12-06 left them. Its zip is made at release 1.8.2 and
+  carries the Prompt Library Guide's `-v5` PDF.
+  The release before it was that of 2026-12-10, for AstroCast 1.8.1 (branch Docs181; Steve's
   rulings of 2026-12-09 and 2026-12-10): thirty prompts, of which one took a new version, P15
   v2.14 (branch Horary214), for the reception's detail as 1.8.1 prints it; the other twenty-nine
-  are as the release of 2026-12-06 left them. Its zip is made at release 1.8.1 and carries the
+  are as the release of 2026-12-06 left them. Its zip was made at release 1.8.1 and carried the
   Prompt Library Guide's `-v4` PDF.
-  The release before it was that of 2026-12-06, for AstroCast 1.8.0 (branches Library180
+  The release before that was that of 2026-12-06, for AstroCast 1.8.0 (branches Library180
   and Library180b, the run's two halves; Steve's rulings of 2026-12-06): thirty prompts, all of
   which took a new version for 1.8.0's exports (P01 v3.8, P02 v1.6, P03 v3.14, P04 v2.14,
   P05 v2.6, P06 v1.16, P07 v1.15, P08 v1.8, P09 v1.6, P10 v1.7, P11 v1.12, P12 v1.15, P13 v1.13,
@@ -2768,6 +2773,21 @@ on what a `Button` is.
   1.8.1 (Steve's rulings of 2026-12-14), with no change to the
   program, its tests or its goldens; made on Maple, landed on
   `b077273` on 2026-12-14.
+  Branch Docs182 (2026-12-14) makes the documents ready for release
+  1.8.2, which holds P15 v2.15 (branch Horary215), the transit
+  report's period edges (branch PeriodEdges), three test mends
+  (branch CancelOrder) and the small documents (branch SmallDocs):
+  the library's release of 2026-12-14, for AstroCast 1.8.2, in the
+  manifest, the usage map, the library's README and the Prompt
+  Library Guide; that guide's PDF rendered as `-v5`, the website's
+  links following (the User Guide's `-v4` PDF stays: its Markdown
+  has not changed since `v1.8.1`); the `**Days:**` line named in the
+  Techniques Reference's list of the transit export's header; the
+  problem form's example version, 1.8.2; and this file's paragraph
+  on the library's present release (Steve's rulings of 2026-12-13
+  and 2026-12-14), with no change to the program, its tests or its
+  goldens; made on the Mac, not yet
+  landed.
 - **Noted for 1.8.0, not in 1.7.2, all done in 1.8.0:** the true solar arc key read in sidereal days
   (asked for on the forum,
   2026-11-25; Steve: a feature, so 1.8.0); the Vertex, listed in the natal export's angles and points and in
