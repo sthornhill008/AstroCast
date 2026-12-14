@@ -1177,6 +1177,29 @@ The root holds two solution files, so a bare `dotnet build` stops with MSB1011: 
   was a chain (T1-12: 45 of 79 longer than three days). The goldens
   `TransitMarkdownFormatter_J2000NYC_20260415`, `TransitTimelineMarkdownFormatter_J2000NYC_2026April`
   and `DailyHoroscopeMarkdownFormatter_J2000NYC_20261020_20261105` cover it.
+  A report's first and last day belong to it whole (branch PeriodEdges, 1.8.2; Steve's rulings of
+  2026-12-13): the Stations table, the Ingresses table and the transit-to-transit aspects hold
+  every event whose instant's UT date is a report day. Each of the three scans takes one 12:00 UT
+  sample before the first day and one after the last, never outside `EphemerisSpan`
+  (`TransitEphemerisHelper.SampleDayBefore` and `SampleDayAfter`), and keeps an event by its
+  instant's date (`IsOnADayOf`), as the passes have been kept since 1.3.4; a station is dated by
+  its instant, as an ingress is; Mars's gate and a transit's own stations use the same detector
+  and follow. Until 1.8.2 the three scans ran from the first day's noon to the last day's, so an
+  event in the first day's first twelve hours or in the last day's last twelve was in no table: of
+  the 222 stations of 2020 to 2030, 111 when on a report's first day and the other 111 when on
+  its last; of 122 ingresses, 64 and 58; of the 192 transit-to-transit aspects of 2024 to 2028, 99
+  and 93. A report of one day had none of the three, and a station within minutes of 00:00 UT was
+  dated a day from its instant (6 of the 4,054 stations of 1900 to 2100). The report that showed
+  it, 2026-12-13 to 2026-12-18, read "None during this period." under Stations beside Jupiter's
+  station of 2026-12-13 00:56 UTC in its transit blocks. The header now says what a day is: after
+  the Report Period line, and the calendar line where there is one, "**Days:** the period's days
+  are UTC days, and a position given at a date is the one at 12:00 UTC" in the transit report and
+  "**Days:** the period's days are UTC days" in the timeline
+  (`CalendarDateFormatter.UtcDaysAndNoonLine`, `UtcDaysLine`); the seven goldens of those two
+  exports (three transit reports, two solar arc and progression reports, two timelines) gained
+  that line and nothing else. Tier B (`tierb_edges.py`, pyswisseph 2.10.03 over the shipped files,
+  each event bracketed on an hourly grid from 00:00 UT): the nine instants of
+  `TransitPeriodEdgeTests`, each the engine's to the second.
 - **Planetary returns** (`ReturnPassageFinder`, `PlanetaryReturnService`, `ReturnIngressTimelineService`,
   `PlanetaryCycleTimelineService`, `PlanetaryReturnMarkdownFormatter`, branch F, 1.3.4; ruling T-D6:
   the first pass, every planet, the other passes printed): a return is a passage of the planet over
@@ -2712,6 +2735,19 @@ on what a `Button` is.
   on release `v1.8.1` keep P15 v2.14: v2.15 goes into the zip at
   release 1.8.2 (Steve's ruling of 2026-12-13), and until then the rule
   that the zip is built again whenever a prompt changes waits.
+  Branch PeriodEdges (2026-12-13), for 1.8.2: a transit report's first
+  and last day belong to it whole. The Stations and Ingresses tables
+  and the transit-to-transit aspects hold every event whose instant's
+  UT date is a report day, where until now they lost those of the
+  first day's first twelve hours and of the last day's last twelve,
+  and all of a one-day report's; a station is dated by its instant;
+  and the report's and the timeline's headers say that the period's
+  days are UTC days (Steve's rulings of 2026-12-13, on a report whose
+  Stations table read "None during this period." beside Jupiter's
+  station in its transit blocks). Sixteen new tests on Tier B
+  instants; the seven goldens of the report and the timeline gain
+  the header's line and nothing else; made on Maple, not yet
+  landed.
 - **Noted for 1.8.0, not in 1.7.2, all done in 1.8.0:** the true solar arc key read in sidereal days
   (asked for on the forum,
   2026-11-25; Steve: a feature, so 1.8.0); the Vertex, listed in the natal export's angles and points and in
@@ -2783,7 +2819,8 @@ on what a `Button` is.
     transits sort by natal target, then aspect, so a second passage of one aspect prints after
     other aspects' first passages; a pass exactly at a 12:00 UT sample, a double crossing
     between samples and an ingress and return within one day are not seen; a station's
-    before/beyond flag uses the detector's slowest-day date; the timeline's Events table sorts
+    before/beyond flag uses the detector's slowest-day date (until branch PeriodEdges, 1.8.2,
+    which dates a station by its instant); the timeline's Events table sorts
     an ingress at 12:00 of its date; and the span-edge noon fallback.
 - **Total tests:** 4952 in `tests/AstroCast.Tests` and 160 in
   `tests/AstroCast.UiTests` at the release, `v1.8.1`, all passing on Windows, and the 58 Python tests `OK`
@@ -3173,7 +3210,9 @@ What the forms accept, and what the status line says when they refuse: seven fin
   mundane aspects, eclipses, the return and ingress timeline).
   - *A one-day transit report is allowed* (Steve's ruling): every scan already read the end
     date as a whole day, and `TransitAspectFinder.ValidateScanRange` now refuses only an end
-    before the start. The lunar return range is two midnights and still needs its end after its
+    before the start. (Not every scan did: the station, ingress and transit-to-transit scans read
+    each end only to its noon and found nothing in a report of one day, until branch PeriodEdges,
+    1.8.2.) The lunar return range is two midnights and still needs its end after its
     start; the panel says "The end date must be after the start date."
   - *The electional time window:* both boxes empty is no window; both holding a time of day
     (N1's forms) is the window; anything else stops before the search and names the box ("The
