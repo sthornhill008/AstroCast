@@ -2729,6 +2729,17 @@ on what a `Button` is.
   to the program, its tests or its goldens; made on the Mac, landed on `a895c88` and pushed on 2026-12-10.
   1.8.1 is complete, tagged `v1.8.1` (2026-12-10) on the commit that records Docs181's landing; the
   MSI, the prompt library's zip, the DMG, the GitHub release and the website's update follow the tag.
+  Branch CancelOrder (2026-12-11), for 1.8.2, changes tests and their
+  doubles alone: three tests of the Cancel command hold the cast until
+  the command has returned (`HoldUntilReleased`, then `Release`, on
+  `RecordingChartEngine` and on `StubDavisonService`), so that the
+  command's "Cancelling ..." line is written before the run's
+  "... cancelled." line, as the program orders them, and each also
+  checks the command's own line; until then nothing in a test ordered
+  the two, and `ACancelledCalculate_LeavesTheResult` failed once on
+  that, in the 1.8.1 DMG's test gate (Steve's rulings of 2026-12-11),
+  with no change to the program or its goldens; made on Maple, landed
+  on `74ed327` on 2026-12-11.
   Branch Horary215 (2026-12-13) opens release 1.8.2 with its bump commit and
   re-versions P15 to v2.15, with no change to any rule of judgment:
   Step 3d's mirror case says the Quality's side whole (the quesited
@@ -2786,8 +2797,11 @@ on what a `Button` is.
   problem form's example version, 1.8.2; and this file's paragraph
   on the library's present release (Steve's rulings of 2026-12-13
   and 2026-12-14), with no change to the program, its tests or its
-  goldens; made on the Mac, not yet
-  landed.
+  goldens; made on the Mac, landed on `596e4d6` and pushed on
+  2026-12-14.
+  1.8.2 is complete, tagged `v1.8.2` (2026-12-16) on the commit that
+  records Docs182's landing; the MSI, the prompt library's zip, the
+  DMG, the GitHub release and the website's update follow the tag.
 - **Noted for 1.8.0, not in 1.7.2, all done in 1.8.0:** the true solar arc key read in sidereal days
   (asked for on the forum,
   2026-11-25; Steve: a feature, so 1.8.0); the Vertex, listed in the natal export's angles and points and in
@@ -2862,9 +2876,12 @@ on what a `Button` is.
     before/beyond flag uses the detector's slowest-day date (until branch PeriodEdges, 1.8.2,
     which dates a station by its instant); the timeline's Events table sorts
     an ingress at 12:00 of its date; and the span-edge noon fallback.
-- **Total tests:** 4952 in `tests/AstroCast.Tests` and 160 in
-  `tests/AstroCast.UiTests` at the release, `v1.8.1`, all passing on Windows, and the 58 Python tests `OK`
-  with none skipped (4952 and 160 at Docs181, all passing on macOS with no test skipped, and the 58
+- **Total tests:** 4968 in `tests/AstroCast.Tests` and 160 in
+  `tests/AstroCast.UiTests` at the release, `v1.8.2`, all passing on Windows, and the 58 Python tests `OK`
+  with none skipped (4968 and 160 at Docs182, all passing on macOS with no test skipped, and the 58
+  Python tests `OK` with 4 skipped for want of ReportLab; 4952 and 160 at the release before it,
+  `v1.8.1`, all passing on Windows, and the 58 Python tests `OK` with none skipped; 4952 and 160 at
+  Docs181, all passing on macOS with no test skipped, and the 58
   Python tests `OK` with 4 skipped for want of ReportLab; 4947 and 160 at the release before it,
   `v1.8.0`, all passing on Windows, and the 58 Python tests `OK` with none skipped; 4947 and 160 at
   Shots180b, all passing on macOS with no test skipped, and the 58
