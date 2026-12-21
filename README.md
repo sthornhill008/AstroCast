@@ -98,8 +98,8 @@ Download that and unzip it anywhere. The installers do not carry the prompts.
 
 ## Building from source
 
-- .NET 10 SDK (the version in `global.json`), C# 14. On Windows, Visual Studio 2026 or the
-  command line; on macOS, the command line or Rider.
+- .NET 10 SDK, 10.0.300 or later (`global.json` sets the lowest), C# 14. On Windows, Visual
+  Studio 2026 or the command line; on macOS, the command line or Rider.
 - The root holds two solution files, so a bare `dotnet build` stops with MSB1011: name one.
   `dotnet build AstroCast.slnx` builds everything on Windows; `dotnet build AstroCast.Mac.slnx`
   builds everything but the WPF head on macOS.

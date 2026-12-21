@@ -9,9 +9,11 @@ including every astrological rule the engine follows and the reasons behind them
 - Build and run the tests on your system first (see the README's *Building from source*).
   Both suites must be green before and after your change: `tests/AstroCast.Tests` and
   `tests/AstroCast.UiTests` are two figures, reported separately, never summed.
-- Open an issue for anything larger than a fix, and say what rule or behaviour you mean to
-  change. Astrological rules are decided deliberately and recorded in CLAUDE.md; a change to
-  one is a design decision, not a bug fix, and needs the reasoning written down.
+- For anything larger than a fix, start a discussion first, under Ideas on the repository's
+  [Discussions page](https://github.com/sthornhill008/AstroCast/discussions), and say what rule
+  or behaviour you mean to change. Astrological rules are decided deliberately and recorded in
+  CLAUDE.md; a change to one is a design decision, not a bug fix, and needs the reasoning
+  written down.
 
 ## Code
 
@@ -101,8 +103,8 @@ including every astrological rule the engine follows and the reasons behind them
   (`docs/BUILDING.md`, *Testing*).
 - A prompt is changed by releasing a new version of it: the file name carries the version, the
   prompt's History in `prompts/history/` gains an entry saying what moved and why, and
-  `prompts/MANIFEST.md` and the prompt's guide in `prompts/guides/` are brought into step. Open
-  an issue first: the prompts share rules (`prompts/SHARED_BEHAVIOR_CONTRACT.md`) that a change
+  `prompts/MANIFEST.md` and the prompt's guide in `prompts/guides/` are brought into step. Start
+  a discussion first: the prompts share rules (`prompts/SHARED_BEHAVIOR_CONTRACT.md`) that a change
   must keep.
 - Examples in a prompt use the User Guide's invented persons, never a real private person.
 
