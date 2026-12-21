@@ -2,7 +2,7 @@
 
 **Version:** 1.8.2
 **Date:** 2026-12-21
-**Scope:** The data AstroCast's chart exports carry, in the chart JSON (`ChartResult` as `ChartJsonFormatter` writes it) and the Markdown, with each field's astrological meaning and how an interpretation prompt should use it: §1–§10 the chart data added by Stages 1–6 of the Techniques Implementation Plan, §11 the electional score, §12 declination, §13–§23 the midpoints, parans, time lords, transit, progression, timeline, return, cycle, composite and relocation exports, §24 the synastry orbs and the Vertex, and §25 the aspect patterns.
+**Scope:** The data AstroCast's chart exports carry, in the chart JSON (`ChartResult` as `ChartJsonFormatter` writes it) and the Markdown, with each field's astrological meaning and how an interpretation prompt should use it: §1–§10 the chart data added by Stages 1–6 of the Techniques Implementation Plan, §11 the electional score, §12 declination, §13–§23 the midpoints, parans, time lords, transit, progression, timeline, return, cycle, composite and relocation exports, §24 the synastry orbs and the Vertex, §25 the aspect patterns, §26 the asteroids and Lilith, §27 the primary directions, and §28 the Davison chart.
 
 ---
 
@@ -14,9 +14,10 @@ Every field described below is computed for **every cast chart** (Birth, Event, 
 - **Event:** Prioritize planet conditions (combustion of key planets, §4), stations near angles (§10), Moon mansion nature (§5), Arabic Parts (Fortune/Spirit describe what the event sets in motion, §7), and antiscia for hidden connections (§8).
 - **Electional:** Prioritize Moon mansion favorability for the activity (§5), planetary hour alignment with the election purpose (§6), absence of combustion/besiegement on significators (§4), and Arabic Parts (Fortune/Spirit angular = strong election, §7). These are reading priorities: the electional score (§11) reads neither the mansion nor the Lots.
 - **Birth/Natal:** All data is available for natal interpretation. Sect analysis (§2), triplicity rulers (§3), and the full dignity table (including triplicity and decan tiers, §1) are particularly valuable for natal delineation; declination (§12), midpoints (§13), parans (§14), the time lords (§15), the Vertex (§24) and the aspect patterns (§25) complete the natal export.
-- **Transits and progressions:** the transit report (§16), its midpoint activations (§13), progressions and solar arcs (§17), and the transit timeline (§18).
+- **Transits and progressions:** the transit report (§16), its midpoint activations (§13), progressions and solar arcs (§17), primary directions (§27), and the transit timeline (§18).
 - **Returns and cycles:** the planetary return (§19), the planetary cycle timeline (§20) and the return and ingress timeline (§21); each return prints the time lords under headings that end "(at the Return)", the solar return's "(for the Year the Return Opens)" (§15).
-- **Composite, relocation and synastry:** the composite (§22), the relocation (§23), the synastry orbs and the two Vertices' contacts (§24); each chart they embed lists its aspect patterns (§25).
+- **Composite, Davison, relocation and synastry:** the composite (§22), the Davison chart (§28), the relocation (§23), the synastry orbs and the two Vertices' contacts (§24); each chart they embed lists its aspect patterns (§25).
+- **The asteroids and Lilith** (§26) are in an export only when the chart was cast with the Points switch on. Their absence is a setting, not a finding.
 
 **Dates and clocks** (T-D11, kept: UT throughout): the transit, timeline, return and series exports print every event's date and time in UT, most labelled UTC, after the time or in a "Date (UTC)" column; the great-conjunction series and the cycle timeline print UT dates with no label. A chart's own Date/Time line, the stationing table, the horary times, the daily horoscope and the electional candidates print local readings, each export naming its clock.
 
@@ -854,10 +855,11 @@ Fortune's sign: the 1st, 4th, 7th and 10th signs from it are angular, the 2nd, 5
 
 **Location in Markdown:** the transit export: its header (Report Period, Days, Aspects, Techniques), the natal chart in
 full, then Transiting Planets (At Report Start, Transit Dignities, Stations During Report Period, Ingresses During
-Report Period), Active Transits (one subsection per transit, headed like `TR PL opp NA NN`), Transit House Overlays (at
-the report's midpoint date), Transit Midpoint Activations (45° Dial) (§13), Transit-to-Natal Declination Aspects (±1°
-orb), Transit-to-Transit Aspects when there are any, and, when progressions are included, §17's two sections. Not in
-the JSON.
+Report Period), Active Transits (one subsection per transit, headed like `TR PL opp NA NN`), Transits to the Asteroids
+and Lilith when the chart carries them (§26), Transit House Overlays (at the report's midpoint date), Transit Midpoint
+Activations (45° Dial) (§13), Transit-to-Natal Declination Aspects (±1° orb), Transit-to-Transit Aspects when there
+are any, and then, each when it is run, §17's two sections and the Primary Directions section (§27). The Techniques
+line names the techniques run; without the transits the report has none of the sections before §17's. Not in the JSON.
 **Source:** `TransitService`, `TransitAspectFinder`, `TransitIngressDetector`, `TransitStationDetector`,
 `TransitMarsEvaluator`, `TransitMarkdownFormatter` (branch D, 1.3.4; rulings T-D3 option a, T-D4, T-D5 option c, D13,
 T-D15).
@@ -896,27 +898,48 @@ A midpoint activation's orb is 10′ (§13). Every date and time in the report i
 
 ## 17. Secondary Progressions and Solar Arcs
 
-**Location in Markdown:** in the transit report when progressions are included: Secondary Progressions (at the
-report's midpoint date), with its Method, Progressed Date and Solar Arc lines, then Progressed Positions, Progressed
-Moon, Progressed-to-Natal Aspects (major, 1° orb), Progressed Sign Changes (within 6 months) and, when there are any,
-Progressed Stations (within 1 year); Solar Arc Directions (at the same date), with Directed Positions and
-Solar-Arc-to-Natal Aspects (major, 1° orb). Not in the JSON.
-**Source:** `ProgressionService`, `SolarArcService`, `ProgressedDateCalculator` (branch G, 1.3.4; rulings T-D1 option b,
-T-D2).
+**Location in Markdown:** two sections, each when its technique is run: in the transit report (§16), or in a report
+without transits, which has the same header and the natal chart in full and is titled for what it holds: Solar Arc
+Report, Secondary Progressions Report, or Solar Arc and Progressions Report. Not in the JSON.
 
+- **Secondary Progressions:** the Method, Progressed Date and Solar Arc lines; Progressed Positions (at report start);
+  Progressed Moon; Progressed-to-Natal Aspects (major, 1° orb, at report start); Progressed Hits in the Report Period
+  (columns: Date (UTC), Hit, Aspect); and, when there are any, Progressed Sign Changes (within 6 months) and Progressed
+  Stations (within 1 year).
+- **Solar Arc Directions:** the Solar Arc line; Directed Positions (at report start); Solar-Arc-to-Natal Aspects (majors
+  and the 45° series, 1° orb, at report start; columns: Directed, Aspect, Natal, Orb, Direction, Flags); Solar Arc Hits
+  in the Report Period (the hits' three columns).
+
+**Source:** `ProgressionService`, `SolarArcService`, `ProgressedDateCalculator` (branch G, 1.3.4; rulings T-D1 option b,
+T-D2); `ProgressedHitFinder`, `SolarArcHitFinder` (branch Arcs, 1.4.0); the report's start and the titles (branch Modes,
+1.4.0).
+
+- **The reference day is the report's start,** at 12:00 UT. The positions, the aspects in orb, the Moon's next sign
+  change, the other sign changes and the stations are all taken from it. (Until 1.4.0 it was the report's midpoint.)
 - **The key** (T-D2): a day for a year of 365.25 days. The progressed instant is the natal instant plus the age in
-  days, the age from the natal Julian Day to the report's midpoint day at 12:00 UT. The solar arc is the progressed Sun
-  minus the natal Sun.
+  days, the age from the natal Julian Day to the reference day at 12:00 UT. The solar arc is the progressed Sun minus
+  the natal Sun.
 - **The angles** (T-D1 option b): the progressed Midheaven is the natal Midheaven plus the solar arc; the progressed
   Ascendant is the Ascendant for that Midheaven at the birth latitude with the natal true obliquity. Solar Arc
   Directions direct every natal point by the arc, the Ascendant included.
 - **So P MC and the solar-arc MC are one point,** and an aspect of one is the same contact as the other's; P ASC and
   SA ASC differ (J2000 NYC at 2026-04-15: P ASC 02°50′ Aquarius, SA ASC 01°00′ Aquarius).
-- **Aspects:** the five majors within 1°. Applying or separating comes from the speeds: a natal point is still, the
-  progressed Midheaven moves at the progressed Sun's speed, the Ascendant at that times dASC/dMC, a solar-arc point at
-  the arc's rate.
-- **Dates:** every progressed event is dated by its instant, the midpoint date at 12:00 UT plus the progressed offset
-  × 365.25 real days, and prints that instant's UT date. The column header still reads "Approximate Date", by
+- **Progressed aspects:** the Sun, Moon, Mercury, Venus, Mars, the Ascendant and the Midheaven to the twelve natal
+  bodies, the ASC and the MC: the five majors within 1°. A body may aspect its own natal place (the progressed Moon's
+  return to the natal Moon); an angle's aspect to its own natal place is not listed.
+- **Solar-arc aspects:** the twelve bodies, the ASC and the MC, each directed to the other thirteen natal points: the
+  five majors, the semisquare and the sesquiquadrate within 1°. The Flags are "angle", when the ASC or the MC is one of
+  the two, and "hard", for the conjunction, square, opposition, semisquare and sesquiquadrate; the hard rows come first.
+- **Applying or separating** comes from the speeds: a natal point is still, the progressed Midheaven moves at the
+  progressed Sun's speed, the Ascendant at that times dASC/dMC, a solar-arc point at the arc's rate.
+- **The hits are dated contacts:** every instant whose UT date lies in the report period at which a progressed or
+  directed point is exact to a natal point by the aspects above (`P Moon tri NA Mars`, `SA Mercury sqr NA MC`). The
+  solar-arc hits also hold the directed points' contacts with the natal midpoints on the 45° dial
+  (`SA Neptune = NA Jupiter/ASC`), the Aspect column naming the angle and "(45° dial)". The two kinds of table differ:
+  an aspect in orb at the start may be exact outside the period, and a hit late in the period may be out of orb at the
+  start. Take a date from the hits and a strength from the orb.
+- **Dates:** a sign change or a station is dated by its instant, the reference day at 12:00 UT plus the progressed
+  offset × 365.25 real days, and prints that instant's UT date. The column header still reads "Approximate Date", by
   decision; the date is exact.
 - **Windows:** the progressed Moon's next sign change up to 90 real days ahead; the other bodies' and the angles' sign
   changes within six months either side; the stations of Mercury, Venus and Mars within a year either side.
@@ -927,16 +950,19 @@ T-D2).
 
 **Location in Markdown:** the timeline export: its header (Report Period, Days), the natal chart in full, then Transit
 Windows (one subsection per transit, with its entry, stations in orb, exact passes and exit, its duration and its natal
-and transit houses), Events
-(columns: Date, Transit, Event, Position, Orb) and Clusters (one subsection per cluster, "{first} to {last} — N
-events", with its events and recommended dates). Not in the JSON.
+and transit houses), Events (columns: Date, Transit, Event, Position, Orb) and Clusters (one subsection per cluster,
+"{first} to {last} — N events", with its events and recommended dates). When the chart carries the asteroids and
+Lilith, Transit Windows: Asteroids and Lilith follows the windows and Events: Asteroids and Lilith the events (§26).
+Not in the JSON.
 **Source:** `TransitTimelineMarkdownFormatter`, over `TransitService`'s transits (branch D, 1.3.4).
 
 - **The transits are the transit report's** (§16): one passage of a body over one point, its entry, passes and exit
   bisected to the second and its in-orb stations listed; each line outside the report is marked "(before report
   period)" or "(beyond report period)".
-- **Events** lists every event of each listed transit, inside the report and outside it, with the declination aspects
-  by date; the orb at an entry or exit is the orb limit. An ingress sorts at 12:00 of its date.
+- **Events** lists, by date, the entry, exact passes and exit of each listed transit, inside the report and outside it;
+  the exact passes of the midpoint activations (§13); the stations, the ingresses and the transit-to-transit aspects of
+  the report period; and the transit-to-natal declination aspects. The orb at an entry or exit is the orb limit. An
+  ingress sorts at 12:00 of its date.
 - **A cluster** is a run of in-period events each within 3 days (`ClusterWindowDays`) of the cluster's first event;
   the first event outside the window starts a new cluster, and a cluster of one is dropped. Its recommended dates are
   the first three distinct dates of an exact pass or an entry in it, any body.
@@ -1148,6 +1174,135 @@ an aspect to the True Node, Chiron, the Ascendant or the Midheaven forms no patt
 
 ---
 
+## 26. The Asteroids and Lilith
+
+**Location in JSON:** `minorPoints[]`, directly after `positions`, only when the chart carries them: a `positions`
+element's keys, with `isOutOfBounds` and `aspects[]` (`body`, `aspect`, `angle`, `orb`, `isApplying`).
+**Location in Markdown:** the section Asteroids and Lilith, after Out-of-Bounds Planets and before Essential Dignities:
+one line on what they are, Positions (columns: Body, Position, Lat, RA, Dec, House, Speed, Dir, OOB) and Aspects (2°00′
+orb) (columns: Body 1, Aspect, Body 2, Orb, Ap/Sp).
+**Source:** `ChartEngine`, `AspectService`, `ChartMarkdownFormatter`, `ChartJsonFormatter`, `SynastryService`,
+`TransitService` (branches Asteroids, AsteroidsExport and AsteroidsTiming, 1.6.0).
+
+The five are Ceres, Pallas, Juno, Vesta and Lilith. Lilith is Black Moon Lilith, the mean lunar apogee, which is never
+retrograde. The Points switch ("Include asteroids and Lilith") puts them in a chart. It is off when the program opens and
+is not saved with a chart, so most exports have none. A horary chart never has them.
+
+- **Their aspects** are the five majors at one orb, 2°, to the Sun to Pluto, the ASC and the MC only: never to the True
+  Node, to Chiron or to one another.
+- **Nothing else reads them.** They have no dignity, condition, antiscion, paran, declination aspect or station, and they
+  form no midpoint, Lot or aspect pattern.
+
+### Where Else They Print
+
+| Export | What it adds |
+|--------|--------------|
+| Returns, relocation, transit reports, timeline | The section, in each natal, return or relocated chart the export embeds |
+| Synastry | Each chart's section, and Inter-Chart Aspects: Asteroids and Lilith: each one's five to the other's Sun to Pluto, ASC and MC at 2°, never by §24's orbs; no house overlays |
+| Composite | The section, when both charts carry the five: short-arc midpoints, with no RA, Dec, OOB or Ap/Sp |
+| Davison | The Davison chart's own section |
+| Transit report | Transits to the Asteroids and Lilith: the report's transiting bodies to the natal five, the five majors at each body's major orbs (§16) whatever the Aspects line says |
+| Progressions and solar arcs | For each, an aspects table and a hits table to the natal five, each after its twin (§17); no midpoint contacts |
+| Transit timeline | Transit Windows: Asteroids and Lilith, and Events: Asteroids and Lilith; the Clusters do not count them |
+
+They are always the target: no transiting, progressed or directed asteroid or Lilith is computed. The whole-life Primary
+Directions Report and the medical, electional, ingress, lunation and great-conjunction exports leave them out whatever
+the switch.
+
+### Interpretation Guidance
+
+- Read them as minor modern points, as Chiron is read: they add a shade to what the planets and angles say, and carry no
+  judgment alone.
+- An aspect here is close by construction (2° at most). Do not widen it, and do not add one from the positions.
+- When a report has no section for them, say nothing of them. Do not supply their places.
+
+---
+
+## 27. Primary Directions
+
+**Location in Markdown:** the section Primary Directions, in two exports. The **whole-life report** ("Primary Directions
+Report", with a Span line, "birth to age 100") has the table Primary Directions, Birth to Age 100. A **report of a
+period** (§16, §17), when the technique is run, has Primary Direction Hits in the Report Period; without transits its
+title names them ("Primary Directions Report", "Solar Arc and Primary Directions Report" and so on). So the title alone
+does not tell the two apart: a Span line marks the first and a Report Period line the second. Not in the JSON.
+**Source:** `PrimaryDirectionService`, `PrimaryDirectionSectionFormatter`, `PrimaryDirectionMarkdownFormatter` (branches
+Primary and PrimaryExport, 1.5.0; DirectionNotes, 1.7.2; DirectionKeys, 1.8.0).
+
+### The Section's Lines
+
+- **Method:** Placidus semi-arcs, in zodiaco, direct and converse. The converse is the traditional one: the significator
+  is carried to the promissor's place.
+- **Key:** the rate that turns the arc into years. Naibod is the default, 0°59′08″ of arc for a year; Ptolemy is 1° for a
+  year; the true solar arc in right ascension takes the days after birth in which the Sun's right ascension moves by the
+  arc, a day for a year; the fourth key (1.8.0) reads those days as sidereal days. The key moves every date, so name it
+  with any date quoted.
+- **Significators:** the Ascendant, Midheaven, Sun, Moon and Part of Fortune, and Mercury to Pluto when the setting is on.
+  The Descendant and the IC take only the conjunctions of bodies (the node aside) and stars.
+- **Promissors:** the Sun to Pluto and Chiron, each by its conjunction, sextiles, squares, trines and opposition; the True
+  Node by conjunction and opposition; the antiscion and contra-antiscion of all twelve bodies; the 55 fixed stars by
+  conjunction. A conjunction is to the body's real place, with its latitude; an aspect point is on the ecliptic.
+- **Left out:** printed when there are any: the directions that have no semi-arc, because a point never rises or sets at
+  the birth latitude.
+- **Birth time:** a caution, printed when the chart's birth time source is missing or unknown.
+
+### The Table
+
+| Column | What it holds |
+|--------|---------------|
+| Date (UTC), Age | The direction's date by the key, and the age in years to two places |
+| D/C | D direct, C converse |
+| Significator, Aspect, Promissor | cnj, opp, sxt, sqr or tri, the last three with "sin" (the aspect point ahead in the zodiac) or "dex" (behind); antiscion; contra-antiscion |
+| Arc | The arc of direction |
+| Months/min | How many months the date moves when the birth is one minute later; negative, it falls earlier |
+| Range (±N min) | Only when a birth-time uncertainty is set: the dates for a birth N minutes earlier and later, the earlier date first |
+
+- **†** marks a direction whose date turns within the birth-time window (or within a minute of the recorded time when no
+  window is set): its Range does not bound its dates and its Months/min is not a rate.
+- **‡** marks a figure that cannot be given; the footnote under the table gives the reason.
+- **Natures of the Promissor Stars** follows the table when a printed row has a star.
+
+### Interpretation Guidance
+
+- **The birth time governs everything here.** A direction to an angle moves by about a year for four minutes of birth time
+  (J2000 NYC: the Descendant to Capella, 2026-02-06, −3.1 months a minute, 2025-01-30 to 2027-02-12 at ±4 minutes).
+  Quote a date with its Range or its Months/min, and never to the day when the birth time is unconfirmed.
+- The dates come from a symbolic key. Read them as a season, together with §17's directions and the transits, and never
+  as an appointment.
+- Do not use a row marked † to correct a birth time.
+- Direct and converse, and the four keys, are different measures: do not add them up as independent witnesses.
+
+---
+
+## 28. The Davison Chart
+
+**Location in Markdown:** "Davison Chart: {A} & {B}": its header (Method, Midpoint Moment with its Julian Day, Midpoint
+Place, Chart A, Chart B, and an Interpretation Context when one is given), Davison Chart (the chart in full), and Source
+Chart A and Source Chart B (each one's Planetary Positions and House Cusps). Not in the JSON.
+**Source:** `DavisonService`, `DavisonMarkdownFormatter`, `ChartMarkdownFormatter` (branch Davison, 1.7.0).
+
+- **It is a real chart,** cast for one moment at one place: the mean of the two births' Julian Days in UT, at the mean of
+  the two latitudes and the midpoint of the two longitudes by the shorter arc. The composite (§22) is not: its bodies are
+  midpoints and never stood where it prints them.
+- **The house system** is Chart A's, so a pair given in the other order may have other houses; and two birthplaces exactly
+  180° of longitude apart have two midpoints, of which the one eastward from A is taken.
+- **It prints what a cast chart prints:** declinations and right ascensions, out-of-bounds, stations, planet conditions,
+  applying marks, the Moon's next aspect, void of course and mansion, the Lots, antiscia, fixed stars, parans, the
+  planetary hour at the midpoint place, the Vertex, the aspect patterns and the Temperament table.
+- **It prints no time lords** (§15): the profection, firdaria and zodiacal releasing are for a birth chart only.
+- Its Date/Time line is the midpoint's UT clock, labelled "UTC+0 (explicit)".
+- J2000 NYC and the tests' second chart (1970-06-15, Los Angeles): the midpoint is 1985-03-24 15:30:00 UTC at 37.3825,
+  −96.1249. The composite of the same pair prints the same date and place as a label, and has other positions.
+
+### Interpretation Guidance
+
+- The subject is the relationship. Its Moon is the relationship's Moon, not either person's; the source charts explain a
+  placement and never replace it.
+- Do not read a Davison placement from the composite, or the reverse. When both are supplied, name the chart each
+  statement comes from.
+- Do not supply profections, releasing periods, transits or progressions for it: the export has none.
+
+---
+
 ## Summary: New Data by Chart Type Priority
 
 ### Horary (Highest Priority)
@@ -1193,6 +1348,7 @@ All data is computed and available. Sect analysis (§2), triplicity rulers (thre
 2. **Transit midpoint activations** (§13) — the 45° dial, within 10′
 3. **Progressions and solar arcs** (§17) — P MC and the solar-arc MC are one point
 4. **Transit timeline** (§18) — the windows, events and clusters
+5. **Primary directions** (§27) — dates by a key, each moving with the birth time
 
 ### Returns and Cycles
 
@@ -1203,5 +1359,6 @@ All data is computed and available. Sect analysis (§2), triplicity rulers (thre
 ### Composite, Relocation and Synastry
 
 1. **Composite** (§22) — midpoints, not points in the sky: no declinations, marks or void of course
-2. **Relocation** (§23) — the place's angles and houses; the birth's sect, dignities, hour and time lords
-3. **Synastry orbs** (§24) — by the wider of the two bodies' categories
+2. **Davison** (§28) — a real chart, for the moment and the place halfway between the two births
+3. **Relocation** (§23) — the place's angles and houses; the birth's sect, dignities, hour and time lords
+4. **Synastry orbs** (§24) — by the wider of the two bodies' categories
