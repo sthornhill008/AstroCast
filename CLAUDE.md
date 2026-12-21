@@ -2834,7 +2834,8 @@ on what a `Button` is.
   two more; the branch mends those, with lines of sections 4, 12, 15,
   16 and 22 that the new sections contradicted (Steve's rulings of
   2026-12-21), with no change to the program, its tests or
-  its goldens; made on Maple, not yet landed.
+  its goldens; made on Maple, landed after
+  `e14823c` on 2026-12-21.
 - **Noted for 1.8.0, not in 1.7.2, all done in 1.8.0:** the true solar arc key read in sidereal days
   (asked for on the forum,
   2026-11-25; Steve: a feature, so 1.8.0); the Vertex, listed in the natal export's angles and points and in
