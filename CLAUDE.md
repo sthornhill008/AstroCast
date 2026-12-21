@@ -2278,8 +2278,10 @@ keeps only the rule that triggers it and the policy it carries out.
 1. **Before committing,** compare the `<Version>` in `src/AstroCast/AstroCast.csproj`
    with the latest `v*` tag. If they are equal, this commit opens the next
    release: bump the patch first with the skill. Minor and major bumps are the
-   user's call. If the version is ahead of the tag, a release is open: commit
-   normally. If it is behind, stop and ask.
+   user's call. A commit that changes only documents, the website or tests may
+   wait: the first change to the program or to a prompt then opens the release.
+   If the version is ahead of the tag, a release is open: commit normally. If it
+   is behind, stop and ask.
 2. **Every versioned `.csproj` carries the same version** in four fields:
    `Version` and `InformationalVersion` as X.Y.Z, `AssemblyVersion` and
    `FileVersion` as X.Y.Z.0. There are eight such projects today. The skill's
@@ -2540,6 +2542,10 @@ on what a `Button` is.
 
 ## Current Status
 
+- **"Landed on" in the records below,** from branch InputChecks (2026-11-27) on, names the branch's
+  own last commit, except in the records of Horary213, Horary214, CancelOrder, Horary215,
+  PeriodEdges, SmallDocs and SmallDocs2: there it names the commit `master` stood at before the
+  branch landed.
 - **Release:** 1.3.4 is tagged `v1.3.4` (2026-10-15, on `dece41a`), its DMG notarized. 1.3.5 is
   tagged `v1.3.5` (2026-10-15, on `1527b3f`), its MSI built, its DMG not shipped: the app menu
   said Avalonia. 1.3.6 is tagged `v1.3.6` (2026-10-15, on `ca94ea3`, branch MacMenu), its DMG
@@ -2802,6 +2808,20 @@ on what a `Button` is.
   1.8.2 is complete, tagged `v1.8.2` (2026-12-16) on the commit that
   records Docs182's landing; the MSI, the prompt library's zip, the
   DMG, the GitHub release and the website's update follow the tag.
+  Branch SmallDocs2 (2026-12-21), after `v1.8.2` and with no bump,
+  changes documents alone: `website/README.md` says what the site's
+  folder holds, and that an upload goes over SFTP and copies the files,
+  never moves them; `README.md` names the lowest SDK;
+  `CONTRIBUTING.md` sends a change larger than a fix, and a change to
+  a prompt, to Discussions first; `docs/BUILDING.md` names the two
+  machines whose SDKs a release brings up to date; the release-bump
+  skill builds `AstroCast.Mac.slnx` on macOS; the Techniques Reference
+  is dated to 1.8.2 and names the timeline export's header; the skill
+  and this file say that a commit to documents, the website or tests
+  alone may wait for the bump; and this file says what "landed on"
+  names (Steve's rulings of 2026-12-21), with no change to the
+  program, its tests or its goldens; made on Maple, not yet
+  landed.
 - **Noted for 1.8.0, not in 1.7.2, all done in 1.8.0:** the true solar arc key read in sidereal days
   (asked for on the forum,
   2026-11-25; Steve: a feature, so 1.8.0); the Vertex, listed in the natal export's angles and points and in
