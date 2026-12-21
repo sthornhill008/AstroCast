@@ -25,7 +25,8 @@ grep -o '<Version>[^<]*' src/AstroCast/AstroCast.csproj
 ```
 
 - **Version equals the latest tag:** the last release is closed, and this commit opens
-  the next one. Bump.
+  the next one. Bump. A commit that changes only documents, the website or tests may
+  wait: the first change to the program or to a prompt then opens the release.
 - **Version ahead of the tag** (e.g. 1.3.3 against `v1.3.2`): a release is open and
   branches are still landing into it. Don't bump. Commit normally.
 - **Version behind the tag:** something was reverted or a tag is misplaced. Stop and
@@ -81,18 +82,13 @@ bar, from `MainViewModel.GetAppVersion()`, which reads `InformationalVersion` fr
 `AstroCast.Presentation.dll` and trims any `+<hash>`. Each head deploys its own copy,
 so read every copy.
 
-**Build** with `--no-incremental`:
+**Build** at the root with `--no-incremental`. The root holds two solution files, so a bare
+`dotnet build` stops with `MSB1011`: name one.
 
-- **Windows:** `dotnet build AstroCast.slnx --no-incremental` at the root builds all eight
-  projects. The root holds two solution files, so a bare `dotnet build` stops with `MSB1011`.
-- **macOS:** a build of `AstroCast.slnx` stops at once on the WPF head with `NETSDK1100`
-  (Windows targeting). Build the three projects that cover the other seven instead:
-
-  ```bash
-  dotnet build src/AstroCast.Cli --no-incremental
-  dotnet build tests/AstroCast.Tests --no-incremental
-  dotnet build tests/AstroCast.UiTests --no-incremental
-  ```
+- **Windows:** `dotnet build AstroCast.slnx --no-incremental` builds all eight projects.
+- **macOS:** `dotnet build AstroCast.Mac.slnx --no-incremental` builds the other seven, all but
+  the WPF head. A build of `AstroCast.slnx` stops there at once on that head with `NETSDK1100`
+  (Windows targeting).
 
   The WPF head's copy is read on Windows. Say so in the commit message; don't imply it
   was read here.
