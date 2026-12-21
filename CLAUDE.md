@@ -2820,8 +2820,8 @@ on what a `Button` is.
   and this file say that a commit to documents, the website or tests
   alone may wait for the bump; and this file says what "landed on"
   names (Steve's rulings of 2026-12-21), with no change to the
-  program, its tests or its goldens; made on Maple, not yet
-  landed.
+  program, its tests or its goldens; made on Maple, landed on
+  `c9f15ed` on 2026-12-21.
 - **Noted for 1.8.0, not in 1.7.2, all done in 1.8.0:** the true solar arc key read in sidereal days
   (asked for on the forum,
   2026-11-25; Steve: a feature, so 1.8.0); the Vertex, listed in the natal export's angles and points and in
