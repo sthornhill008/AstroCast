@@ -2822,6 +2822,15 @@ on what a `Button` is.
   names (Steve's rulings of 2026-12-21), with no change to the
   program, its tests or its goldens; made on Maple, landed on
   `c9f15ed` on 2026-12-21.
+  Branch Reference182 (2026-12-21), after `v1.8.2` and with no bump,
+  brings the Techniques Reference up to 1.8.2: section 17 says what
+  1.4.0 changed (the report's start, the 45-degree series, the dated
+  hits, the reports without transits) and section 18 what its Events
+  table holds; new sections 26, 27 and 28 give the asteroids and
+  Lilith (1.6.0), the primary directions (1.5.0) and the Davison
+  chart (1.7.0) (Steve's ruling of 2026-12-21), with no change to the
+  program, its tests or its goldens; made on Maple, not yet
+  landed.
 - **Noted for 1.8.0, not in 1.7.2, all done in 1.8.0:** the true solar arc key read in sidereal days
   (asked for on the forum,
   2026-11-25; Steve: a feature, so 1.8.0); the Vertex, listed in the natal export's angles and points and in
