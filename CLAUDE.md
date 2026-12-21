@@ -2828,7 +2828,12 @@ on what a `Button` is.
   hits, the reports without transits) and section 18 what its Events
   table holds; new sections 26, 27 and 28 give the asteroids and
   Lilith (1.6.0), the primary directions (1.5.0) and the Davison
-  chart (1.7.0) (Steve's ruling of 2026-12-21), with no change to the
+  chart (1.7.0); section 16, the opening and the Summary follow them.
+  A review of every new statement against the code and the goldens
+  found eleven untrue, some of them older lines, and the branch mends
+  those, with lines of sections 4, 12, 15, 16 and 22 that the new
+  sections contradicted (Steve's rulings of 2026-12-21), with
+  no change to the
   program, its tests or its goldens; made on Maple, not yet
   landed.
 - **Noted for 1.8.0, not in 1.7.2, all done in 1.8.0:** the true solar arc key read in sidereal days
