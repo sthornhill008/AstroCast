@@ -1,7 +1,7 @@
 # AstroCast — Techniques Data Reference for Interpretation Prompts
 
-**Version:** 1.8.0
-**Date:** 2026-12-07
+**Version:** 1.8.2
+**Date:** 2026-12-21
 **Scope:** The data AstroCast's chart exports carry, in the chart JSON (`ChartResult` as `ChartJsonFormatter` writes it) and the Markdown, with each field's astrological meaning and how an interpretation prompt should use it: §1–§10 the chart data added by Stages 1–6 of the Techniques Implementation Plan, §11 the electional score, §12 declination, §13–§23 the midpoints, parans, time lords, transit, progression, timeline, return, cycle, composite and relocation exports, §24 the synastry orbs and the Vertex, and §25 the aspect patterns.
 
 ---
@@ -925,8 +925,9 @@ T-D2).
 
 ## 18. The Transit Timeline
 
-**Location in Markdown:** the timeline export: the natal chart in full, then Transit Windows (one subsection per
-transit, with its entry, stations in orb, exact passes and exit, its duration and its natal and transit houses), Events
+**Location in Markdown:** the timeline export: its header (Report Period, Days), the natal chart in full, then Transit
+Windows (one subsection per transit, with its entry, stations in orb, exact passes and exit, its duration and its natal
+and transit houses), Events
 (columns: Date, Transit, Event, Position, Orb) and Clusters (one subsection per cluster, "{first} to {last} — N
 events", with its events and recommended dates). Not in the JSON.
 **Source:** `TransitTimelineMarkdownFormatter`, over `TransitService`'s transits (branch D, 1.3.4).
