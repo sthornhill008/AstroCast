@@ -1,12 +1,13 @@
 # The AstroCast website
 
 This folder is the source of the AstroCast website, served at
-<https://www.sthornhill.com/AstroCast/>. It is a static site: HTML, one stylesheet, fonts,
-images and two PDFs. There is no PHP, no JavaScript, no database and no `data` folder.
+<https://www.sthornhill.com/AstroCast/>. It is a static site: HTML, two stylesheets,
+fonts, images, PDFs and the samples' Markdown files. There is no PHP, no JavaScript, no database
+and no `data` folder.
 
 | Path | What it is |
 |---|---|
-| `AstroCast/` | **Exactly what is uploaded** to the server folder `/public/AstroCast`. Nothing that is not meant to be served goes inside it |
+| `AstroCast/` | **The site:** the files that are uploaded to the server folder `/public/AstroCast` (see "The upload"). Nothing goes inside it that is not meant for the server; beside what is served it holds `.htaccess`, which sets the response headers |
 | `Update-WebsiteRelease.ps1` | The per-release step: writes a release's version, file names, sizes, addresses and checksums into the pages |
 | `samples-src/` | The Markdown sources of the sample pages, as they were written (one is an excerpt and two are transcriptions: see "The samples"). Not uploaded |
 | `tools/Build-Samples.ps1` | Renders the sample pages from `samples-src/`. Not uploaded |
@@ -160,8 +161,8 @@ charts.
   ```
 
 The fonts are byte copies of the PhotoDB website's; `AstroCast/fonts/PROVENANCE.txt` records
-where each face comes from. The two PDFs in `AstroCast/docs/` are copies of the guides built
-from `docs/USER_GUIDE.md` and `docs/PROMPT_LIBRARY_GUIDE.md`.
+where each face comes from. The PDFs in `AstroCast/docs/` are the two guides, built from
+`docs/USER_GUIDE.md` and `docs/PROMPT_LIBRARY_GUIDE.md`, under versioned names.
 
 Each screenshot on the main page is a link to its own full-size PNG.
 
@@ -331,9 +332,10 @@ before their first upload: a name the site has never served cannot be in a cache
 
 ## The upload
 
-Steve uploads by hand, with WinSCP: the whole of `website\AstroCast` to the server folder
-`/public/AstroCast`. Nothing else in `website\` is uploaded. After a release, upload the files
-the release step changed (`index.html`, `llms.txt`, and any help page it names).
+Steve uploads by hand, with WinSCP over SFTP, from `website\AstroCast` to the server folder
+`/public/AstroCast`. Nothing else in `website\` is uploaded. Copy the files (F5), never move
+them (F6): a move takes them out of the working folder. After a release, upload the files the
+release step changed (`index.html`, `llms.txt`, and any help page it names).
 
 Once the site is on the server, an upload takes the files that changed and no others: a file
 that has not changed is not sent again, because a transfer can damage it. After every upload,
