@@ -2543,9 +2543,9 @@ on what a `Button` is.
 ## Current Status
 
 - **"Landed on" in the records below,** from branch InputChecks (2026-11-27) on, names the branch's
-  own last commit, except in the records of Horary213, Horary214, CancelOrder, Horary215,
-  PeriodEdges, SmallDocs and SmallDocs2: there it names the commit `master` stood at before the
-  branch landed.
+  own last commit, or the later branch's where two landed together, except in the records of
+  Horary213, Horary214, CancelOrder, Horary215, PeriodEdges, SmallDocs and SmallDocs2: there it
+  names the commit `master` stood at before the branch landed.
 - **Release:** 1.3.4 is tagged `v1.3.4` (2026-10-15, on `dece41a`), its DMG notarized. 1.3.5 is
   tagged `v1.3.5` (2026-10-15, on `1527b3f`), its MSI built, its DMG not shipped: the app menu
   said Avalonia. 1.3.6 is tagged `v1.3.6` (2026-10-15, on `ca94ea3`, branch MacMenu), its DMG

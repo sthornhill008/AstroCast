@@ -2,8 +2,8 @@
 
 This folder is the source of the AstroCast website, served at
 <https://www.sthornhill.com/AstroCast/>. It is a static site: HTML, two stylesheets,
-fonts, images, PDFs and the samples' Markdown files. There is no PHP, no JavaScript, no database
-and no `data` folder.
+fonts, images, PDFs, text files and the samples' Markdown files. There is no PHP, no JavaScript,
+no database and no `data` folder.
 
 | Path | What it is |
 |---|---|
