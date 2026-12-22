@@ -2836,6 +2836,22 @@ on what a `Button` is.
   2026-12-21), with no change to the program, its tests or
   its goldens; made on Maple, landed after
   `e14823c` on 2026-12-21.
+  Branch Transit315 (2026-12-22) opens release 1.8.3 with its bump commit
+  and re-versions P03 to v3.15, P04 to v2.15 and P28 to v1.7 for the
+  exports of 1.8.2: each names the `**Days:**` line, and P03 and P04 say
+  what an older export can miss in the period's first and last twelve
+  hours; P03 and P04 take the lord of the year and the time-lord periods
+  of the report's own dates, not of the day of the export; P03 reads the
+  transit-to-transit aspects and the ingresses as the period's
+  background, never counted; in P03 and P28 a Context that mentions
+  health does not activate the health layer, which comes on by request
+  only; and P04 has small mends (Steve's rulings of 2026-12-22), with no
+  change to the program but its version, and none to its tests or its
+  goldens; fourteen blind readings on exports of 1.8.2; made on Maple,
+  not yet landed. The library's release of 2026-12-14 and its zip on
+  release `v1.8.2` keep P03 v3.14, P04 v2.14 and P28 v1.6: the new
+  versions go into the zip at release 1.8.3, and until then the rule
+  that the zip is built again whenever a prompt changes waits.
 - **Noted for 1.8.0, not in 1.7.2, all done in 1.8.0:** the true solar arc key read in sidereal days
   (asked for on the forum,
   2026-11-25; Steve: a feature, so 1.8.0); the Vertex, listed in the natal export's angles and points and in
