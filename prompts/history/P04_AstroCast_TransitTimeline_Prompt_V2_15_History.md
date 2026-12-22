@@ -1,10 +1,25 @@
 # P04 Revision History and Extracted Records
 
-Current release: 2.14 (2026-12-06). Previous release: 2.13 (2026-11-28).
+Current release: 2.15 (2026-12-22). Previous release: 2.14 (2026-12-06).
 
-Source: P04_AstroCast_TransitTimeline_Prompt_V2_13.md (in Prompts.zip). The source remains unchanged.
+Source: P04_AstroCast_TransitTimeline_Prompt_V2_14.md (in Prompts.zip). The source remains unchanged.
 
 ## Current changes
+
+Branch Transit315. Source: the exports of AstroCast 1.8.2 (branch PeriodEdges), the 1.8.0 test pack's finding on the file name, and Steve's rulings of 2026-12-22, on a read-only scope of this prompt and P03. Line numbers are V2.15's; the replaced V2.14 passages are in the V2.14 prompt (in Prompts.zip, and in the repository's history). The changes:
+
+- **:1, :3, :5, :6, header (HDR), and :9, Compatible Export (CE).** AstroCast 1.8.2; the line says what an export older than 1.8.2 lacks: the `**Days:**` line, and the stations, ingresses and transit-to-transit aspects of the period's first and last twelve hours.
+- **:292, The Export's Days, new (DAYS).** The header's `**Days:**` line: the dates are UTC dates and are given as printed; an older export's possible gap is said once, in the Footer Note, and no row is added.
+- **:363, Lord of the Year Prioritization, whose year it is, new (LORD).** The export names the current lords for the day it was made. The timeline takes those of the report's own dates from the printed tables, an event taking the lord of its own date; Step 1, Priority 1's third criterion, the Key Points Block and the Compliance Gate say the same.
+- **:188, Step 2A, and the Standard Submission Template (SEC).** Times are given as the export prints them. V2.14 asked for seconds, which only the full transit export prints, and only for the exact passes of its transits and its midpoint activations.
+- **:152, Step 1, primary directions (PD).** The prompt now says that it does not read the full export's `## Primary Directions` section; until now only its User Guide did.
+- **Small mends (SM).** The Filename row says how the name, the dates and the assistant's name are written; the Timeline Context line's row has the table's three cells; Priority 6 takes a cluster of two events, the smallest the export prints; and the prompt no longer names its own older versions, or P03's.
+
+The User Guide 1.8 says what V2.15 changes for its user.
+
+Unchanged, by instruction: every other rule of V2.14.
+
+## Previous changes — 2.14 (2026-12-06)
 
 The 1.8.0 library run, first half. Source: the exports of AstroCast 1.8.0 (branches Terms, AspectPatterns, Vertex and LabelPairs), the 1.7.2 test pack's findings, the prompt review's part 9, and Steve's rulings of 2026-12-06. This version reads the timeline AstroCast 1.8.0 writes, which names the transiting node True Node and whose natal chart carries the Term column, a `**Vertex:**` line and an `## Aspect Patterns` table, and it gives the Transit Windows Block and the Cluster Analysis Block a fixed layout (R9): V2.13 named each block's contents and not its layout, so each assistant drew them its own way. Line numbers are V2.14's; the replaced V2.13 passages are in the V2.13 prompt (in Prompts.zip, and in the repository's history). The changes:
 

@@ -1,12 +1,12 @@
-# AstroCast Transit Interpretation Prompt — v3.14
+# AstroCast Transit Interpretation Prompt — v3.15
 
-**Operator documentation:** [P03 guide](<../guides/P03_AstroCast_TransitInterp_Prompt_v3_14_UserGuide.md>) · [Revision history](<../history/P03_AstroCast_TransitInterp_Prompt_v3_14_History.md>). These are optional references.
+**Operator documentation:** [P03 guide](<../guides/P03_AstroCast_TransitInterp_Prompt_v3_15_UserGuide.md>) · [Revision history](<../history/P03_AstroCast_TransitInterp_Prompt_v3_15_History.md>). These are optional references.
 
-**Version:** 3.14
-**Date:** 2026-12-06
+**Version:** 3.15
+**Date:** 2026-12-22
 **Method:** Seven-layer (Hand / Greene / Sasportas / Ebertin / Forrest / Tyl / Galenic Medical)
 **Target Audience:** General audience with basic astrology knowledge
-**Compatible Export:** AstroCast Transit Report, AstroCast 1.8.0 (older transit reports still read; an export older than AstroCast 1.8.0 lacks, in its natal chart, the Term column, the `**Vertex:**` line and the `## Aspect Patterns` table, names the transiting node `North Node` where 1.8.0 prints `True Node`, and ends the progressed date in `UT` where 1.8.0 prints `UTC`; in the Primary Directions section the `†` and `‡` marks with their footnotes and the `### Natures of the Promissor Stars` table print only from AstroCast 1.7.2, so an older export shows a bare `—` where a figure is missing and gives no nature for a promissor star; a report of a single day comes only from 1.7.2; the asteroids and Lilith appear only in exports from AstroCast 1.6.0 made with the Points switch on) — a report whose header's `**Techniques:**` line names Transits, with or without Solar Arcs, Secondary Progressions and Primary Directions (earlier exports: AstroCast 1.7.2, the same report without the Term column, the Vertex line and the Aspect Patterns table, its transiting node named North Node; AstroCast 1.6.0 to 1.7.1, the same report without the marks, the footnotes and the natures table; AstroCast 1.5.0, the same report without the asteroids and Lilith; AstroCast 1.4.0, the same report without Primary Directions; AstroCast 1.3.4 with its `**Progressions:**` line; Spec v1.1 with declination data v1.0.42+, parans v1.0.61+, medical correspondences v1.0.79+, techniques data v1.0.101+). A report of a period whose Techniques line lacks Transits — a Solar Arc, Secondary Progressions or Primary Directions Report, or one of their combinations — is read with P28, the Directions prompt; the whole-life Primary Directions Report, whose header carries a `**Span:**` line, is read with P29, the Primary Directions prompt. Neither is read with this one.
+**Compatible Export:** AstroCast Transit Report, AstroCast 1.8.2 (older transit reports still read; an export older than AstroCast 1.8.2 has no `**Days:**` line, and its Stations, Ingresses and Transit-to-Transit Aspects can miss an event of the period's first or last twelve hours; an export older than AstroCast 1.8.0 lacks, in its natal chart, the Term column, the `**Vertex:**` line and the `## Aspect Patterns` table, names the transiting node `North Node` where 1.8.0 prints `True Node`, and ends the progressed date in `UT` where 1.8.0 prints `UTC`; in the Primary Directions section the `†` and `‡` marks with their footnotes and the `### Natures of the Promissor Stars` table print only from AstroCast 1.7.2, so an older export shows a bare `—` where a figure is missing and gives no nature for a promissor star; a report of a single day comes only from 1.7.2; the asteroids and Lilith appear only in exports from AstroCast 1.6.0 made with the Points switch on) — a report whose header's `**Techniques:**` line names Transits, with or without Solar Arcs, Secondary Progressions and Primary Directions (earlier exports: AstroCast 1.8.0 and 1.8.1, the same report without the Days line; AstroCast 1.7.2, the same report without the Term column, the Vertex line and the Aspect Patterns table, its transiting node named North Node; AstroCast 1.6.0 to 1.7.1, the same report without the marks, the footnotes and the natures table; AstroCast 1.5.0, the same report without the asteroids and Lilith; AstroCast 1.4.0, the same report without Primary Directions; AstroCast 1.3.4 with its `**Progressions:**` line; Spec v1.1 with declination data v1.0.42+, parans v1.0.61+, medical correspondences v1.0.79+, techniques data v1.0.101+). A report of a period whose Techniques line lacks Transits — a Solar Arc, Secondary Progressions or Primary Directions Report, or one of their combinations — is read with P28, the Directions prompt; the whole-life Primary Directions Report, whose header carries a `**Span:**` line, is read with P29, the Primary Directions prompt. Neither is read with this one.
 
 ---
 
@@ -45,7 +45,7 @@ text. Overrides combine across distinct fields. Resolve them using Shared operat
 | Reader level | General audience with basic astrology knowledge | `"Assume no astrology knowledge"` / `"Assume professional astrologer"` |
 | Voice | 2nd-person addressing the chart holder | `"Use 3rd-person about [Name]"` / `"Use 2nd-person to [Name]"` |
 | Honesty register | Honest and constructive | `"Unvarnished mode"` (and equivalents) |
-| Layer 7 (Medical Timing) activation | Inactive; affirmative operator health request only | "Activate Layer 7" / "Skip Layer 7"; Notes and sensitive framing alone never activate |
+| Layer 7 (Medical Timing) activation | Inactive; affirmative operator health request only | "Activate Layer 7" / "Skip Layer 7"; Notes, an Interpretation Context that mentions health, and sensitive framing alone never activate |
 | Sensitive-Period Framing | Automatic — detected per Sensitive-Period Triggers below | `"Skip sensitive framing"` (rare, only when operator has explicit reason) |
 | Output format | PDF | `"Output as Markdown"` / `"Respond in chat"` |
 | Filename | `{Name}_Transits_{YYYYMMDD}-{YYYYMMDD}_TransitInterp{AI}.pdf` | Operator may specify alternate filename |
@@ -483,7 +483,7 @@ transit reach the same natal factor in the period, the oldest timing
 and the modern agree: a strong concrete-manifestation signal, counted
 under the Techniques-Convergence Synthesis Rule.
 
-**Layer 7 — Galenic Medical Tradition (Health Timing — Context-Activated)**
+**Layer 7 — Galenic Medical Tradition (Health Timing — On Request)**
 
 Activate only on an affirmative operator request for this layer or for health,
 medical, wellness, or constitutional analysis. Health notes, exported medical
@@ -548,7 +548,9 @@ life activities (estate planning, health attention, recording of
 stories and knowledge, relationship consolidation, reviewing commitments,
 making peace where peace is needed) rather than catastrophic outcomes.
 
-**(e) Layer 7 activation follows an affirmative operator request only; notes/sensitive framing alone do not activate it.
+**(e) Layer 7 activation follows an affirmative operator request only;
+notes, a context that mentions health, and sensitive framing alone do
+not activate it.**
 
 **(f) Zero Fabrication absolute.** Sensitive framing does not relax
 the no-invented-facts rule. "May be a period for attention to
@@ -690,10 +692,11 @@ question"). When present:
   understand.
 - Prioritize transits that speak to this context. When the context is
   health and there are transits to 6th-house planets, lead with those.
-- When the context mentions health, medical, wellness, or
-  constitutional themes, this activates Layer 7 (Galenic Medical
-  Tradition). Include Section 2A (Health and Constitutional Timing)
-  and execute the Medical Transit Scan.
+- A context that mentions health does not activate Layer 7: that layer
+  comes on by the operator's affirmative request only, and a mention is
+  not a request. Read the context as the client's circumstance, and let
+  it guide emphasis and tone, with no Section 2A, no Medical Transit
+  Scan and no medical correspondences.
 - Weave the context through the entire reading — avoid isolating it
   to one section. A health crisis touches identity, work, relationships,
   finances, and meaning.
@@ -758,6 +761,18 @@ Check the **Birth Time Source** field:
   Fortune move most, those to the Sun and Moon least (`-0.2` for the
   Sun's square from Saturn): name an angle direction's timing by season
   or year in the prose.
+
+### The Report's Days (AstroCast 1.8.2)
+
+From AstroCast 1.8.2 the header carries a `**Days:**` line after the
+Report Period: "the period's days are UTC days, and positions at report
+start or at a heading's date are those at 12:00 UTC". Read every date of
+the report as a UTC date and give it as printed; move none to a local
+day. A dated event is read at its own instant, not at noon. An export
+older than 1.8.2 has no such line, and its Stations, Ingresses and
+Transit-to-Transit Aspects can miss an event of the period's first or
+last twelve hours: there "None during this period." does not prove that
+those hours held none, so say nothing that rests on it.
 
 ### Transit Orbs (AstroCast 1.4.0; unchanged since 1.3.4)
 
@@ -885,8 +900,9 @@ interpretive factor and should be addressed explicitly in both the
 relevant Major Transit subsection and the Timing and Flow section.
 
 **When transiting Mercury's state is not in the export.** From AstroCast
-1.3.3 the Stations During Report Period table always lists the stations
-of Mercury, Venus and Mars in the period, but a transit report scoped to
+1.3.3 the Stations During Report Period table lists the stations of
+Mercury, Venus and Mars in the period (before AstroCast 1.8.2, not those
+of its first or last twelve hours), but a transit report scoped to
 slow-moving planets still omits transiting Mercury's position and
 motion. When the export does not report
 transiting Mercury's motion state, interpret only natal Mercury's
@@ -898,6 +914,24 @@ it. This guard is subordinate to the Zero Fabrication Rule. (Export
 note: emitting a transiting-Mercury line even when Mercury makes no
 aspect — e.g., "Transiting Mercury: direct, 14° Gemini, no station in
 window" — lets this section operate with full confidence.)
+
+### The Period's Own Sky (Transit-to-Transit Aspects and Ingresses)
+
+The report may hold a `## Transit-to-Transit Aspects` table, the major
+aspects between two transiting planets that become exact in the period,
+and, under the Transiting Planets, an `### Ingresses During Report
+Period` table, a planet's change of sign, dated by its day. Each prints
+only when it has a row. They describe the sky everyone shares, not a
+contact to this chart. Read them as background:
+
+- Their place is Section 6, in a sentence or two, the slower planets
+  first. They get no subsection of their own in Section 2. When the
+  report prints neither table, say nothing about them.
+- When a planet of such a row is also in a listed transit to the natal
+  chart, that transit's narrative may say so.
+- An ingress row names no house: give none.
+- Never present one as a transit to the natal chart, and never count one
+  under the Techniques-Convergence Synthesis Rule.
 
 ### Handling Declination Data
 
@@ -1134,7 +1168,7 @@ hidden link carries the transit's energy to a second natal point.
 Map findings to the relevant Major Transit subsections or the Hidden
 Patterns section.
 
-**8. Convergence Scan .** Build the convergence map for
+**8. Convergence Scan.** Build the convergence map for
 the report period. For each natal factor (planet, angle, Lot, house)
 receiving input from THREE OR MORE independent timing techniques
 (transit, progression, solar arc, primary direction, annual profection,
@@ -1147,6 +1181,27 @@ The asteroids and Lilith are not natal factors for this map: a transit,
 progression or solar arc to one of them is never counted.
 
 ### Lord of the Year Prioritization
+
+**Whose year it is.** The natal chart's Annual Profection, Firdaria and
+Zodiacal Releasing sections name the current lords for the day the
+export was made (the profection's "(as of ...)" date), which may lie
+outside the report period. Use the report period's own:
+
+- **Profection.** Take the native's age in the report period, and read
+  the house, sign and lord from the Profection Table's row that lists
+  that age. When the birthday falls inside the period the profection
+  changes on it: name the date, and treat each lord for its own part of
+  the period.
+- **Firdaria and releasing.** Read the period whose printed dates hold
+  the report period, or both where one gives way to the next inside it,
+  not the row marked current. The sub-period tables cover the current
+  major period only: where they do not reach the report period, give the
+  major period from its own table and say that the export prints no
+  sub-period for it.
+
+Every rule below on the lord of the year uses these lords, and so does
+every count of a time-lord period as a technique. A reading may name the
+export day's lord only as that day's.
 
 When the natal chart export includes Annual Profection data, transits
 TO the lord of the year are elevated in importance above their
@@ -1233,7 +1288,7 @@ pad to reach a minimum; let the chart dictate the length.
 | 3 | Deeper Currents — Progressions, Solar Arcs and Primary Directions | 300–500 words | Included when the export holds a Secondary Progressions, a Solar Arc Directions or a Primary Directions section (the Techniques line names Secondary Progressions, Solar Arcs, Primary Directions, or any of them). Progressed Moon and its phase, the aspects in orb at the report start, the dated hits of the period, the solar arc pictures, and the period's primary directions read as the year's slow timing, the angles and lights first. Woven narrative, not technical list. |
 | 4 | Hidden Patterns — Midpoint Activations | 200–400 words | Midpoint activations NOT already woven into Major Transits. Priority midpoints, near-exact activations, translations into plain language. |
 | 5 | House Overlays — Where the Energy Lives | 150–300 words | 2–3 most significant house placements of outer planets; connects "what" to "where." Soften when birth time is unknown. |
-| 6 | Timing and Flow | 150–250 words; shorter for a report of a week or less | Chronological calendar narrative, sized to the report's period: what's active now, what peaks and when, what builds toward the period's end, what fades, stations, Mercury's condition. For a report of one day, the day's own events in time order, and the time-lord periods the day falls within by name only, their dates stated once where they are first read. |
+| 6 | Timing and Flow | 150–250 words; shorter for a report of a week or less | Chronological calendar narrative, sized to the report's period: what's active now, what peaks and when, what builds toward the period's end, what fades, stations, Mercury's condition, and the sky's own events (transit-to-transit aspects and ingresses) as background. For a report of one day, the day's own events in time order, and the time-lord periods the day falls within by name only, their dates stated once where they are first read. |
 | 7 | Synthesis — Pulling It Together | 200–350 words | Step back; describe the overall arc; what life is asking. Return to Interpretation Context when present. **Name any technique convergences per the Techniques-Convergence Synthesis Rule with counts.** |
 | 8 | Three-Sentence Portrait | — | Exactly three vivid, specific, memorable sentences that capture the essence of this transit period. |
 | 9 | Key Aspects and Contextual Events | Reference table | Two-column table: transit/event with date, contextual interpretation. Ordered chronologically; ongoing items grouped at end. In a report of one day a time-lord period is listed by name, without the dates the body has already given. A primary direction is listed by its year, not its day, with its Range when the export prints one. Named convergences noted in the contextual column. |
@@ -1300,8 +1355,7 @@ Global:
 Pre-Writing Scans:
 - [ ] All 8 scans executed before any prose drafted (Fixed Star,
       Declination Cluster, OOB, Paran, Planet Conditions, Antiscia,
-      plus Medical Transit when Layer 7 active, plus Convergence per
-      v3.3)
+      plus Medical Transit when Layer 7 active, plus Convergence)
 
 Structure (checks against the authoritative Interpretation Structure):
 - [ ] Sections 1–12 present in specified order
@@ -1326,7 +1380,10 @@ Content quality:
 - [ ] Natal planetary sect identified; out-of-sect malefic and in-sect
       benefic named and used to qualify assessments
 - [ ] Antiscia connections checked for transited natal planets (when supported and in scope; otherwise N/A)
-- [ ] Lord of the year transits elevated when profection data present
+- [ ] Lord of the year transits elevated when profection data present,
+      the lord and every time-lord period being the report period's own
+- [ ] Transit-to-transit aspects and ingresses, when printed, read as
+      background, never as a transit to the chart and never counted
 - [ ] Three-Sentence Portrait concludes the interpretive content
 - [ ] Key Aspects reference table is chronological and context-aware
 - [ ] Asteroids and Lilith read as the asteroids and Lilith part and
@@ -1342,8 +1399,9 @@ Voice, context and framing:
 - [ ] Sensitive-Period Framing Protocol activated and named when any
       of 5 triggers fires; honesty preserved; agency preserved;
       maturity language used; practical framing provided
-- [ ] Layer 7 activates on an operator's request only; Notes health
-      content and sensitive-period framing alone do not activate it
+- [ ] Layer 7 activates on an operator's request only; health content
+      in Notes or in the Interpretation Context, and sensitive-period
+      framing alone, do not activate it
 - [ ] Techniques-Convergence Synthesis Rule fires in Synthesis when
       3+ techniques converge on the same natal factor (a primary
       direction in the period counting as one); count named

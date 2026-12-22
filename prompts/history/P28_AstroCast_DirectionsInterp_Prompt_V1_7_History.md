@@ -1,10 +1,24 @@
 # P28 Revision History and Extracted Records
 
-Current release: 1.6 (2026-12-06). Previous release: 1.5 (2026-11-28).
+Current release: 1.7 (2026-12-22). Previous release: 1.6 (2026-12-06).
 
-Source: P28_AstroCast_DirectionsInterp_Prompt_V1_5.md (in Prompts.zip). The source remains unchanged.
+Source: P28_AstroCast_DirectionsInterp_Prompt_V1_6.md (in Prompts.zip). The source remains unchanged.
 
 ## Current changes
+
+Branch Transit315. Source: the exports of AstroCast 1.8.2 (branch PeriodEdges) and Steve's rulings of 2026-12-22, on a read-only scope of P03 and P04 that found the same contradiction here. Line numbers are v1.7's; the replaced v1.6 passages are in the v1.6 prompt (in Prompts.zip, and in the repository's history). The changes:
+
+- **:1, :3, :5, :6, header (HDR), and :9, Compatible Export (CE).** AstroCast 1.8.2, whose reports of a period carry a `**Days:**` line.
+- **:157, The Export You Are Reading (DAYS).** The header's `**Days:**` line: the dates are UTC dates and are given as printed, and the positions at the report's start are those at 12:00 UTC.
+- **:734, Handling the Interpretation Context Field (L7).** A context that mentions health does not activate Layer 7. v1.6 said here that it did, against its own configuration table (:48), its Layer 7 and its Sensitive-Period item (e), which activate the layer on the operator's request only. The table's row, the layer's heading and item (e) say the same.
+
+The rule on the time lords (The Natal Chart as Context) already took the lords of the report's own dates, and is unchanged.
+
+The User Guide 1.7 says what v1.7 changes for its user.
+
+Unchanged, by instruction: every other rule of v1.6.
+
+## Previous changes — 1.6 (2026-12-06)
 
 The 1.8.0 library run, second half. Source: the exports of AstroCast 1.8.0 (branches Terms, AspectPatterns, Vertex, DirectionKeys and LabelPairs), the 1.7.2 test pack's findings, the prompt review's part 9 and Q30, and Steve's rulings of 2026-12-06. This version reads the period reports of AstroCast 1.8.0: a fourth primary-direction key, the dagger footnote's new clause, the Progressed Date named in UTC, and a natal chart with the Term column, a `**Vertex:**` line and an `## Aspect Patterns` table. Line numbers are v1.6's; the replaced v1.5 passages are in the v1.5 prompt (in Prompts.zip, and in the repository's history). The changes:
 

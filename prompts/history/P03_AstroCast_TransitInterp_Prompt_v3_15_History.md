@@ -1,10 +1,25 @@
 # P03 Revision History and Extracted Records
 
-Current release: 3.14 (2026-12-06). Previous release: 3.13 (2026-11-28).
+Current release: 3.15 (2026-12-22). Previous release: 3.14 (2026-12-06).
 
-Source: P03_AstroCast_TransitInterp_Prompt_v3_13.md (in Prompts.zip). The source remains unchanged.
+Source: P03_AstroCast_TransitInterp_Prompt_v3_14.md (in Prompts.zip). The source remains unchanged.
 
 ## Current changes
+
+Branch Transit315. Source: the exports of AstroCast 1.8.2 (branch PeriodEdges) and Steve's rulings of 2026-12-22, on a read-only scope of this prompt and P04. Line numbers are v3.15's; the replaced v3.14 passages are in the v3.14 prompt (in Prompts.zip, and in the repository's history). The changes:
+
+- **:1, :3, :5, :6, header (HDR), and :9, Compatible Export (CE).** AstroCast 1.8.2; the line says what an export older than 1.8.2 lacks: the `**Days:**` line, and the stations, ingresses and transit-to-transit aspects of the period's first and last twelve hours.
+- **:765, The Report's Days, new (DAYS).** The header's `**Days:**` line: the report's dates are UTC dates and are given as printed. In an older export "None during this period." does not prove that the period's first and last twelve hours held none. The passage on Mercury's state follows (:904).
+- **:1185, Lord of the Year Prioritization, whose year it is, new (LORD).** The export names the current lords for the day it was made. The reading takes the profection, the firdaria and the releasing period of the report's own dates from the printed tables, both lords when the birthday falls inside the period, and says where the tables do not reach. The Compliance Gate follows.
+- **:918, The Period's Own Sky, new (SKY).** v3.14 never mentioned the report's `## Transit-to-Transit Aspects` and `### Ingresses During Report Period`. They are background for Section 6, never a transit to the chart and never counted as a technique. Section 6's row and the Compliance Gate follow.
+- **:695, Handling the Interpretation Context Field (L7).** A context that mentions health does not activate Layer 7. v3.14 said here that it did, against its own configuration table, its Layer 7 and the end of the same section, which activate the layer on the operator's request only (ruling Q1 of 2026-11-28). The table's row (:48), the layer's heading, the Sensitive-Period item (e) and the Compliance Gate say the same.
+- **Small mends (SM).** The Sensitive-Period item (e) closes its bold; "Convergence Scan ." loses its space; the Compliance Gate names no older version.
+
+The User Guide 1.8 says what v3.15 changes for its user.
+
+Unchanged, by instruction: every other rule of v3.14.
+
+## Previous changes — 3.14 (2026-12-06)
 
 The 1.8.0 library run, first half. Source: the exports of AstroCast 1.8.0 (branches Terms, AspectPatterns, Vertex and LabelPairs), the 1.7.2 test pack's findings, the prompt review's part 9, and Steve's rulings of 2026-12-06. This version reads the Transit Report of AstroCast 1.8.0, whose natal chart carries the Term column, the Vertex line and the Aspect Patterns table and whose transiting node is named True Node; it corrects the dignity of transiting planets to what the Transit Dignities table prints, and takes up two findings of the test pack's re-run (the one-day reading's length and the Fixed Stars Referenced table) and two items of the prompt review's part 9. Line numbers are v3.14's; the replaced v3.13 passages are in the v3.13 prompt (in Prompts.zip, and in the repository's history). The changes:
 

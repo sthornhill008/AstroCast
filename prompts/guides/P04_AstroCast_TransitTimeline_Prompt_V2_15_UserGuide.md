@@ -1,8 +1,8 @@
-# P04 AstroCast_TransitTimeline_Prompt_V2_14 — User Guide
+# P04 AstroCast_TransitTimeline_Prompt_V2_15 — User Guide
 
-Version: 1.7. Date: 2026-12-06.
+Version: 1.8. Date: 2026-12-22.
 
-Use the [complete current prompt](<../Timeline/P04_AstroCast_TransitTimeline_Prompt_V2_14.md>), followed by the matching chart export and your request. All operational rules are embedded in that file. Version 2.14 reads the exports of AstroCast 1.8.0, which name the transiting node True Node (an older export says North Node, and is still read). It gives the Transit Windows and the Cluster Analysis a fixed layout: one row for each window, with its lifecycle as the export prints it, and for each cluster a heading, a table of its members, the criteria met and the Event Type B dates. If the assistant cannot save a file, it gives the timeline in the chat and states the file name. The revision history lists the changes.
+Use the [complete current prompt](<../Timeline/P04_AstroCast_TransitTimeline_Prompt_V2_15.md>), followed by the matching chart export and your request. All operational rules are embedded in that file. Version 2.15 reads the exports of AstroCast 1.8.2, whose header says that the period's days are UTC days. It weighs transits by the lord of the year of the report's own dates, not of the day you export; it gives each time as the export prints it, with no seconds added; and it says how the file name is written. The exports of AstroCast 1.8.0 and later name the transiting node True Node (an older export says North Node, and is still read). It gives the Transit Windows and the Cluster Analysis a fixed layout: one row for each window, with its lifecycle as the export prints it, and for each cluster a heading, a table of its members, the criteria met and the Event Type B dates. If the assistant cannot save a file, it gives the timeline in the chat and states the file name. The revision history lists the changes.
 
 ## Producing the export (AstroCast 1.6.0)
 

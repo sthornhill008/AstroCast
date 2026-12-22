@@ -1,12 +1,12 @@
-# AstroCast Transit Timeline Reference Prompt — v2.14
+# AstroCast Transit Timeline Reference Prompt — v2.15
 
-**Operator documentation:** [P04 guide](<../guides/P04_AstroCast_TransitTimeline_Prompt_V2_14_UserGuide.md>) · [Revision history](<../history/P04_AstroCast_TransitTimeline_Prompt_V2_14_History.md>). These are optional references.
+**Operator documentation:** [P04 guide](<../guides/P04_AstroCast_TransitTimeline_Prompt_V2_15_UserGuide.md>) · [Revision history](<../history/P04_AstroCast_TransitTimeline_Prompt_V2_15_History.md>). These are optional references.
 
-**Version:** 2.14
-**Date:** 2026-12-06
+**Version:** 2.15
+**Date:** 2026-12-22
 **Method:** Chronological extraction from transit export data
 **Target Audience:** Astrologer using the timeline as a working reference
-**Compatible Export:** AstroCast Transit Report (its `**Techniques:**` line naming Transits) or Enhanced Transit Timeline Export, AstroCast 1.8.0 (older exports of the family still read; an export older than AstroCast 1.8.0 names the transiting node `North Node` (`TR North Node`, `TR North Node = ...`) where 1.8.0 prints `True Node`, and its natal chart lacks the Term column, the `**Vertex:**` line and the `## Aspect Patterns` table; from AstroCast 1.7.2 a retrograde ingress row of the timeline reads `Ingress Virgo → Leo (retrograde)` and gives the boundary crossed as its Position, where an older timeline prints no `(retrograde)` and gives 0° of the sign entered for every ingress; the asteroids and Lilith appear only in exports from AstroCast 1.6.0 made with the Points switch on; earlier exports: AstroCast 1.7.2, 1.6.0 to 1.7.1, 1.5.0, 1.4.0 and 1.3.4, v1.0.111+ and v1.0.184+; any base chart — natal, event, or entity). A report whose Techniques line lacks Transits holds no transit events and is read with P28, the Directions prompt, or, when its header carries a `**Span:**` line, with P29, the Primary Directions prompt.
+**Compatible Export:** AstroCast Transit Report (its `**Techniques:**` line naming Transits) or Enhanced Transit Timeline Export, AstroCast 1.8.2 (older exports of the family still read; an export older than AstroCast 1.8.2 has no `**Days:**` line and can miss a station, an ingress or a transit-to-transit aspect of the period's first or last twelve hours; an export older than AstroCast 1.8.0 names the transiting node `North Node` (`TR North Node`, `TR North Node = ...`) where 1.8.0 prints `True Node`, and its natal chart lacks the Term column, the `**Vertex:**` line and the `## Aspect Patterns` table; from AstroCast 1.7.2 a retrograde ingress row of the timeline reads `Ingress Virgo → Leo (retrograde)` and gives the boundary crossed as its Position, where an older timeline prints no `(retrograde)` and gives 0° of the sign entered for every ingress; the asteroids and Lilith appear only in exports from AstroCast 1.6.0 made with the Points switch on; earlier exports: AstroCast 1.8.0 and 1.8.1, 1.7.2, 1.6.0 to 1.7.1, 1.5.0, 1.4.0 and 1.3.4, v1.0.111+ and v1.0.184+; any base chart — natal, event, or entity). A report whose Techniques line lacks Transits holds no transit events and is read with P28, the Directions prompt, or, when its header carries a `**Span:**` line, with P29, the Primary Directions prompt.
 
 ---
 
@@ -47,14 +47,14 @@ text. Overrides combine across distinct fields. Resolve them using Shared operat
 | Honesty register | Honest and constructive | `"Unvarnished mode"` (and equivalents) |
 | Output format | PDF | `"Output as Markdown"` / `"Respond in chat"` |
 | Output orientation | Portrait letter (8.5 × 11) — prints at actual size on standard paper | `"Use landscape orientation"` |
-| Filename | `{ChartName}_TransitTimeline_{StartDate}_{EndDate}{AI}.pdf` | Operator may specify alternate filename |
+| Filename | `{ChartName}_TransitTimeline_{StartDate}_{EndDate}{AI}.pdf`: spaces in the name become underscores, the dates are `YYYYMMDD`, and `{AI}` is the assistant's name, joined as shown | Operator may specify alternate filename |
 | Output directory | `{AstroCast folder}\Interp\Transit\Timeline` | Spec-specific override in submission text |
 | Glossary | Curated (terms used in timeline), topic-grouped, basic-astrology reader level | `"Full Glossary"` / `"Alphabetical glossary"` / `"Skip glossary"` |
 | Fixed Star Reactivation | Mandatory — flagged in every transit to a star-bearing natal point | Preserved as safety-gating — no override |
 | Declination Cluster flags | Automatic when clusters exist and transits cross the zone | `"Skip declination cluster flags"` |
 | OOB flags | Automatic when transiting planet is OOB at exact pass | `"Skip OOB flags"` |
 | Under-the-beams flags | Automatic for natal planets under beams when receiving transits | `"Skip under-beams flags"` |
-| Timeline Context line | Optional — the export's own **Context:** line (from AstroCast 1.3.3, beside **Birth Time Source:**) or one the operator adds; when present, description language aligns (Context Fit Rule) | Relevant supplied claims considered; plausible correspondence or material no-clear-fit | "Skip biographical grounding" changes discussion scope only |
+| Timeline Context line | Optional — the export's own **Context:** line (from AstroCast 1.3.3, beside **Birth Time Source:**) or one the operator adds; when present, description language aligns (Context Fit Rule): relevant supplied claims considered; plausible correspondence or material no-clear-fit | "Skip biographical grounding" changes discussion scope only |
 | Cluster prioritization | Automatic — ranks 1–6 assigned and labeled in Cluster Analysis | `"Skip cluster prioritization"` |
 | Event Type B date recommendations | Automatic — top clusters get castable-date recommendations | `"Skip Event Type B recommendations"` |
 | Description precision | Tabular-entry precision — each timeline entry is one sentence, maximum two (see Description Guidelines in Section 1) | Preserved as reference-document design choice — no override |
@@ -75,7 +75,7 @@ No interpretation layers. No synthesis. No prose sections. Just the timeline.
 
 Every transit event — entry, exact pass, station, exit — now carries sub-minute UTC precision from binary search refinement. Entry/exit times mark the exact moment the transiting planet first enters and finally leaves orb in its passage (between passes it can leave and re-enter orb with no row), precise enough to cast an Event Type B chart (event overlaid on natal) for the moment pressure begins or ends, not just when it peaks. The residual orb confirms the precision achieved — typically < 0.001° (< 4 arc-seconds) — proving the calculated moment is genuinely at perfection. Transit-to-transit aspects provide the mundane sky context alongside the chart-specific transit-to-natal contacts. The Cluster Analysis section identifies convergence zones where multiple transit events concentrate within a few days, assigns priority ranks , and recommends the most significant dates for Event Type B chart casting.
 
-This enables a technique not practical before computational astrology: overlaying the transit moment chart against the base chart via synastry export to see the full cross-aspect and house overlay picture at the exact second the transit perfects. The timeline serves as both a reference index and a schedule of castable moments. v2.1 adds an explicit Event Type B Submission Protocol that formalizes the handoff from a timeline entry to a downstream overlay analysis.
+This enables a technique not practical before computational astrology: overlaying the transit moment chart against the base chart via synastry export to see the full cross-aspect and house overlay picture at the exact second the transit perfects. The timeline serves as both a reference index and a schedule of castable moments. The Event Type B Submission Protocol (Section 3) formalizes the handoff from a timeline entry to a downstream overlay analysis.
 
 ### Input Formats
 
@@ -149,7 +149,8 @@ Read the "Natal Chart" section (which may be a birth chart, event chart, or enti
 - **Angular planets** — note any within 5° of angles.
 - **Progressions** — note any progressed-to-natal aspects within 1° orb from the Secondary Progressions section's "Progressed-to-Natal Aspects (major, 1° orb, at report start)" table, and every dated hit of its "Progressed Hits in the Report Period" table (a row like "| 2026-02-01 | P Moon cnj NA MC | Conjunction |"; the sentence "No progressed hit becomes exact in the report period." when there is none). Include progressed Moon house and phase. From AstroCast 1.4.0 the positions and aspects are taken at the report's start, named in the sub-headings ("### Progressed Positions (at report start, 2026-04-12)"), not at its midpoint; each progressed event is dated by its instant (the "Approximate Date" headers stay); the angles move by the solar arc. *(The Secondary Progressions section appears only in the full transit export; the enhanced timeline export omits it — see Input Formats. When absent, omit the Header Block progressions line or supply a companion full export.)*
 - **Solar arcs** — note any solar-arc-to-natal aspects within 1° orb from the "Solar-Arc-to-Natal Aspects (majors and the 45° series, 1° orb, at report start)" table, especially the hard ones flagged in the export (conjunction, opposition, square, semisquare, sesquiquadrate), and every dated hit of the "Solar Arc Hits in the Report Period" table: a hit to a natal point reads "SA Mercury sqr NA MC", a hit to a natal midpoint on the 45° dial "SA Saturn = NA Sun/True Node" with its harmonic. A "P MC" aspect and the solar-arc "MC" aspect to one natal point are one contact (the progressed MC is the solar-arc MC): list it once, and a P MC hit and an SA MC hit on one date once; P ASC and SA ASC differ (02°50' and 01°00' Aquarius for J2000 NYC at the report start 2026-04-12). *(Also present only in the full transit export.)*
-- **Lord of the year** (Annual Profection data) — note when present; transits to this planet are elevated per the Lord of the Year Prioritization section below.
+- **Primary directions** — the full transit export may hold a `## Primary Directions` section. This prompt does not read it: leave it out of the Header Block, the Key Points, the timeline and the clusters. The Transit Interpretation prompt (P03) reads it.
+- **Lord of the year** (Annual Profection data) — note when present: the report period's own lord, found as the Lord of the Year Prioritization section below says, and both lords with the date of the change when the birthday falls inside the period; transits to this planet are elevated per that section.
 
 These identifications appear in a summary block at the top of the output document. They help the user understand why each transit matters.
 
@@ -184,7 +185,7 @@ Extract eight categories of events from the transit export, and the asteroids' a
 
 Scan the "Active Transits" section. Extract every entry that has at least one exact pass within the report period. For each:
 
-- **Date and UTC time** of the exact pass (format: `yyyy-MM-dd HH:mm:ss UTC`)
+- **Date and UTC time** of the exact pass, as the export prints it: to the second in the full transit export (`yyyy-MM-dd HH:mm:ss UTC`), to the minute in a timeline export (`yyyy-MM-dd HH:mm UTC`). The full export gives the exact passes of its midpoint activations to the second too, and every other timed event prints to the minute. Add no seconds the export does not print.
 - **Residual orb** — from the `(orb: D°MM′SS″)` parenthetical on the exact pass line, or from the Orb column in a timeline export. This is the actual angular separation at the binary-search-refined moment.
 - **Transit description** — which transiting planet, what aspect, which base chart point, at what degree
 - **One-line description** — a concise astrological statement about what this transit activates (see Description Guidelines below)
@@ -288,6 +289,10 @@ of Fortune).
 
 In this prompt's export, the transit timeline, the natal five appear in the embedded natal chart's `## Asteroids and Lilith` section and as targets in `## Transit Windows: Asteroids and Lilith` (directly after the Transit Windows) and `## Events: Asteroids and Lilith` (directly after the Events table, with its columns). Read them as minor themes in a short table of their own; the export's Clusters hold the chart's own events only, and the five's events never join a cluster or change its priority.
 
+### The Export's Days (AstroCast 1.8.2)
+
+From AstroCast 1.8.2 the header of both exports carries a `**Days:**` line after the Report Period: "the period's days are UTC days" (the full transit report's goes on to say that positions at report start or at a heading's date are those at 12:00 UTC). Read every date as a UTC date and give it as printed; move none to a local day. An export older than 1.8.2 has no such line, and it can miss a station, an ingress or a transit-to-transit aspect of the period's first or last twelve hours: where the export is an older one, say so once in the Footer Note, and add no row the export does not print.
+
 ### Transit Orbs (AstroCast 1.4.0; unchanged since 1.3.4)
 
 The exports print no orb table; these are the allowances a transit is listed within, and an Entry or Exit
@@ -355,6 +360,13 @@ EVIDENTIARY FIREWALL: Apply Shared operating rules.
 
 ### Lord of the Year Prioritization
 
+**Whose year it is.** The natal chart's Annual Profection, Firdaria and Zodiacal Releasing sections name the current lords for the day the export was made (the profection's "(as of ...)" date), which may lie outside the report period. Use the report period's own:
+
+- **Profection.** Take the native's age in the report period, and read the house, sign and lord from the Profection Table's row that lists that age. When the birthday falls inside the period the profection changes on it: name the date, and treat each lord for its own part of the period, an event taking the lord of its own date.
+- **Firdaria and releasing.** Read the period whose printed dates hold the report period, or both where one gives way to the next inside it, not the row marked current. The sub-period tables cover the current major period only: where they do not reach the report period, give the major period from its own table and say that the export prints no sub-period for it.
+
+Every rule below on the lord of the year, and every cluster's priority, uses these lords.
+
 When the natal chart export includes Annual Profection data, transits TO the lord of the year are elevated in importance above their standard prioritization:
 
 - Any outer planet transit (Saturn, Uranus, Neptune, Pluto) to the lord of the year is a DEFINING transit for the year.
@@ -385,7 +397,7 @@ which statements have expired.
 
 - Reference material covering the exact transit windows in the analysis period (entries, exacts, stations, exits — all events traceable to the submitted export)
 - Description-precision framing per spec design choice (one sentence, maximum two, per timeline entry; see Description Guidelines in Section 1)
-- Canonical protocol invocations — Public-Figure Natal Protocol routing when active, HCD/FAD/PND mundane-safety protocols via inherited Transit v3.3 context; no naming drift
+- Canonical protocol invocations — Public-Figure Natal Protocol routing when active, HCD/FAD/PND mundane-safety protocols via inherited Transit context; no naming drift
 - Structured per-event metadata (date, transit description, event type, position, residual orb, significance context) populated per the Timeline Table specification
 - Fixed Star Reactivation notes mandatory on every transit whose natal target carries a fixed star conjunction (safety-gated)
 - Consolidated Cluster Analysis with priority ranks 1–6 and Event Type B date recommendations for Priority 1–2 clusters
@@ -412,7 +424,7 @@ Every cluster identified in Step 2H receives a priority rank. Ranks are assigned
 A cluster earns Priority 1 when it contains ANY of:
 - An **exact pass, entry, exit, or in-orb station** of an outer planet (Saturn, Uranus, Neptune, Pluto) to the chart ruler, to a luminary (Sun or Moon), or to an angle (ASC, MC, DSC, IC). *(A bare entry/exit/station of such a transit — when no exact pass falls in the window — may be ranked Priority 2 at the AI's discretion; see the elevation note below.)*
 - An exact pass — or a declination parallel/contraparallel (see the declination note below) — that simultaneously reactivates a Royal Star (Regulus, Aldebaran, Antares, Fomalhaut) or a Behenian fixed star on a structurally important natal point
-- A hard-aspect (conjunction, square, opposition) **exact pass, or in-window entry/exit,** of any transiting planet to the lord of the year (when Annual Profection data is present)
+- A hard-aspect (conjunction, square, opposition) **exact pass, or in-window entry/exit,** of any transiting planet to the lord of the year on the event's own date (when Annual Profection data is present)
 
 Priority 1 clusters are the year's (or window's) **defining moments** for the base chart. Event Type B chart casting is strongly recommended for these dates.
 
@@ -446,7 +458,7 @@ A cluster earns Priority 5 when it contains:
 ### Priority 6 — Lower
 
 A cluster earns Priority 6 when it contains only:
-- General convergence (3 or more events) of transit-to-transit aspects, minor midpoints, sextiles/trines to non-critical points
+- General convergence (two or more events) of transit-to-transit aspects, minor midpoints, sextiles/trines to non-critical points
 
 ### Declination Contacts and Priority
 
@@ -470,7 +482,7 @@ Priority 1 and 2 clusters always receive Event Type B date recommendations. Prio
 
 ## 3. Event Type B Submission Protocol 
 
-The UTC times on all transit events enable casting a chart for the exact moment of a specific transit event (entry, exact pass, station, exit) and overlaying it on the base chart. v2.0 described this technique in principle. v2.1 formalizes the handoff from a timeline entry to a downstream Event Type B analysis.
+The UTC times on all transit events enable casting a chart for the exact moment of a specific transit event (entry, exact pass, station, exit) and overlaying it on the base chart. This section formalizes the handoff from a timeline entry to a downstream Event Type B analysis.
 
 ### When to Cast an Event Type B Chart
 
@@ -496,7 +508,7 @@ When handing a timeline entry to an Event Type B analysis, use this template:
 
 ```
 Cast Event Type B chart for:
-  UTC Time:       {yyyy-MM-dd HH:mm:ss UTC}
+  UTC Time:       {yyyy-MM-dd HH:mm UTC, with seconds only where the export prints them}
   Transit Event:  {TR Planet} {aspect} {NA Target} at {degree/sign}
   Event Type:     {Exact pass / Entry / Exit / Station / Transit-to-transit}
   Position:       {DD°MM′ Sign}
@@ -538,7 +550,7 @@ The downstream Event Type B analysis should reference the source timeline entry 
 
 ## 4. Output Structure and Compliance (Unified)
 
-This section combines what v2.0 previously had as separate "Output Structure" and "Compliance Requirements" sections. It is the authoritative list of what the output PDF contains and what the compliance gate checks before finalizing.
+This section is the authoritative list of what the output PDF contains and what the compliance gate checks before finalizing.
 
 ### Output PDF Structure (Authoritative)
 
@@ -573,7 +585,7 @@ A compact reference showing the base chart's structural points and their roles:
 - Chart ruler, 7th ruler, 4th ruler, 10th ruler, Moon, significator (if applicable), benefic/malefic of sect
 - Fixed star map: a one-line list of natal points that carry fixed star conjunctions (e.g., "Stars: ASC=Regulus, Sun=Alnilam, Mars=Alphard, Moon=Ras Alhague, Node=Capella+Bellatrix, Venus=Procyon")
 - Under-beams/combust planets (if any)
-- Lord of the year (when Annual Profection data present)
+- Lord of the year (when Annual Profection data present): the report period's own, with the date of the change when the birthday falls inside it
 
 ### Transit Windows Block (conditional)
 
@@ -698,10 +710,10 @@ Extraction:
 - [ ] Under-beams / combust notes where applicable
 - [ ] Transit-to-transit aspects include connection to base chart where relevant
 - [ ] Midpoint activations include priority flag where applicable
-- [ ] Lord of the year transits elevated when profection data present
+- [ ] Lord of the year transits elevated when profection data present, the lord being the report period's own
 - [ ] Asteroids and Lilith read as the asteroids and Lilith part and its family line say when the export carries them (row 4A only, never in a cluster or its priority), and never mentioned when the export does not carry them
 
-v2.1-specific:
+Voice, clusters and protocol:
 - [ ] Voice/naming convention explicitly applied and consistent
 - [ ] Front-matter block absorbed (overrides applied when present)
 - [ ] Cluster Prioritization Rules applied — every cluster has a Priority rank label
@@ -863,7 +875,5 @@ When the operator states `"Include full glossary"` or `"Full Glossary"`:
 When the operator states `"Alphabetical glossary"`, order alphabetically instead of grouping by topic. Reader level and scope default to curated / basic unless Full Glossary is also invoked.
 
 ---
-
-*v2.1: Library-wide standards absorbed; Event Type B Submission Protocol; Cluster Prioritization Rules.*
 
 *Paste the AstroCast Transit Export below this line.*

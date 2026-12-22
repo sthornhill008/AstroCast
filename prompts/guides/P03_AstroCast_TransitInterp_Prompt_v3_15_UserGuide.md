@@ -1,8 +1,8 @@
-# P03 AstroCast_TransitInterp_Prompt_v3_14 — User Guide
+# P03 AstroCast_TransitInterp_Prompt_v3_15 — User Guide
 
-Version: 1.7. Date: 2026-12-06.
+Version: 1.8. Date: 2026-12-22.
 
-Use the [complete current prompt](<../Transit/P03_AstroCast_TransitInterp_Prompt_v3_14.md>), followed by the matching chart export and your request. All operational rules are embedded in that file. Version 3.14 reads the Transit Report of AstroCast 1.8.0: it names a natal aspect pattern only as the natal chart's Aspect Patterns table lists it, calls the transiting node the True Node, and takes a transiting planet's dignity from its sign alone, as the Transit Dignities table prints it. A reading of a single day holds at most 1,000 words of prose and lists only the fixed stars it names; where the assistant cannot save a file, it gives the reading in the chat and states the file name. The revision history lists the changes.
+Use the [complete current prompt](<../Transit/P03_AstroCast_TransitInterp_Prompt_v3_15.md>), followed by the matching chart export and your request. All operational rules are embedded in that file. Version 3.15 reads the Transit Report of AstroCast 1.8.2, whose header says that the period's days are UTC days, and gives its dates as printed. It takes the lord of the year, the firdaria and the releasing period of the report's own dates, not of the day you export; it reads the transit-to-transit aspects and the ingresses as the period's background; and a Context that mentions health does not bring in the health section, which comes only when your request asks for it. As before, it names a natal aspect pattern only as the natal chart's Aspect Patterns table lists it, calls the transiting node the True Node, and takes a transiting planet's dignity from its sign alone, as the Transit Dignities table prints it. A reading of a single day holds at most 1,000 words of prose and lists only the fixed stars it names; where the assistant cannot save a file, it gives the reading in the chat and states the file name. The revision history lists the changes.
 
 ## Producing the export (AstroCast 1.6.0)
 
@@ -18,7 +18,7 @@ If the chart's Birth Time Source was left blank, the report prints "Not specifie
 
 ## Submission
 
-Specify the subject, report period where relevant, context, focus, and any output override. For personal research use `Context: unvarnished and honest`. This does not permit external biography or activate medical analysis. The health layer (Section 2A) is written only when your request asks for it; a health note in the chart's Notes does not switch it on. An explicit voice instruction overrides the preset. For a blind test, remove names and biography while retaining chart settings and birth-time reliability.
+Specify the subject, report period where relevant, context, focus, and any output override. For personal research use `Context: unvarnished and honest`. This does not permit external biography or activate medical analysis. The health layer (Section 2A) is written only when your request asks for it; a health note in the chart's Notes, or a Context that mentions health, does not switch it on. An explicit voice instruction overrides the preset. For a blind test, remove names and biography while retaining chart settings and birth-time reliability.
 
 ## Family scope
 

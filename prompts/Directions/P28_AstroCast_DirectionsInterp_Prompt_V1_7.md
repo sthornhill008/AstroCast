@@ -1,12 +1,12 @@
-# AstroCast Directions Interpretation Prompt — v1.6
+# AstroCast Directions Interpretation Prompt — v1.7
 
-**Operator documentation:** [P28 guide](<../guides/P28_AstroCast_DirectionsInterp_Prompt_V1_6_UserGuide.md>) · [Revision history](<../history/P28_AstroCast_DirectionsInterp_Prompt_V1_6_History.md>). These are optional references.
+**Operator documentation:** [P28 guide](<../guides/P28_AstroCast_DirectionsInterp_Prompt_V1_7_UserGuide.md>) · [Revision history](<../history/P28_AstroCast_DirectionsInterp_Prompt_V1_7_History.md>). These are optional references.
 
-**Version:** 1.6
-**Date:** 2026-12-06
+**Version:** 1.7
+**Date:** 2026-12-22
 **Method:** Tyl-centred (Tyl / Ebertin / Hand / Greene / Sasportas / Forrest / Galenic Medical)
 **Target Audience:** General audience with basic astrology knowledge
-**Compatible Export:** AstroCast Solar Arc Report, Secondary Progressions Report, Solar Arc and Progressions Report, Primary Directions Report, Solar Arc and Primary Directions Report, Progressions and Primary Directions Report, or Solar Arc, Progressions and Primary Directions Report, AstroCast 1.8.0 (older directions reports still read; from 1.8.0 the natal chart inside the report has a Term column in its dignity table, a `**Vertex:**` line and an `## Aspect Patterns` table, the Primary Directions section may name a fourth key, `True solar arc in right ascension (sidereal days)`, its dagger footnote says "its dates within the window", and the Progressed Date is named in UTC; in the Primary Directions section the `†` and `‡` marks with their footnotes and the `### Natures of the Promissor Stars` table print only from AstroCast 1.7.2, so an older export shows a bare `—` where a figure is missing and gives no nature for a promissor star; the asteroids and Lilith appear only in exports from AstroCast 1.6.0 made with the Points switch on) — a report of a period, its header carrying a `**Report Period:**` line, whose `**Techniques:**` line names Solar Arcs, Secondary Progressions, Primary Directions, or any of them, and not Transits (earlier exports: AstroCast 1.7.2, the same reports with three keys, a dagger footnote that says "its date" and the Progressed Date in UT; AstroCast 1.6.0 to 1.7.1, the same reports without the marks, the footnotes and the natures table; AstroCast 1.5.0, the same reports without the asteroids and Lilith; AstroCast 1.4.0, the first three titles). A report whose Techniques line names Transits is read with P03, the Transit Interpretation prompt; the whole-life Primary Directions Report, whose header carries a `**Span:**` line, is read with P29, the Primary Directions prompt. Neither is read with this one.
+**Compatible Export:** AstroCast Solar Arc Report, Secondary Progressions Report, Solar Arc and Progressions Report, Primary Directions Report, Solar Arc and Primary Directions Report, Progressions and Primary Directions Report, or Solar Arc, Progressions and Primary Directions Report, AstroCast 1.8.2 (older directions reports still read; from 1.8.2 the header has a `**Days:**` line; from 1.8.0 the natal chart inside the report has a Term column in its dignity table, a `**Vertex:**` line and an `## Aspect Patterns` table, the Primary Directions section may name a fourth key, `True solar arc in right ascension (sidereal days)`, its dagger footnote says "its dates within the window", and the Progressed Date is named in UTC; in the Primary Directions section the `†` and `‡` marks with their footnotes and the `### Natures of the Promissor Stars` table print only from AstroCast 1.7.2, so an older export shows a bare `—` where a figure is missing and gives no nature for a promissor star; the asteroids and Lilith appear only in exports from AstroCast 1.6.0 made with the Points switch on) — a report of a period, its header carrying a `**Report Period:**` line, whose `**Techniques:**` line names Solar Arcs, Secondary Progressions, Primary Directions, or any of them, and not Transits (earlier exports: AstroCast 1.8.0 and 1.8.1, the same reports without the Days line; AstroCast 1.7.2, the same reports with three keys, a dagger footnote that says "its date" and the Progressed Date in UT; AstroCast 1.6.0 to 1.7.1, the same reports without the marks, the footnotes and the natures table; AstroCast 1.5.0, the same reports without the asteroids and Lilith; AstroCast 1.4.0, the first three titles). A report whose Techniques line names Transits is read with P03, the Transit Interpretation prompt; the whole-life Primary Directions Report, whose header carries a `**Span:**` line, is read with P29, the Primary Directions prompt. Neither is read with this one.
 
 ---
 
@@ -45,7 +45,7 @@ text. Overrides combine across distinct fields. Resolve them using Shared operat
 | Reader level | General audience with basic astrology knowledge | `"Assume no astrology knowledge"` / `"Assume professional astrologer"` |
 | Voice | 2nd-person addressing the chart holder | `"Use 3rd-person about [Name]"` / `"Use 2nd-person to [Name]"` |
 | Honesty register | Honest and constructive | `"Unvarnished mode"` (and equivalents) |
-| Layer 7 (Medical Timing) activation | Inactive; affirmative operator health request only | "Activate Layer 7" / "Skip Layer 7"; Notes and sensitive framing alone never activate |
+| Layer 7 (Medical Timing) activation | Inactive; affirmative operator health request only | "Activate Layer 7" / "Skip Layer 7"; Notes, an Interpretation Context that mentions health, and sensitive framing alone never activate |
 | Sensitive-Period Framing | Automatic — detected per Sensitive-Period Triggers below | `"Skip sensitive framing"` (rare, only when operator has explicit reason) |
 | Output format | PDF | `"Output as Markdown"` / `"Respond in chat"` |
 | Filename | `{Name}_{Stem}_{YYYYMMDD}-{YYYYMMDD}_DirectionsInterp{AI}.pdf`, `{Stem}` the export's own: `SolarArcs`, `Progressions`, `SolarArcsProgressions`, `PrimaryDirections`, `SolarArcsPrimaryDirections`, `ProgressionsPrimaryDirections` or `SolarArcsProgressionsPrimaryDirections` | Operator may specify alternate filename |
@@ -153,6 +153,13 @@ sections: no transiting planets, stations, ingresses, active transits,
 house overlays, transit midpoint activations or transit-to-transit
 aspects. Everything in this report moves at the pace of the directions,
 about a degree a year.
+
+From AstroCast 1.8.2 the header carries a `**Days:**` line after the
+Report Period: "the period's days are UTC days, and positions at report
+start or at a heading's date are those at 12:00 UTC". The progressed and
+directed positions at the report's start are those of that noon; a dated
+hit has its own UTC date. Give every date as printed and move none to a
+local day. An older export has no such line and is read the same way.
 
 **`## Secondary Progressions`** (when the Techniques line names
 Secondary Progressions) holds, in this order: the method and the
@@ -488,7 +495,7 @@ indirectly activate the whole nodal story. Frame nodal insights as
 developmental direction, not fate; use past-life, karma or
 reincarnation language only when the client's context invites it.
 
-**Layer 7 — Galenic Medical Tradition (Health Timing — Context-Activated)**
+**Layer 7 — Galenic Medical Tradition (Health Timing — On Request)**
 
 Activate only on an affirmative operator request for this layer or for health,
 medical, wellness, or constitutional analysis. Health notes, exported medical
@@ -596,7 +603,8 @@ legacy, or completion, connect the timing to actionable life activities
 rather than catastrophic outcomes.
 
 **(e) Layer 7 activation follows an affirmative operator request only;
-notes and sensitive framing alone do not activate it.**
+notes, a context that mentions health, and sensitive framing alone do
+not activate it.**
 
 **(f) Zero Fabrication absolute.** Sensitive framing does not relax
 the no-invented-facts rule.
@@ -722,9 +730,11 @@ In this prompt's export, a directions report, the natal five appear in the embed
 The export may contain an **Interpretation Context** field in the
 header. When present, give it significant weight: prioritize the
 directions that speak to it, weave it through the reading, and frame
-health, financial and legal themes as the shared rules require. When
-the context mentions health, medical, wellness, or constitutional
-themes, this activates Layer 7; include Section 2A. When no context is
+health, financial and legal themes as the shared rules require. A
+context that mentions health does not activate Layer 7: that layer comes
+on by the operator's affirmative request only, and a mention is not a
+request. Read it as the client's circumstance, with no Section 2A, no
+Medical Scan and no medical correspondences. When no context is
 provided, interpret the directions on their own terms.
 
 ### Handling Birth Time Source
