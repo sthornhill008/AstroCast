@@ -2848,10 +2848,11 @@ on what a `Button` is.
   only; and P04 has small mends (Steve's rulings of 2026-12-22), with no
   change to the program but its version, and none to its tests or its
   goldens; fourteen blind readings on exports of 1.8.2; made on Maple,
-  not yet landed. The library's release of 2026-12-14 and its zip on
-  release `v1.8.2` keep P03 v3.14, P04 v2.14 and P28 v1.6: the new
-  versions go into the zip at release 1.8.3, and until then the rule
-  that the zip is built again whenever a prompt changes waits.
+  landed after `0c40ad0` on 2026-12-22. The library's release of
+  2026-12-14 and its zip on release `v1.8.2` keep P03 v3.14, P04 v2.14
+  and P28 v1.6: the new versions go into the zip at release 1.8.3, and
+  until then the rule that the zip is built again whenever a prompt
+  changes waits.
 - **Noted for 1.8.0, not in 1.7.2, all done in 1.8.0:** the true solar arc key read in sidereal days
   (asked for on the forum,
   2026-11-25; Steve: a feature, so 1.8.0); the Vertex, listed in the natal export's angles and points and in
