@@ -2853,6 +2853,20 @@ on what a `Button` is.
   and P28 v1.6: the new versions go into the zip at release 1.8.3, and
   until then the rule that the zip is built again whenever a prompt
   changes waits.
+  Branch Mends183 (2026-12-22) makes six prompts new versions for release
+  1.8.3, which was open already: no version bump. P01 v3.11: the health
+  layer comes on by request only, as P03's and P28's do. P24 v1.9 and
+  P27 v1.9 name the `**Days:**` line of 1.8.2. P12 v1.16: the Balance
+  Protocol has its heading back. P03 v3.16 and P28 v1.8: one worked
+  example of a convergence counted what its own rule does not (Steve's
+  rulings of 2026-12-22). No rule of judgment changed, and nothing of
+  the program, its tests or its goldens; made on Maple, not yet landed.
+  These are the parts of branch Prose183 that are not about style: that
+  branch, a stricter wording for reports, was not landed, since Steve
+  preferred the old wording in all three of its blind pairs. P01 v3.9
+  and v3.10 were his working versions and were never in the repository.
+  The library's zip on release `v1.8.2` stays as Transit315's record
+  says.
 - **Noted for 1.8.0, not in 1.7.2, all done in 1.8.0:** the true solar arc key read in sidereal days
   (asked for on the forum,
   2026-11-25; Steve: a feature, so 1.8.0); the Vertex, listed in the natal export's angles and points and in
