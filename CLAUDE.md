@@ -2860,7 +2860,8 @@ on what a `Button` is.
   Protocol has its heading back. P03 v3.16 and P28 v1.8: one worked
   example of a convergence counted what its own rule does not (Steve's
   rulings of 2026-12-22). No rule of judgment changed, and nothing of
-  the program, its tests or its goldens; made on Maple, not yet landed.
+  the program, its tests or its goldens; made on Maple,
+  landed after `f7e7cdc` on 2026-12-22.
   These are the parts of branch Prose183 that are not about style: that
   branch, a stricter wording for reports, was not landed, since Steve
   preferred the old wording in all three of its blind pairs. P01 v3.9
