@@ -1,10 +1,21 @@
 # P12 Revision History and Extracted Records
 
-Current release: 1.15 (2026-12-06). Previous release: 1.14 (2026-11-28).
+Current release: 1.16 (2026-12-22). Previous release: 1.15 (2026-12-06).
 
-Source: P12_AstroCast_SynastryInterp_Prompt_V1_14.md (in Prompts.zip). The source remains unchanged.
+Source: P12_AstroCast_SynastryInterp_Prompt_V1_15.md (in Prompts.zip). The source remains unchanged.
 
 ## Current changes
+
+Branch Mends183. Source: Steve's rulings of 2026-12-22, on a read-only scope of seven prompts. Line numbers are v1.16's; the replaced v1.15 passages are in the v1.15 prompt (in Prompts.zip, and in the repository's history). The changes:
+
+- **:1, :3, :5, :6, header (HDR).** The title, the links, the version and the date.
+- **:160, the Balance Protocol (BAL).** Its heading, which was lost, is back over its rules; the voice rule and the gate refer to it by that name.
+
+The User Guide 1.5 says what v1.16 changes for its user.
+
+Unchanged, by instruction: every other rule of v1.15.
+
+## Previous changes — 1.15 (2026-12-06)
 
 The 1.8.0 library run, first half. Source: the exports of AstroCast 1.8.0 (branches Terms, AspectPatterns, Vertex and LabelPairs), the 1.7.2 test pack's findings, the prompt review's part 9, and Steve's rulings of 2026-12-06. This version reads what the 1.8.0 synastry export adds: the contacts to each person's Vertex, each chart's Vertex line, the Term column and the Aspect Patterns tables. It names no antiscion between the two charts, since the export tables none (ruling 4a), and takes the library's one PDF wording (ruling 8a) and its sentence for an assistant that cannot save a file (ruling 9a). Line numbers are v1.15's; the replaced v1.14 passages are in the v1.14 prompt (in Prompts.zip, and in the repository's history). The changes:
 

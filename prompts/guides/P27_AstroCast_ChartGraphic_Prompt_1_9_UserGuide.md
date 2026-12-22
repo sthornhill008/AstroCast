@@ -1,8 +1,8 @@
-# P27 AstroCast_ChartGraphic_Prompt_1_8 — User Guide
+# P27 AstroCast_ChartGraphic_Prompt_1_9 — User Guide
 
-Version: 1.4. Date: 2026-12-06.
+Version: 1.5. Date: 2026-12-22.
 
-Use the [complete current prompt](<../Chart Wheel/P27_AstroCast_ChartGraphic_Prompt_1_8.md>), followed by the matching chart export and your request. All operational rules are embedded in that file. Historical excerpts are retained separately; they are not submission instructions. Version 1.8 adds a Standard wheel on request, drawn by the library's own script in place of Kerykeion (see The Standard wheel, below), draws a Davison chart as the real chart it is, and answers a request for Markdown or for a reply in the chat by saying that neither can carry a chart and asking which output you want; the revision history lists the changes.
+Use the [complete current prompt](<../Chart Wheel/P27_AstroCast_ChartGraphic_Prompt_1_9.md>), followed by the matching chart export and your request. All operational rules are embedded in that file. Historical excerpts are retained separately; they are not submission instructions. Version 1.9 reads the `**Days:**` line that a report of a period carries from AstroCast 1.8.2: asked for the wheel at the report's start, it takes 12:00 UTC of that day. From version 1.8 the prompt has a Standard wheel on request, drawn by the library's own script in place of Kerykeion (see The Standard wheel, below), it draws a Davison chart as the real chart it is, and it answers a request for Markdown or for a reply in the chat by saying that neither can carry a chart and asking which output you want; the revision history lists the changes.
 
 ## Producing the export (AstroCast 1.6.0)
 

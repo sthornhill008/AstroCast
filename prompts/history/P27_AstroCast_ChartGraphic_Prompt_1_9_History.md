@@ -1,10 +1,21 @@
 # P27 Revision History and Extracted Records
 
-Current release: 1.8 (2026-12-06). Previous release: 1.7 (2026-11-28).
+Current release: 1.9 (2026-12-22). Previous release: 1.8 (2026-12-06).
 
-Source: P27_AstroCast_ChartGraphic_Prompt_1_7.md (in Prompts.zip). The source remains unchanged.
+Source: P27_AstroCast_ChartGraphic_Prompt_1_8.md (in Prompts.zip). The source remains unchanged.
 
 ## Current changes
+
+Branch Mends183. Source: Steve's rulings of 2026-12-22, on a read-only scope of seven prompts. Line numbers are v1.9's; the replaced v1.8 passages are in the v1.8 prompt (in Prompts.zip, and in the repository's history). The changes:
+
+- **:1, :3, :5, :6, header (HDR), and :7, Compatible Export (CE).** AstroCast 1.8.2; the line says what an older report of a period lacks.
+- **:21, Input integrity (DAYS).** The header's `**Days:**` line gives the instant of the positions at the report's start, 12:00 UTC, so a wheel asked for at that start needs no other instant from the operator.
+
+The User Guide 1.5 says what v1.9 changes for its user.
+
+Unchanged, by instruction: every other rule of v1.8.
+
+## Previous changes — 1.8 (2026-12-06)
 
 The 1.8.0 library run, second half. Source: the exports of AstroCast 1.8.0 (branches Terms, AspectPatterns, Vertex, DirectionKeys and LabelPairs), the 1.7.2 test pack's findings, the prompt review's part 9 and Q30, and Steve's rulings of 2026-12-06. This version adds, on request, a wheel drawn by the library's own script, `astrocast_wheel.py`, delivered as the script's own page; it gives the Davison chart a row of its own, and says what to do with a request for Markdown or a reply in the chat. Kerykeion stays the default. Line numbers are v1.8's; the replaced v1.7 passages are in the v1.7 prompt (in Prompts.zip, and in the repository's history). The changes:
 

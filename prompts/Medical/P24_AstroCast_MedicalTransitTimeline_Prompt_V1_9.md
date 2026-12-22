@@ -1,10 +1,10 @@
-# AstroCast Medical Transit Timeline Interpretation — v1.8
+# AstroCast Medical Transit Timeline Interpretation — v1.9
 
-**Operator documentation:** [P24 guide](<../guides/P24_AstroCast_MedicalTransitTimeline_Prompt_V1_8_UserGuide.md>) · [Revision history](<../history/P24_AstroCast_MedicalTransitTimeline_Prompt_V1_8_History.md>). These are optional references.
+**Operator documentation:** [P24 guide](<../guides/P24_AstroCast_MedicalTransitTimeline_Prompt_V1_9_UserGuide.md>) · [Revision history](<../history/P24_AstroCast_MedicalTransitTimeline_Prompt_V1_9_History.md>). These are optional references.
 
-**Version:** 1.8
-**Date:** 2026-12-06
-**Compatible Export:** AstroCast Medical Markdown Export and Transit Timeline Markdown Export, AstroCast 1.8.0 (from 1.8.0 the chart inside each export has a Term column in its dignity table, a `**Vertex:**` line and an `## Aspect Patterns` table, and the timeline names the transiting node `TR True Node`, where an older export says `TR North Node`; older exports of both still read, and nothing this prompt relies on is missing from them: a medical export older than 1.7.2 also holds a second, shorter copy of its tables inside its embedded chart, under `## Medical Astrology Correspondences`, which is the same data; earlier exports: AstroCast 1.3.4 to 1.7.2)
+**Version:** 1.9
+**Date:** 2026-12-22
+**Compatible Export:** AstroCast Medical Markdown Export and Transit Timeline Markdown Export, AstroCast 1.8.2 (from 1.8.2 the timeline's header has a `**Days:**` line, and an older timeline can miss a station, an ingress or a transit-to-transit aspect of the period's first or last twelve hours; from 1.8.0 the chart inside each export has a Term column in its dignity table, a `**Vertex:**` line and an `## Aspect Patterns` table, and the timeline names the transiting node `TR True Node`, where an older export says `TR North Node`; older exports of both still read, and nothing else this prompt relies on is missing from them: a medical export older than 1.7.2 also holds a second, shorter copy of its tables inside its embedded chart, under `## Medical Astrology Correspondences`, which is the same data; earlier exports: AstroCast 1.3.4 to 1.8.1)
 
 ## Shared operating rules
 
@@ -69,6 +69,8 @@ Use **CONCENTRATED**, **NOTABLE**, or **SUPPORTIVE SYMBOLISM** as editorial cate
 - Supportive symbolism: relevant benefic trine/sextile or another explicitly supplied supportive contact. Chiron may be discussed only when supplied. Do not call these healing windows or favorable care dates.
 
 Preserve exact passes, chronological order, applying/separating status where the export gives it (the timeline's windows, events and clusters carry none), and source orbs. Group convergent contacts within a stated two-to-four-week window only when dates support it; multiple derived indicators are not independent medical evidence. Midpoint entries identify both endpoints and the activating planet. Stations are sustained background markers; ingresses are sign changes. Do not invent entry/exit dates from a single exact date. The orb allowances are those of the Transit Orbs table below; use them for symbolic duration only and label estimates; speed and retrograde passes affect duration. The timeline's `*Recommended Event Type B dates: ...*` line under a cluster lists dates for casting event charts: never give it, or any date, as a recommended date in a medical reading.
+
+From AstroCast 1.8.2 the timeline's header carries a `**Days:**` line after the Report Period: "the period's days are UTC days". Read every date as a UTC date and give it as printed; move none to a local day. An older export has no such line, and it can miss a station, an ingress or a transit-to-transit aspect of the period's first or last twelve hours: say so once in Basis and Limitations, and add no event the export does not print.
 
 ### Transit Orbs
 

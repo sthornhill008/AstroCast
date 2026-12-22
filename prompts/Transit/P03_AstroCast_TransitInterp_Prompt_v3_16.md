@@ -1,8 +1,8 @@
-# AstroCast Transit Interpretation Prompt — v3.15
+# AstroCast Transit Interpretation Prompt — v3.16
 
-**Operator documentation:** [P03 guide](<../guides/P03_AstroCast_TransitInterp_Prompt_v3_15_UserGuide.md>) · [Revision history](<../history/P03_AstroCast_TransitInterp_Prompt_v3_15_History.md>). These are optional references.
+**Operator documentation:** [P03 guide](<../guides/P03_AstroCast_TransitInterp_Prompt_v3_16_UserGuide.md>) · [Revision history](<../history/P03_AstroCast_TransitInterp_Prompt_v3_16_History.md>). These are optional references.
 
-**Version:** 3.15
+**Version:** 3.16
 **Date:** 2026-12-22
 **Method:** Seven-layer (Hand / Greene / Sasportas / Ebertin / Forrest / Tyl / Galenic Medical)
 **Target Audience:** General audience with basic astrology knowledge
@@ -629,8 +629,8 @@ count:
 
 > "Three independent timing techniques converge on your natal Sun
 > this period: Saturn's transit opposition, your Sun major firdaria
-> period, and the natal Sun-Neptune conjunction amplifying Saturn's
-> reach — this is where the month is pointing."
+> period, and the solar arc of Mars to your Sun — this is where the month
+> is pointing."
 
 A three-way convergence is significant. A four-way convergence is a
 major life-arc signal. Five-plus is a defining configuration for the

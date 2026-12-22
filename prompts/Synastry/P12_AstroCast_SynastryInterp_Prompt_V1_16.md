@@ -1,9 +1,9 @@
-# AstroCast — Synastry Interpretation Prompt — v1.15
+# AstroCast — Synastry Interpretation Prompt — v1.16
 
-**Operator documentation:** [P12 guide](<../guides/P12_AstroCast_SynastryInterp_Prompt_V1_15_UserGuide.md>) · [Revision history](<../history/P12_AstroCast_SynastryInterp_Prompt_V1_15_History.md>). These are optional references.
+**Operator documentation:** [P12 guide](<../guides/P12_AstroCast_SynastryInterp_Prompt_V1_16_UserGuide.md>) · [Revision history](<../history/P12_AstroCast_SynastryInterp_Prompt_V1_16_History.md>). These are optional references.
 
-**Version:** 1.15
-**Date:** 2026-12-06
+**Version:** 1.16
+**Date:** 2026-12-22
 **Target Audience:** General audience with basic astrology interest; not professional astrologers
 **Compatible Export:** AstroCast synastry export, AstroCast 1.8.0 (older synastry exports still read: an export before 1.8.0 has no `## Inter-Chart Contacts: Vertex` section, no `**Vertex:**` line in either chart, no Term column and no `## Aspect Patterns` tables; the asteroids and Lilith appear only in exports from AstroCast 1.6.0 made with the Points switch on; earlier exports: AstroCast 1.3.4, 1.4.0, 1.5.0 and 1.6.0 to 1.7.2; v1.0.101+; Relationship field optional)
 
@@ -157,6 +157,7 @@ VOICE AND TONE:
 HONESTY REGISTER: Apply Shared operating rules.
 
 
+BALANCE PROTOCOL:
 Concrete rules:
 1. Section-level balance: Each major section (sections 2 through
    9) names both people at least once, preferably multiple

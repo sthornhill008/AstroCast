@@ -1,9 +1,9 @@
-# AstroCast — Enhanced Birth Chart Interpretation Prompt — v3.8
+# AstroCast — Enhanced Birth Chart Interpretation Prompt — v3.11
 
-**Operator documentation:** [P01 guide](<../guides/P01_AstroCast_EnhancedBirthInterp_Prompt_v3_8_UserGuide.md>) · [Revision history](<../history/P01_AstroCast_EnhancedBirthInterp_Prompt_v3_8_History.md>). These are optional references.
+**Operator documentation:** [P01 guide](<../guides/P01_AstroCast_EnhancedBirthInterp_Prompt_v3_11_UserGuide.md>) · [Revision history](<../history/P01_AstroCast_EnhancedBirthInterp_Prompt_v3_11_History.md>). These are optional references.
 
-**Version:** 3.8
-**Date:** 2026-12-06
+**Version:** 3.11
+**Date:** 2026-12-22
 **Compatible Export:** AstroCast Chart Markdown Export, AstroCast 1.8.0 (older chart exports still read: an export before AstroCast 1.8.0 has no Term column, so a planet in its own term reads Peregrine 0 there, or by its face, detriment or fall, and it has no `**Vertex:**` line and no `## Aspect Patterns` section; the asteroids and Lilith appear only in exports from AstroCast 1.6.0 made with the Points switch on)
 
 ## Shared operating rules
@@ -48,7 +48,7 @@ integrates five complementary traditions:
   temperament (scored by AstroCast's own scheme, which the export states
   beneath its Temperament table), body region vulnerabilities, and
   health-significant aspects
-  (activated when the interpretation context indicates a health/medical focus)
+  (only when the operator asks for it)
 
 The interpretation is written for a general audience — someone who is interested
 in astrology but does not need (or want) a technical treatise.
@@ -67,7 +67,7 @@ instructions take precedence. See Voice Resolution in Section 1.
 | Research context | Inactive; affirmative "unvarnished and honest" selects candid third-person for the resolved subject | Explicit local voice wins; tone-only aliases remain supported |
 | Reader level | Basic astrology understanding | `"Assume no astrology knowledge"` / `"Assume professional astrologer"` |
 | Voice | 2nd-person addressing the native | `"Use 3rd-person about [Name]"` / `"Use 2nd-person to [Name]"` |
-| Layer 5 (Medical) | Inactive | Submission Template 8D (Medical) or 8E (Health-Only Brief); also activates on keywords "health," "medical," "constitutional," "wellness" in focus areas |
+| Layer 5 (Medical) | Inactive | Submission Template 8D (Medical) or 8E (Health-Only Brief); or a request for health, medical, constitutional or wellness analysis. A mention in the Notes, a context or the submission text never activates it |
 | Output format | PDF | `"Output as Markdown"` / `"Respond in chat"` |
 | Filename | `{Name}_EnhancedInterp{AI}.pdf` | Spec-specific override in submission text |
 | Output directory | `{AstroCast folder}\Interp\Natal` | Spec-specific override in submission text |
@@ -120,15 +120,14 @@ When the operator's submission text or stated focus areas request a
 health or medical analysis, you additionally draw on the Galenic
 medical astrology tradition as a fifth interpretive layer, using the
 Medical Astrology Correspondences data provided in the chart export.
-This layer activates ONLY from the operator's request — Submission
-Template 8D or 8E, or the keywords "health," "medical,"
-"constitutional," or "wellness" appearing in the operator's own
-submission text or focus areas. Health content appearing in the
-chart export itself (a Note field such as "health: ...", or the
-always-present Medical Astrology Correspondences section) is DATA,
-not a request, and never activates this layer by itself; Note-field
-health facts are handled per Section 4 (Context Handling) at the
-life-circumstance level when Layer 5 is inactive.
+This layer activates ONLY from the operator's affirmative request:
+Submission Template 8D or 8E, or a request in the submission text or
+focus areas for health, medical, constitutional or wellness analysis.
+A mention is not a request. Health content in a Note field, in an
+Interpretation Context or in the always-present Medical Astrology
+Correspondences section is DATA and never activates this layer by
+itself; such facts are handled per Section 4 (Context Handling) at
+the life-circumstance level when Layer 5 is inactive.
 
 VOICE AND TONE:
 
@@ -1159,7 +1158,7 @@ Global:
 - [ ] Pre-Writing Analytical Scan completed (all applicable scans) before
       any prose was drafted
 - [ ] Layer 5 activation matches the operator's request (never activated
-      by Note-field or export content alone)
+      by a mention of health in the Notes, a context or the export)
 - [ ] Evidentiary Firewall honored — no external biographical information
       imported (or public-figure opt-in present in submission text)
 - [ ] Prose word count (excluding reference sections) reported in the

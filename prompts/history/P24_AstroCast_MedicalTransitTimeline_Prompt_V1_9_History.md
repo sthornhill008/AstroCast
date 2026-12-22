@@ -1,10 +1,21 @@
 # P24 Revision History and Extracted Records
 
-Current release: 1.8 (2026-12-06). Previous release: 1.7 (2026-11-28).
+Current release: 1.9 (2026-12-22). Previous release: 1.8 (2026-12-06).
 
-Source: P24_AstroCast_MedicalTransitTimeline_Prompt_V1_7.md (in Prompts.zip). The source remains unchanged.
+Source: P24_AstroCast_MedicalTransitTimeline_Prompt_V1_8.md (in Prompts.zip). The source remains unchanged.
 
 ## Current changes
+
+Branch Mends183. Source: Steve's rulings of 2026-12-22, on a read-only scope of seven prompts. Line numbers are v1.9's; the replaced v1.8 passages are in the v1.8 prompt (in Prompts.zip, and in the repository's history). The changes:
+
+- **:1, :3, :5, :6, header (HDR), and :7, Compatible Export (CE).** AstroCast 1.8.2; the line says what an older timeline lacks.
+- **:73, Timeline method (DAYS).** The header's `**Days:**` line: the dates are UTC dates and are given as printed; an older export's possible gap is said once, in Basis and Limitations.
+
+The User Guide 1.4 says what v1.9 changes for its user.
+
+Unchanged, by instruction: every other rule of v1.8.
+
+## Previous changes — 1.8 (2026-12-06)
 
 The 1.8.0 library run, second half. Source: the exports of AstroCast 1.8.0 (branches Terms, AspectPatterns, Vertex, DirectionKeys and LabelPairs), the 1.7.2 test pack's findings, the prompt review's part 9 and Q30, and Steve's rulings of 2026-12-06. This version reads the medical export and the transit timeline of AstroCast 1.8.0: the chart inside each gains the Term column, a `**Vertex:**` line and an `## Aspect Patterns` table, and the timeline names the transiting node the True Node. Line numbers are v1.8's; the replaced v1.7 passages are in the v1.7 prompt (in Prompts.zip, and in the repository's history). The changes:
 

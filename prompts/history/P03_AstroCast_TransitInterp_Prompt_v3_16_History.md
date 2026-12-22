@@ -1,10 +1,21 @@
 # P03 Revision History and Extracted Records
 
-Current release: 3.15 (2026-12-22). Previous release: 3.14 (2026-12-06).
+Current release: 3.16 (2026-12-22). Previous release: 3.15 (2026-12-22).
 
-Source: P03_AstroCast_TransitInterp_Prompt_v3_14.md (in Prompts.zip). The source remains unchanged.
+Source: P03_AstroCast_TransitInterp_Prompt_v3_15.md (in Prompts.zip). The source remains unchanged.
 
 ## Current changes
+
+Branch Mends183. Source: Steve's rulings of 2026-12-22, on a read-only scope of seven prompts. Line numbers are v3.16's; the replaced v3.15 passages are in the v3.15 prompt (in Prompts.zip, and in the repository's history). The changes:
+
+- **:1, :3, :5, :6, header (HDR).** The title, the links, the version and the date.
+- **:631, the convergence example (EX).** Its third technique is now one the rule counts, a solar arc to the Sun: v3.15 named a natal conjunction, which is not a timing technique.
+
+The User Guide 1.9 says what v3.16 changes for its user.
+
+Unchanged, by instruction: every other rule of v3.15.
+
+## Previous changes — 3.15 (2026-12-22)
 
 Branch Transit315. Source: the exports of AstroCast 1.8.2 (branch PeriodEdges) and Steve's rulings of 2026-12-22, on a read-only scope of this prompt and P04. Line numbers are v3.15's; the replaced v3.14 passages are in the v3.14 prompt (in Prompts.zip, and in the repository's history). The changes:
 

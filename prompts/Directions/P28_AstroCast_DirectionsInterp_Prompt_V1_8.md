@@ -1,8 +1,8 @@
-# AstroCast Directions Interpretation Prompt — v1.7
+# AstroCast Directions Interpretation Prompt — v1.8
 
-**Operator documentation:** [P28 guide](<../guides/P28_AstroCast_DirectionsInterp_Prompt_V1_7_UserGuide.md>) · [Revision history](<../history/P28_AstroCast_DirectionsInterp_Prompt_V1_7_History.md>). These are optional references.
+**Operator documentation:** [P28 guide](<../guides/P28_AstroCast_DirectionsInterp_Prompt_V1_8_UserGuide.md>) · [Revision history](<../history/P28_AstroCast_DirectionsInterp_Prompt_V1_8_History.md>). These are optional references.
 
-**Version:** 1.7
+**Version:** 1.8
 **Date:** 2026-12-22
 **Method:** Tyl-centred (Tyl / Ebertin / Hand / Greene / Sasportas / Forrest / Galenic Medical)
 **Target Audience:** General audience with basic astrology knowledge
@@ -674,8 +674,8 @@ count:
 
 > "Three independent timing techniques converge on your natal Sun
 > this year: the directed Saturn's square, your Sun major firdaria
-> period, and the progressed Moon's return to its own place in the
-> Sun's house — this is where the year is pointing."
+> period, and the progressed Moon's conjunction with your Sun — this
+> is where the year is pointing."
 
 A three-way convergence is significant. A four-way convergence is a
 major life-arc signal. When multiple convergences exist on different

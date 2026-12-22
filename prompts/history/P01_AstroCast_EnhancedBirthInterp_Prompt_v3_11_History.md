@@ -1,10 +1,21 @@
 # P01 Revision History and Extracted Records
 
-Current release: 3.8 (2026-12-06). Previous release: 3.7 (2026-10-20).
+Current release: 3.11 (2026-12-22). Previous release: 3.8 (2026-12-06).
 
-Source: P01_AstroCast_EnhancedBirthInterp_Prompt_v3_7.md (in Prompts.zip). The source remains unchanged.
+Source: P01_AstroCast_EnhancedBirthInterp_Prompt_v3_8.md (in Prompts.zip). The source remains unchanged.
 
 ## Current changes
+
+Branch Mends183. Source: Steve's rulings of 2026-12-22, on a read-only scope of seven prompts. Line numbers are v3.11's; the replaced v3.8 passages are in the v3.8 prompt (in Prompts.zip, and in the repository's history). Versions 3.9 and 3.10 were Steve's working versions of 2026-12-22 with a stricter wording for the report. They were never in the repository, and 3.11 does not follow them. The changes:
+
+- **:1, :3, :5, :6, header (HDR).** The title, the links, the version and the date.
+- **:51, :126, Layer 5 (L5).** The health layer comes on by the operator's request only. v3.8 said so in most places, but its Purpose let an interpretation context turn the layer on, and a bare keyword in the submission text was enough. The configuration table's row and the gate say the same.
+
+The User Guide 1.4 says what v3.11 changes for its user.
+
+Unchanged, by instruction: every other rule of v3.8.
+
+## Previous changes — 3.8 (2026-12-06)
 
 The 1.8.0 library run, first half. Source: the exports of AstroCast 1.8.0 (branches Terms, AspectPatterns, Vertex and LabelPairs), the 1.7.2 test pack's findings, the prompt review's part 9, and Steve's rulings of 2026-12-06. This version reads what the chart export of AstroCast 1.8.0 adds, each in a place of its own: the Term column of the Essential Dignities table, the `**Vertex:**` line under the angles and the `## Aspect Patterns` table. It also closes the review's part 9 for this prompt (the health disclaimer said two ways, two stale version numbers, the profection keywords) and takes the rulings on the PDF, on a file that cannot be saved and on the public figure in an example. Line numbers are v3.8's; the replaced v3.7 passages are in the v3.7 prompt (in Prompts.zip, and in the repository's history). The changes:
 

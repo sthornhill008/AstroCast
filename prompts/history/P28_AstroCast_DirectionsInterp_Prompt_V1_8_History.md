@@ -1,10 +1,21 @@
 # P28 Revision History and Extracted Records
 
-Current release: 1.7 (2026-12-22). Previous release: 1.6 (2026-12-06).
+Current release: 1.8 (2026-12-22). Previous release: 1.7 (2026-12-22).
 
-Source: P28_AstroCast_DirectionsInterp_Prompt_V1_6.md (in Prompts.zip). The source remains unchanged.
+Source: P28_AstroCast_DirectionsInterp_Prompt_V1_7.md (in Prompts.zip). The source remains unchanged.
 
 ## Current changes
+
+Branch Mends183. Source: Steve's rulings of 2026-12-22, on a read-only scope of seven prompts. Line numbers are v1.8's; the replaced v1.7 passages are in the v1.7 prompt (in Prompts.zip, and in the repository's history). The changes:
+
+- **:1, :3, :5, :6, header (HDR).** The title, the links, the version and the date.
+- **:677, the convergence example (EX).** Its third technique now reaches the Sun: v1.7 named the progressed Moon at its own place, which by the rule above it is an input to the Moon.
+
+The User Guide 1.8 says what v1.8 changes for its user.
+
+Unchanged, by instruction: every other rule of v1.7.
+
+## Previous changes — 1.7 (2026-12-22)
 
 Branch Transit315. Source: the exports of AstroCast 1.8.2 (branch PeriodEdges) and Steve's rulings of 2026-12-22, on a read-only scope of P03 and P04 that found the same contradiction here. Line numbers are v1.7's; the replaced v1.6 passages are in the v1.6 prompt (in Prompts.zip, and in the repository's history). The changes:
 
