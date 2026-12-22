@@ -13,8 +13,8 @@ The library also carries a script, `tools/astrocast_wheel.py`, version 1.1, soft
 |---|---|---|---|
 | P01 | P01_AstroCast_EnhancedBirthInterp_Prompt_v3_7.md (in Prompts.zip) | [P01_AstroCast_EnhancedBirthInterp_Prompt_v3_8.md](<Natal/P01_AstroCast_EnhancedBirthInterp_Prompt_v3_8.md>) | P0 |
 | P02 | P02_AstroCast_BasicInterp_Prompt_V1_5.md (in Prompts.zip) | [P02_AstroCast_BasicInterp_Prompt_V1_6.md](<Natal/P02_AstroCast_BasicInterp_Prompt_V1_6.md>) | P1 |
-| P03 | P03_AstroCast_TransitInterp_Prompt_v3_13.md (in Prompts.zip) | [P03_AstroCast_TransitInterp_Prompt_v3_14.md](<Transit/P03_AstroCast_TransitInterp_Prompt_v3_14.md>) | P0 |
-| P04 | P04_AstroCast_TransitTimeline_Prompt_V2_13.md (in Prompts.zip) | [P04_AstroCast_TransitTimeline_Prompt_V2_14.md](<Timeline/P04_AstroCast_TransitTimeline_Prompt_V2_14.md>) | P1 |
+| P03 | P03_AstroCast_TransitInterp_Prompt_v3_14.md (in Prompts.zip) | [P03_AstroCast_TransitInterp_Prompt_v3_15.md](<Transit/P03_AstroCast_TransitInterp_Prompt_v3_15.md>) | P0 |
+| P04 | P04_AstroCast_TransitTimeline_Prompt_V2_14.md (in Prompts.zip) | [P04_AstroCast_TransitTimeline_Prompt_V2_15.md](<Timeline/P04_AstroCast_TransitTimeline_Prompt_V2_15.md>) | P1 |
 | P05 | P05_AstroCast_DailyHoroscopeInterp_Prompt_V2_5.md (in Prompts.zip) | [P05_AstroCast_DailyHoroscopeInterp_Prompt_V2_6.md](<Daily/P05_AstroCast_DailyHoroscopeInterp_Prompt_V2_6.md>) | P1 |
 | P06 | P06_AstroCast_SolarReturnInterp_Prompt_V1_15.md (in Prompts.zip) | [P06_AstroCast_SolarReturnInterp_Prompt_V1_16.md](<Solar Return/P06_AstroCast_SolarReturnInterp_Prompt_V1_16.md>) | P1 |
 | P07 | P07_AstroCast_LunarReturnInterp_Prompt_V1_14.md (in Prompts.zip) | [P07_AstroCast_LunarReturnInterp_Prompt_V1_15.md](<Lunar Return/P07_AstroCast_LunarReturnInterp_Prompt_V1_15.md>) | P1 |
@@ -38,6 +38,6 @@ The library also carries a script, `tools/astrocast_wheel.py`, version 1.1, soft
 | P25 | P25_AstroCast_DecumbitureInterp_Prompt_V1_7.md (in Prompts.zip) | [P25_AstroCast_DecumbitureInterp_Prompt_V1_8.md](<Medical/P25_AstroCast_DecumbitureInterp_Prompt_V1_8.md>) | P0 |
 | P26 | P26_AstroCast_BasicChart_Prompt_3_5.md (in Prompts.zip) | [P26_AstroCast_BasicChart_Prompt_3_6.md](<Natal/P26_AstroCast_BasicChart_Prompt_3_6.md>) | P2 |
 | P27 | P27_AstroCast_ChartGraphic_Prompt_1_7.md (in Prompts.zip) | [P27_AstroCast_ChartGraphic_Prompt_1_8.md](<Chart Wheel/P27_AstroCast_ChartGraphic_Prompt_1_8.md>) | P2 |
-| P28 | P28_AstroCast_DirectionsInterp_Prompt_V1_5.md (in Prompts.zip) | [P28_AstroCast_DirectionsInterp_Prompt_V1_6.md](<Directions/P28_AstroCast_DirectionsInterp_Prompt_V1_6.md>) | P1 |
+| P28 | P28_AstroCast_DirectionsInterp_Prompt_V1_6.md (in Prompts.zip) | [P28_AstroCast_DirectionsInterp_Prompt_V1_7.md](<Directions/P28_AstroCast_DirectionsInterp_Prompt_V1_7.md>) | P1 |
 | P29 | P29_AstroCast_PrimaryDirectionsInterp_Prompt_V1_1.md (in Prompts.zip) | [P29_AstroCast_PrimaryDirectionsInterp_Prompt_V1_2.md](<Directions/P29_AstroCast_PrimaryDirectionsInterp_Prompt_V1_2.md>) | P1 |
 | P30 | P30_AstroCast_DavisonInterp_Prompt_V1_0.md (in Prompts.zip) | [P30_AstroCast_DavisonInterp_Prompt_V1_1.md](<Davison/P30_AstroCast_DavisonInterp_Prompt_V1_1.md>) | P1 |
