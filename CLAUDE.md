@@ -223,7 +223,7 @@ version: AGPL-3.0-or-later (Steve, 2026-10-15; branch Licence, 1.3.5).
 
 ```
 AstroCast.slnx                      — every project (Windows)
-AstroCast.Mac.slnx                  — every project but the WPF head (macOS)
+AstroCast.Mac.slnx                  — every project but the WPF head (macOS, Linux)
 ├── src/
 │   ├── AstroCast.Core/              — Class library: models, interfaces, calculations
 │   │   ├── Configuration/           — Option classes (never bound) and the synastry orbs
@@ -251,10 +251,11 @@ AstroCast.Mac.slnx                  — every project but the WPF head (macOS)
 │   └── swisseph/                    — Native Swiss Ephemeris binaries and C sources
 │       ├── win-x64/                 — swedll64.dll
 │       ├── osx-arm64/               — libswe.dylib (build/macos/build-libswe.sh)
-│       ├── linux-x64/               — README.md only; no Linux library is built
+│       ├── linux-x64/               — libswe.so (build/linux/build-libswe.sh)
 │       └── src/                     — The library's C sources
 ├── ephe/                            — Swiss Ephemeris data files (.se1) and sefstars.txt
 ├── build/macos/                     — macOS bundle, signing, notarization and DMG scripts
+├── build/linux/                     — The Linux library's build script
 ├── docs/                            — The two guides, LICENSING.md and images/
 │   ├── LICENSING.md                 — The project's licences in plain terms
 │   ├── USER_GUIDE.md                — The user guide: install, first chart, every panel
@@ -291,7 +292,7 @@ The root holds two solution files, so a bare `dotnet build` stops with MSB1011: 
 | Command                                           | Purpose                        |
 |---------------------------------------------------|--------------------------------|
 | `dotnet build AstroCast.slnx`                     | Build every project (Windows)  |
-| `dotnet build AstroCast.Mac.slnx`                 | Build all but the WPF head (macOS) |
+| `dotnet build AstroCast.Mac.slnx`                 | Build all but the WPF head (macOS, Linux) |
 | `dotnet test tests/AstroCast.Tests`               | Core and view-model tests      |
 | `dotnet test tests/AstroCast.UiTests`             | Avalonia headless UI tests     |
 | `dotnet test tests/AstroCast.Tests --filter Category=Unit` | Unit tests only       |
@@ -490,6 +491,52 @@ The root holds two solution files, so a bare `dotnet build` stops with MSB1011: 
     whole process and is closed once, by the fixture. A test that makes an `EphemerisService` over another
     folder is in the "Ephemeris" collection, disposes nothing, and ends by making one over the suite's own
     `ephe` folder, then reads Chiron through the shared fixture.
+- **The Linux library** (`build/linux/build-libswe.sh`, `lib/swisseph/linux-x64/libswe.so`; branch LinuxLibrary,
+  1.8.3). The script compiles the nine C sources the macOS script compiles, for x86-64, and writes the library
+  only when every check has passed. Two things in it must not be undone, and neither shows in a build, in the
+  command-line smoke test or in a golden.
+  - *One state for every thread: `-DTLSOFF`.* `lib/swisseph/src/sweodef.h` makes the library's state (the
+    ephemeris path, its open files, what it has computed) thread-local on Linux unless `TLSOFF` is defined.
+    The macOS and Windows libraries keep one state for the whole process, and the program is written for
+    that: `EphemerisService` sets the path once, on the thread that makes it, and puts every call to the
+    library behind one lock. Built without the flag, every other thread finds a library that was never given
+    its path. Chiron is an error there,
+    `SwissEph file 'seas_18.se1' not found in PATH '.:/users/ephe2/:/users/ephe/'`, and the Sun to Pluto are
+    answered in silence from the built-in Moshier model, near the files' values and not equal to them (the
+    Moon at J2000.0 by 0.000024°), which moves an event's time by seconds.
+  - *What that cost, measured* on LM01, the maintainer's Linux Mint machine, on 2026-12-23: 654 of the 4968
+    tests failed, the same 654 in two runs (603 naming that path, 22 a fixed star not found, 29 a value or a
+    time off), while the build, the script's checks as they then were and the smoke test all passed, each
+    working on one thread. With the flag all 4968 pass. The script holds it twice: the library has no
+    thread-local segment (`readelf -lW`), and a path set on one thread reads Chiron from the files on a
+    second, with the same value.
+  - *The C library floor: glibc 2.34.* A library linked on Linux asks for the newest version of each C
+    library function the build machine has, and an older system's loader then refuses the whole library: the
+    Linux form of the macOS deployment target. Built plainly on Ubuntu 24.04 (glibc 2.39) this one asks for
+    `fmod` at 2.38, `dladdr` at 2.34 and `exp`, `log` and `pow` at 2.29. The script pins `fmod` to the version
+    every x86-64 glibc has, 2.2.5 (`fmod` is exact, and its two versions differ only in how an error is
+    reported), which leaves 2.34, and it fails if the library asks for more.
+  - *Why 2.34 and not lower:* the native libraries the packages bring already need it. Measured from the
+    restored packages on 2026-12-23: `libe_sqlite3.so` 2.34 (SQLitePCLRaw.lib.e_sqlite3 2.1.12),
+    `libQuestPdfSkia.so` 2.29, `libSkiaSharp.so` 2.27, `libHarfBuzzSharp.so` and `libqpdf.so` 2.14. So the
+    oldest systems the program can run on are those with glibc 2.34: Ubuntu 22.04, Linux Mint 21, Debian 12.
+    The .NET runtime's own files are not measured yet.
+  - *The other checks:* an ELF64 file for x86-64; no library needed but `libm.so.6` and `libc.so.6`; no
+    search path recorded; at least 106 `swe_*` symbols (177 are exported in all, as from the macOS library);
+    `swe_version()` 2.10.03.
+  - *The same bytes:* built from two folders, and in two places with the same compiler and C library
+    packages (gcc 13.3.0, glibc 2.39), the library is the same 618,528 bytes, SHA-256
+    `452e5cbe6fd832d785266011c2962ff8cf5109eb73fba36b644992f298055d37`. Another compiler gives other bytes:
+    a rebuilt library is held to the checks, not to that figure.
+  - *Building and testing on Linux:* the .NET SDK that `global.json` names (Ubuntu 24.04's own package is of
+    the 10.0.1xx band, which `global.json` refuses), then `dotnet build AstroCast.Mac.slnx` and the two test
+    projects, as on macOS. On LM01 all 4968 tests of `tests/AstroCast.Tests` pass, and 159 of the 160 of
+    `tests/AstroCast.UiTests`: `ShellTests.NavigationRail_TenButtons_FitTheDefaultWindowHeight` fails there,
+    the lowest rail button ending at 547.0 px against 537.0 (macOS: 479.0 against 543.0). The smoke test's
+    JSON equals the golden `ChartJsonFormatter_ToJson_J2000NYC` in every calculated value, and the 58 Python
+    tests are `OK`, 4 skipped for want of ReportLab.
+  - *Not done:* the window has not been looked at on Linux, no Linux package is made, and the documents for
+    users do not name Linux.
 
 ## Astrological Calculation Rules
 
