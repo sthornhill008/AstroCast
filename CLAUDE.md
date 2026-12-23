@@ -2926,7 +2926,7 @@ on what a `Button` is.
   159 of the 160 of `tests/AstroCast.UiTests`, the navigation rail's
   fit failing there; the 58 Python tests are `OK` with 4 skipped. The
   window has not been looked at on Linux and no package is made; made
-  on LM01, not yet landed.
+  on LM01, landed after `1b0f000` on 2026-12-23.
 - **Noted for 1.8.0, not in 1.7.2, all done in 1.8.0:** the true solar arc key read in sidereal days
   (asked for on the forum,
   2026-11-25; Steve: a feature, so 1.8.0); the Vertex, listed in the natal export's angles and points and in
