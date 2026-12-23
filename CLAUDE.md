@@ -2915,6 +2915,18 @@ on what a `Button` is.
   and v3.10 were his working versions and were never in the repository.
   The library's zip on release `v1.8.2` stays as Transit315's record
   says.
+  Branch LinuxLibrary (2026-12-23), for 1.8.3, which was open already:
+  no version bump. The first step of a port to Linux: the Swiss
+  Ephemeris library for Linux x64, `lib/swisseph/linux-x64/libswe.so`,
+  and the script that builds it, `build/linux/build-libswe.sh`, with
+  its two rules, one state for every thread and the C library floor
+  (see *The Linux library* under *Swiss Ephemeris Conventions*). No
+  source of the program, no test and no golden changed. On LM01 the
+  solution builds, all 4968 tests of `tests/AstroCast.Tests` pass and
+  159 of the 160 of `tests/AstroCast.UiTests`, the navigation rail's
+  fit failing there; the 58 Python tests are `OK` with 4 skipped. The
+  window has not been looked at on Linux and no package is made; made
+  on LM01, not yet landed.
 - **Noted for 1.8.0, not in 1.7.2, all done in 1.8.0:** the true solar arc key read in sidereal days
   (asked for on the forum,
   2026-11-25; Steve: a feature, so 1.8.0); the Vertex, listed in the natal export's angles and points and in
