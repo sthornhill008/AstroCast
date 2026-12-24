@@ -2956,7 +2956,7 @@ on what a `Button` is.
   `tests/AstroCast.UiTests` pass and all 4968 of
   `tests/AstroCast.Tests`, and the built program's window carries
   the icon. The tests have not been run on macOS or Windows yet;
-  made on LM01, not yet landed.
+  made on LM01, landed after `533fc45` on 2026-12-24.
 - **Noted for 1.8.0, not in 1.7.2, all done in 1.8.0:** the true solar arc key read in sidereal days
   (asked for on the forum,
   2026-11-25; Steve: a feature, so 1.8.0); the Vertex, listed in the natal export's angles and points and in
