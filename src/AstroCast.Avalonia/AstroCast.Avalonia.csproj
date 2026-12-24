@@ -13,6 +13,17 @@
     <InformationalVersion>1.8.3</InformationalVersion>
     <Description>AstroCast — cross-platform Avalonia UI head</Description>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!--
+      The window icon on Linux (branch LinuxIcon, 1.8.3). Avalonia's build
+      embeds the file ApplicationIcon names, and at run time gives it to every
+      window that sets no icon of its own, so the taskbar and the window
+      switcher show it. The file is the repository's one icon, which the WPF
+      head names too. Set where the build runs on Linux and nowhere else:
+      macOS has no window icons, and this head is not shipped on Windows, so
+      both build as before. The compiler also writes the file into the
+      assembly as its Win32 icon, which nothing on Linux reads.
+    -->
+    <ApplicationIcon Condition="$([MSBuild]::IsOSPlatform('Linux'))">..\..\AstroCast.ico</ApplicationIcon>
   </PropertyGroup>
 
   <!--
