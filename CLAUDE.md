@@ -2938,9 +2938,11 @@ on what a `Button` is.
   2026-12-23; see *The Avalonia Head on Linux*). Six UI tests are
   new. On LM01 all 166 tests of `tests/AstroCast.UiTests` pass, the
   rail's fit among them, and all 4968 of `tests/AstroCast.Tests`.
-  The rail's markup is shared with macOS and Windows, where this
-  branch's tests have not been run yet; made on LM01, not yet
-  landed.
+  The rail's markup is shared with macOS and Windows. On the Mac,
+  before the landing, all 166 and all 4968 pass as well, and the
+  rail measures on the branch what it measures on `master`; the
+  tests have not been run on Windows yet. Made on LM01, landed after
+  `665e223` on 2026-12-24.
 - **Noted for 1.8.0, not in 1.7.2, all done in 1.8.0:** the true solar arc key read in sidereal days
   (asked for on the forum,
   2026-11-25; Steve: a feature, so 1.8.0); the Vertex, listed in the natal export's angles and points and in
@@ -3017,8 +3019,9 @@ on what a `Button` is.
     an ingress at 12:00 of its date; and the span-edge noon fallback.
 - **Total tests:** 4968 in `tests/AstroCast.Tests` and 160 in
   `tests/AstroCast.UiTests` at the release, `v1.8.2`, all passing on Windows, and the 58 Python tests `OK`
-  with none skipped (4968 and 166 at LinuxEdges, all passing on Linux, the Python tests not run there in
-  that branch; 4968 and 160 at Docs182, all passing on macOS with no test skipped, and the 58
+  with none skipped (4968 and 166 at LinuxEdges, all passing on Linux and on macOS with no test skipped, and
+  the 58 Python tests `OK` on macOS with 4 skipped for want of ReportLab;
+  4968 and 160 at Docs182, all passing on macOS with no test skipped, and the 58
   Python tests `OK` with 4 skipped for want of ReportLab; 4952 and 160 at the release before it,
   `v1.8.1`, all passing on Windows, and the 58 Python tests `OK` with none skipped; 4952 and 160 at
   Docs181, all passing on macOS with no test skipped, and the 58
@@ -4217,5 +4220,10 @@ are mended here, for Linux only, and the third is left by ruling.
     `OperatingSystem.IsLinux()` is true and 4,5 elsewhere.
 - **On LM01** all 166 UI tests pass, the rail's fit among them, and all 4968 of `tests/AstroCast.Tests`. All ten
   tests that the two mends answer were seen failing there before the mends were made.
+- **On the Mac,** on 2026-12-24 and before the branch landed, all 166 UI tests and all 4968 of
+  `tests/AstroCast.Tests` pass, and the 58 Python tests are `OK` with 4 skipped for want of ReportLab. The rail's
+  fit test writes the same line there on the branch as on `master`, 479.0 px against 543.0 px at 950 by 600 and
+  473.0 px against 443.0 px at 900 by 500: the padding on macOS is unchanged. The tests have not been run on
+  Windows yet.
 - **Not done:** a window icon and a menu entry; a look at every panel with a chart loaded, at the map window
   with a key, and at the file dialogs; a Linux package.
