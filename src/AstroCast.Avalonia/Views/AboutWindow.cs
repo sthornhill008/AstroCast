@@ -133,7 +133,7 @@ internal sealed class AboutWindow : Window
             IsReadOnly = true,
             AcceptsReturn = true,
             TextWrapping = TextWrapping.Wrap,
-            FontFamily = new FontFamily("Menlo, Consolas"),
+            FontFamily = new FontFamily("Menlo, Consolas, DejaVu Sans Mono, Liberation Mono, monospace"),
             FontSize = 12,
         };
         ScrollViewer.SetVerticalScrollBarVisibility(_textBox, ScrollBarVisibility.Auto);

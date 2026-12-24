@@ -255,6 +255,32 @@ public sealed class ShellTests
     }
 
     /// <summary>
+    /// Each of the rail's ten buttons has the padding 4,4 on Linux and 4,5 elsewhere (branch LinuxEdges, 1.8.3):
+    /// Mint's default font, Noto Sans, makes each button taller than macOS's does, and with one pixel less above
+    /// and below each caption the ten buttons fit the default window there too.
+    /// </summary>
+    /// <remarks>
+    /// <see cref="NavigationRail_TenButtons_FitTheDefaultWindowHeight"/> holds the fit itself; this test holds that
+    /// the smaller padding stays on Linux. A run tests the branch of the system it runs on.
+    /// </remarks>
+    [AvaloniaFact]
+    public void NavigationRail_Padding_IsOnePixelLessOnLinux()
+    {
+        global::Avalonia.Thickness expected = OperatingSystem.IsLinux() ? new(4, 4) : new(4, 5);
+
+        MainWindow window = new();
+        window.Show();
+
+        List<Button> navButtons = window.GetLogicalDescendants()
+            .OfType<Button>()
+            .Where(b => b.Classes.Contains("nav"))
+            .ToList();
+
+        Assert.Equal(10, navButtons.Count);
+        Assert.All(navButtons, button => Assert.Equal(expected, button.Padding));
+    }
+
+    /// <summary>
     /// Shows the unbound shell at a size and reads where the rail's lowest button ends and where the rail's
     /// border stops, both in the border's coordinates.
     /// </summary>

@@ -289,8 +289,9 @@ public sealed class AcgMapWindowTests
 
     /// <summary>
     /// The status line under the map names Menlo, then Consolas, so it is monospaced on macOS, which
-    /// has no Consolas, as on Windows (branch MacEdges, 1.8.0; finding N22). It is the window's one
-    /// text block, found by the words it opens with.
+    /// has no Consolas, as on Windows (branch MacEdges, 1.8.0; finding N22). Linux's monospaced fonts
+    /// follow the two names (branch LinuxEdges, 1.8.3). It is the window's one text block, found by the
+    /// words it opens with.
     /// </summary>
     [AvaloniaFact]
     public void MapWindow_StatusLine_NamesMenloThenConsolas()
@@ -302,7 +303,26 @@ public sealed class AcgMapWindowTests
         TextBlock status = Assert.Single(
             window.GetLogicalDescendants().OfType<TextBlock>(),
             t => t.Text == "Click the map to see nearby angular lines.");
-        Assert.Equal(new[] { "Menlo", "Consolas" }, status.FontFamily.FamilyNames.ToArray());
+        Assert.Equal(new[] { "Menlo", "Consolas", "DejaVu Sans Mono", "Liberation Mono", "monospace" }, status.FontFamily.FamilyNames.ToArray());
+
+        window.Close();
+    }
+
+    /// <summary>
+    /// The status line under the map is drawn in a fixed-pitch font on the system the tests run on: the names
+    /// alone do not say so, since a system with none of them draws its default font (branch LinuxEdges, 1.8.3).
+    /// </summary>
+    [AvaloniaFact]
+    public void MapWindow_StatusLine_IsDrawnInAFixedPitchFont()
+    {
+        using RecordingTileHandler handler = new();
+        using HttpClient client = new(handler);
+        (AcgMapWindow window, _) = Show(client, () => TestKey);
+
+        TextBlock status = Assert.Single(
+            window.GetLogicalDescendants().OfType<TextBlock>(),
+            t => t.Text == "Click the map to see nearby angular lines.");
+        FixedPitch.AssertFixedPitch(status.FontFamily, status.FontSize);
 
         window.Close();
     }

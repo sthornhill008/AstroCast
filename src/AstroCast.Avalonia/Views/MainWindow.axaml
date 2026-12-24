@@ -85,13 +85,18 @@
             4,5 and the caption's top margin 1 since 1.5.0 (branch PrimaryPanel,
             scoping decision 2a), 4,8 and 2 until then: the tenth button,
             Directions, fits the default 600 px window only so.
+            On Linux the padding is 4,4 (branch LinuxEdges, 1.8.3): with
+            Mint's default font, Noto Sans, the ten buttons at 4,5 end
+            10 px below the rail's inner edge.
         -->
         <Style Selector="Button.nav">
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="Foreground" Value="#FFAABBCC" />
             <Setter Property="BorderThickness" Value="3,0,0,0" />
             <Setter Property="BorderBrush" Value="Transparent" />
-            <Setter Property="Padding" Value="4,5" />
+            <Setter Property="Padding">
+                <OnPlatform x:TypeArguments="Thickness" Default="4,5" Linux="4,4" />
+            </Setter>
             <Setter Property="Margin" Value="0,1" />
             <Setter Property="Width" Value="56" />
             <Setter Property="HorizontalContentAlignment" Value="Center" />
@@ -2521,7 +2526,7 @@
                         <!-- The list: the whole-life report's table, as the export writes it -->
                         <TextBox Text="{Binding Directions.ListText, Mode=OneWay}"
                                  IsReadOnly="True"
-                                 FontFamily="Menlo, Consolas"
+                                 FontFamily="Menlo, Consolas, DejaVu Sans Mono, Liberation Mono, monospace"
                                  FontSize="11"
                                  Height="320"
                                  TextWrapping="NoWrap"
@@ -3133,7 +3138,7 @@
                         <!-- Crossing Report -->
                         <TextBox Text="{Binding Astrocartography.CrossingReportText, Mode=OneWay}"
                                  IsReadOnly="True"
-                                 FontFamily="Menlo, Consolas"
+                                 FontFamily="Menlo, Consolas, DejaVu Sans Mono, Liberation Mono, monospace"
                                  FontSize="9"
                                  Height="80"
                                  ScrollViewer.VerticalScrollBarVisibility="Auto"

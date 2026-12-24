@@ -312,7 +312,22 @@ public sealed class DirectionsPanelTests
         Assert.True(list.IsReadOnly);
         Assert.Equal(vm.Directions.ListText, list.Text);
         Assert.Equal(global::Avalonia.Media.TextWrapping.NoWrap, list.TextWrapping);
-        Assert.Equal(new[] { "Menlo", "Consolas" }, list.FontFamily.FamilyNames.ToArray());
+        Assert.Equal(new[] { "Menlo", "Consolas", "DejaVu Sans Mono", "Liberation Mono", "monospace" }, list.FontFamily.FamilyNames.ToArray());
+    }
+
+    /// <summary>
+    /// The list is drawn in a fixed-pitch font on the system the tests run on, so its columns line up there: the
+    /// names alone do not say so, since a system with none of them draws its default font (branch LinuxEdges, 1.8.3).
+    /// </summary>
+    [AvaloniaFact]
+    public void List_IsDrawnInAFixedPitchFont()
+    {
+        (MainViewModel vm, MainWindow window, StackPanel panel) = ShowDirectionsPanel();
+        TextBox list = Named<TextBox>(panel, "Primary directions list");
+        vm.Directions.CurrentResult = Result();
+        Lay(window);
+
+        FixedPitch.AssertFixedPitch(list.FontFamily, list.FontSize);
     }
 
     /// <summary>

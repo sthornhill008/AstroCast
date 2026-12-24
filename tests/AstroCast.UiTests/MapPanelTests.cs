@@ -151,7 +151,8 @@ public sealed class MapPanelTests
 
     /// <summary>
     /// The crossing report names Menlo, then Consolas, so its columns line up on macOS, which has
-    /// no Consolas, as on Windows (branch MacEdges, 1.8.0; finding N22).
+    /// no Consolas, as on Windows (branch MacEdges, 1.8.0; finding N22). Linux's monospaced fonts follow
+    /// the two names (branch LinuxEdges, 1.8.3).
     /// </summary>
     [AvaloniaFact]
     public void CrossingReport_NamesMenloThenConsolas()
@@ -159,7 +160,21 @@ public sealed class MapPanelTests
         (MainWindow window, _) = Show();
         TextBox report = Root(window).GetLogicalDescendants().OfType<TextBox>().Single();
 
-        Assert.Equal(new[] { "Menlo", "Consolas" }, report.FontFamily.FamilyNames.ToArray());
+        Assert.Equal(new[] { "Menlo", "Consolas", "DejaVu Sans Mono", "Liberation Mono", "monospace" }, report.FontFamily.FamilyNames.ToArray());
+    }
+
+    /// <summary>
+    /// The crossing report is drawn in a fixed-pitch font on the system the tests run on, so its columns line up
+    /// there: the names alone do not say so, since a system with none of them draws its default font (branch
+    /// LinuxEdges, 1.8.3).
+    /// </summary>
+    [AvaloniaFact]
+    public void CrossingReport_IsDrawnInAFixedPitchFont()
+    {
+        (MainWindow window, _) = Show();
+        TextBox report = Root(window).GetLogicalDescendants().OfType<TextBox>().Single();
+
+        FixedPitch.AssertFixedPitch(report.FontFamily, report.FontSize);
     }
 
     /// <summary>

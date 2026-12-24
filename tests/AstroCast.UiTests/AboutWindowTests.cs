@@ -95,6 +95,33 @@ public sealed class AboutWindowTests
     }
 
     /// <summary>
+    /// The text area names Menlo, then Consolas, then Linux's monospaced fonts, so the licence and the notices are
+    /// monospaced on macOS, on Windows and on Linux, which has neither of the first two (branch LinuxEdges, 1.8.3).
+    /// </summary>
+    [AvaloniaFact]
+    public void TextArea_NamesTheMonospacedFonts()
+    {
+        (AboutWindow window, _) = Open(() => { });
+
+        Assert.Equal(
+            new[] { "Menlo", "Consolas", "DejaVu Sans Mono", "Liberation Mono", "monospace" },
+            TextArea(window).FontFamily.FamilyNames.ToArray());
+    }
+
+    /// <summary>
+    /// The text area is drawn in a fixed-pitch font on the system the tests run on: the names alone do not say so,
+    /// since a system with none of them draws its default font (branch LinuxEdges, 1.8.3).
+    /// </summary>
+    [AvaloniaFact]
+    public void TextArea_IsDrawnInAFixedPitchFont()
+    {
+        (AboutWindow window, _) = Open(() => { });
+        TextBox text = TextArea(window);
+
+        FixedPitch.AssertFixedPitch(text.FontFamily, text.FontSize);
+    }
+
+    /// <summary>
     /// A click on Third-party notices shows the notices, and a click on Licence the licence again.
     /// </summary>
     [AvaloniaFact]

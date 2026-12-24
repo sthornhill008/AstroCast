@@ -77,8 +77,9 @@ namespace AstroCast.Avalonia.Views;
 ///     the overlay in a Debug build is a run-time check on Windows.
 ///   </description></item>
 ///   <item><description>
-///     The status line names "Menlo, Consolas" where the WPF window names
-///     Consolas alone, a font macOS does not have (branch MacEdges, 1.8.0).
+///     The status line names "Menlo, Consolas" and then Linux's
+///     monospaced fonts, where the WPF window names Consolas alone, a
+///     font macOS and Linux lack (branches MacEdges and LinuxEdges).
 ///   </description></item>
 ///   <item><description>
 ///     <see cref="OnKeyDown"/> closes the window on Escape and on the system's
@@ -220,7 +221,7 @@ public sealed class AcgMapWindow : Window
         _crossingReportText = new TextBlock
         {
             Foreground = global::Avalonia.Media.Brushes.White,
-            FontFamily = new global::Avalonia.Media.FontFamily("Menlo, Consolas"),
+            FontFamily = new global::Avalonia.Media.FontFamily("Menlo, Consolas, DejaVu Sans Mono, Liberation Mono, monospace"),
             FontSize = 10,
             TextWrapping = global::Avalonia.Media.TextWrapping.NoWrap,
             Text = NoCrossingsPrompt,
