@@ -2988,6 +2988,21 @@ on what a `Button` is.
   systems (see *The Avalonia Head on Linux*, the three systems at
   `12deb48`). Recorded from Maple on 2026-12-24, with no change to
   the program, its tests or its goldens.
+  Branch Wording183 (2026-12-24) makes five of 1.8.3's prompts new versions
+  once more: no version bump. P04 v2.16: the clusters it finds in a full
+  Transit Report are made as the program makes a timeline's, with no
+  midpoint activation and no ingress counted (if `AppendClusters` in
+  `TransitTimelineMarkdownFormatter` counts other events, P04's Step 2H
+  follows); an event printed with its date alone is placed at 12:00 UTC;
+  and the rulers of the 4th, 7th and 10th houses count for Priority 2.
+  P03 v3.17 and P28 v1.9: a progressed-Sun and a solar-arc Sun contact
+  to one natal point are counted once, as the Midheaven's are. P01
+  v3.12: self-care is ordinary habits only. P24 v1.10: a planet the
+  timeline does not list is not said to make no contact (Steve's rulings
+  of 2026-12-22). One rule of judgment changed, P04's Priority 2, and
+  nothing of the program, its tests or its goldens; made on Maple, not
+  yet landed. The library's zip on release `v1.8.2` stays as
+  Transit315's record says.
 - **Noted for 1.8.0, not in 1.7.2, all done in 1.8.0:** the true solar arc key read in sidereal days
   (asked for on the forum,
   2026-11-25; Steve: a feature, so 1.8.0); the Vertex, listed in the natal export's angles and points and in
