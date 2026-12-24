@@ -93,10 +93,10 @@ whose header has a `**Span:**` line (birth to age 100), goes to P29.
 
 | ID | Prompt (current file) | What it does | Asteroids and Lilith |
 |---|---|---|---|
-| P01 | [P01_AstroCast_EnhancedBirthInterp_Prompt_v3_11.md](<Natal/P01_AstroCast_EnhancedBirthInterp_Prompt_v3_11.md>) | The full natal interpretation: five traditions, optional health layer, current timing | reads them, as minor points |
+| P01 | [P01_AstroCast_EnhancedBirthInterp_Prompt_v3_12.md](<Natal/P01_AstroCast_EnhancedBirthInterp_Prompt_v3_12.md>) | The full natal interpretation: five traditions, optional health layer, current timing | reads them, as minor points |
 | P02 | [P02_AstroCast_BasicInterp_Prompt_V1_6.md](<Natal/P02_AstroCast_BasicInterp_Prompt_V1_6.md>) | A shorter natal interpretation: blended (1A), Ebertin (1B) or traditional (1C) | reads them under 1A |
-| P03 | [P03_AstroCast_TransitInterp_Prompt_v3_16.md](<Transit/P03_AstroCast_TransitInterp_Prompt_v3_16.md>) | Interprets a transit report's period, with its solar arcs, progressions and primary directions | reads transits and directions to them, never as a convergence |
-| P04 | [P04_AstroCast_TransitTimeline_Prompt_V2_15.md](<Timeline/P04_AstroCast_TransitTimeline_Prompt_V2_15.md>) | A dated reference table of the period's events, clusters and castable dates | a short table of their events |
+| P03 | [P03_AstroCast_TransitInterp_Prompt_v3_17.md](<Transit/P03_AstroCast_TransitInterp_Prompt_v3_17.md>) | Interprets a transit report's period, with its solar arcs, progressions and primary directions | reads transits and directions to them, never as a convergence |
+| P04 | [P04_AstroCast_TransitTimeline_Prompt_V2_16.md](<Timeline/P04_AstroCast_TransitTimeline_Prompt_V2_16.md>) | A dated reference table of the period's events, clusters and castable dates | a short table of their events |
 | P05 | [P05_AstroCast_DailyHoroscopeInterp_Prompt_V2_6.md](<Daily/P05_AstroCast_DailyHoroscopeInterp_Prompt_V2_6.md>) | A short daily horoscope for each day of the period | never carried |
 | P06 | [P06_AstroCast_SolarReturnInterp_Prompt_V1_16.md](<Solar Return/P06_AstroCast_SolarReturnInterp_Prompt_V1_16.md>) | The year ahead from the solar return | reads the return's own |
 | P07 | [P07_AstroCast_LunarReturnInterp_Prompt_V1_15.md](<Lunar Return/P07_AstroCast_LunarReturnInterp_Prompt_V1_15.md>) | The month ahead from the lunar return | reads the return's own |
@@ -117,11 +117,11 @@ whose header has a `**Span:**` line (birth to age 100), goes to P29.
 | P21 | [P21_AstroCast_LunationInterp_Prompt_V1_6.md](<Mundane/P21_AstroCast_LunationInterp_Prompt_V1_6.md>) | New and Full Moons: the year's series or one lunation's chart | never carried |
 | P22 | [P22_AstroCast_Eclipse_Prompt_1_8.md](<Mundane/P22_AstroCast_Eclipse_Prompt_1_8.md>) | An eclipse series, optionally against a natal chart | never carried |
 | P23 | [P23_AstroCast_MedicalInterpretation_Prompt_V1_8.md](<Medical/P23_AstroCast_MedicalInterpretation_Prompt_V1_8.md>) | Traditional medical astrology, for education and research | never carried |
-| P24 | [P24_AstroCast_MedicalTransitTimeline_Prompt_V1_9.md](<Medical/P24_AstroCast_MedicalTransitTimeline_Prompt_V1_9.md>) | The medical export read against a transit timeline (education and research) | never carried |
+| P24 | [P24_AstroCast_MedicalTransitTimeline_Prompt_V1_10.md](<Medical/P24_AstroCast_MedicalTransitTimeline_Prompt_V1_10.md>) | The medical export read against a transit timeline (education and research) | never carried |
 | P25 | [P25_AstroCast_DecumbitureInterp_Prompt_V1_8.md](<Medical/P25_AstroCast_DecumbitureInterp_Prompt_V1_8.md>) | A decumbiture: the chart of an illness's onset (education and research) | never carried |
 | P26 | [P26_AstroCast_BasicChart_Prompt_3_6.md](<Natal/P26_AstroCast_BasicChart_Prompt_3_6.md>) | A factual chart PDF: wheel and tables, no interpretation; the Standard wheel on a first page of its own on request | draws and tabulates them |
 | P27 | [P27_AstroCast_ChartGraphic_Prompt_1_9.md](<Chart Wheel/P27_AstroCast_ChartGraphic_Prompt_1_9.md>) | A chart wheel graphic for any chart-bearing export; the Standard wheel's own page on request | draws them |
-| P28 | [P28_AstroCast_DirectionsInterp_Prompt_V1_8.md](<Directions/P28_AstroCast_DirectionsInterp_Prompt_V1_8.md>) | A period's solar arcs, progressions and primary directions, without transits | reads directions to them, never as a convergence |
+| P28 | [P28_AstroCast_DirectionsInterp_Prompt_V1_9.md](<Directions/P28_AstroCast_DirectionsInterp_Prompt_V1_9.md>) | A period's solar arcs, progressions and primary directions, without transits | reads directions to them, never as a convergence |
 | P29 | [P29_AstroCast_PrimaryDirectionsInterp_Prompt_V1_2.md](<Directions/P29_AstroCast_PrimaryDirectionsInterp_Prompt_V1_2.md>) | The whole life's primary directions, with rectification notes | never carried |
 
 ## Helpers
@@ -138,5 +138,5 @@ prompts. Each is optional: every prompt works without them.
 | [SHARED_BEHAVIOR_CONTRACT.md](<SHARED_BEHAVIOR_CONTRACT.md>) | The rules the interpretive prompts share; for maintaining the library, not for a submission |
 
 Each prompt's User Guide and History are in `guides/` and `history/`, named with its ID and version (for
-example `P01_AstroCast_EnhancedBirthInterp_Prompt_v3_11_UserGuide.md`); the prompt's own header
+example `P01_AstroCast_EnhancedBirthInterp_Prompt_v3_12_UserGuide.md`); the prompt's own header
 links them.
