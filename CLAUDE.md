@@ -2978,7 +2978,7 @@ on what a `Button` is.
   an upgrade, a machine without the SDK, any system but Linux Mint
   22.3. The documents for users and the third-party notices do
   not name Linux yet, and no release carries the package;
-  made on LM01, not yet landed.
+  made on LM01, landed after `76078cf` on 2026-12-24.
 - **Noted for 1.8.0, not in 1.7.2, all done in 1.8.0:** the true solar arc key read in sidereal days
   (asked for on the forum,
   2026-11-25; Steve: a feature, so 1.8.0); the Vertex, listed in the natal export's angles and points and in
