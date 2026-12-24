@@ -537,7 +537,8 @@ The root holds two solution files, so a bare `dotnet build` stops with MSB1011: 
     JSON equals the golden `ChartJsonFormatter_ToJson_J2000NYC` in every calculated value, and the 58 Python
     tests are `OK`, 4 skipped for want of ReportLab.
   - *Not done:* no Linux package is made, and the documents for users do not name Linux. The window's first
-    look on Linux is branch LinuxEdges's (see *The Avalonia Head on Linux*).
+    look on Linux is branch LinuxEdges's, and its icon there branch LinuxIcon's (see *The Avalonia Head on
+    Linux*).
 
 ## Astrological Calculation Rules
 
@@ -2943,6 +2944,19 @@ on what a `Button` is.
   rail measures on the branch what it measures on `master`; the
   tests have not been run on Windows yet. Made on LM01, landed after
   `665e223` on 2026-12-24.
+  Branch LinuxIcon (2026-12-24), for 1.8.3, with no version bump:
+  the window icon on Linux. Steve used the head on LM01 with his
+  own charts on 2026-12-24 and accepted how it looks; the one thing
+  left of the window was its icon. The head's project names the
+  repository's icon file as its `ApplicationIcon` where the build
+  runs on Linux, and Avalonia gives it to every window that sets no
+  icon of its own, all five (see *The Avalonia Head on Linux*). No
+  window's code changed, and the macOS and Windows builds stay as
+  they are. Two UI tests are new. On LM01 all 168 tests of
+  `tests/AstroCast.UiTests` pass and all 4968 of
+  `tests/AstroCast.Tests`, and the built program's window carries
+  the icon. The tests have not been run on macOS or Windows yet;
+  made on LM01, not yet landed.
 - **Noted for 1.8.0, not in 1.7.2, all done in 1.8.0:** the true solar arc key read in sidereal days
   (asked for on the forum,
   2026-11-25; Steve: a feature, so 1.8.0); the Vertex, listed in the natal export's angles and points and in
@@ -3019,7 +3033,8 @@ on what a `Button` is.
     an ingress at 12:00 of its date; and the span-edge noon fallback.
 - **Total tests:** 4968 in `tests/AstroCast.Tests` and 160 in
   `tests/AstroCast.UiTests` at the release, `v1.8.2`, all passing on Windows, and the 58 Python tests `OK`
-  with none skipped (4968 and 166 at LinuxEdges, all passing on Linux and on macOS with no test skipped, and
+  with none skipped (4968 and 168 at LinuxIcon, all passing on Linux, the Python tests not run there in that
+  branch; 4968 and 166 at LinuxEdges, all passing on Linux and on macOS with no test skipped, and
   the 58 Python tests `OK` on macOS with 4 skipped for want of ReportLab;
   4968 and 160 at Docs182, all passing on macOS with no test skipped, and the 58
   Python tests `OK` with 4 skipped for want of ReportLab; 4952 and 160 at the release before it,
@@ -3637,7 +3652,8 @@ H-06, each head's own database folder; and H-07, an Avalonia save to a place wit
 cancel. Since branch MacEdges (1.8.0) the Avalonia head alone has the map window's closing keys, and names
 "Menlo, Consolas" where the WPF head names Consolas (see *Base Map* and *Directions panel*). Since branch
 LinuxEdges (1.8.3) it names Linux's monospaced fonts after those two, and its rail's buttons take a smaller
-padding on Linux (see *The Avalonia Head on Linux*).
+padding on Linux; since branch LinuxIcon (1.8.3) its project names the icon file as its `ApplicationIcon`, as
+the WPF head's does, where the build runs on Linux (see *The Avalonia Head on Linux*).
 
 ## Panels (branch Panels, 1.4.0)
 
@@ -4157,7 +4173,7 @@ and one printed position (Q12). No product code reads any of the strings changed
   text outright, beside the tests of its formatter or analyzer (`ExportWordingTests` for the lunation
   series and the return and ingress timeline, which had no test file of their own).
 
-## The Avalonia Head on Linux (branch LinuxEdges, 1.8.3)
+## The Avalonia Head on Linux (branches LinuxEdges and LinuxIcon, 1.8.3)
 
 The first look at the Avalonia head on Linux: Linux Mint 22.3 on LM01, the maintainer's machine, at 100% scale,
 where the default font is Noto Sans (Steve's screenshots and rulings of 2026-12-23). Three faults showed. Two
@@ -4225,5 +4241,45 @@ are mended here, for Linux only, and the third is left by ruling.
   fit test writes the same line there on the branch as on `master`, 479.0 px against 543.0 px at 950 by 600 and
   473.0 px against 443.0 px at 900 by 500: the padding on macOS is unchanged. The tests have not been run on
   Windows yet.
-- **Not done:** a window icon and a menu entry; a look at every panel with a chart loaded, at the map window
-  with a key, and at the file dialogs; a Linux package.
+- **The look with real charts** (Steve, 2026-12-24, on LM01, with the build of `master` after branch LinuxEdges
+  landed). A backup of 130 charts made on Windows was imported, and the database then held 130. The Chart,
+  Transits, Directions and Map panels were each calculated with one of those charts, the map window drew its
+  base map with a key file in the data folder, and two Markdown exports were written through the save dialog.
+  The program's log of that session holds no error and no warning. Steve accepted how the head looks. Not
+  calculated in that look: the Synastry, Returns, Relocation, Electional and Medical panels; and no PDF was
+  exported.
+- **The window icon** (branch LinuxIcon, 1.8.3). On Linux the head's windows carried no icon, so the taskbar
+  and the window switcher had none of the program's to show. The head's project now names the repository's one
+  icon file as its `ApplicationIcon`, as the WPF head's project does, where the build runs on Linux:
+
+    ```xml
+    <ApplicationIcon Condition="$([MSBuild]::IsOSPlatform('Linux'))">..\..\AstroCast.ico</ApplicationIcon>
+    ```
+
+  - *How it reaches a window* (Avalonia 12.1.0, read from its source). The build embeds the file that
+    `ApplicationIcon` names in the head's assembly, at the address
+    `avares://AstroCast.Avalonia/!__AvaloniaDefaultWindowIcon` (`AvaloniaIncludeApplicationIconAsWindowIcon`,
+    true by default). A window that sets no icon of its own takes that resource when it is shown
+    (`Window.LoadDefaultIcon`). None of the head's five windows sets one, so all five take it, and no window's
+    code changed.
+  - *On Linux* the icon goes to the window's `_NET_WM_ICON` property, as one image of at most 128 by 128
+    (`X11IconData`). Measured on LM01 on the built program: the main window carried no such property before the
+    change and one image of 128 by 128 after it, the emblem. Steve then saw the emblem in the taskbar and in the
+    window switcher.
+  - *Linux alone.* The condition is the system the build runs on. macOS has no window icons: Avalonia's macOS
+    back end does nothing with one, and the Dock's icon is the bundle's. The head is not shipped on Windows. So
+    both build as before, and a Linux package must be built on Linux.
+  - *What it costs:* on Linux the head's assembly grows by about 700 KB (a Debug build on LM01: 385,024 to
+    1,085,952 bytes). The file is in it twice, as Avalonia's resource and as the Win32 icon the compiler writes,
+    which nothing on Linux reads.
+  - *The window's class* is `AstroCast.Avalonia`, the assembly's name (`WM_CLASS`, read on LM01), as before. A
+    menu entry should name it as its `StartupWMClass`, so that the taskbar puts the window under the entry.
+  - *Tests,* two new names, 168 in all. `DefaultWindowIconTests.Resource_IsInTheHeadsAssembly_OnLinuxAlone`: the
+    resource is in the head's assembly where `OperatingSystem.IsLinux()` is true, and absent elsewhere.
+    `DefaultWindowIconTests.Resource_IsAnIcoFileWithImages_OnLinux`: on Linux it is an icon file that names at
+    least one image. A headless test cannot see a window carry the icon, because the resource is looked up in
+    the entry assembly, which in a test is the test host. So the running window is checked on the built
+    program, from its `_NET_WM_ICON` property.
+  - *On LM01* all 168 UI tests pass and all 4968 of `tests/AstroCast.Tests`. Both new tests were seen failing
+    there before the project's line was added. The tests have not been run on macOS or Windows yet.
+- **Not done:** a menu entry, which comes with the package; a Linux package.
