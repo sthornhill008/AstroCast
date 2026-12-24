@@ -530,13 +530,14 @@ The root holds two solution files, so a bare `dotnet build` stops with MSB1011: 
     a rebuilt library is held to the checks, not to that figure.
   - *Building and testing on Linux:* the .NET SDK that `global.json` names (Ubuntu 24.04's own package is of
     the 10.0.1xx band, which `global.json` refuses), then `dotnet build AstroCast.Mac.slnx` and the two test
-    projects, as on macOS. On LM01 all 4968 tests of `tests/AstroCast.Tests` pass, and 159 of the 160 of
-    `tests/AstroCast.UiTests`: `ShellTests.NavigationRail_TenButtons_FitTheDefaultWindowHeight` fails there,
-    the lowest rail button ending at 547.0 px against 537.0 (macOS: 479.0 against 543.0). The smoke test's
+    projects, as on macOS. On LM01 all 4968 tests of `tests/AstroCast.Tests` pass, and at this branch 159 of
+    the 160 of `tests/AstroCast.UiTests`: `ShellTests.NavigationRail_TenButtons_FitTheDefaultWindowHeight`
+    failed there, the lowest rail button ending at 547.0 px against 537.0 (macOS: 479.0 against 543.0);
+    branch LinuxEdges mended it (see *The Avalonia Head on Linux*). The smoke test's
     JSON equals the golden `ChartJsonFormatter_ToJson_J2000NYC` in every calculated value, and the 58 Python
     tests are `OK`, 4 skipped for want of ReportLab.
-  - *Not done:* the window has not been looked at on Linux, no Linux package is made, and the documents for
-    users do not name Linux.
+  - *Not done:* no Linux package is made, and the documents for users do not name Linux. The window's first
+    look on Linux is branch LinuxEdges's (see *The Avalonia Head on Linux*).
 
 ## Astrological Calculation Rules
 
@@ -2927,6 +2928,19 @@ on what a `Button` is.
   fit failing there; the 58 Python tests are `OK` with 4 skipped. The
   window has not been looked at on Linux and no package is made; made
   on LM01, landed after `1b0f000` on 2026-12-23.
+  Branch LinuxEdges (2026-12-23), for 1.8.3, with no version bump:
+  the first look at the Avalonia head on Linux (Linux Mint on LM01),
+  and two mends for Linux only. The four monospaced texts name
+  Linux's monospaced fonts after Menlo and Consolas, and the
+  navigation rail's buttons take a padding of 4,4 on Linux, so that
+  the ten fit the default window there; the date pickers' missing
+  calendar outline is left as Avalonia draws it (Steve's rulings of
+  2026-12-23; see *The Avalonia Head on Linux*). Six UI tests are
+  new. On LM01 all 166 tests of `tests/AstroCast.UiTests` pass, the
+  rail's fit among them, and all 4968 of `tests/AstroCast.Tests`.
+  The rail's markup is shared with macOS and Windows, where this
+  branch's tests have not been run yet; made on LM01, not yet
+  landed.
 - **Noted for 1.8.0, not in 1.7.2, all done in 1.8.0:** the true solar arc key read in sidereal days
   (asked for on the forum,
   2026-11-25; Steve: a feature, so 1.8.0); the Vertex, listed in the natal export's angles and points and in
@@ -3003,7 +3017,8 @@ on what a `Button` is.
     an ingress at 12:00 of its date; and the span-edge noon fallback.
 - **Total tests:** 4968 in `tests/AstroCast.Tests` and 160 in
   `tests/AstroCast.UiTests` at the release, `v1.8.2`, all passing on Windows, and the 58 Python tests `OK`
-  with none skipped (4968 and 160 at Docs182, all passing on macOS with no test skipped, and the 58
+  with none skipped (4968 and 166 at LinuxEdges, all passing on Linux, the Python tests not run there in
+  that branch; 4968 and 160 at Docs182, all passing on macOS with no test skipped, and the 58
   Python tests `OK` with 4 skipped for want of ReportLab; 4952 and 160 at the release before it,
   `v1.8.1`, all passing on Windows, and the 58 Python tests `OK` with none skipped; 4952 and 160 at
   Docs181, all passing on macOS with no test skipped, and the 58
@@ -3561,7 +3576,8 @@ every tile is an "API KEY REQUIRED" placeholder sent as an ordinary HTTP 200.
 - **The Avalonia map window closes on a key** (branch MacEdges, 1.8.0; finding N22): Escape with no
   modifier, and the system's close shortcut, Cmd+W on macOS and Ctrl+W elsewhere (`AcgMapWindow.OnKeyDown`,
   after the base class; a key already handled is left alone, and a closing key is marked handled). Its
-  status line and the Map panel's crossing report name "Menlo, Consolas", macOS having no Consolas. The WPF
+  status line and the Map panel's crossing report name "Menlo, Consolas", macOS having no Consolas, and since
+  branch LinuxEdges (1.8.3) Linux's monospaced fonts after the two (see *The Avalonia Head on Linux*). The WPF
   map window has no closing key and keeps Consolas. `AcgMapWindowTests` (`MapWindow_Escape_ClosesIt`,
   `MapWindow_TheSystemsCloseShortcut_ClosesIt`, `MapWindow_PlainWAndShiftEscape_LeaveItOpen`,
   `MapWindow_StatusLine_NamesMenloThenConsolas`) and `MapPanelTests.CrossingReport_NamesMenloThenConsolas`
@@ -3616,7 +3632,9 @@ holds the Avalonia row at 950 by 600 and 900 by 500.
 `Mapsui.Wpf` 5.0.2, Avalonia `Mapsui.Avalonia12` 5.1.0; a bump moves six Windows packages and the notices);
 H-06, each head's own database folder; and H-07, an Avalonia save to a place with no local path reading as a
 cancel. Since branch MacEdges (1.8.0) the Avalonia head alone has the map window's closing keys, and names
-"Menlo, Consolas" where the WPF head names Consolas (see *Base Map* and *Directions panel*).
+"Menlo, Consolas" where the WPF head names Consolas (see *Base Map* and *Directions panel*). Since branch
+LinuxEdges (1.8.3) it names Linux's monospaced fonts after those two, and its rail's buttons take a smaller
+padding on Linux (see *The Avalonia Head on Linux*).
 
 ## Panels (branch Panels, 1.4.0)
 
@@ -3870,6 +3888,7 @@ engine's argument): a tenth panel with the settings, the whole-life list and its
   red against); at 900 × 500, 473.0 against 443.0, the last button clipped. WPF, computed from its markup and
   Segoe UI's line spacing 1.3301: 51.57 px a button, 531.7 with the border's padding, 11.5 px less than the
   nine buttons of 1.4.0 needed (543.2), so if the 1.4.0 rail showed its Export button whole at 600 the ten fit.
+  On Linux the Avalonia padding is 4,4 since branch LinuxEdges (1.8.3): see *The Avalonia Head on Linux*.
 - **The panel**, after Relocation, root `DirectionsPanelRoot` (Avalonia `x:Name`), in the Chart panel's
   section style: the title "Primary Directions"; the line "A dated list of Placidus semi-arc directions,
   zodiacal, direct and converse, for the chart on the Chart panel."; the section Settings, one form grid on
@@ -3937,7 +3956,8 @@ engine's argument): a tenth panel with the settings, the whole-life list and its
   The panel's width is its column's, 360 as shipped and 300 at the splitter's least, not the window's.
   `DirectionsPanelTests.List_WithAResult_IsReadOnlyAndShowsTheListText` and
   `.SettingsHints_EndInsideTheirRows` (four rows) and
-  `ShellTests.NavigationRail_ToolTips_NameTheShortcutByTheSystemsKey` hold them.
+  `ShellTests.NavigationRail_ToolTips_NameTheShortcutByTheSystemsKey` hold them. Since branch LinuxEdges
+  (1.8.3) the list names Linux's monospaced fonts after the two: see *The Avalonia Head on Linux*.
 
 ## Stale Results (branch StaleResults, 1.7.2)
 
@@ -4133,3 +4153,69 @@ and one printed position (Q12). No product code reads any of the strings changed
   and the line endings of a horary chart that perfects. Each item also has tests that name its corrected
   text outright, beside the tests of its formatter or analyzer (`ExportWordingTests` for the lunation
   series and the return and ingress timeline, which had no test file of their own).
+
+## The Avalonia Head on Linux (branch LinuxEdges, 1.8.3)
+
+The first look at the Avalonia head on Linux: Linux Mint 22.3 on LM01, the maintainer's machine, at 100% scale,
+where the default font is Noto Sans (Steve's screenshots and rulings of 2026-12-23). Three faults showed. Two
+are mended here, for Linux only, and the third is left by ruling.
+
+- **The monospaced texts name Linux's fonts.** Four texts are meant to be monospaced: the Directions list and
+  the Map panel's crossing report (`MainWindow.axaml`), the map window's status line (`AcgMapWindow.cs`) and the
+  About window's licence and notices text (`AboutWindow.cs`). Each names
+  `Menlo, Consolas, DejaVu Sans Mono, Liberation Mono, monospace`.
+  - *Until this branch* each named "Menlo, Consolas" (branch MacEdges, 1.8.0). Linux has neither font, and
+    Avalonia then draws its default font and gives no warning: on LM01 all four texts were drawn in Noto Sans,
+    which is proportional.
+  - *Measured on LM01* by text layout, ten letters i against ten letters M at size 12: `Menlo` alone and
+    `Consolas` alone are drawn in Noto Sans (30.96 px against 108.84 px); `DejaVu Sans Mono`, `Liberation Mono`
+    and `monospace` alone are each fixed-pitch, `monospace` being drawn in DejaVu Sans Mono; the five names
+    together are drawn in DejaVu Sans Mono (72.25 px both).
+  - *The order matters:* the first name a system has is the one drawn, so macOS still takes Menlo and Windows
+    Consolas. The generic `monospace` comes last, for a Linux system with neither of the two fonts named
+    before it.
+  - The WPF head is unchanged and names Consolas.
+- **The navigation rail's padding is 4,4 on Linux,** and 4,5 elsewhere as before (`Button.nav` in
+  `MainWindow.axaml`). Noto Sans has taller lines than the font macOS draws, and at 4,5 the ten buttons ended at
+  547.0 px against the rail's inner edge at 537.0 px in the default window, 950 by 600: the last button, Export,
+  sat flush against the rail's lower edge, and `ShellTests.NavigationRail_TenButtons_FitTheDefaultWindowHeight`
+  failed on Linux. At 4,4 they end at 527.0 px. At the least window size, 900 by 500, the rail is cut off there
+  as on macOS (527.0 px against 437.0 px on LM01).
+  - *The setter holds an `OnPlatform` element:*
+
+    ```xml
+    <Setter Property="Padding">
+        <OnPlatform x:TypeArguments="Thickness" Default="4,5" Linux="4,4" />
+    </Setter>
+    ```
+
+  - *What must not be undone:* the element form and its `x:TypeArguments="Thickness"`. The short form the
+    rail's tooltips use, `Value="{OnPlatform Default='4,5', Linux='4,4'}"`, builds with no warning, and then the
+    main window throws when it opens: `Setter value '4,4' is not a valid value for property 'Padding'`. The
+    setter is handed the text and not a `Thickness`. Only the tests showed it: 131 UI tests failed with that
+    form. A tooltip is a text, so the short form is right there.
+  - `OnPlatform` decides by `OperatingSystem.IsLinux()` (Avalonia 12.1.0), so a run on one system never
+    exercises another system's value.
+- **The date pickers show no calendar outline at 100% scale,** and that is left as it is (Steve's ruling). The
+  outline is Avalonia's own drawing, not AstroCast's markup: the Fluent theme's `CalendarDatePicker` button
+  draws its calendar with borders half a pixel thick (Avalonia 12.1.0, `CalendarDatePicker.xaml`). On the Mac's
+  200% screen the outline shows; on LM01 at 100% it does not. It is not a fault of Linux.
+- **Tests,** six new names in `tests/AstroCast.UiTests`, 166 in all:
+  - `FixedPitch.AssertFixedPitch`, a helper, lays out ten letters i and ten letters M in a control's own family
+    and size and holds the two widths equal. A list of names says what is asked for, not what is drawn, so a
+    test of the names alone passes on a system that has none of them.
+  - `DirectionsPanelTests.List_IsDrawnInAFixedPitchFont`, `MapPanelTests.CrossingReport_IsDrawnInAFixedPitchFont`,
+    `AcgMapWindowTests.MapWindow_StatusLine_IsDrawnInAFixedPitchFont` and
+    `AboutWindowTests.TextArea_IsDrawnInAFixedPitchFont` hold it for the four texts, on the system the tests
+    run on. They fail on a system that has none of the fonts named.
+  - `AboutWindowTests.TextArea_NamesTheMonospacedFonts` holds the About text's five names. The three tests that
+    pinned "Menlo, Consolas" now hold the five names and keep their own:
+    `DirectionsPanelTests.List_WithAResult_IsReadOnlyAndShowsTheListText`,
+    `MapPanelTests.CrossingReport_NamesMenloThenConsolas` and
+    `AcgMapWindowTests.MapWindow_StatusLine_NamesMenloThenConsolas`.
+  - `ShellTests.NavigationRail_Padding_IsOnePixelLessOnLinux` holds the padding by system: 4,4 where
+    `OperatingSystem.IsLinux()` is true and 4,5 elsewhere.
+- **On LM01** all 166 UI tests pass, the rail's fit among them, and all 4968 of `tests/AstroCast.Tests`. All ten
+  tests that the two mends answer were seen failing there before the mends were made.
+- **Not done:** a window icon and a menu entry; a look at every panel with a chart loaded, at the map window
+  with a key, and at the file dialogs; a Linux package.
