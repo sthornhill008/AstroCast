@@ -1,9 +1,9 @@
-# AstroCast Transit Timeline Reference Prompt — v2.15
+# AstroCast Transit Timeline Reference Prompt — v2.16
 
-**Operator documentation:** [P04 guide](<../guides/P04_AstroCast_TransitTimeline_Prompt_V2_15_UserGuide.md>) · [Revision history](<../history/P04_AstroCast_TransitTimeline_Prompt_V2_15_History.md>). These are optional references.
+**Operator documentation:** [P04 guide](<../guides/P04_AstroCast_TransitTimeline_Prompt_V2_16_UserGuide.md>) · [Revision history](<../history/P04_AstroCast_TransitTimeline_Prompt_V2_16_History.md>). These are optional references.
 
-**Version:** 2.15
-**Date:** 2026-12-22
+**Version:** 2.16
+**Date:** 2026-12-24
 **Method:** Chronological extraction from transit export data
 **Target Audience:** Astrologer using the timeline as a working reference
 **Compatible Export:** AstroCast Transit Report (its `**Techniques:**` line naming Transits) or Enhanced Transit Timeline Export, AstroCast 1.8.2 (older exports of the family still read; an export older than AstroCast 1.8.2 has no `**Days:**` line and can miss a station, an ingress or a transit-to-transit aspect of the period's first or last twelve hours; an export older than AstroCast 1.8.0 names the transiting node `North Node` (`TR North Node`, `TR North Node = ...`) where 1.8.0 prints `True Node`, and its natal chart lacks the Term column, the `**Vertex:**` line and the `## Aspect Patterns` table; from AstroCast 1.7.2 a retrograde ingress row of the timeline reads `Ingress Virgo → Leo (retrograde)` and gives the boundary crossed as its Position, where an older timeline prints no `(retrograde)` and gives 0° of the sign entered for every ingress; the asteroids and Lilith appear only in exports from AstroCast 1.6.0 made with the Points switch on; earlier exports: AstroCast 1.8.0 and 1.8.1, 1.7.2, 1.6.0 to 1.7.1, 1.5.0, 1.4.0 and 1.3.4, v1.0.111+ and v1.0.184+; any base chart — natal, event, or entity). A report whose Techniques line lacks Transits holds no transit events and is read with P28, the Directions prompt, or, when its header carries a `**Span:**` line, with P29, the Primary Directions prompt.
@@ -212,7 +212,7 @@ Include all midpoint activations with exact passes in the period, not just prior
 
 #### 2D. Stations
 
-Extract every planetary station within the report period from the "Stations During Report Period" section (full transit export) or from station rows in the Events table (enhanced timeline export). Include the planet, station type (Direct or Retrograde), date and UTC time, and degree. The full export's Stations table prints the UT date only, with no time; the timeline's station rows and the full export's lifecycle Station lines carry the time in UT, labelled UTC. The True Node has no station rows. Station times now carry sub-minute UTC precision from binary search refinement on daily motion zero-crossing — precise enough for Event Type B chart casting.
+Extract every planetary station within the report period from the "Stations During Report Period" section (full transit export) or from station rows in the Events table (enhanced timeline export). Include the planet, station type (Direct or Retrograde), date and UTC time, and degree. The full export's Stations table prints the UT date only, with no time; the timeline's station rows and the full export's lifecycle Station lines carry the time in UT, labelled UTC. Take the time from the lifecycle line where there is one; a station without one keeps its date alone (Step 3 says where it stands). The True Node has no station rows. Station times now carry sub-minute UTC precision from binary search refinement on daily motion zero-crossing — precise enough for Event Type B chart casting.
 
 #### 2E. Ingresses
 
@@ -241,7 +241,7 @@ Extract transit-to-natal declination aspects (parallels and contraparallels) fro
 
 #### 2H. Cluster Analysis
 
-When using an enhanced timeline export, the Clusters section is pre-computed. Extract each cluster's date range, event count, and recommended Event Type B dates. When using a full transit export, identify clusters manually as the export does: a run of in-period events each within 3 days of the cluster's first event; the first event outside that window starts a new cluster, and a cluster of one is dropped.
+When using an enhanced timeline export, the Clusters section is pre-computed. Extract each cluster's date range, event count, and recommended Event Type B dates. When using a full transit export, identify clusters manually as the export does: a run of in-period events each within 3 days of the cluster's first event; the first event outside that window starts a new cluster, and a cluster of one is dropped. The events are the exact passes, entries, exits, stations, transit-to-transit aspects and declination contacts, as in the export's own clusters. A midpoint activation or an ingress neither starts a cluster nor counts as one of its events; one that falls within a cluster's dates may be named beside it, outside its member table and its count.
 
 Clusters identify the most intense transit pressure zones — dates where multiple transits converge. Apply the Cluster Prioritization Rules (see Section 2 below) to rank each cluster. The export's `*Recommended Event Type B dates: ...*` line under a cluster is a first pick by date (the first three dates of an exact pass or an entry in the cluster; a cluster of exits has none), not a ranking. Give those dates as the export's. Any castable moment the reading adds is kept apart from them and said to be the reading's own.
 
@@ -311,7 +311,7 @@ A midpoint activation's orb is 10′. A Mars transit is listed only while Mars, 
 
 ### Step 3 — Sort and Output
 
-Sort all extracted events chronologically by date and time. When multiple events share the same date, order by: transit-to-transit aspects first, then transit-to-natal exact passes (sorted by UTC time), then entry/exit events, then declination aspects, then midpoint activations (sorted by UTC time), then stations, then ingresses. Date-only events (declination contacts, ingresses) carry no intra-day time; place them on their date in the export's existing order rather than re-sorting them against timed events. The engine does not sample declinations daily: each declination row is one pair at one listed exact pass, before and beyond the report too, so repeated rows for one pair belong to different passes.
+Sort all extracted events by date and UTC time. An event printed with its date alone (a declination contact, an ingress, or a station of the full export for which no lifecycle line gives the time) takes 12:00 UTC of its date, for the order and for the clusters only, as the timeline export does for its date-only rows; its row shows the date alone, and no time is given for it. Only between events of the same time does the kind decide: transit-to-transit aspects first, then transit-to-natal exact passes, then entry/exit events, then declination aspects, then midpoint activations, then stations, then ingresses; within one kind keep the export's order. The engine does not sample declinations daily: each declination row is one pair at one listed exact pass, before and beyond the report too, so repeated rows for one pair belong to different passes.
 
 ### Description Guidelines
 
@@ -431,7 +431,7 @@ Priority 1 clusters are the year's (or window's) **defining moments** for the ba
 ### Priority 2 — High
 
 A cluster earns Priority 2 when it contains ANY of:
-- An exact pass of an outer planet to a structurally significant natal point (chart ruler's dispositor, sect benefic/malefic, significator for an event chart) that is not one of the Priority 1 targets
+- An exact pass of an outer planet to a structurally significant natal point (chart ruler's dispositor, the ruler of the 4th, 7th or 10th house, sect benefic/malefic, significator for an event chart) that is not one of the Priority 1 targets
 - **An exact pass of a classical benefic or malefic — especially Jupiter, the greater benefic — to the chart ruler, a luminary, or an angle.** Jupiter and the classical lights are outside the outer-planet set above, but a greater-benefic perfection to an angle, luminary, or the chart ruler (e.g., Jupiter trine the Ascendant) is a defining, highly castable moment and belongs here
 - A fixed-star reactivation moment on a personal planet (Mercury, Venus, Mars) not already elevated to Priority 1
 - A transit-to-transit exact aspect between two outer planets within the cluster window
@@ -446,7 +446,7 @@ A cluster earns Priority 3 when it contains ANY of:
 ### Priority 4 — Medium
 
 A cluster earns Priority 4 when it contains:
-- Two or three exact passes of mixed types (transit-to-natal, midpoint, declination) to structurally moderate natal points
+- Two or three exact passes of mixed types (transit-to-natal, declination) to structurally moderate natal points
 - A station of Mars, Mercury, Venus, or Jupiter near a natal point
 
 ### Priority 5 — Medium-Low
@@ -458,7 +458,7 @@ A cluster earns Priority 5 when it contains:
 ### Priority 6 — Lower
 
 A cluster earns Priority 6 when it contains only:
-- General convergence (two or more events) of transit-to-transit aspects, minor midpoints, sextiles/trines to non-critical points
+- General convergence (two or more events) of transit-to-transit aspects, sextiles/trines to non-critical points
 
 ### Declination Contacts and Priority
 
@@ -470,7 +470,7 @@ Each cluster in the Cluster Analysis block shows its priority rank explicitly:
 
 > **Cluster A — Priority 1 (outer-planet exact on chart ruler + fixed-star reactivation)**
 >
-> April 22–26 — 4 exact events (Saturn opp Sun exact Apr 24, Jupiter sqr Mars 2nd pass Apr 24, Saturn reactivates Vindemiatrix on natal Sun-Neptune, Uranus = Sun/Moon midpoint exact Apr 24).
+> April 24–26 — 3 events (Saturn opp Sun exact Apr 24, Jupiter sqr Mars 2nd pass Apr 24, Uranus par Moon Apr 26); Saturn reactivates Vindemiatrix on natal Sun-Neptune.
 >
 > **Recommended Event Type B date: April 24** (Saturn opp Sun exact UTC time).
 
@@ -577,7 +577,7 @@ The PDF contains the following sections in the order listed:
 - Report window dates
 - One-line base chart summary (rising sign, chart ruler and condition, sect, Moon status, any angular planets, key fixed stars)
 - Natal declination cluster summary (if one exists): list the cluster zone, the points in it, and the number of binding aspects
-- Progressions and solar arcs summary: list any aspects within 1° orb at the report start, especially hard aspects (a P MC and an SA MC aspect to one point once), and the dated hits of the period from the two hits tables, each with its date
+- Progressions and solar arcs summary: list any aspects within 1° orb at the report start, especially hard aspects (a P MC and an SA MC aspect to one point once, and a P Sun and an SA Sun aspect likewise), and the dated hits of the period from the two hits tables, each with its date
 
 ### Key Points Block
 

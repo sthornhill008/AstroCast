@@ -1,10 +1,21 @@
 # P01 Revision History and Extracted Records
 
-Current release: 3.11 (2026-12-22). Previous release: 3.8 (2026-12-06).
+Current release: 3.12 (2026-12-24). Previous release: 3.11 (2026-12-22).
 
-Source: P01_AstroCast_EnhancedBirthInterp_Prompt_v3_8.md (in Prompts.zip). The source remains unchanged.
+Source: P01_AstroCast_EnhancedBirthInterp_Prompt_v3_11.md (in Prompts.zip). The source remains unchanged.
 
 ## Current changes
+
+Branch Wording183. Source: Steve's rulings of 2026-12-22, on a read-only scope of the library's small wording points. Line numbers are v3.12's; the replaced v3.11 passages are in the v3.11 prompt (in Prompts.zip, and in the repository's history). The changes:
+
+- **:1, :3, :5, :6, header (HDR).** The title, the links, the version and the date.
+- **:507, Layer 5, self-care (SC).** Templates 8D and 8E ask for practical self-care, and Layer 5 bars treatment advice: the layer now says that ordinary habits are meant, and what is not.
+
+The User Guide 1.5 says what v3.12 changes for its user.
+
+Unchanged, by instruction: every other rule of v3.11.
+
+## Previous changes — 3.11 (2026-12-22)
 
 Branch Mends183. Source: Steve's rulings of 2026-12-22, on a read-only scope of seven prompts. Line numbers are v3.11's; the replaced v3.8 passages are in the v3.8 prompt (in Prompts.zip, and in the repository's history). Versions 3.9 and 3.10 were Steve's working versions of 2026-12-22 with a stricter wording for the report. They were never in the repository, and 3.11 does not follow them. The changes:
 

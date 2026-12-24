@@ -1,9 +1,9 @@
-# AstroCast — Enhanced Birth Chart Interpretation Prompt — v3.11
+# AstroCast — Enhanced Birth Chart Interpretation Prompt — v3.12
 
-**Operator documentation:** [P01 guide](<../guides/P01_AstroCast_EnhancedBirthInterp_Prompt_v3_11_UserGuide.md>) · [Revision history](<../history/P01_AstroCast_EnhancedBirthInterp_Prompt_v3_11_History.md>). These are optional references.
+**Operator documentation:** [P01 guide](<../guides/P01_AstroCast_EnhancedBirthInterp_Prompt_v3_12_UserGuide.md>) · [Revision history](<../history/P01_AstroCast_EnhancedBirthInterp_Prompt_v3_12_History.md>). These are optional references.
 
-**Version:** 3.11
-**Date:** 2026-12-22
+**Version:** 3.12
+**Date:** 2026-12-24
 **Compatible Export:** AstroCast Chart Markdown Export, AstroCast 1.8.0 (older chart exports still read: an export before AstroCast 1.8.0 has no Term column, so a planet in its own term reads Peregrine 0 there, or by its face, detriment or fall, and it has no `**Vertex:**` line and no `## Aspect Patterns` section; the asteroids and Lilith appear only in exports from AstroCast 1.6.0 made with the Points switch on)
 
 ## Shared operating rules
@@ -504,6 +504,10 @@ houses, sect and midpoint factors as historical symbolism. Name source factors
 and scores without inferring bodily vulnerability, illness, risk or severity.
 Connect supplied health context only as attributed correspondence; no diagnosis,
 prognosis, hidden conditions, clinical confirmation, treatment advice or care timing.
+Where a template asks for self-care, offer ordinary habits only (rest, movement,
+regular meals, time outdoors, a slower pace), as reflection on the temperament:
+no remedy, supplement, diet, dose or exercise plan, and no claim that a habit
+treats or prevents anything.
 Do not provide personalized medical analysis of identifiable public figures;
 continue their nonmedical reading and identify the omitted scope. Event charts
 and the research preset are not exceptions to this library medical restriction.

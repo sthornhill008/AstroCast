@@ -1,9 +1,9 @@
-# AstroCast Medical Transit Timeline Interpretation — v1.9
+# AstroCast Medical Transit Timeline Interpretation — v1.10
 
-**Operator documentation:** [P24 guide](<../guides/P24_AstroCast_MedicalTransitTimeline_Prompt_V1_9_UserGuide.md>) · [Revision history](<../history/P24_AstroCast_MedicalTransitTimeline_Prompt_V1_9_History.md>). These are optional references.
+**Operator documentation:** [P24 guide](<../guides/P24_AstroCast_MedicalTransitTimeline_Prompt_V1_10_UserGuide.md>) · [Revision history](<../history/P24_AstroCast_MedicalTransitTimeline_Prompt_V1_10_History.md>). These are optional references.
 
-**Version:** 1.9
-**Date:** 2026-12-22
+**Version:** 1.10
+**Date:** 2026-12-24
 **Compatible Export:** AstroCast Medical Markdown Export and Transit Timeline Markdown Export, AstroCast 1.8.2 (from 1.8.2 the timeline's header has a `**Days:**` line, and an older timeline can miss a station, an ingress or a transit-to-transit aspect of the period's first or last twelve hours; from 1.8.0 the chart inside each export has a Term column in its dignity table, a `**Vertex:**` line and an `## Aspect Patterns` table, and the timeline names the transiting node `TR True Node`, where an older export says `TR North Node`; older exports of both still read, and nothing else this prompt relies on is missing from them: a medical export older than 1.7.2 also holds a second, shorter copy of its tables inside its embedded chart, under `## Medical Astrology Correspondences`, which is the same data; earlier exports: AstroCast 1.3.4 to 1.8.1)
 
 ## Shared operating rules
@@ -85,7 +85,9 @@ row's Orb cell is the limit for its body and aspect:
 The transiting node is "True Node" from AstroCast 1.8.0 (`TR True Node`); an older export names it "North Node" (`TR North Node`).
 
 A midpoint activation's orb is 10′. A Mars transit is listed only while Mars, in orb, moves slower than
-0.3°/day, as it does near a station, so a report may hold no Mars transit.
+0.3°/day, as it does near a station, so a report may hold no Mars transit. The timeline lists no transit
+to the natal chart by the Sun, Moon, Mercury or Venus. Such a contact, or one by a faster Mars, may still
+occur in the period: never write that it is absent, only that the timeline lists none, and add none.
 
 A lord-of-year contact adds timing emphasis only when the supplied profection and dates match. Do not inflate all contacts in a 6th/8th/12th profection. Keep Health Context attribution and uncertainty; agreement among profile, context, and transit remains a symbolic correspondence rather than clinical confirmation.
 

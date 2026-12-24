@@ -1,10 +1,21 @@
 # P24 Revision History and Extracted Records
 
-Current release: 1.9 (2026-12-22). Previous release: 1.8 (2026-12-06).
+Current release: 1.10 (2026-12-24). Previous release: 1.9 (2026-12-22).
 
-Source: P24_AstroCast_MedicalTransitTimeline_Prompt_V1_8.md (in Prompts.zip). The source remains unchanged.
+Source: P24_AstroCast_MedicalTransitTimeline_Prompt_V1_9.md (in Prompts.zip). The source remains unchanged.
 
 ## Current changes
+
+Branch Wording183. Source: Steve's rulings of 2026-12-22, on a read-only scope of the library's small wording points. Line numbers are v1.10's; the replaced v1.9 passages are in the v1.9 prompt (in Prompts.zip, and in the repository's history). The changes:
+
+- **:1, :3, :5, :6, header (HDR).** The title, the links, the version and the date.
+- **:88, Transit Orbs (NL).** Which planets the timeline lists no transit of, and that such a contact is never called absent: a blind reading of v1.9 had said that Venus made no trine or sextile in the period.
+
+The User Guide 1.5 says what v1.10 changes for its user.
+
+Unchanged, by instruction: every other rule of v1.9.
+
+## Previous changes — 1.9 (2026-12-22)
 
 Branch Mends183. Source: Steve's rulings of 2026-12-22, on a read-only scope of seven prompts. Line numbers are v1.9's; the replaced v1.8 passages are in the v1.8 prompt (in Prompts.zip, and in the repository's history). The changes:
 

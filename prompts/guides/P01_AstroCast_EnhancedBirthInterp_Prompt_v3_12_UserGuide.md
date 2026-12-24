@@ -1,8 +1,8 @@
-# P01 AstroCast_EnhancedBirthInterp_Prompt_v3_11 — User Guide
+# P01 AstroCast_EnhancedBirthInterp_Prompt_v3_12 — User Guide
 
-Version: 1.4. Date: 2026-12-22.
+Version: 1.5. Date: 2026-12-24.
 
-Use the [complete current prompt](<../Natal/P01_AstroCast_EnhancedBirthInterp_Prompt_v3_11.md>), followed by the matching chart export and your request. All operational rules are embedded in that file. Historical excerpts are retained separately; they are not submission instructions. In version 3.11 the health section comes only when your request asks for it: a mention of health in the Notes, a context or the request does not bring it in. As before, the prompt reads what the chart export of AstroCast 1.8.0 added: a planet in its own term, the Vertex, and the aspect patterns the export lists, naming no pattern the export does not list. It reads the asteroids and Lilith when the export carries them. The revision history lists the changes.
+Use the [complete current prompt](<../Natal/P01_AstroCast_EnhancedBirthInterp_Prompt_v3_12.md>), followed by the matching chart export and your request. All operational rules are embedded in that file. Historical excerpts are retained separately; they are not submission instructions. In version 3.12 the health section's self-care suggestions are ordinary habits only (rest, movement, regular meals, time outdoors, a slower pace). As from version 3.11, that section comes only when your request asks for it: a mention of health in the Notes, a context or the request does not bring it in. As before, the prompt reads what the chart export of AstroCast 1.8.0 added: a planet in its own term, the Vertex, and the aspect patterns the export lists, naming no pattern the export does not list. It reads the asteroids and Lilith when the export carries them. The revision history lists the changes.
 
 ## Producing the export (AstroCast 1.6.0)
 

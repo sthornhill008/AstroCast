@@ -1,9 +1,9 @@
-# AstroCast Transit Interpretation Prompt — v3.16
+# AstroCast Transit Interpretation Prompt — v3.17
 
-**Operator documentation:** [P03 guide](<../guides/P03_AstroCast_TransitInterp_Prompt_v3_16_UserGuide.md>) · [Revision history](<../history/P03_AstroCast_TransitInterp_Prompt_v3_16_History.md>). These are optional references.
+**Operator documentation:** [P03 guide](<../guides/P03_AstroCast_TransitInterp_Prompt_v3_17_UserGuide.md>) · [Revision history](<../history/P03_AstroCast_TransitInterp_Prompt_v3_17_History.md>). These are optional references.
 
-**Version:** 3.16
-**Date:** 2026-12-22
+**Version:** 3.17
+**Date:** 2026-12-24
 **Method:** Seven-layer (Hand / Greene / Sasportas / Ebertin / Forrest / Tyl / Galenic Medical)
 **Target Audience:** General audience with basic astrology knowledge
 **Compatible Export:** AstroCast Transit Report, AstroCast 1.8.2 (older transit reports still read; an export older than AstroCast 1.8.2 has no `**Days:**` line, and its Stations, Ingresses and Transit-to-Transit Aspects can miss an event of the period's first or last twelve hours; an export older than AstroCast 1.8.0 lacks, in its natal chart, the Term column, the `**Vertex:**` line and the `## Aspect Patterns` table, names the transiting node `North Node` where 1.8.0 prints `True Node`, and ends the progressed date in `UT` where 1.8.0 prints `UTC`; in the Primary Directions section the `†` and `‡` marks with their footnotes and the `### Natures of the Promissor Stars` table print only from AstroCast 1.7.2, so an older export shows a bare `—` where a figure is missing and gives no nature for a promissor star; a report of a single day comes only from 1.7.2; the asteroids and Lilith appear only in exports from AstroCast 1.6.0 made with the Points switch on) — a report whose header's `**Techniques:**` line names Transits, with or without Solar Arcs, Secondary Progressions and Primary Directions (earlier exports: AstroCast 1.8.0 and 1.8.1, the same report without the Days line; AstroCast 1.7.2, the same report without the Term column, the Vertex line and the Aspect Patterns table, its transiting node named North Node; AstroCast 1.6.0 to 1.7.1, the same report without the marks, the footnotes and the natures table; AstroCast 1.5.0, the same report without the asteroids and Lilith; AstroCast 1.4.0, the same report without Primary Directions; AstroCast 1.3.4 with its `**Progressions:**` line; Spec v1.1 with declination data v1.0.42+, parans v1.0.61+, medical correspondences v1.0.79+, techniques data v1.0.101+). A report of a period whose Techniques line lacks Transits — a Solar Arc, Secondary Progressions or Primary Directions Report, or one of their combinations — is read with P28, the Directions prompt; the whole-life Primary Directions Report, whose header carries a `**Span:**` line, is read with P29, the Primary Directions prompt. Neither is read with this one.
@@ -599,6 +599,9 @@ aspect). A "P MC" aspect and the solar-arc "MC" aspect to one natal
 point are one input, counted once: the progressed MC is the solar-arc
 MC (both 25°13' Scorpio for J2000 NYC at the report start 2026-04-12),
 and a P MC hit and an SA MC hit to one point on one date are one hit.
+The Sun is the same case: the solar arc is the progressed Sun's own
+travel, so a "P Sun" aspect and the "SA Sun" aspect to one natal point
+are one input, and their hits on one date are one hit.
 P ASC and SA ASC differ (02°50' and 01°00' Aquarius), so their aspects
 are two. A progressed body's aspect to its own natal place (the
 export lists P Moon to natal Moon, the progressed lunar return, and

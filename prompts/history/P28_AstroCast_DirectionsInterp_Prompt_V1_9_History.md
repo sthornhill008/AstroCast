@@ -1,10 +1,21 @@
 # P28 Revision History and Extracted Records
 
-Current release: 1.8 (2026-12-22). Previous release: 1.7 (2026-12-22).
+Current release: 1.9 (2026-12-24). Previous release: 1.8 (2026-12-22).
 
-Source: P28_AstroCast_DirectionsInterp_Prompt_V1_7.md (in Prompts.zip). The source remains unchanged.
+Source: P28_AstroCast_DirectionsInterp_Prompt_V1_8.md (in Prompts.zip). The source remains unchanged.
 
 ## Current changes
+
+Branch Wording183. Source: Steve's rulings of 2026-12-22, on a read-only scope of the library's small wording points. Line numbers are v1.9's; the replaced v1.8 passages are in the v1.8 prompt (in Prompts.zip, and in the repository's history). The changes:
+
+- **:1, :3, :5, :6, header (HDR).** The title, the links, the version and the date.
+- **:389, the progressed angles and Sun, and :651, Counting convention (SUN).** A progressed-Sun and a solar-arc Sun contact to one natal point are read once and are one input, as the Midheaven's are: the solar arc is the progressed Sun's own travel. The checklist (:956) says the same. A count that took both can fall by one.
+
+The User Guide 1.9 says what v1.9 changes for its user.
+
+Unchanged, by instruction: every other rule of v1.8.
+
+## Previous changes — 1.8 (2026-12-22)
 
 Branch Mends183. Source: Steve's rulings of 2026-12-22, on a read-only scope of seven prompts. Line numbers are v1.8's; the replaced v1.7 passages are in the v1.7 prompt (in Prompts.zip, and in the repository's history). The changes:
 

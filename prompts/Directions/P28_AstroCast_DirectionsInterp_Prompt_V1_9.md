@@ -1,9 +1,9 @@
-# AstroCast Directions Interpretation Prompt — v1.8
+# AstroCast Directions Interpretation Prompt — v1.9
 
-**Operator documentation:** [P28 guide](<../guides/P28_AstroCast_DirectionsInterp_Prompt_V1_8_UserGuide.md>) · [Revision history](<../history/P28_AstroCast_DirectionsInterp_Prompt_V1_8_History.md>). These are optional references.
+**Operator documentation:** [P28 guide](<../guides/P28_AstroCast_DirectionsInterp_Prompt_V1_9_UserGuide.md>) · [Revision history](<../history/P28_AstroCast_DirectionsInterp_Prompt_V1_9_History.md>). These are optional references.
 
-**Version:** 1.8
-**Date:** 2026-12-22
+**Version:** 1.9
+**Date:** 2026-12-24
 **Method:** Tyl-centred (Tyl / Ebertin / Hand / Greene / Sasportas / Forrest / Galenic Medical)
 **Target Audience:** General audience with basic astrology knowledge
 **Compatible Export:** AstroCast Solar Arc Report, Secondary Progressions Report, Solar Arc and Progressions Report, Primary Directions Report, Solar Arc and Primary Directions Report, Progressions and Primary Directions Report, or Solar Arc, Progressions and Primary Directions Report, AstroCast 1.8.2 (older directions reports still read; from 1.8.2 the header has a `**Days:**` line; from 1.8.0 the natal chart inside the report has a Term column in its dignity table, a `**Vertex:**` line and an `## Aspect Patterns` table, the Primary Directions section may name a fourth key, `True solar arc in right ascension (sidereal days)`, its dagger footnote says "its dates within the window", and the Progressed Date is named in UTC; in the Primary Directions section the `†` and `‡` marks with their footnotes and the `### Natures of the Promissor Stars` table print only from AstroCast 1.7.2, so an older export shows a bare `—` where a figure is missing and gives no nature for a promissor star; the asteroids and Lilith appear only in exports from AstroCast 1.6.0 made with the Points switch on) — a report of a period, its header carrying a `**Report Period:**` line, whose `**Techniques:**` line names Solar Arcs, Secondary Progressions, Primary Directions, or any of them, and not Transits (earlier exports: AstroCast 1.8.0 and 1.8.1, the same reports without the Days line; AstroCast 1.7.2, the same reports with three keys, a dagger footnote that says "its date" and the Progressed Date in UT; AstroCast 1.6.0 to 1.7.1, the same reports without the marks, the footnotes and the natures table; AstroCast 1.5.0, the same reports without the asteroids and Lilith; AstroCast 1.4.0, the first three titles). A report whose Techniques line names Transits is read with P03, the Transit Interpretation prompt; the whole-life Primary Directions Report, whose header carries a `**Span:**` line, is read with P29, the Primary Directions prompt. Neither is read with this one.
@@ -385,7 +385,9 @@ latitude, so the angles move by the solar arc, not by progressed
 sidereal time (the key named "(sidereal days)" is a key of primary
 directions and has nothing to do with the progressed angles). A P MC
 hit and an SA MC hit to one natal point on one
-date are the same contact: read it once. P ASC and SA ASC differ
+date are the same contact: read it once. The Sun is the same case, the
+solar arc being the progressed Sun's own travel: read a P Sun hit and
+an SA Sun hit to one natal point on one date once. P ASC and SA ASC differ
 (02°28' and 00°43' Aquarius for J2000 NYC at the report start
 2026-01-01), so their hits are two.
 
@@ -646,6 +648,9 @@ most once per factor. A "P MC" aspect and the solar-arc "MC" aspect to
 one natal point are one input, counted once: the progressed MC is the
 solar-arc MC (both 24°56' Scorpio for J2000 NYC at the report start
 2026-01-01), and a P MC hit and an SA MC hit on one date are one hit.
+The Sun is the same case: the solar arc is the progressed Sun's own
+travel, so a "P Sun" aspect and the "SA Sun" aspect to one natal point
+are one input, and their hits on one date are one hit.
 P ASC and SA ASC differ (02°28' and 00°43' Aquarius), so their aspects
 are two. A progressed body's aspect to its own natal place is one
 progression input to that body. The progressed Moon's phase counts as
@@ -948,7 +953,8 @@ Structure (checks against the authoritative Interpretation Structure):
 Content quality:
 - [ ] Angle directions read first; hard aspects distinguished from soft
 - [ ] Midpoint hits read as three-body pictures, never as the dial
-- [ ] A P MC and an SA MC contact to one point read once
+- [ ] A P MC and an SA MC contact to one point read once, and a P Sun
+      and an SA Sun contact likewise
 - [ ] Primary directions read as slow timing over about a year, the
       significator as what is touched, antiscia and stars as support
 - [ ] Natal planetary sect identified; out-of-sect malefic and in-sect

@@ -1,10 +1,21 @@
 # P03 Revision History and Extracted Records
 
-Current release: 3.16 (2026-12-22). Previous release: 3.15 (2026-12-22).
+Current release: 3.17 (2026-12-24). Previous release: 3.16 (2026-12-22).
 
-Source: P03_AstroCast_TransitInterp_Prompt_v3_15.md (in Prompts.zip). The source remains unchanged.
+Source: P03_AstroCast_TransitInterp_Prompt_v3_16.md (in Prompts.zip). The source remains unchanged.
 
 ## Current changes
+
+Branch Wording183. Source: Steve's rulings of 2026-12-22, on a read-only scope of the library's small wording points. Line numbers are v3.17's; the replaced v3.16 passages are in the v3.16 prompt (in Prompts.zip, and in the repository's history). The changes:
+
+- **:1, :3, :5, :6, header (HDR).** The title, the links, the version and the date.
+- **:602, Counting convention (SUN).** A progressed-Sun and a solar-arc Sun aspect to one natal point are one input, as the Midheaven's are: the solar arc is the progressed Sun's own travel, so the two stand at one orb and fall on one date. A count that took both can fall by one.
+
+The User Guide 1.10 says what v3.17 changes for its user.
+
+Unchanged, by instruction: every other rule of v3.16.
+
+## Previous changes — 3.16 (2026-12-22)
 
 Branch Mends183. Source: Steve's rulings of 2026-12-22, on a read-only scope of seven prompts. Line numbers are v3.16's; the replaced v3.15 passages are in the v3.15 prompt (in Prompts.zip, and in the repository's history). The changes:
 
