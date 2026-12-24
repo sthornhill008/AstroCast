@@ -2945,9 +2945,10 @@ on what a `Button` is.
   rail's fit among them, and all 4968 of `tests/AstroCast.Tests`.
   The rail's markup is shared with macOS and Windows. On the Mac,
   before the landing, all 166 and all 4968 pass as well, and the
-  rail measures on the branch what it measures on `master`; the
-  tests have not been run on Windows yet. Made on LM01, landed after
-  `665e223` on 2026-12-24.
+  rail measures on the branch what it measures on `master`; on
+  Windows the tests ran after the landing, on 2026-12-24, and all
+  pass (see *The Avalonia Head on Linux*). Made on LM01, landed
+  after `665e223` on 2026-12-24.
   Branch LinuxIcon (2026-12-24), for 1.8.3, with no version bump:
   the window icon on Linux. Steve used the head on LM01 with his
   own charts on 2026-12-24 and accepted how it looks; the one thing
@@ -2959,8 +2960,9 @@ on what a `Button` is.
   they are. Two UI tests are new. On LM01 all 168 tests of
   `tests/AstroCast.UiTests` pass and all 4968 of
   `tests/AstroCast.Tests`, and the built program's window carries
-  the icon. The tests have not been run on macOS or Windows yet;
-  made on LM01, landed after `533fc45` on 2026-12-24.
+  the icon. On macOS and on Windows the tests ran after the
+  landing, on 2026-12-24, and all pass (see *The Avalonia Head on
+  Linux*); made on LM01, landed after `533fc45` on 2026-12-24.
   Branch LinuxPackage (2026-12-24), for 1.8.3, with no version bump:
   a Debian package of the Avalonia head for Linux x64, made for the
   maintainer's own machine first (Steve's rulings of 2026-12-24).
@@ -2979,6 +2981,13 @@ on what a `Button` is.
   22.3. The documents for users and the third-party notices do
   not name Linux yet, and no release carries the package;
   made on LM01, landed after `76078cf` on 2026-12-24.
+  The Mac and Maple were each brought level with `12deb48` on
+  2026-12-24 (jobs linuxcatchup). On both the solution builds with
+  0 errors and all 168 UI tests and all 4968 others pass, so the
+  eight UI tests of the Linux port have now run on all three
+  systems (see *The Avalonia Head on Linux*, the three systems at
+  `12deb48`). Recorded from Maple on 2026-12-24, with no change to
+  the program, its tests or its goldens.
 - **Noted for 1.8.0, not in 1.7.2, all done in 1.8.0:** the true solar arc key read in sidereal days
   (asked for on the forum,
   2026-11-25; Steve: a feature, so 1.8.0); the Vertex, listed in the natal export's angles and points and in
@@ -3055,7 +3064,9 @@ on what a `Button` is.
     an ingress at 12:00 of its date; and the span-edge noon fallback.
 - **Total tests:** 4968 in `tests/AstroCast.Tests` and 160 in
   `tests/AstroCast.UiTests` at the release, `v1.8.2`, all passing on Windows, and the 58 Python tests `OK`
-  with none skipped (4968 and 168 at LinuxIcon, all passing on Linux, the Python tests not run there in that
+  with none skipped (4968 and 168 at `12deb48`, after branch LinuxPackage, all passing on macOS and on Windows
+  with no test skipped, and the 58 Python tests `OK` on Windows with none skipped and on macOS with 4 skipped
+  for want of ReportLab; 4968 and 168 at LinuxIcon, all passing on Linux, the Python tests not run there in that
   branch; 4968 and 166 at LinuxEdges, all passing on Linux and on macOS with no test skipped, and
   the 58 Python tests `OK` on macOS with 4 skipped for want of ReportLab;
   4968 and 160 at Docs182, all passing on macOS with no test skipped, and the 58
@@ -4262,8 +4273,8 @@ are mended here, for Linux only, and the third is left by ruling.
 - **On the Mac,** on 2026-12-24 and before the branch landed, all 166 UI tests and all 4968 of
   `tests/AstroCast.Tests` pass, and the 58 Python tests are `OK` with 4 skipped for want of ReportLab. The rail's
   fit test writes the same line there on the branch as on `master`, 479.0 px against 543.0 px at 950 by 600 and
-  473.0 px against 443.0 px at 900 by 500: the padding on macOS is unchanged. The tests have not been run on
-  Windows yet.
+  473.0 px against 443.0 px at 900 by 500: the padding on macOS is unchanged. Windows ran the tests after the
+  landing: see *The three systems at `12deb48`* below.
 - **The look with real charts** (Steve, 2026-12-24, on LM01, with the build of `master` after branch LinuxEdges
   landed). A backup of 130 charts made on Windows was imported, and the database then held 130. The Chart,
   Transits, Directions and Map panels were each calculated with one of those charts, the map window drew its
@@ -4304,7 +4315,32 @@ are mended here, for Linux only, and the third is left by ruling.
     the entry assembly, which in a test is the test host. So the running window is checked on the built
     program, from its `_NET_WM_ICON` property.
   - *On LM01* all 168 UI tests pass and all 4968 of `tests/AstroCast.Tests`. Both new tests were seen failing
-    there before the project's line was added. The tests have not been run on macOS or Windows yet.
+    there before the project's line was added. macOS and Windows ran the tests after the landing: see *The
+    three systems at `12deb48`* below.
+- **The three systems at `12deb48`** (2026-12-24). After branch LinuxPackage landed, the Mac and Maple were each
+  brought level with GitHub's `master` by fast-forward, and each built the solution and ran the tests (jobs
+  linuxcatchup, one on the Mac and one on Maple). Nothing was committed on either.
+  - *On the Mac:* `AstroCast.Mac.slnx` builds with 0 errors. All 168 UI tests pass, the two icon tests for the
+    first time on macOS, and all 4968 of `tests/AstroCast.Tests`; the 58 Python tests are `OK` with 4 skipped for
+    want of ReportLab. The rail's fit test writes the line it wrote before: 479.0 px against 543.0 px at 950 by
+    600, and 473.0 px against 443.0 px at 900 by 500.
+  - *On Maple:* `AstroCast.slnx` builds with 0 errors. All 168 UI tests pass, the eight tests of branches
+    LinuxEdges and LinuxIcon for the first time on Windows, and all 4968 of `tests/AstroCast.Tests`; the 58 Python
+    tests are `OK` with none skipped.
+  - *The rail on Windows:* there the fit test writes 536.0 px against 538.0 px at 950 by 600, and 542.0 px
+    against 438.0 px at 900 by 500. So in the headless test on Windows the ten buttons fit the default window
+    with 2.0 px to spare, at the padding 4,5, which no branch of the port changed there. No earlier figure for
+    Windows is on record. The Avalonia head is not shipped on Windows, so only the test rests on that margin.
+  - *The same tests everywhere:* the sorted list of the UI tests' 168 names is the same file, byte for byte, on
+    LM01, on the Mac and on Maple.
+  - *No window icon off Linux:* in a Debug build the head's assembly holds the text
+    `!__AvaloniaDefaultWindowIcon` nowhere on the Mac (385,024 bytes) and nowhere on Maple (384,512 bytes). On
+    LM01 it holds the resource and has 1,085,952 bytes.
+  - *The Linux library on Windows:* `lib/swisseph/linux-x64/libswe.so` reached Maple's disk byte for byte, with
+    the size and the SHA-256 that *The Linux library* gives.
+  - *The package script off Linux:* on the Mac `build/linux/make-package.sh` ends with exit code 1 and the one
+    line `error: this script builds a Linux package and must run on Linux (found Darwin)`, and leaves nothing
+    behind. It was not run on Windows.
 - **The menu entry and the package** are branch LinuxPackage's: see *The Linux Package*.
 
 ## The Linux Package (branch LinuxPackage, 1.8.3)
