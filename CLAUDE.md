@@ -32,9 +32,10 @@ AstroCast is under the GNU Affero General Public License, version 3 or (at your 
 version: AGPL-3.0-or-later (Steve, 2026-10-15; branch Licence, 1.3.5).
 
 - **`LICENSE`** at the root is the GNU's text verbatim (gnu.org's `agpl-3.0.txt`, 661 lines).
-  `AstroCast.Core` copies it beside the application, as it copies `THIRD-PARTY-NOTICES.md`; both
-  packagers check that it survived publish (`BuildInstaller.ps1`, `build/macos/make-bundle.sh`),
-  and `LicenceTests` that it reached the output.
+  `AstroCast.Core` copies it beside the application, as it copies `THIRD-PARTY-NOTICES.md`; the
+  packagers check that it survived publish (`BuildInstaller.ps1`, `build/macos/make-bundle.sh` and,
+  since branch LinuxPackage, `build/linux/make-package.sh`), and `LicenceTests` that it reached the
+  output.
 - **Swiss Ephemeris** is used under its AGPL option, which requires the whole project under the
   AGPL or a compatible licence; `THIRD-PARTY-NOTICES.md` records the choice.
 - **The About window** in both heads, opened by the status bar's About button, gives the AGPL's
@@ -45,7 +46,8 @@ version: AGPL-3.0-or-later (Steve, 2026-10-15; branch Licence, 1.3.5).
   macOS menu exporter reads it once; branch MacMenu, 1.3.6).
 - **The MSI's licence page** shows `src/AstroCast.Installer/License.rtf`, made from `LICENSE` (one
   RTF paragraph per paragraph) and named by `WixUILicenseRtf` in `Package.wxs`. **The DMG** has no
-  licence page; `LICENSE` is in the bundle beside the executable.
+  licence page; `LICENSE` is in the bundle beside the executable. **The Debian package** has none
+  either: `LICENSE` is in `/usr/lib/astrocast`, and `/usr/share/doc/astrocast/copyright` names it.
 - **`prompts/tools/` is software under the MIT licence** (Steve's ruling 1a of 2026-12-06; branch
   StandardWheel, 1.8.0): the chart wheel script `astrocast_wheel.py`, the whole notice in the
   file's own header, so that it stays licensed when it is pasted alone into an AI chat. The prompt
@@ -255,7 +257,7 @@ AstroCast.Mac.slnx                  — every project but the WPF head (macOS, L
 │       └── src/                     — The library's C sources
 ├── ephe/                            — Swiss Ephemeris data files (.se1) and sefstars.txt
 ├── build/macos/                     — macOS bundle, signing, notarization and DMG scripts
-├── build/linux/                     — The Linux library's build script
+├── build/linux/                     — The Linux library's build script; the Debian package's two scripts
 ├── docs/                            — The two guides, LICENSING.md and images/
 │   ├── LICENSING.md                 — The project's licences in plain terms
 │   ├── USER_GUIDE.md                — The user guide: install, first chart, every panel
@@ -303,6 +305,7 @@ The root holds two solution files, so a bare `dotnet build` stops with MSB1011: 
 | `dotnet publish src/AstroCast -c Release -r win-x64 --self-contained true -p:Platform=x64` | Publish the WPF head for Windows, as `BuildInstaller.ps1` does |
 | `BuildInstaller.ps1`                              | The Windows MSI (see *Versioning*) |
 | `build/macos/make-bundle.sh`, then `build/macos/package-macos.sh` | The macOS app bundle, then the signed, notarized DMG (`build/macos/SIGNING.md`) |
+| `build/linux/make-package.sh`, then `build/linux/inspect-package.sh` | The Debian package for Linux x64, then its check without installing it (see *The Linux Package*) |
 
 ## Code Standards
 
@@ -520,7 +523,8 @@ The root holds two solution files, so a bare `dotnet build` stops with MSB1011: 
     restored packages on 2026-12-23: `libe_sqlite3.so` 2.34 (SQLitePCLRaw.lib.e_sqlite3 2.1.12),
     `libQuestPdfSkia.so` 2.29, `libSkiaSharp.so` 2.27, `libHarfBuzzSharp.so` and `libqpdf.so` 2.14. So the
     oldest systems the program can run on are those with glibc 2.34: Ubuntu 22.04, Linux Mint 21, Debian 12.
-    The .NET runtime's own files are not measured yet.
+    The .NET runtime's own files were measured in branch LinuxPackage: none asks for more than 2.27 (see *The
+    Linux Package*).
   - *The other checks:* an ELF64 file for x86-64; no library needed but `libm.so.6` and `libc.so.6`; no
     search path recorded; at least 106 `swe_*` symbols (177 are exported in all, as from the macOS library);
     `swe_version()` 2.10.03.
@@ -536,9 +540,9 @@ The root holds two solution files, so a bare `dotnet build` stops with MSB1011: 
     branch LinuxEdges mended it (see *The Avalonia Head on Linux*). The smoke test's
     JSON equals the golden `ChartJsonFormatter_ToJson_J2000NYC` in every calculated value, and the 58 Python
     tests are `OK`, 4 skipped for want of ReportLab.
-  - *Not done:* no Linux package is made, and the documents for users do not name Linux. The window's first
-    look on Linux is branch LinuxEdges's, and its icon there branch LinuxIcon's (see *The Avalonia Head on
-    Linux*).
+  - *Not done:* the documents for users do not name Linux. The window's first look on Linux is branch
+    LinuxEdges's, and its icon there branch LinuxIcon's (see *The Avalonia Head on Linux*); the package is
+    branch LinuxPackage's (see *The Linux Package*).
 
 ## Astrological Calculation Rules
 
@@ -2957,6 +2961,24 @@ on what a `Button` is.
   `tests/AstroCast.Tests`, and the built program's window carries
   the icon. The tests have not been run on macOS or Windows yet;
   made on LM01, landed after `533fc45` on 2026-12-24.
+  Branch LinuxPackage (2026-12-24), for 1.8.3, with no version bump:
+  a Debian package of the Avalonia head for Linux x64, made for the
+  maintainer's own machine first (Steve's rulings of 2026-12-24).
+  Two scripts are new: `build/linux/make-package.sh` builds
+  `astrocast_<version>_amd64.deb`, self-contained and with no
+  built-in map key, with a starter, a menu entry and the menu's
+  icons, and `build/linux/inspect-package.sh` checks a built
+  package without installing it (see *The Linux Package*). No
+  source of the program, no test and no golden changed, and no
+  test was run in this branch. On LM01 the package of 1.8.3 holds
+  289 files and asks for glibc 2.34 or later; Steve installed it,
+  found its entry in the menu and ran the installed program, then
+  removed the package and installed it again, his charts untouched
+  each time. Not tested:
+  an upgrade, a machine without the SDK, any system but Linux Mint
+  22.3. The documents for users and the third-party notices do
+  not name Linux yet, and no release carries the package;
+  made on LM01, not yet landed.
 - **Noted for 1.8.0, not in 1.7.2, all done in 1.8.0:** the true solar arc key read in sidereal days
   (asked for on the forum,
   2026-11-25; Steve: a feature, so 1.8.0); the Vertex, listed in the natal export's angles and points and in
@@ -3584,7 +3606,8 @@ every tile is an "API KEY REQUIRED" placeholder sent as an ordinary HTTP 200.
   published `AstroCast.Presentation.dll` carries the `AstroCast.Presentation.CartoKey` resource (its
   name is ASCII in the metadata; the count is 1 with a key, 0 without). Every installed copy reads
   its key from `carto-key.txt`. A build from the IDE or the command line still embeds the profile's
-  key file when it exists.
+  key file when it exists. Since branch LinuxPackage (1.8.3) `build/linux/make-package.sh` publishes
+  and checks the same way.
 - **A public build ships no built-in key** (the decided policy; branch Public): it is made with the
   key file absent, or with `-p:CartoKeyFile=<a path that does not exist>`, which the csproj honours
   (`AstroCast.Presentation.csproj`, the property's `Condition` at its line 47); a user supplies a free
@@ -4282,4 +4305,112 @@ are mended here, for Linux only, and the third is left by ruling.
     program, from its `_NET_WM_ICON` property.
   - *On LM01* all 168 UI tests pass and all 4968 of `tests/AstroCast.Tests`. Both new tests were seen failing
     there before the project's line was added. The tests have not been run on macOS or Windows yet.
-- **Not done:** a menu entry, which comes with the package; a Linux package.
+- **The menu entry and the package** are branch LinuxPackage's: see *The Linux Package*.
+
+## The Linux Package (branch LinuxPackage, 1.8.3)
+
+A Debian package of the Avalonia head for Linux x64, built by `build/linux/make-package.sh` and checked by
+`build/linux/inspect-package.sh`. It is made for the maintainer's own machine first (Steve's rulings of
+2026-12-24: a `.deb`, and LM01 before anyone else). No release carries it, and no document for users names it.
+
+- **How it is built.** `build/linux/make-package.sh` writes `build/linux/dist/astrocast_<version>_amd64.deb`;
+  `-o` names another folder and `-c` another configuration. Git ignores the folder (`dist/`). The script is the
+  Linux form of `build/macos/make-bundle.sh` and keeps its rules.
+  - *Self-contained and untrimmed:* it publishes the head for `linux-x64`, Release, straight into the package's
+    tree. The package carries its own .NET runtime, so the machine needs none.
+  - *No built-in map key:* the publish names a key file that does not exist, and the script stops if the
+    published `AstroCast.Presentation.dll` carries the key resource (see *Base Map*).
+  - *Checked after the publish, not assumed:* the executable, `libswe.so`, `LICENSE`,
+    `THIRD-PARTY-NOTICES.md`, the seven files of `ephe`, the runtime (`libcoreclr.so`), the window icon in the
+    head's assembly (see *The Avalonia Head on Linux*) and the version in the head's `deps.json`.
+  - *The version* is the `InformationalVersion` of `AstroCast.Presentation`. It must be the head's too, and
+    three numbers; the package takes it as it is.
+  - *On Linux only:* the script refuses another system and another processor than x86_64. The window icon is
+    in the head's assembly only where the build runs on Linux.
+  - *What it needs:* `dotnet` first in `PATH`, `dpkg-deb`, `objdump`, `file`, `desktop-file-validate`, and
+    `python3` with Pillow, which writes the menu's icons.
+- **What the package holds,** laid out as Avalonia's packaging guide lays a package out:
+  - `/usr/lib/astrocast`: everything the publish wrote.
+  - `/usr/bin/astrocast`: a starter of two lines, which runs `/usr/lib/astrocast/AstroCast.Avalonia` with the
+    arguments it was given.
+  - `/usr/share/applications/astrocast.desktop`: the menu entry, with `Name=AstroCast`, `Exec=astrocast`,
+    `Icon=astrocast`, `Categories=Education;` and `StartupWMClass=AstroCast.Avalonia`. The last is the
+    window's class, so that the taskbar puts the window under the entry. There is one main category:
+    `desktop-file-validate` says that an entry with two may be shown twice in a menu, and the script stops at
+    anything the validator says.
+  - `/usr/share/icons/hicolor/<size>/apps/astrocast.png`: the menu's icons at 16, 32, 48, 64, 96, 128 and
+    256 pixels. They are the images `AstroCast.ico` already holds at those seven sizes, each written out as a
+    PNG, so the menu shows what the window shows.
+  - `/usr/share/doc/astrocast/copyright`: the licence in short. It names `LICENSE` and the notices in the
+    program's folder.
+- **No maintainer script, and nothing of the user's.** On Linux the head keeps its database, its logs and the
+  map key file in the user's data folder (`AppPaths`: `$XDG_DATA_HOME/AstroCast`, else `.local/share/AstroCast`
+  under the home folder), never beside the program. So installing, upgrading and removing the package cannot
+  touch a chart, and the package needs no script of its own.
+- **The C library floor is measured, not assumed.** Each native file asks for versions of the C library's
+  functions. The script reads the newest version any of them asks for (`objdump -T`) and writes it into the
+  package's `Depends` line: the Linux form of the macOS bundle's lowest system version.
+  - *At 1.8.3 it is glibc 2.34,* asked for by `libe_sqlite3.so` and by `libswe.so` (see *The Linux library*),
+    among 22 native files. Of the others, `libQuestPdfSkia.so` asks for 2.29 and none for more than that; the
+    .NET runtime's own files ask for 2.27 at most.
+  - *So the floor allows* Ubuntu 22.04, Linux Mint 21 and Debian 12. None of the three has been tried.
+- **What it depends on.** The `Depends` line is three lists:
+  - the C library, at the floor;
+  - Microsoft's list for a self-contained .NET program: `libgcc-s1`, `libstdc++6`, ICU, OpenSSL 3,
+    `libgssapi-krb5-2`, `zlib1g`, `ca-certificates` and `tzdata`. ICU and OpenSSL are each a list of
+    alternatives, since their packages are named differently from one release of a distribution to the next;
+  - Avalonia's list for X11: `libx11-6`, `libice6`, `libsm6` and `libfontconfig1`.
+
+  GTK 3 is recommended and not required: Avalonia's file dialogs ask the desktop's portal first and fall back
+  to GTK 3 (Avalonia 12.1.0, `X11Window`).
+- **How it is packed:** `dpkg-deb --root-owner-group -Zxz --build`. Every file belongs to root without
+  `fakeroot`. xz is named because every `dpkg` reads it: left to itself, Ubuntu's `dpkg-deb` packs with zstd,
+  which an older `dpkg` refuses. The package is unsigned and in no repository: it is installed from its file,
+  `sudo apt install` with the file's full path, and removed with `sudo apt remove astrocast`.
+- **The check.** `build/linux/inspect-package.sh PACKAGE.deb WORK_DIR` reads a built package without
+  installing it: it unpacks it into a work folder that must not exist yet. It prints the control fields, the
+  layout, the program folder's files by kind, each native file with the C library version it asks for, and the
+  system libraries the native files name. Its exit code is 0 when all nine checks pass, 1 when one fails and 2
+  when it could not run. The nine:
+  - outside the program's folder the package holds only the starter, the menu entry, the icons and the
+    copyright file;
+  - every entry belongs to root;
+  - no entry is writable by group or others;
+  - the package holds no key file, no database and no log;
+  - the `Depends` line names the floor that the check measures for itself;
+  - the loader of the machine it runs on finds every library but `liblttng-ust`, which one file of the .NET
+    runtime names for tracing and which is optional;
+  - the menu entry passes `desktop-file-validate`;
+  - the menu entry names the window's class;
+  - the starter and the program are executable.
+- **Measured on LM01 at 1.8.3** (2026-12-24; Linux Mint 22.3, glibc 2.39, SDK 10.0.405). The package is built
+  in about 20 seconds. It holds 289 files in about 46 MB, and its installed size is about 139 MB. The program's
+  folder holds 224 assemblies (77 MB), 20 native libraries (45 MB), QuestPDF's 18 font files (11 MB) and the
+  ephemeris files, and three `.pdb` files of AstroCast's own assemblies (0.4 MB), as a default publish writes
+  them. All nine checks pass, and `apt-get install --simulate` names one package to install and no other.
+- **Run on LM01,** three ways:
+  - *From the unpacked package,* made read-only, with an empty environment and `DOTNET_ROOT` naming a folder
+    that does not exist: the window opened with its icon at 128 by 128, the ephemeris files were read from the
+    package's own folder, nothing was written into the tree, and the log held no error and no warning. So the
+    package needs no .NET of the machine's.
+  - *Installed* by Steve with `sudo apt install`: he found the program's entry in the menu, and the installed
+    program ran. It read its ephemeris files from `/usr/lib/astrocast/ephe` and loaded his 130 charts, and its
+    log held no error and no warning.
+  - *Removed and installed again* by Steve. After the removal the system's package record read not installed
+    and the program's folders were gone. After the second install every one of the 289 files was as packaged
+    (`dpkg --verify`), and the program's folder held nothing else. The database (130 charts, SQLite's integrity
+    check passing) and the key file had the size and the time they had before the first install, and the logs
+    were in place. The system refreshed its menu and its icon cache at each step.
+- **Not done, and not tested:**
+  - an upgrade from one version to the next: there is one version so far;
+  - a machine that has never had the SDK or the clone, and any system but Linux Mint 22.3 on X11;
+  - Wayland, and any processor but x86_64;
+  - a signature, a repository, and any other form of package;
+  - the maintainer's address in the control file, which names him alone;
+  - `THIRD-PARTY-NOTICES.md`: it has no row for `HarfBuzzSharp.NativeAssets.Linux` 8.3.1.3 or
+    `SkiaSharp.NativeAssets.Linux` 3.119.4, which the package ships, and its *Ships in* column names Windows
+    and macOS only. `ThirdPartyNoticesTests` checks the direct references and does not see it;
+  - the documents: `README.md`, `docs/USER_GUIDE.md`, `docs/BUILDING.md` and the website do not name Linux,
+    and `website/Update-WebsiteRelease.ps1` knows a release's three files.
+
+  All of these belong to the step that offers the package to anyone else.
