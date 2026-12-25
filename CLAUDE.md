@@ -2994,15 +2994,23 @@ on what a `Button` is.
   midpoint activation and no ingress counted (if `AppendClusters` in
   `TransitTimelineMarkdownFormatter` counts other events, P04's Step 2H
   follows); an event printed with its date alone is placed at 12:00 UTC;
-  and the rulers of the 4th, 7th and 10th houses count for Priority 2.
-  P03 v3.17 and P28 v1.9: a progressed-Sun and a solar-arc Sun contact
-  to one natal point are counted once, as the Midheaven's are. P01
-  v3.12: self-care is ordinary habits only. P24 v1.10: a planet the
-  timeline does not list is not said to make no contact (Steve's rulings
-  of 2026-12-22). One rule of judgment changed, P04's Priority 2, and
-  nothing of the program, its tests or its goldens; made on Maple, not
-  yet landed. The library's zip on release `v1.8.2` stays as
-  Transit315's record says.
+  the rulers of the 4th, 7th and 10th houses count for Priority 2; and a
+  transit is called in orb on a date only where the export shows it. A
+  window runs from a passage's first entry to its last exit with no row
+  for a time out of orb between them, and the full report prints an orb
+  at report start for every transit it lists, in orb that day or not (if
+  `TransitAspectFinder` or `TransitMarkdownFormatter` changes either,
+  P04's Step 2F follows). P03 v3.17 and P28 v1.9: a progressed-Sun and a
+  solar-arc Sun contact to one natal point are counted once, as the
+  Midheaven's are. P01 v3.12: self-care is ordinary habits only. P24
+  v1.10: a planet the timeline does not list is not said to make no
+  contact, and a printed station or ingress is measured against a natal
+  place only where the timeline lists that planet's transit to it
+  (Steve's rulings of 2026-12-22, 2026-12-24 and 2026-12-25). One rule of
+  judgment changed, P04's Priority 2, and nothing of the program, its
+  tests or its goldens; made on Maple,
+  landed after `eca9432` on 2026-12-25. The library's zip on release
+  `v1.8.2` stays as Transit315's record says.
 - **Noted for 1.8.0, not in 1.7.2, all done in 1.8.0:** the true solar arc key read in sidereal days
   (asked for on the forum,
   2026-11-25; Steve: a feature, so 1.8.0); the Vertex, listed in the natal export's angles and points and in
