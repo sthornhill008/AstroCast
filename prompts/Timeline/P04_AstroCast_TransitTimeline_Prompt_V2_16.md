@@ -227,7 +227,7 @@ Extract entry and exit events from the Transit Windows section (enhanced timelin
 - **Orb** — the orb allowance at the boundary (confirming it's at the orb limit)
 - **One-line description** — what transit pressure is beginning or ending, which natal point is affected, and what house domain is involved
 
-Entry and exit events are significant Event Type B casting targets. An entry chart shows the conditions under which a transit's pressure first arrives. An exit chart shows the conditions under which it releases. These bracket the transit window and give context to the exact passes between them.
+Entry and exit events are significant Event Type B casting targets. An entry chart shows the conditions under which a transit's pressure first arrives. An exit chart shows the conditions under which it releases. These bracket the transit window and give context to the exact passes between them. Inside its window a planet can be out of orb for a time, before its first exact pass too, and no row marks it. So a window that spans a date does not show that the transit is in orb on that date: say that a transit is in orb on a date only where the export shows it (a lifecycle line of that date, the full report's orb at report start, or printed positions that give the distance), and never that it is in orb throughout the period because its window spans the period. Of a window with no line inside the period, say that the export prints no event of it there.
 
 #### 2G. Transit-to-Natal Declination Aspects
 
@@ -472,7 +472,7 @@ Each cluster in the Cluster Analysis block shows its priority rank explicitly:
 >
 > April 24–26 — 4 events (Saturn opp Sun exact Apr 24, Jupiter sqr Mars 2nd pass Apr 24, Uranus sqr Venus exact Apr 26, Uranus par Moon Apr 26); Saturn reactivates Vindemiatrix on natal Sun-Neptune.
 >
-> **Recommended Event Type B date: April 24** (Saturn opp Sun exact UTC time).
+> **Recommended Event Type B dates:** the export's own, from a timeline export: April 24, April 26. The reading's own: April 24, Saturn opp Sun exact, at its UTC time.
 
 Priority 1 and 2 clusters always receive Event Type B date recommendations. Priority 3–4 clusters receive recommendations when the cluster contains a specific castable moment worth capturing. Priority 5–6 clusters are listed for completeness but do not typically warrant chart casting unless the operator has specific interest.
 
@@ -595,7 +595,7 @@ Present when the export carries `## Transit Windows` (the enhanced timeline expo
 |---------|--------------------|
 
 - **Contact:** the window's heading as the export prints it (e.g., `TR Uranus sqr NA MC`).
-- **Exported lifecycle:** the window's lines as the export prints them, one per line within the cell and in the export's order: the Entry, each Exact pass, each Station and the Exit, each with the export's own `*(before report period)*` or `*(beyond report period)*` note where it carries one; then the `Duration`, the `Natal house` and the `Transit house` as printed.
+- **Exported lifecycle:** the window's lines as the export prints them, one per line within the cell and in the export's order: the Entry, each Exact pass, each Station and the Exit, each with the export's own `*(before report period)*` or `*(beyond report period)*` note where it carries one; then the `Duration`, the `Natal house` and the `Transit house` as printed. The cell holds the export's lines and nothing is added to them: no statement that a window is in orb during the period (Step 2F).
 
 For the window `### TR Uranus sqr NA MC` of a timeline for 2027-02-01 to 2027-03-15, the lifecycle cell holds these lines:
 
@@ -702,6 +702,7 @@ Extraction:
 - [ ] Orb column populated for all exact events (transit-to-natal, transit-to-transit, midpoints, entry/exit, declination)
 - [ ] Entry/exit events carry sub-minute UTC precision (not noon UTC)
 - [ ] Station events carry their UTC time (the timeline's rows and the lifecycle's lines; the full export's Stations table prints the UT date only)
+- [ ] A transit is called in orb on a date only where the export shows it, never because its window spans the date or the period
 - [ ] Multiple exact passes labeled with the export's pass numbers (place in the passage)
 - [ ] Descriptions name the base chart point's role (not just "natal Saturn")
 - [ ] Fixed star reactivation notes included for every transit targeting a star-bearing natal point (MANDATORY)
@@ -825,7 +826,7 @@ Organisation: Topic groups, not alphabetical. Suggested groups for Transit Timel
 - **Event Type B Chart:** An event chart overlaid on a natal chart, showing the sky at a specific transit moment against the natal chart's house and aspect structure. Cast at the exact UTC time of a transit event using the natal chart's location.
 
 **3. Transit Windows and Clusters**
-- **Transit Window:** The full duration of a transit from entry to exit, encompassing all exact passes, stations-in-orb, and retrograde passes within a single passage (one aspect can show two windows in one report, one per passage). May span weeks or months, and years for slow outer planets.
+- **Transit Window:** The full duration of a transit from entry to exit, encompassing all exact passes, stations-in-orb, and retrograde passes within a single passage (one aspect can show two windows in one report, one per passage). May span weeks or months, and years for slow outer planets. Inside a window the planet can be out of orb for a time, so a window's span does not show that the transit is in orb on every date in it.
 - **Cluster:** A convergence zone where two or more transit events occur, each within 3 days of the cluster's first event. Identifies dates of concentrated transit pressure.
 - **Cluster Priority :** A 1–6 rank assigned to each cluster based on what it contains. Priority 1 = highest (outer-planet exacts on chart ruler factors or fixed-star reactivations); Priority 6 = lower (general convergence). Priority 1–2 clusters receive explicit Event Type B date recommendations.
 - **Recommended Event Type B Date:** A specific UTC moment within a cluster identified as the highest-priority castable moment for overlay analysis.
