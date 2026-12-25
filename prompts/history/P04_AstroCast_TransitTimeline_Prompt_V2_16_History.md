@@ -6,14 +6,15 @@ Source: P04_AstroCast_TransitTimeline_Prompt_V2_15.md (in Prompts.zip). The sour
 
 ## Current changes
 
-Branch Wording183. Source: Steve's rulings of 2026-12-22, on a read-only scope of the library's small wording points, and of 2026-12-24, on this branch's blind readings. Line numbers are v2.16's; the replaced v2.15 passages are in the v2.15 prompt (in Prompts.zip, and in the repository's history). The changes:
+Branch Wording183. Source: Steve's rulings of 2026-12-22, on a read-only scope of the library's small wording points, and of 2026-12-24 and 2026-12-25, on this branch's blind readings. Line numbers are v2.16's; the replaced v2.15 passages are in the v2.15 prompt (in Prompts.zip, and in the repository's history). The changes:
 
 - **:1, :3, :5, :6, header (HDR).** The title, the links, the version and the date.
 - **:244, Step 2H (CL).** Which events make a cluster in the full Transit Report: those of the export's own clusters, so no midpoint activation and no ingress. v2.15 said "as the export does" and not what the export counts, and two readings of one report found eight clusters where the timeline of the same period has four. Priority 4 (:449), Priority 6 (:461) and the sample cluster (:473) follow; the sample also ran longer than three days, and it now names the exact pass that its declination contact is dated by. Its line of recommended dates (:475) gives the export's own two dates apart from the reading's own.
 - **:314, Step 3, and :215, Step 2D (SO).** One order: date and UTC time, an event printed with its date alone at 12:00 UTC of its date, the kind of event only between equal times. v2.15 asked for the time and, on a shared date, for the kind. A station's time is taken from the lifecycle line where there is one, and a station without a time is given by its date alone, in the output too (:330).
 - **:434, Priority 2 (HR).** The rulers of the 4th, 7th and 10th houses, which Step 1 finds, are structurally significant natal points. Some clusters rank higher than under v2.15.
 - **:580, Header Block, and :151, Step 1 (SUN).** A progressed-Sun and a solar-arc Sun aspect to one point are listed once, as the Midheaven's are, and so are their hits on one date.
-- **:230, Step 2F (IO).** A window that spans a date does not show that the transit is in orb on that date: a transit is called in orb only where the export shows it, and never throughout the period because its window spans it. Two blind readings of this version's earlier texts had said so of windows whose planet had left orb. The Transit Windows Block (:598), the checklist (:705) and the glossary (:829) follow.
+- **:230, Step 2F (IO).** A window that spans a date does not show that the transit is in orb on that date: a transit is called in orb only where the export shows it, and never throughout the period because its window spans it. Two blind readings of this version's earlier texts had said so of windows whose planet had left orb. The Transit Windows Block (:598), the checklist (:705) and the glossary (:829) follow. The full report's orb at report start shows a transit in orb on the first day alone, and only within the transit's allowance, since the report prints it for every transit it lists. The note on a window with no line in the period has its place.
+- **:832, glossary (GL).** A recommended date is the export's own date or a moment that the reading adds, as Step 2H (:246) and the Cluster Analysis Block (:643) have it. v2.15 called every one a specific UTC moment.
 
 The User Guide 1.9 says what v2.16 changes for its user.
 
