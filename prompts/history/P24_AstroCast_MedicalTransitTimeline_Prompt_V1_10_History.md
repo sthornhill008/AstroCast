@@ -6,10 +6,10 @@ Source: P24_AstroCast_MedicalTransitTimeline_Prompt_V1_9.md (in Prompts.zip). Th
 
 ## Current changes
 
-Branch Wording183. Source: Steve's rulings of 2026-12-22, on a read-only scope of the library's small wording points. Line numbers are v1.10's; the replaced v1.9 passages are in the v1.9 prompt (in Prompts.zip, and in the repository's history). The changes:
+Branch Wording183. Source: Steve's rulings of 2026-12-22, on a read-only scope of the library's small wording points, and of 2026-12-24, on this branch's blind readings. Line numbers are v1.10's; the replaced v1.9 passages are in the v1.9 prompt (in Prompts.zip, and in the repository's history). The changes:
 
 - **:1, :3, :5, :6, header (HDR).** The title, the links, the version and the date.
-- **:88, Transit Orbs (NL).** Which planets the timeline lists no transit of, and that such a contact is never called absent: a blind reading of v1.9 had said that Venus made no trine or sextile in the period.
+- **:88, Transit Orbs (NL).** Which planets the timeline lists no transit of, and that such a contact is never called absent: a blind reading of v1.9 had said that Venus made no trine or sextile in the period. A printed station or ingress is measured against a natal place only where the timeline lists that planet's transit to it (:90): a blind reading of this version's first text had set Mercury's station beside natal Mercury.
 
 The User Guide 1.5 says what v1.10 changes for its user.
 

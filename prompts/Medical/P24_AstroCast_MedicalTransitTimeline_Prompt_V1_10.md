@@ -87,7 +87,10 @@ The transiting node is "True Node" from AstroCast 1.8.0 (`TR True Node`); an old
 A midpoint activation's orb is 10′. A Mars transit is listed only while Mars, in orb, moves slower than
 0.3°/day, as it does near a station, so a report may hold no Mars transit. The timeline lists no transit
 to the natal chart by the Sun, Moon, Mercury or Venus. Such a contact, or one by a faster Mars, may still
-occur in the period: never write that it is absent, only that the timeline lists none, and add none.
+occur in the period: never write that it is absent, only that the timeline lists none, and add none. Measure
+a printed station or ingress against a natal place only where the timeline lists that planet's transit to it.
+Any other is an event of the sky: give its date, its sign and its symbolic correspondence, do not say that it
+stands near a natal place, and do not count it in a group of contacts to one.
 
 A lord-of-year contact adds timing emphasis only when the supplied profection and dates match. Do not inflate all contacts in a 6th/8th/12th profection. Keep Health Context attribution and uncertainty; agreement among profile, context, and transit remains a symbolic correspondence rather than clinical confirmation.
 
